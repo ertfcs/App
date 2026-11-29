@@ -72,6 +72,20 @@
             border: 1px solid #E5DDD2;
             box-shadow: 0 8px 24px -6px rgba(70, 60, 52, 0.06);
         }
+        /* Ottimizzazione smartphone: meno margini annidati, più spazio al contenuto */
+        @media (max-width: 639px) {
+            html { font-size: 15.5px; }
+            main { padding-left: 10px !important; padding-right: 10px !important; padding-top: 16px !important; }
+            .soft-card { padding: 14px !important; border-radius: 20px !important; }
+            #section-itinerary .p-4, #section-tips .p-4 { padding: 11px !important; }
+            #section-itinerary .p-3\.5, #section-tips .p-3\.5 { padding: 9px !important; }
+            #section-itinerary .ml-4 { margin-left: 4px !important; }
+            #section-itinerary .pl-4 { padding-left: 9px !important; }
+            #section-itinerary .rounded-2xl, #section-tips .rounded-2xl { border-radius: 14px !important; }
+            #section-itinerary h4 { font-size: 1rem !important; }
+            #section-itinerary .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 16px !important; }
+            #section-itinerary .aspect-\[16\/10\] { aspect-ratio: 16 / 9 !important; }
+        }
         @media print {
             header, #admin-login-btn, .tab-btn, button, #section-admin, .no-print { display: none !important; }
             body { background: white !important; color: black !important; }
