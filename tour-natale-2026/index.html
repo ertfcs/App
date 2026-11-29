@@ -9306,28 +9306,28 @@
                 "outbound": {
                         "airline": "Ryanair",
                         "logo": "https://www.salvatorepumo.it/wp-content/uploads/2024/05/logo-ryanair-oggi.jpg",
-                        "dep": "Milano Bergamo Airport (BGY)",
-                        "arr": "Bratislava Airport (BTS) - M. R. Štefánik",
-                        "depTime": "24 Dicembre 2026 - Ore 12:30",
-                        "arrTime": "Ore 13:55 (Stimato)",
-                        "price": "€85.00 a persona (€170.00 totale)"
+                        "dep": "Palermo",
+                        "arr": "Bratislava Airport (BTS)",
+                        "depTime": "24 Dicembre 2026",
+                        "arrTime": "Ore 15:00 (Stimato)",
+                        "price": "€42,61"
                 },
                 "return": {
                         "airline": "Wizz Air",
                         "logo": "https://placehold.co/100x100/564A3F/F9F7F4?text=Airline",
-                        "dep": "Bratislava Airport (BTS) - M. R. Štefánik",
-                        "arr": "Milano Malpensa Airport (MXP)",
-                        "depTime": "29 Dicembre 2026 - Ore 19:00",
-                        "arrTime": "Ore 20:30 (Stimato)",
-                        "price": "€95.00 a persona (€190.00 totale)"
+                        "dep": "Bratislava Airport (BTS)",
+                        "arr": "Palermo",
+                        "depTime": "29 Dicembre 2026",
+                        "arrTime": "Ore 21:55 (Stimato)",
+                        "price": "€105,62"
                 }
         },
         "hotels": {
                 "vie": {
                         "name": "PLAZA INN Wien Gasometer",
                         "dates": "Vienna (24 - 27 Dic 2026)",
-                        "priceTotal": "€360.00",
-                        "pricePP": "€180.00 / a testa",
+                        "priceTotal": "261,33 € + 14,67 € (tassa di soggiorno)",
+                        "pricePP": "138 €",
                         "address": "Paragonstraße 1 / Guglgasse 11, 1110 Wien, Austria",
                         "mapUrl": "https://www.google.com/maps/dir/?api=1&destination=PLAZA+INN+Wien+Gasometer,+Paragonstra%C3%9Fe+1,+1110+Wien,+Austria",
                         "transit": [
@@ -9340,8 +9340,8 @@
                 "bud": {
                         "name": "B&B Bengt Király St Luxury Suite",
                         "dates": "Budapest (27 - 29 Dic 2026)",
-                        "priceTotal": "€280.00",
-                        "pricePP": "€140.00 / a testa",
+                        "priceTotal": "455,86 €",
+                        "pricePP": "75,97 €",
                         "address": "Király utca 26, 1061 Budapest, Ungheria",
                         "mapUrl": "https://www.google.com/maps/dir/?api=1&destination=Kir%C3%A1ly+utca+26,+1061+Budapest,+Hungary",
                         "transit": [
@@ -11372,6 +11372,20 @@
             }
         }
 
+
+        // Aggiornamento una tantum: voli e hotel confermati (Palermo ⇄ Bratislava).
+        const LOGISTICS_V2_KEY = 'tour_natale_2026_logistics_v2';
+        function applyLogisticsV2Once() {
+            try {
+                if (localStorage.getItem(LOGISTICS_V2_KEY) === '1') return;
+                state.logistics = JSON.parse(JSON.stringify(DEFAULT_LOGISTICS));
+                localStorage.setItem(LOGISTICS_V2_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento voli e hotel:', e);
+            }
+        }
+
         // Riallineamento una tantum delle foto: i dati salvati nel browser
         // ricevono le immagini aggiornate del catalogo predefinito (stesso id).
         const IMG_SYNC_KEY = 'tour_natale_2026_img_sync_v1';
@@ -13239,6 +13253,7 @@
                 applyItineraryDayPatchesOnce();
                 applyTripV3Once();
                 applyItineraryV4Once();
+                applyLogisticsV2Once();
                 renderOverview();
                 renderTipsChecklist();
                 filterAttractions();
