@@ -12033,10 +12033,10 @@
                                         <div class="flex flex-wrap items-center gap-1.5 font-bold text-terracotta-800">
                                             <span>🧭 Punto A ➔ Punto B</span>
                                             <span class="bg-terracotta-500 text-white px-2 py-0.5 rounded-full text-[11px]">${travelBadge}</span>
-                                            <span class="text-tortora-600 font-normal">• ${departureHint}</span>
+                                            ${/^\d{1,2}:\d{2}/.test(transitSummary || '') ? '' : `<span class="text-tortora-600 font-normal">• ${departureHint}</span>`}
                                         </div>
                                         <div class="text-tortora-800 font-medium leading-snug">
-                                            🚇 ${escapeHtml(transitSummary)}
+                                            ${/^\d{1,2}:\d{2}/.test(transitSummary || '') ? '🕒' : '🚇'} ${escapeHtml(transitSummary)}
                                         </div>
                                     </div>
                                     <div class="flex flex-wrap items-center gap-1.5 shrink-0">
