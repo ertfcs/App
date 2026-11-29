@@ -4891,10 +4891,10 @@
                     <button onclick="window.print()" class="bg-tortora-200 hover:bg-tortora-300 text-tortora-900 font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm transition flex items-center gap-1.5">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="printer" aria-hidden="true" class="lucide lucide-printer w-4 h-4"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path><rect x="6" y="14" width="12" height="8" rx="1"></rect></svg> Stampa / PDF
                     </button>
-                    <button onclick="resetDefaultItinerary()" class="bg-terracotta-100 hover:bg-terracotta-200 text-terracotta-900 font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm transition flex items-center gap-1.5 border border-terracotta-200">
+                    <button onclick="resetDefaultItinerary()" data-admin-only="1" class="hidden bg-terracotta-100 hover:bg-terracotta-200 text-terracotta-900 font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm transition flex items-center gap-1.5 border border-terracotta-200">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="refresh-cw" aria-hidden="true" class="lucide lucide-refresh-cw w-4 h-4"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg> Ripristina Base
                     </button>
-                    <button onclick="clearFullItinerary()" class="bg-tortora-800 hover:bg-tortora-950 text-tortora-100 font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm transition flex items-center gap-1.5">
+                    <button onclick="clearFullItinerary()" data-admin-only="1" class="hidden bg-tortora-800 hover:bg-tortora-950 text-tortora-100 font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm transition flex items-center gap-1.5">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash-2" aria-hidden="true" class="lucide lucide-trash-2 w-4 h-4"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg> Svuota Tutto
                     </button>
                 </div>
@@ -12043,9 +12043,9 @@
                                         <a href="${mapsRouteUrl}" target="_blank" rel="noopener noreferrer" onclick="return openExternalMapLink(event, '${mapsRouteUrl.replace(/'/g, "\\'")}')" class="bg-terracotta-600 hover:bg-terracotta-700 text-white font-bold px-3 py-1.5 rounded-xl text-xs transition flex items-center gap-1 shadow-sm">
                                             🗺️ Indicazioni Google Maps ➔
                                         </a>
-                                        <button onclick="openEditLegModal(${dayIdx}, ${itemIdx})" class="bg-white hover:bg-tortora-100 text-tortora-800 border border-tortora-300 font-bold px-2.5 py-1.5 rounded-xl text-xs transition flex items-center gap-1" title="Inserisci orario arrivo e mezzi visti su Google Maps">
+                                        ${state.isAdmin ? `<button onclick="openEditLegModal(${dayIdx}, ${itemIdx})" class="bg-white hover:bg-tortora-100 text-tortora-800 border border-tortora-300 font-bold px-2.5 py-1.5 rounded-xl text-xs transition flex items-center gap-1" title="Inserisci orario arrivo e mezzi visti su Google Maps">
                                             ✏️ Aggiorna Orario/Mezzi
-                                        </button>
+                                        </button>` : ''}
                                     </div>
                                 </div>
                             </div>`;
@@ -12054,10 +12054,11 @@
                         const actionsHtml = `
                             <div class="flex items-center gap-1.5 self-end sm:self-start shrink-0">
                                 <a href="${singlePlaceMapUrl}" target="_blank" rel="noopener noreferrer" class="p-1.5 rounded-lg bg-tortora-100 hover:bg-tortora-200 text-tortora-800 text-xs" title="Vedi luogo su Maps">📍</a>
-                                <button onclick="openEditItineraryItemModal(${dayIdx}, ${itemIdx})" class="p-1.5 rounded-lg bg-tortora-100 hover:bg-tortora-200 text-tortora-800 text-xs" title="Modifica orario">🕒</button>
+                                ${state.isAdmin ? `<button onclick="openEditItineraryItemModal(${dayIdx}, ${itemIdx})" class="p-1.5 rounded-lg bg-tortora-100 hover:bg-tortora-200 text-tortora-800 text-xs" title="Modifica orario">🕒</button>
                                 <button onclick="moveItineraryItem(${dayIdx}, ${itemIdx}, -1)" class="p-1.5 rounded-lg bg-tortora-100 hover:bg-tortora-200 text-tortora-700 text-xs" title="Sposta su">⬆️</button>
                                 <button onclick="moveItineraryItem(${dayIdx}, ${itemIdx}, 1)" class="p-1.5 rounded-lg bg-tortora-100 hover:bg-tortora-200 text-tortora-700 text-xs" title="Sposta giù">⬇️</button>
                                 <button onclick="removeItineraryItem(${dayIdx}, ${itemIdx})" class="p-1.5 rounded-lg bg-terracotta-100 hover:bg-terracotta-200 text-terracotta-800 text-xs font-bold" title="Rimuovi">✕</button>
+                                ` : ''}
                             </div>
                         `;
 
@@ -12089,7 +12090,7 @@
                                             <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                                                 <div class="space-y-1">
                                                     <div class="flex flex-wrap items-center gap-1.5">
-                                                        <button onclick="openEditItineraryItemModal(${dayIdx}, ${itemIdx})" class="text-xs font-extrabold px-2.5 py-1 rounded-xl bg-tortora-100 hover:bg-terracotta-100 text-tortora-900 hover:text-terracotta-800 transition border border-tortora-200" title="Clicca per modificare orario e durata">
+                                                        <button ${state.isAdmin ? `onclick="openEditItineraryItemModal(${dayIdx}, ${itemIdx})"` : 'disabled'} class="text-xs font-extrabold px-2.5 py-1 rounded-xl bg-tortora-100 hover:bg-terracotta-100 text-tortora-900 hover:text-terracotta-800 transition border border-tortora-200" title="Clicca per modificare orario e durata">
                                                             🕒 ${escapeHtml(displayTime)}
                                                         </button>
                                                         <span class="text-xs bg-tortora-900 text-white px-2 py-0.5 rounded-md font-bold">Tappa ${itemIdx + 1}</span>
@@ -12118,7 +12119,7 @@
                         ${legConnectorHtml}
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl border bg-white border-tortora-200 shadow-sm hover:border-terracotta-300 transition">
                             <div class="flex flex-col sm:flex-row items-start gap-2 sm:gap-3 min-w-0">
-                                <button onclick="openEditItineraryItemModal(${dayIdx}, ${itemIdx})" class="text-xs font-extrabold px-2.5 py-1.5 rounded-xl bg-tortora-100 hover:bg-terracotta-100 text-tortora-900 hover:text-terracotta-800 shrink-0 mt-0.5 transition border border-tortora-200" title="Clicca per modificare orario e durata">
+                                <button ${state.isAdmin ? `onclick="openEditItineraryItemModal(${dayIdx}, ${itemIdx})"` : 'disabled'} class="text-xs font-extrabold px-2.5 py-1.5 rounded-xl bg-tortora-100 hover:bg-terracotta-100 text-tortora-900 hover:text-terracotta-800 shrink-0 mt-0.5 transition border border-tortora-200" title="Clicca per modificare orario e durata">
                                     🕒 ${escapeHtml(displayTime)}
                                 </button>
                                 <div class="min-w-0">
@@ -12141,9 +12142,9 @@
                             <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">${escapeHtml(day.city)}</span>
                             <h3 class="font-bold text-lg sm:text-xl text-tortora-950">${escapeHtml(day.dayTitle)}</h3>
                         </div>
-                        <button onclick="switchTab('attractions')" class="bg-terracotta-100 hover:bg-terracotta-200 text-terracotta-900 font-bold px-3 py-1.5 rounded-xl text-xs transition flex items-center gap-1 border border-terracotta-200">
+                        ${state.isAdmin ? `<button onclick="switchTab('attractions')" class="bg-terracotta-100 hover:bg-terracotta-200 text-terracotta-900 font-bold px-3 py-1.5 rounded-xl text-xs transition flex items-center gap-1 border border-terracotta-200">
                             🧭 + Scegli da Attrazioni
-                        </button>
+                        </button>` : ''}
                     </div>
                     <div class="space-y-1">
                         ${itemsHtml}
@@ -12488,6 +12489,8 @@
         }
 
         function updateAdminUI() {
+            document.querySelectorAll('[data-admin-only]').forEach(el => el.classList.toggle('hidden', !state.isAdmin));
+            if (typeof renderItinerary === 'function') { try { renderItinerary(); } catch (e) {} }
             const adminTabBtn = document.getElementById('tab-btn-admin');
             const adminBtnText = document.getElementById('admin-btn-text');
             const adminBtnIcon = document.getElementById('admin-btn-icon');
