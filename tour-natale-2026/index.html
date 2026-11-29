@@ -11997,11 +11997,37 @@
             }
         }
 
+        const ITIN_DAY_KEY = 'tour_natale_2026_itin_day';
+        function getSelectedItineraryDay() {
+            const max = Math.max(0, state.itinerary.length - 1);
+            if (typeof window.__itinDay === 'number') return Math.min(window.__itinDay, max);
+            let idx = 0;
+            try {
+                const saved = localStorage.getItem(ITIN_DAY_KEY);
+                if (saved !== null && !isNaN(+saved)) idx = +saved;
+            } catch (e) {}
+            const now = new Date();
+            if (now.getFullYear() === 2026 && now.getMonth() === 11) {
+                const t = state.itinerary.findIndex(d => String(d.dayTitle).includes(` ${now.getDate()} Dicembre`));
+                if (t >= 0) idx = t;
+            }
+            window.__itinDay = Math.min(Math.max(idx, 0), max);
+            return window.__itinDay;
+        }
+        function selectItineraryDay(i) {
+            window.__itinDay = i;
+            try { localStorage.setItem(ITIN_DAY_KEY, String(i)); } catch (e) {}
+            renderItinerary();
+            const sec = document.getElementById('itinerary-days-container');
+            if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
         function renderItinerary() {
             const container = document.getElementById('itinerary-days-container');
             let totalItems = 0;
 
-            container.innerHTML = state.itinerary.map((day, dayIdx) => {
+            const dayIdxSel = getSelectedItineraryDay();
+            const dayHtmls = state.itinerary.map((day, dayIdx) => {
                 totalItems += day.items.length;
 
                 const itemsHtml = day.items.length === 0
@@ -12093,8 +12119,7 @@
                                                         <button ${state.isAdmin ? `onclick="openEditItineraryItemModal(${dayIdx}, ${itemIdx})"` : 'disabled'} class="text-xs font-extrabold px-2.5 py-1 rounded-xl bg-tortora-100 hover:bg-terracotta-100 text-tortora-900 hover:text-terracotta-800 transition border border-tortora-200" title="Clicca per modificare orario e durata">
                                                             🕒 ${escapeHtml(displayTime)}
                                                         </button>
-                                                        <span class="text-xs bg-tortora-900 text-white px-2 py-0.5 rounded-md font-bold">Tappa ${itemIdx + 1}</span>
-                                                        <span class="text-[11px] bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded-full font-bold">✓ Dal Catalogo</span>
+                                                        <span class="text-xs bg-tortora-900 text-white px-2 py-0.5 rounded-md font-bold">Tappa ${itemIdx + 1}</span>${item.durationMin ? `<span class="text-xs bg-terracotta-100 text-terracotta-800 px-2 py-0.5 rounded-md font-bold">⏱️ ${item.durationMin} min</span>` : ''}
                                                     </div>
                                                     <h4 class="font-bold text-base sm:text-lg text-tortora-950 leading-snug pt-0.5">
                                                         ${escapeHtml(item.name)}
@@ -12124,7 +12149,7 @@
                                 </button>
                                 <div class="min-w-0">
                                     <div class="font-bold text-sm sm:text-base text-tortora-950 flex flex-wrap items-center gap-1.5">
-                                        <span class="text-xs bg-tortora-900 text-white px-2 py-0.5 rounded-md font-bold">Tappa ${itemIdx + 1}</span>
+                                        <span class="text-xs bg-tortora-900 text-white px-2 py-0.5 rounded-md font-bold">Tappa ${itemIdx + 1}</span>${item.durationMin ? `<span class="text-xs bg-terracotta-100 text-terracotta-800 px-2 py-0.5 rounded-md font-bold">⏱️ ${item.durationMin} min</span>` : ''}
                                         <span>${escapeHtml(item.name)}</span>
                                     </div>
                                     ${item.notes ? `<div class="text-xs text-tortora-600 mt-1">${escapeHtml(item.notes)}</div>` : ''}
@@ -12150,7 +12175,14 @@
                         ${itemsHtml}
                     </div>
                 </div>`;
-            }).join('');
+            });
+            const tabsHtml = `<div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">${state.itinerary.map((day, i) => {
+                const parts = String(day.dayTitle || '').split(' ');
+                const label = `${(parts[0] || '').slice(0, 3)} ${parts[1] || ''}`;
+                const active = i === dayIdxSel;
+                return `<button onclick="selectItineraryDay(${i})" class="shrink-0 font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm transition ${active ? 'bg-tortora-900 text-white' : 'bg-terracotta-100 hover:bg-terracotta-200 text-terracotta-900'}">${escapeHtml(label)}</button>`;
+            }).join('')}</div>`;
+            container.innerHTML = tabsHtml + (dayHtmls[dayIdxSel] || '');
 
             document.getElementById('itinerary-badge').textContent = totalItems;
         }
