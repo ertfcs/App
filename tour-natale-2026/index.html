@@ -73,7 +73,12 @@
             box-shadow: 0 8px 24px -6px rgba(70, 60, 52, 0.06);
         }
         /* Ottimizzazione smartphone: meno margini annidati, più spazio al contenuto */
+        .ov-wrap { overflow-wrap: anywhere; }
+        .ov-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-top: 6px; font-size: .85rem; line-height: 1.3; }
+        .ov-legs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .ov-legs > div { min-width: 0; overflow-wrap: anywhere; }
         @media (max-width: 639px) {
+            .ov-card { padding: 14px !important; }
             html { font-size: 15.5px; }
             main { padding-left: 10px !important; padding-right: 10px !important; padding-top: 16px !important; }
             .soft-card { padding: 14px !important; border-radius: 20px !important; }
@@ -10425,58 +10430,46 @@
                                 "id": "v3-24-1",
                                 "name": "✈️ Atterraggio a Bratislava (BTS)",
                                 "mapQuery": "Bratislava Airport, Ivanská cesta, 820 01 Bratislava, Slovakia",
-                                "startTime": "14:00",
-                                "durationMin": 40,
-                                "time": "14:00 - 14:40",
-                                "notes": "Uscita dal terminal e 4 min a piedi fino alla fermata del bus. Solo bagaglio a mano.",
+                                "startTime": "15:00",
+                                "durationMin": 41,
+                                "time": "15:00 - 15:41",
+                                "notes": "Volo dentro Schengen: niente controllo passaporti; solo bagaglio a mano. Uscita dal terminal verso le 15:20, poi 4 min a piedi fino alla fermata FlixBus.",
                                 "isTransit": false
                         },
                         {
                                 "id": "v3-24-2",
                                 "name": "🏨 PLAZA INN Wien Gasometer – check-in",
                                 "mapQuery": "PLAZA INN Wien Gasometer, Paragonstraße 1, 1110 Wien, Austria",
-                                "startTime": "16:22",
-                                "durationMin": 40,
-                                "time": "16:22 - 17:02",
-                                "notes": "Check-in, bagagli in camera, cambio d'abiti caldi.",
-                                "transitFromPrev": "14:40 ➔ 16:22 • 🚌 Slovak Lines ➔ Wien Hauptbahnhof + 🚶 6 min a piedi + 🚇 U1 (direzione Leopoldau) 3 fermate + 🚇 U3 (direzione Simmering) 7 fermate + 🚶 6 min a piedi",
-                                "travelMinFromPrev": 102,
+                                "startTime": "17:37",
+                                "durationMin": 38,
+                                "time": "17:37 - 18:15",
+                                "notes": "Check-in, zaini in camera, abiti caldi.",
+                                "transitFromPrev": "15:41 ➔ 17:37 • 🚶 4 min a piedi + 🚌 FlixBus 901 ➔ Vienna Central Bus Station VIB + 🚶 12 min a piedi",
+                                "travelMinFromPrev": 116,
                                 "isTransit": false
                         },
                         {
                                 "id": "v3-24-3",
-                                "name": "🎄 Christkindlmarkt al Rathausplatz",
-                                "attractionId": "vie-8",
-                                "startTime": "17:28",
-                                "durationMin": 62,
-                                "time": "17:28 - 18:30",
-                                "notes": "Vin brulé, Punsch, Germknödel, Langos. Il 24 chiude alle 18:30 (wien.info 2026).",
-                                "transitFromPrev": "17:02 ➔ 17:28 • 🚶 6 min a piedi + 🚇 U3 (direzione Ottakring) 9 fermate + 🚶 9 min a piedi",
-                                "travelMinFromPrev": 26,
+                                "name": "⛪ Stephansdom e Graben",
+                                "attractionId": "vie-2",
+                                "startTime": "18:33",
+                                "durationMin": 32,
+                                "time": "18:33 - 19:05",
+                                "notes": "Duomo illuminato e presepe. La Vigilia possono esserci funzioni: entra con discrezione. Il mercatino del Rathausplatz lo vedete il 26.",
+                                "transitFromPrev": "18:15 ➔ 18:33 • 🚶 6 min a piedi + 🚇 U3 (direzione Ottakring) 7 fermate + 🚶 3 min a piedi",
+                                "travelMinFromPrev": 18,
                                 "isTransit": false
                         },
                         {
                                 "id": "v3-24-4",
-                                "name": "⛪ Stephansdom e Graben",
-                                "attractionId": "vie-2",
-                                "startTime": "18:55",
-                                "durationMin": 25,
-                                "time": "18:55 - 19:20",
-                                "notes": "Duomo illuminato e presepe della Peterskirche (da fuori). La Vigilia possono esserci funzioni: entra con discrezione.",
-                                "transitFromPrev": "18:30 ➔ 18:55 • 🚶 25 min a piedi",
-                                "travelMinFromPrev": 25,
-                                "isTransit": false
-                        },
-                        {
-                                "id": "v3-24-5",
                                 "name": "🍔 Cena: McDonald's Universitätsring 12",
                                 "mapQuery": "McDonald's, Universitätsring 12, 1010 Wien, Austria",
                                 "startTime": "19:36",
                                 "durationMin": 44,
                                 "time": "19:36 - 20:20",
                                 "notes": "⚠️ Verificare verso il 20 dicembre che sia aperto la sera del 24.",
-                                "transitFromPrev": "19:20 ➔ 19:36 • 🚶 16 min a piedi",
-                                "travelMinFromPrev": 16,
+                                "transitFromPrev": "19:05 ➔ 19:36 • 🚶 31 min • Passeggiata lungo il centro",
+                                "travelMinFromPrev": 31,
                                 "isTransit": false
                         }
                 ]
@@ -10673,7 +10666,7 @@
                                 "startTime": "18:15",
                                 "durationMin": 95,
                                 "time": "18:15 - 19:50",
-                                "notes": "⏳ In attesa di conferma o di un'alternativa (es. Haus der Musik, a due passi dalla cena). L'ultima sera del mercatino, aperto fino alle 22, con il Municipio illuminato.",
+                                "notes": "L'ultima sera del mercatino, aperto fino alle 22, con il Municipio illuminato. Vin brulé, Punsch, Germknödel, Langos.",
                                 "transitFromPrev": "18:00 ➔ 18:15 • 🚶 15 min a piedi",
                                 "travelMinFromPrev": 15,
                                 "isTransit": false
@@ -11406,6 +11399,21 @@
             }
         }
 
+
+        // Aggiornamento una tantum v5 dell'itinerario
+        // (orario di partenza e arrivo, linea con direzione e fermate, minuti a piedi).
+        const ITINERARY_V5_KEY = 'tour_natale_2026_itinerary_v5';
+        function applyItineraryV5Once() {
+            try {
+                if (localStorage.getItem(ITINERARY_V5_KEY) === '1') return;
+                state.itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+                localStorage.setItem(ITINERARY_V5_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento itinerario v5:', e);
+            }
+        }
+
         // Riallineamento una tantum delle foto: i dati salvati nel browser
         // ricevono le immagini aggiornate del catalogo predefinito (stesso id).
         const IMG_SYNC_KEY = 'tour_natale_2026_img_sync_v1';
@@ -11549,7 +11557,7 @@
             if (budLinkEl) budLinkEl.href = hBud.mapUrl;
 
             const renderFlightCard = (title, badge, flight, accentClass) => `
-                <div class="bg-tortora-50 border border-tortora-200 rounded-2xl p-5 space-y-4 shadow-sm">
+                <div class="bg-tortora-50 border border-tortora-200 rounded-2xl p-5 space-y-4 shadow-sm ov-card">
                     <div class="flex items-center justify-between gap-3">
                         <div class="flex items-center gap-3">
                             <img src="${escapeHtml(imgSrc(flight.logo))}" alt="${escapeHtml(flight.airline)}" class="w-11 h-11 rounded-xl object-cover border border-tortora-200 bg-white" onerror="this.src='https://placehold.co/100x100/564A3F/F9F7F4?text=Flight'">
@@ -11560,7 +11568,7 @@
                         </div>
                         <span class="text-xs font-bold bg-white border border-tortora-200 text-tortora-800 px-3 py-1 rounded-full">${badge}</span>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white p-3.5 rounded-xl border border-tortora-200/80 text-xs sm:text-sm">
+                    <div class="ov-legs bg-white p-3.5 rounded-xl border border-tortora-200/80 text-xs sm:text-sm">
                         <div>
                             <div class="text-tortora-500 font-semibold text-xs">🛫 Partenza</div>
                             <div class="font-bold text-tortora-900 mt-0.5">${escapeHtml(flight.dep)}</div>
@@ -11586,16 +11594,14 @@
             }
 
             const renderHotelCard = (flag, hotel) => `
-                <div class="bg-tortora-50 border border-tortora-200 rounded-2xl p-5 space-y-4 shadow-sm flex flex-col justify-between">
+                <div class="bg-tortora-50 border border-tortora-200 rounded-2xl p-5 space-y-4 shadow-sm flex flex-col justify-between ov-card">
                     <div class="space-y-3">
-                        <div class="flex items-start justify-between gap-2">
-                            <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-terracotta-700">${flag} ${escapeHtml(hotel.dates)}</span>
-                                <h3 class="font-bold text-lg text-tortora-950 mt-0.5">${escapeHtml(hotel.name)}</h3>
-                            </div>
-                            <div class="text-right shrink-0">
-                                <div class="font-extrabold text-sm text-terracotta-700">${escapeHtml(hotel.priceTotal)}</div>
-                                <div class="text-xs text-tortora-500">${escapeHtml(hotel.pricePP)}</div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-terracotta-700">${flag} ${escapeHtml(hotel.dates)}</span>
+                            <h3 class="font-bold text-lg text-tortora-950 mt-0.5 ov-wrap">${escapeHtml(hotel.name)}</h3>
+                            <div class="ov-price">
+                                <span class="font-extrabold text-terracotta-700">${escapeHtml(hotel.priceTotal)}</span>
+                                ${hotel.pricePP ? `<span class="text-tortora-500">• ${escapeHtml(hotel.pricePP)}</span>` : ''}
                             </div>
                         </div>
                         <div class="text-xs sm:text-sm text-tortora-700 bg-white p-3 rounded-xl border border-tortora-200 flex items-center justify-between gap-2">
@@ -13273,6 +13279,7 @@
                 applyItineraryDayPatchesOnce();
                 applyTripV3Once();
                 applyItineraryV4Once();
+                applyItineraryV5Once();
                 applyLogisticsV2Once();
                 applyChecklistFlixOnce();
                 renderOverview();
