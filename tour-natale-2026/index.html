@@ -73,6 +73,7 @@
             box-shadow: 0 8px 24px -6px rgba(70, 60, 52, 0.06);
         }
         /* Ottimizzazione smartphone: meno margini annidati, più spazio al contenuto */
+        .gf-note { margin-top: 6px; padding: 6px 8px; border-radius: 10px; background: #fff4e5; border: 1px solid #f2c48d; color: #6a3a0c; font-size: .75rem; line-height: 1.4; }
         .bk-box { margin-top: 8px; border-radius: 12px; padding: 8px 10px; font-size: .8rem; line-height: 1.4; border: 1px solid; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
         .bk-h { font-weight: 800; font-size: .85rem; }
         .bk-k { color: #6b5d50; font-weight: 600; }
@@ -7772,6 +7773,7 @@
                         <option value="ALL">🍴 Dolci &amp; Salati</option>
                         <option value="Salato">🍲 Piatti Salati</option>
                         <option value="Dolce">🍰 Dolci &amp; Dessert</option>
+                        <option value="Bevanda">🍷 Bevande</option>
                     </select>
 
                     <select id="filter-food-star" onchange="filterFoods()" class="bg-terracotta-50 text-sm font-bold rounded-xl px-3.5 py-2.5 border border-terracotta-200 text-terracotta-800 focus:ring-2 focus:ring-terracotta-400 focus:outline-none">
@@ -9260,6 +9262,7 @@
                         <select id="edit-food-type" class="w-full bg-tortora-50 border border-tortora-300 rounded-xl p-2">
                             <option value="Salato">🍲 Salato</option>
                             <option value="Dolce">🍰 Dolce</option>
+                            <option value="Bevanda">🍷 Bevanda</option>
                         </select>
                     </div>
                 </div>
@@ -9281,6 +9284,7 @@
                         <select id="edit-food-gf" class="w-full bg-tortora-50 border border-tortora-300 rounded-xl p-2">
                             <option value="Sì">Sì</option>
                             <option value="Su richiesta">Su richiesta</option>
+                            <option value="Da chiedere">Da chiedere</option>
                             <option value="No">No</option>
                         </select>
                     </div>
@@ -9294,8 +9298,8 @@
                     </div>
                 </div>
                 <div>
-                    <label class="block font-bold text-tortora-700 mb-1">Dove Provarlo (Consiglio):</label>
-                    <input type="text" id="edit-food-where" class="w-full bg-tortora-50 border border-tortora-300 rounded-xl p-2">
+                    <label class="block font-bold text-tortora-700 mb-1">🌾 Accortezze senza glutine:</label>
+                    <input type="text" id="edit-food-gfnote" class="w-full bg-tortora-50 border border-tortora-300 rounded-xl p-2">
                 </div>
                 <div>
                     <label class="block font-bold text-tortora-700 mb-1">URL Immagine:</label>
@@ -10136,8 +10140,9 @@
                 "ingredients": "Carne di vitello, uova, farina, pangrattato, burro chiarificato.",
                 "gf": "Su richiesta",
                 "lf": "Su richiesta",
-                "where": "Figlmüller (prenotare con mesi di anticipo) o Gasthaus Pöschl.",
-                "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_QzK8YcQ1OlnEwcXesNbClTYm56rxG-amfPLF39k5lGnN9QIzdSVGM-lqP1Lex8HVvotQ6p54lytzFm5BcrC_TY_HQXnHOiDyrk9uvQ&s=10"
+                "where": "",
+                "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_QzK8YcQ1OlnEwcXesNbClTYm56rxG-amfPLF39k5lGnN9QIzdSVGM-lqP1Lex8HVvotQ6p54lytzFm5BcrC_TY_HQXnHOiDyrk9uvQ&s=10",
+                "gfNote": "Impanatura con farina e pangrattato: va bene solo dove la fanno senza glutine (es. da Zum Wohl, locale tutto senza glutine)."
         },
         {
                 "id": "food-vie-2",
@@ -10149,8 +10154,9 @@
                 "ingredients": "Punta di petto di manzo, verdure da brodo, patate, rafano, mele.",
                 "gf": "Sì",
                 "lf": "Su richiesta",
-                "where": "Plachutta Wollzeile (il tempio storico del Tafelspitz a Vienna).",
-                "img": "https://fuutazbsb.filerobot.com/1fidqgwLgjoAbuj2pybpE5uj7_sOGNkY2E3N2M2OGU0ZGQ1/Tafelspitz_Oesterreich-Werbung_Wolfgang-Schardt.jpeg?gravity=auto&w=1200&h=630&dpr=1&func=crop"
+                "where": "",
+                "img": "https://fuutazbsb.filerobot.com/1fidqgwLgjoAbuj2pybpE5uj7_sOGNkY2E3N2M2OGU0ZGQ1/Tafelspitz_Oesterreich-Werbung_Wolfgang-Schardt.jpeg?gravity=auto&w=1200&h=630&dpr=1&func=crop",
+                "gfNote": "Chiedere il cren con le mele (Apfelkren) e NON il Semmelkren, che è fatto col pane."
         },
         {
                 "id": "food-vie-3",
@@ -10162,8 +10168,9 @@
                 "ingredients": "Carne di maiale, formaggio Emmental, spezie, senape, rafano.",
                 "gf": "Sì",
                 "lf": "No",
-                "where": "Bitzinger Würstelstand (proprio davanti all'Albertina e all'Opera).",
-                "img": "https://franconian.co.uk/wp-content/uploads/2023/12/Kasekrainer.jpg"
+                "where": "",
+                "img": "https://franconian.co.uk/wp-content/uploads/2023/12/Kasekrainer.jpg",
+                "gfNote": "Solo la salsiccia: mangiarla senza il pane che la accompagna."
         },
         {
                 "id": "food-vie-7",
@@ -10175,8 +10182,9 @@
                 "ingredients": "Controfiletto di manzo, cipolle dorate croccanti, fondo bruno, patate.",
                 "gf": "Su richiesta",
                 "lf": "Sì",
-                "where": "Reinthaler's Beisl o Zu den 3 Hacken in centro.",
-                "img": "https://ais.kochbar.de/kbrezept/203801_1355514/1200x900/zwiebelrostbraten-rezept-bild-nr-2.jpg"
+                "where": "",
+                "img": "https://ais.kochbar.de/kbrezept/203801_1355514/1200x900/zwiebelrostbraten-rezept-bild-nr-2.jpg",
+                "gfNote": "Le cipolle fritte sono infarinate e il sugo è spesso addensato con farina: chiedere senza."
         },
         {
                 "id": "food-vie-10",
@@ -10186,10 +10194,11 @@
                 "star": false,
                 "desc": "Variante viennese del gulasch di manzo stufato con paprika, servito tradizionalmente con un uovo all'occhio di bue, un würstel a ventaglio e cetriolino.",
                 "ingredients": "Manzo, cipolle, paprika dolce, uovo, würstel, cetriolino.",
-                "gf": "Su richiesta",
+                "gf": "Da chiedere",
                 "lf": "Sì",
-                "where": "Café Central o taverne tradizionali (Beisl) del centro.",
-                "img": "https://assets.tmecosys.com/image/upload/t_web_rdp_recipe_584x480_1_5x/img/recipe/ras/Assets/2345714f50bfe20935fc55687e32cfe4/Derivates/b0e7a95c1496242ab85b732d4e656ee5233b07bf.jpg"
+                "where": "",
+                "img": "https://assets.tmecosys.com/image/upload/t_web_rdp_recipe_584x480_1_5x/img/recipe/ras/Assets/2345714f50bfe20935fc55687e32cfe4/Derivates/b0e7a95c1496242ab85b732d4e656ee5233b07bf.jpg",
+                "gfNote": "Il sugo a volte è addensato con farina e il würstel può contenere glutine: chiedere."
         },
         {
                 "id": "food-vie-11",
@@ -10201,8 +10210,9 @@
                 "ingredients": "Carne di manzo e maiale macinata fine, spezie, panino di frumento.",
                 "gf": "Su richiesta",
                 "lf": "Sì",
-                "where": "Leberkas-Pepi (Operngasse 12, vicino all'Opera).",
-                "img": "https://as2.ftcdn.net/jpg/04/88/97/21/1000_F_488972180_UKYnO10kpCsoxtFPkiQMDkIrI7VXDmFN.webp"
+                "where": "",
+                "img": "https://as2.ftcdn.net/jpg/04/88/97/21/1000_F_488972180_UKYnO10kpCsoxtFPkiQMDkIrI7VXDmFN.webp",
+                "gfNote": "Il Leberkäse di solito va bene, ma si serve nel panino: chiederlo senza pane."
         },
         {
                 "id": "food-vie-4",
@@ -10214,7 +10224,7 @@
                 "ingredients": "Cioccolato fondente, uova, zucchero, farina, confettura di albicocche, panna.",
                 "gf": "No",
                 "lf": "Su richiesta",
-                "where": "Café Sacher (Philharmoniker Str. 4) o Demel (Kohlmarkt 14).",
+                "where": "",
                 "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFunmZ4QKXpbvLCpJrp4UxoAMESQDpf0i_r7yrTSs_zY22s-5fyOVnFthQxMP0cMfXq7VrME9Hi78XrqelVjN52RDDbRAtRISCkVzydQ&s=10"
         },
         {
@@ -10227,7 +10237,7 @@
                 "ingredients": "Mele, pasta strudel, uvetta, cannella, zucchero, burro, salsa vaniglia.",
                 "gf": "No",
                 "lf": "Su richiesta",
-                "where": "Café Landtmann, Café Central o Café Residenz a Schönbrunn.",
+                "where": "",
                 "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnDem-tZbcldUX4YWv8xETpMZ-hOS_SPGoD49kgOCrXg&s=10"
         },
         {
@@ -10240,7 +10250,7 @@
                 "ingredients": "Uova, latte, farina, zucchero, burro, uvetta, composta di prugne.",
                 "gf": "No",
                 "lf": "No",
-                "where": "Café Demel (anche da asporto) o Café Central.",
+                "where": "",
                 "img": "https://www.unafamigliaincucina.com/wp-content/uploads/2026/06/IMG_1334-960x1440.jpg.webp"
         },
         {
@@ -10253,7 +10263,7 @@
                 "ingredients": "Pasta lievitata, confettura di prugne, semi di papavero, burro, salsa vaniglia.",
                 "gf": "No",
                 "lf": "No",
-                "where": "Chioschi dei mercatini di Natale (Rathausplatz, Schönbrunn, Stephansplatz).",
+                "where": "",
                 "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRDm9GXdDBgwf5KFYwnMESEq61HS1ScgLB-lnCeRYySw&s"
         },
         {
@@ -10266,7 +10276,7 @@
                 "ingredients": "Burro, farina, mandorle tritate, zucchero a velo, baccello di vaniglia.",
                 "gf": "No",
                 "lf": "No",
-                "where": "Pasticcerie storiche (Oberlaa, Demel) e bancarelle dei mercatini.",
+                "where": "",
                 "img": "https://assets.tmecosys.com/image/upload/t_web_rdp_recipe_584x480_1_5x/img/recipe/ras/Assets/da90f372b54bbb11cf9b8e3d7f219549/Derivates/f9d6d55d9e9773d6ca231f5d5f49fad2b6dbb4e6.jpg"
         },
         {
@@ -10279,7 +10289,7 @@
                 "ingredients": "Formaggio fresco Topfen, pasta strudel, uova, vaniglia, limone, uvetta.",
                 "gf": "No",
                 "lf": "No",
-                "where": "Café Museum o Kurkonditorei Oberlaa.",
+                "where": "",
                 "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIjAmaj9fHOgjS79FgYoXojGujoxcot6zDEsK3j98_3o1L-o9irf4EjX8&s=10"
         },
         {
@@ -10290,10 +10300,11 @@
                 "star": true,
                 "desc": "L'autentica zuppa tradizionale ungherese ricca di manzo tenero, patate, carote, cipolle e profumata paprika dolce di Szeged.",
                 "ingredients": "Manzo, paprika dolce ungherese, patate, carote, cipolle, cumino.",
-                "gf": "Sì",
+                "gf": "Da chiedere",
                 "lf": "Sì",
-                "where": "Gettó Gulyás (nel quartiere ebraico, vicino all'alloggio) o Hungarikum Bisztró.",
-                "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrBfrHGEqbCxuttO4Vlq5vYKhZ8PL7KZpuehbfSypAJg&s=10"
+                "where": "",
+                "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrBfrHGEqbCxuttO4Vlq5vYKhZ8PL7KZpuehbfSypAJg&s=10",
+                "gfNote": "Di solito senza farina, ma spesso ci mettono i csipetke (pastina all'uovo): chiedere senza."
         },
         {
                 "id": "food-bud-2",
@@ -10305,7 +10316,7 @@
                 "ingredients": "Impasto lievitato di farina e patate, aglio, panna acida, formaggio.",
                 "gf": "No",
                 "lf": "Su richiesta",
-                "where": "Retró Lángos Budapest (Bajcsy-Zsilinszky út 25) o Mercato Centrale.",
+                "where": "",
                 "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUBizH5kdXlFYrGvvqkUvkMqkC_7FDRpqQ-KO4Ra7DXg&s=10"
         },
         {
@@ -10316,10 +10327,11 @@
                 "star": true,
                 "desc": "Pollo stufato in una vellutata salsa alla paprika e panna acida, servito con gli gnocchetti tipici ungheresi (nokedli).",
                 "ingredients": "Pollo, paprika dolce, cipolla, panna acida, farina e uova (nokedli).",
-                "gf": "Su richiesta",
+                "gf": "Da chiedere",
                 "lf": "No",
-                "where": "Menza Étterem (Liszt Ferenc tér 2) o Paprika Vendéglő.",
-                "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdphBmEkFyt03u8Cylqe83_2HfYzS2llCAelOs-V4T-Q&s=10"
+                "where": "",
+                "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdphBmEkFyt03u8Cylqe83_2HfYzS2llCAelOs-V4T-Q&s=10",
+                "gfNote": "Chiedere senza nokedli (gnocchetti di farina); la salsa a volte è addensata con farina."
         },
         {
                 "id": "food-bud-6",
@@ -10329,10 +10341,11 @@
                 "star": false,
                 "desc": "Zuppa piccante e intensa di pesce di fiume (carpa e pesce gatto) dal colore rosso vivo dato dalla paprika, piatto classico della vigilia e delle feste.",
                 "ingredients": "Pesce d'acqua dolce, paprika dolce e piccante, cipolle, pomodori.",
-                "gf": "Sì",
+                "gf": "Da chiedere",
                 "lf": "Sì",
-                "where": "Horgásztanya Vendéglő o ristoranti tradizionali lungo il Danubio.",
-                "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTni3iktSecv9baf5vJoBuf9Nvokj9COS-gmg30p1nTi_zKootXiMByRTgBbuB1aq5sgjhe7Cd9kC7CG8L13EHP8rvPXTydC6jY65C694D3&s=10"
+                "where": "",
+                "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTni3iktSecv9baf5vJoBuf9Nvokj9COS-gmg30p1nTi_zKootXiMByRTgBbuB1aq5sgjhe7Cd9kC7CG8L13EHP8rvPXTydC6jY65C694D3&s=10",
+                "gfNote": "Il brodo va bene, ma nella versione di Baja si serve con la pasta: chiedere senza."
         },
         {
                 "id": "food-bud-7",
@@ -10342,10 +10355,11 @@
                 "star": false,
                 "desc": "Piatto simbolo del Natale ungherese: foglie di cavolo fermentato ripiene di carne macinata, riso e paprika, servite con panna acida.",
                 "ingredients": "Foglie di cavolo cappuccio acido, carne di maiale, riso, paprika, panna acida.",
-                "gf": "Sì",
+                "gf": "Da chiedere",
                 "lf": "Su richiesta",
-                "where": "Mercatini di Natale (Vörösmarty tér / Basilica) o Rosenstein Vendéglő.",
-                "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjE4wSzxi8jUASEYyYtdD4389eXJ2HK326TejLDyFXaA&s=10"
+                "where": "",
+                "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjE4wSzxi8jUASEYyYtdD4389eXJ2HK326TejLDyFXaA&s=10",
+                "gfNote": "I crauti spesso sono addensati con farina e burro (rántás): chiedere."
         },
         {
                 "id": "food-bud-10",
@@ -10357,7 +10371,7 @@
                 "ingredients": "Crespella di farina e uova, carne stufata, paprika, panna acida.",
                 "gf": "No",
                 "lf": "No",
-                "where": "Standart Bistro o trattorie ungheresi del centro.",
+                "where": "",
                 "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTS8Kb42cB8j8On-MDUpiAparc3gc0NjIsVxDP96S1thw&s=10"
         },
         {
@@ -10370,7 +10384,7 @@
                 "ingredients": "Farina, lievito, zucchero caramellato, burro, cannella o noci tritate.",
                 "gf": "No",
                 "lf": "Su richiesta",
-                "where": "Chioschi dei mercatini (Vörösmarty tér e Advent Bazilika) o Molnár's Kürtőskalács.",
+                "where": "",
                 "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmFGY8j5QJVqlslazWuHIFUfWh7jCSNr-Oc_PGUMXsHw&s=10"
         },
         {
@@ -10383,7 +10397,7 @@
                 "ingredients": "Uova, farina, zucchero caramellato, burro, cioccolato fondente.",
                 "gf": "No",
                 "lf": "No",
-                "where": "Café Gerbeaud (Vörösmarty tér 7) o Ruszwurm Confectionery (Buda).",
+                "where": "",
                 "img": "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=600&q=80"
         },
         {
@@ -10396,7 +10410,7 @@
                 "ingredients": "Pan di Spagna, noci, cacao, crema pasticcera, uvetta, rum, panna.",
                 "gf": "No",
                 "lf": "No",
-                "where": "Café Gerbeaud o New York Café.",
+                "where": "",
                 "img": "https://production.streetkitchen-cdn.com/somloi-galuska-XSkF3d.webp"
         },
         {
@@ -10409,7 +10423,7 @@
                 "ingredients": "Farina, burro, noci o semi di papavero, zucchero, uvetta, scorza d'arancia.",
                 "gf": "No",
                 "lf": "Su richiesta",
-                "where": "Pasticcerie artigianali (Auguszt Cukrászda) e mercatini natalizi.",
+                "where": "",
                 "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDQ9wA__-_64c2Sn2kXoLAQNfbGhU1QYTHdXil14IYQQ&s=10"
         },
         {
@@ -10420,10 +10434,11 @@
                 "star": false,
                 "desc": "Elegante torta a strati di meringa alle mandorle o noci con crema al burro alla vaniglia e cognac, decorata con la tipica ragnatela di cioccolato.",
                 "ingredients": "Mandorle/noci tritate, albumi, zucchero, crema al burro, cioccolato.",
-                "gf": "Sì",
+                "gf": "Da chiedere",
                 "lf": "No",
-                "where": "Café Gerbeaud o Szamos Gourmet Ház.",
-                "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKY8Tdd3GRfvEG9pnII6ta7AP9otp8iQl9cVEhjZZSvw&s=10"
+                "where": "",
+                "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKY8Tdd3GRfvEG9pnII6ta7AP9otp8iQl9cVEhjZZSvw&s=10",
+                "gfNote": "Gli strati sono di meringa alle noci, ma molte pasticcerie aggiungono farina: chiedere."
         },
         {
                 "id": "food-bts-1",
@@ -10435,7 +10450,7 @@
                 "ingredients": "Patate, farina, bryndza (formaggio di pecora), pancetta affumicata.",
                 "gf": "No",
                 "lf": "No",
-                "where": "Bratislavská Reštaurácia (Námestie SNP 8) o Slovak Pub (Obchodná 62).",
+                "where": "",
                 "img": "data:image/webp;base64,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"
         },
         {
@@ -10446,10 +10461,11 @@
                 "star": true,
                 "desc": "Saporita zuppa invernale a base di crauti fermentati, salsiccia affumicata, funghi porcini secchi e prugne secche, servita fumante durante il periodo natalizio.",
                 "ingredients": "Crauti, salsiccia affumicata, funghi porcini, prugne secche, paprika.",
-                "gf": "Sì",
+                "gf": "Da chiedere",
                 "lf": "Sì",
-                "where": "Slovak Pub o chioschi di Hlavné námestie.",
-                "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcmOqQ46IRg3-TQnUhBx-BVRsIk9q_psyDSVltZIQ3Tw&s"
+                "where": "",
+                "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcmOqQ46IRg3-TQnUhBx-BVRsIk9q_psyDSVltZIQ3Tw&s",
+                "gfNote": "Spesso addensata con un roux di farina (zápražka): chiedere."
         },
         {
                 "id": "food-bts-4",
@@ -10461,8 +10477,9 @@
                 "ingredients": "Aglio, brodo, patate, pane casereccio, formaggio grattugiato.",
                 "gf": "Su richiesta",
                 "lf": "Su richiesta",
-                "where": "Bratislavská Reštaurácia o ristoranti tipici di Staré Mesto.",
-                "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSF2ynqMRyMbXARDZ8Fn6mYMzzG9lp3te1IImOiqIksSg&s=10"
+                "where": "",
+                "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSF2ynqMRyMbXARDZ8Fn6mYMzzG9lp3te1IImOiqIksSg&s=10",
+                "gfNote": "Chiederla senza la pagnotta di pane; a volte la zuppa è addensata con farina."
         },
         {
                 "id": "food-bts-5",
@@ -10474,7 +10491,7 @@
                 "ingredients": "Patate lesse, farina, sale, burro o grasso d'oca.",
                 "gf": "No",
                 "lf": "Sì",
-                "where": "Bancarelle del centro storico e Koliba Kamzík.",
+                "where": "",
                 "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAFt3E1WFrqGW9Y4kqx36FBvG4kK6qdbJx_sapLcc82A&s=10"
         },
         {
@@ -10487,7 +10504,7 @@
                 "ingredients": "Formaggio Edam, uova, farina, pangrattato, salsa tartara.",
                 "gf": "No",
                 "lf": "No",
-                "where": "Zylinder Café & Restaurant (Hviezdoslavovo námestie) o Slovak Pub.",
+                "where": "",
                 "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzi-aM5CEueEQ5WPTMTBrKxN2itmgSJF7M3q4d0A-_DQ&s=10"
         },
         {
@@ -10500,7 +10517,7 @@
                 "ingredients": "Farina, burro, noci o semi di papavero, zucchero, scorza di limone.",
                 "gf": "No",
                 "lf": "Su richiesta",
-                "where": "Konditorei Kormuth (Sedlárska 363/8) o Café Mayer.",
+                "where": "",
                 "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLdKQsTvM25UmQpyjZukS6lKa_DR6hsByPPImrT0LzYQ&s=10"
         },
         {
@@ -10513,8 +10530,35 @@
                 "ingredients": "Patate, farina, uova, burro fuso, semi di papavero, zucchero a velo.",
                 "gf": "No",
                 "lf": "Su richiesta",
-                "where": "Modrá Hviezda (sotto il Castello di Bratislava) o Zylinder.",
+                "where": "",
                 "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRE0TfgBSCcB-ZP-w4tu0xDtBUiV2zpvnreS1VXu1uScA&s=10"
+        },
+        {
+                "id": "food-vie-13",
+                "name": "Punsch e Glühwein (Punch e Vin brulé)",
+                "city": "Vienna",
+                "type": "Bevanda",
+                "star": true,
+                "desc": "Le bevande calde dei mercatini: Glühwein (vin brulé) con vino rosso, cannella e chiodi di garofano; Punsch alla frutta, con rum o analcolico (Kinderpunsch). Si servono nella tazza del mercatino, che si paga con una cauzione restituita quando la riportate.",
+                "ingredients": "Vino rosso o succo di frutta, spezie (cannella, chiodi di garofano, anice stellato), agrumi, zucchero, rum (nel Punsch).",
+                "gf": "Sì",
+                "gfNote": "Di solito senza glutine. Nel dubbio chiedere per le versioni con liquori o aromi aggiunti.",
+                "lf": "Sì",
+                "where": "",
+                "img": "https://placehold.co/600x400/564A3F/F9F7F4?text=Foto+in+arrivo"
+        },
+        {
+                "id": "food-bud-12",
+                "name": "Flódni",
+                "city": "Budapest",
+                "type": "Dolce",
+                "star": false,
+                "desc": "Il dolce ebraico simbolo del quartiere ebraico, dove si trova il vostro B&B: strati di pasta frolla alternati a quattro ripieni, mele, noci, semi di papavero e marmellata di prugne.",
+                "ingredients": "Farina, burro, mele, noci, semi di papavero, marmellata di prugne, miele, vino.",
+                "gf": "No",
+                "lf": "Su richiesta",
+                "where": "",
+                "img": "https://placehold.co/600x400/564A3F/F9F7F4?text=Foto+in+arrivo"
         }
 ];
 
@@ -11551,13 +11595,31 @@
         function applyNewPhotosOnce() {
             try {
                 let changed = false;
-                DEFAULT_ATTRACTIONS.forEach(def => {
-                    const cur = (state.attractions || []).find(a => a && a.id === def.id);
+                [...DEFAULT_ATTRACTIONS.map(d => [d, state.attractions]), ...DEFAULT_FOODS.map(d => [d, state.foods])].forEach(([def, list]) => {
+                    const cur = (list || []).find(a => a && a.id === def.id);
                     if (cur && /placehold\.co/.test(cur.img || '') && def.img && !/placehold\.co/.test(def.img)) { cur.img = def.img; changed = true; }
                 });
                 if (changed) saveState();
             } catch (e) {
                 console.warn('Errore aggiornamento foto:', e);
+            }
+        }
+
+        const FOODS_V2_KEY = 'tour_natale_2026_foods_v2';
+        function applyFoodsV2Once() {
+            try {
+                if (localStorage.getItem(FOODS_V2_KEY) === '1') return;
+                state.foods = state.foods || [];
+                state.foods.forEach(f => { if (f) f.where = ''; });
+                DEFAULT_FOODS.forEach(def => {
+                    const cur = state.foods.find(f => f && f.id === def.id);
+                    if (!cur) { state.foods.push(JSON.parse(JSON.stringify(def))); return; }
+                    if (def.gfNote) { cur.gf = def.gf; cur.gfNote = def.gfNote; }
+                });
+                localStorage.setItem(FOODS_V2_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento cibi v2:', e);
             }
         }
 
@@ -12093,7 +12155,7 @@
                                     ${getCityFlag(food.city)} ${escapeHtml(food.city)}
                                 </span>
                                 <span class="bg-white/90 backdrop-blur-md text-tortora-900 text-xs font-bold px-2.5 py-1 rounded-full">
-                                    ${food.type === 'Dolce' ? '🍰 Dolce' : '🍲 Salato'}
+                                    ${food.type === 'Dolce' ? '🍰 Dolce' : (food.type === 'Bevanda' ? '🍷 Bevanda' : '🍲 Salato')}
                                 </span>
                             </div>
                             ${food.star ? `
@@ -12111,19 +12173,15 @@
                                     <span class="px-2 py-0.5 rounded-lg bg-white border border-tortora-200 font-semibold">🌾 Senza Glutine: ${escapeHtml(food.gf)}</span>
                                     <span class="px-2 py-0.5 rounded-lg bg-white border border-tortora-200 font-semibold">🥛 Senza Lattosio: ${escapeHtml(food.lf)}</span>
                                 </div>
+                                ${food.gfNote ? `<div class="gf-note">🌾 ${escapeHtml(food.gfNote)}</div>` : ''}
                             </div>
                         </div>
                     </div>
-                    <div class="px-5 pb-5 pt-1 flex items-center justify-between gap-2">
-                        <div class="text-xs bg-terracotta-50 text-terracotta-900 p-2.5 rounded-xl border border-tortora-200/80 flex-1">
-                            📍 <strong>Dove provarlo:</strong> ${escapeHtml(food.where)}
-                        </div>
-                        ${state.isAdmin ? `
+                    ${state.isAdmin ? `<div class="px-5 pb-5 pt-1 flex items-center justify-end gap-2">
                             <button onclick="openFoodEditModal('${food.id}')" class="bg-tortora-800 hover:bg-tortora-900 text-white font-bold py-2.5 px-3 rounded-xl text-xs transition shrink-0" title="Modifica Piatto Admin">
                                 ✏️
                             </button>
-                        ` : ''}
-                    </div>
+                    </div>` : ''}
                 </div>
             `).join('');
         }
@@ -12973,7 +13031,7 @@
                         ${escapeHtml(food.name)}
                     </td>
                     <td class="p-3.5">${getCityFlag(food.city)} ${escapeHtml(food.city)}</td>
-                    <td class="p-3.5">${food.type === 'Dolce' ? '🍰 Dolce' : '🍲 Salato'}</td>
+                    <td class="p-3.5">${food.type === 'Dolce' ? '🍰 Dolce' : (food.type === 'Bevanda' ? '🍷 Bevanda' : '🍲 Salato')}</td>
                     <td class="p-3.5 text-xs">🌾 ${escapeHtml(food.gf)} | 🥛 ${escapeHtml(food.lf)}</td>
                     <td class="p-3.5 text-right space-x-2">
                         <button onclick="openFoodEditModal('${food.id}')" class="bg-tortora-800 hover:bg-tortora-700 text-tortora-100 px-3 py-1.5 rounded-xl text-xs font-semibold transition">Modifica</button>
@@ -13256,7 +13314,7 @@
                 document.getElementById('edit-food-ingredients').value = food.ingredients;
                 document.getElementById('edit-food-gf').value = food.gf;
                 document.getElementById('edit-food-lf').value = food.lf;
-                document.getElementById('edit-food-where').value = food.where;
+                document.getElementById('edit-food-gfnote').value = food.gfNote || '';
                 document.getElementById('edit-food-img').value = food.img;
             } else {
                 title.textContent = '➕ Nuovo Piatto Tipico';
@@ -13269,7 +13327,7 @@
                 document.getElementById('edit-food-ingredients').value = '';
                 document.getElementById('edit-food-gf').value = 'No';
                 document.getElementById('edit-food-lf').value = 'No';
-                document.getElementById('edit-food-where').value = '';
+                document.getElementById('edit-food-gfnote').value = '';
                 document.getElementById('edit-food-img').value = 'https://placehold.co/600x400/564A3F/F9F7F4?text=Nuovo+Piatto';
             }
             modal.classList.remove('hidden');
@@ -13291,7 +13349,7 @@
                 ingredients: document.getElementById('edit-food-ingredients').value.trim(),
                 gf: document.getElementById('edit-food-gf').value,
                 lf: document.getElementById('edit-food-lf').value,
-                where: document.getElementById('edit-food-where').value.trim(),
+                gfNote: document.getElementById('edit-food-gfnote').value.trim(),
                 img: document.getElementById('edit-food-img').value.trim()
             };
 
@@ -13572,6 +13630,7 @@
                 applyVerifiedPricesOnce();
                 applyResearchedPricesOnce();
                 applyAttractionsV4Once();
+                applyFoodsV2Once();
                 applyNewPhotosOnce();
                 renderOverview();
                 renderTipsChecklist();
