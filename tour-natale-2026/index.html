@@ -7475,68 +7475,27 @@
                         </span>
                     </div>
 
-                    <div class="overflow-x-auto rounded-2xl border border-tortora-200">
-                        <table class="w-full min-w-[680px] text-left text-xs sm:text-sm">
-                            <thead class="bg-tortora-100 text-tortora-900 font-bold border-b border-tortora-200">
-                                <tr>
-                                    <th class="p-3.5">Città &amp; Durata</th>
-                                    <th class="p-3.5">✅ Scelta Consigliata (Miglior Rapporto)</th>
-                                    <th class="p-3.5">❌ Cosa Evitare (Spesso Non Conveniente)</th>
-                                    <th class="p-3.5">📱 Dove Acquistare &amp; Validare</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-tortora-200 bg-white">
-                                <tr>
-                                    <td class="p-3.5 font-bold text-tortora-950">🇦🇹 Vienna<br><span class="text-xs font-normal text-tortora-500">24 – 27 Dic</span></td>
-                                    <td class="p-3.5">
-                                        <span class="font-bold text-terracotta-700">7 Tage Digital WIEN (€25,20)</span><br>
-                                        <span class="text-xs text-tortora-600">Metro, tram, bus e S-Bahn illimitati nella zona centrale per 7 giorni. Il biglietto 72 ore non si vende più dal 1° gennaio 2026.</span>
-                                        <div class="mt-2 text-xs bg-terracotta-50 text-terracotta-900 p-2 rounded-xl border border-terracotta-200/80">
-                                            📍 <strong>Nessuna convalida:</strong> scegli come inizio il <strong>24/12</strong>. È <strong>nominativo</strong>: ai controlli telefono + documento d'identità.<br>
-                                            ⏳ Copre tutto fino al treno del 27 (U3 + U1 fino a Hauptbahnhof).
-                                        </div>
-                                    </td>
-                                    <td class="p-3.5">
-                                        <span class="font-bold text-tortora-700">Vienna City Card / Vienna Pass</span><br>
-                                        <span class="text-xs text-tortora-600">La City Card dà solo sconti su biglietti comprati in cassa; il Vienna Pass (oltre €100) conviene solo con 4+ musei al giorno.</span>
-                                    </td>
-                                    <td class="p-3.5 text-xs text-tortora-700">
-                                        Solo app <strong>WienMobil</strong> (Wiener Linien). Non copre il bus Slovak Lines né il treno per Budapest.
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="p-3.5 font-bold text-tortora-950">🇭🇺 Budapest<br><span class="text-xs font-normal text-tortora-500">27 – 29 Dic</span></td>
-                                    <td class="p-3.5">
-                                        <span class="font-bold text-terracotta-700">Abbonamento BKK 72 ore (circa 5.750 Ft / circa €15)</span><br>
-                                        <span class="text-xs text-tortora-600">Metro M1–M4, tram 4/6, bus 105 e 16: attivato il 27 verso le 13:00 dura fino al 30 alle 13:00.</span>
-                                        <div class="mt-2 text-xs bg-terracotta-50 text-terracotta-900 p-2 rounded-xl border border-terracotta-200/80">
-                                            📍 <strong>Attivalo prima di entrare in metro a Kelenföld</strong>: ai varchi ci sono i controllori. Prezzo 2026 da confermare su bkk.hu.
-                                        </div>
-                                    </td>
-                                    <td class="p-3.5">
-                                        <span class="font-bold text-tortora-700">Budapest Card (circa €75)</span><br>
-                                        <span class="text-xs text-tortora-600">Non include le Terme Széchenyi; con il programma attuale non conviene.</span>
-                                    </td>
-                                    <td class="p-3.5 text-xs text-tortora-700">
-                                        App ufficiale <strong>BudapestGO</strong> (o macchinette BKK). In metro dal 2026 si può pagare la singola corsa con la carta (Pay&amp;GO), ma tram e bus vogliono un biglietto.
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="p-3.5 font-bold text-tortora-950">🇸🇰 Bratislava<br><span class="text-xs font-normal text-tortora-500">29 Dic</span></td>
-                                    <td class="p-3.5">
-                                        <span class="font-bold text-terracotta-700">Biglietto urbano singolo (circa €1–2)</span><br>
-                                        <span class="text-xs text-tortora-600">Serve solo per il tram 1 (facoltativo) o il bus 61 per l'aeroporto. Con il Bolt XL fino all'aeroporto non serve.</span>
-                                    </td>
-                                    <td class="p-3.5">
-                                        <span class="font-bold text-tortora-700">Bratislava Card</span><br>
-                                        <span class="text-xs text-tortora-600">Inutile per una sosta di mezza giornata prima del volo.</span>
-                                    </td>
-                                    <td class="p-3.5 text-xs text-tortora-700">
-                                        <strong>Carta contactless o telefono</strong> sul lettore a bordo (una corsa), app <strong>IDS BK</strong> (60 min) o macchinetta: il biglietto di carta va convalidato.
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-tortora-50 border border-tortora-200 rounded-2xl p-3.5 space-y-2 text-xs sm:text-sm">
+                            <div class="font-bold text-tortora-950 text-base">🇦🇹 Vienna <span class="text-xs font-normal text-tortora-500">24 – 27 Dic</span></div>
+                            <div><span class="font-bold text-terracotta-700">✅ 7 Tage Digital WIEN • €25,20</span><br><span class="text-xs text-tortora-600">Metro, tram, bus e S-Bahn illimitati nella zona centrale. Il biglietto 72 ore non esiste più dal 1/1/2026.</span></div>
+                            <div class="text-xs bg-terracotta-50 text-terracotta-900 p-2 rounded-xl border border-terracotta-200/80">📍 <strong>Nessuna convalida:</strong> inizio il 24/12. Nominativo: ai controlli telefono + documento.</div>
+                            <div class="text-xs text-tortora-700">📱 <strong>Dove:</strong> app <strong>WienMobil</strong>. Non copre il bus Slovak Lines né il treno per Budapest.</div>
+                            <div class="text-xs text-tortora-600">❌ <strong>Da evitare:</strong> City Card (solo sconti) e Vienna Pass (oltre €100).</div>
+                        </div>
+                        <div class="bg-tortora-50 border border-tortora-200 rounded-2xl p-3.5 space-y-2 text-xs sm:text-sm">
+                            <div class="font-bold text-tortora-950 text-base">🇭🇺 Budapest <span class="text-xs font-normal text-tortora-500">27 – 29 Dic</span></div>
+                            <div><span class="font-bold text-terracotta-700">✅ BKK 72 ore • circa €15</span><br><span class="text-xs text-tortora-600">Metro M1–M4, tram 4/6, bus 105 e 16. Attivato il 27 verso le 13:00, dura fino al 30 alle 13:00.</span></div>
+                            <div class="text-xs bg-terracotta-50 text-terracotta-900 p-2 rounded-xl border border-terracotta-200/80">📍 <strong>Attivalo prima di entrare in metro a Kelenföld</strong>: ai varchi ci sono i controllori.</div>
+                            <div class="text-xs text-tortora-700">📱 <strong>Dove:</strong> app <strong>BudapestGO</strong> o macchinette BKK.</div>
+                            <div class="text-xs text-tortora-600">❌ <strong>Da evitare:</strong> Budapest Card (circa €75): non include le terme.</div>
+                        </div>
+                        <div class="bg-tortora-50 border border-tortora-200 rounded-2xl p-3.5 space-y-2 text-xs sm:text-sm">
+                            <div class="font-bold text-tortora-950 text-base">🇸🇰 Bratislava <span class="text-xs font-normal text-tortora-500">29 Dic</span></div>
+                            <div><span class="font-bold text-terracotta-700">✅ Biglietto singolo • circa €1–2</span><br><span class="text-xs text-tortora-600">Solo se prendete il tram 1 o il bus 61. Con il Bolt XL fino all'aeroporto non serve.</span></div>
+                            <div class="text-xs text-tortora-700">📱 <strong>Dove:</strong> <strong>carta contactless o telefono</strong> sul lettore a bordo, app <strong>IDS BK</strong> o macchinetta (il biglietto di carta va convalidato).</div>
+                            <div class="text-xs text-tortora-600">❌ <strong>Da evitare:</strong> Bratislava Card: inutile per mezza giornata.</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -7545,14 +7504,14 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <!-- Checklist Prenotazioni -->
                 <div class="soft-card rounded-3xl p-6 space-y-4">
-                    <div class="flex items-center justify-between border-b border-tortora-200 pb-3">
+                    <div data-admin-only="1" class="hidden flex items-center justify-between border-b border-tortora-200 pb-3">
                         <h3 class="font-bold text-lg text-tortora-950 flex items-center gap-2">
                             ✅ Checklist Prenotazioni Anticipate
                         </h3>
                         <span class="text-xs text-tortora-500 font-semibold">Salva lo stato nel browser</span>
                     </div>
-                    <p class="text-xs text-tortora-600">Spunta man mano i biglietti che hai già acquistato per non rischiare il sold-out di Natale:</p>
-                    <div id="tips-checklist-container" class="space-y-2 text-xs sm:text-sm">
+                    <p data-admin-only="1" class="hidden text-xs text-tortora-600">Spunta man mano i biglietti che hai già acquistato per non rischiare il sold-out di Natale:</p>
+                    <div data-admin-only="1" id="tips-checklist-container" class="hidden space-y-2 text-xs sm:text-sm">
             </div>
 
                     <!-- Link ufficiali per prenotare -->
