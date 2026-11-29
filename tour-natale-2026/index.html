@@ -12088,22 +12088,6 @@
                                                 ${actionsHtml}
                                             </div>
 
-                                            <p class="text-xs sm:text-sm text-tortora-600 leading-relaxed">
-                                                ${escapeHtml(matchedAttr.desc)}
-                                            </p>
-
-                                            <div class="space-y-1 text-xs text-tortora-700 bg-tortora-50 p-2.5 rounded-xl border border-tortora-200/80">
-                                                <div><strong>🕒 Orari:</strong> ${escapeHtml(matchedAttr.hours)}</div>
-                                                <div><strong>⏳ Durata consigliata:</strong> ${escapeHtml(matchedAttr.duration)} • <strong>💶 Prezzo:</strong> ${escapeHtml(matchedAttr.price)}</div>
-                                                <div><strong>🚇 Mezzi:</strong> ${escapeHtml(matchedAttr.transit)}</div>
-                                            </div>
-
-                                            ${matchedAttr.tips ? `
-                                                <div class="text-xs bg-terracotta-50 text-terracotta-900 p-2 rounded-xl border border-terracotta-200/80">
-                                                    💡 <strong>Nota Catalogo:</strong> ${escapeHtml(matchedAttr.tips)}
-                                                </div>
-                                            ` : ''}
-
                                             ${item.notes ? `
                                                 <div class="text-xs bg-emerald-50/80 text-emerald-950 p-2 rounded-xl border border-emerald-200">
                                                     📌 <strong>Piano Giornata:</strong> ${escapeHtml(item.notes)}
