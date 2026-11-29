@@ -7619,14 +7619,20 @@
                     <div class="space-y-3 text-xs sm:text-sm">
                         <div class="bg-tortora-50 border border-tortora-200 rounded-2xl p-3.5 space-y-1">
                             <div class="font-bold text-terracotta-800 flex items-center justify-between">
-                                <span>1️⃣ 24 Dic • Bus Slovak Lines BTS ➔ Wien Hbf</span>
-                                <span class="bg-white px-2 py-0.5 rounded-lg border border-tortora-200 text-xs">14:40 ➔ 15:50 • da circa €7,90</span>
+                                <span>1️⃣ 24 Dic • FlixBus 901 BTS ➔ Vienna VIB (Erdberg)</span>
+                                <span class="bg-white px-2 py-0.5 rounded-lg border border-tortora-200 text-xs">15:45 ➔ 17:25 • circa €10,98</span>
                             </div>
-                            <p class="text-tortora-700 text-xs leading-relaxed">Dall'aeroporto di Bratislava a Wien Hauptbahnhof (fermata Wiedner Gürtel C1). Biglietto sul telefono. Verso il 20/12 ricontrolla l'orario del 24.</p>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"><a href="https://www.slovaklines.sk/en/destinations/vienna" target="_blank" rel="noopener noreferrer" onclick="return openExternalMapLink(event, 'https://www.slovaklines.sk/en/destinations/vienna')" class="flex items-center gap-2 p-2.5 rounded-xl border border-tortora-200 bg-white hover:border-terracotta-300 hover:bg-terracotta-50 transition min-w-0">
+                            <p class="text-tortora-700 text-xs leading-relaxed">Dall'aeroporto di Bratislava (4 min a piedi dal terminal) alla <strong>Vienna Central Bus Station VIB</strong>, poi 13 min a piedi fino all'hotel. Prendi il biglietto con l'opzione di cambio. Verso il 20/12 ricontrolla l'orario del 24.<br><strong>Piano B se il volo ritarda:</strong> Bolt XL fino a Bratislava Nivy, poi Slovak Lines delle 16:00 (o 16:08 da Most SNP) ➔ Wien Hbf 17:25, da circa €9,90.</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"><a href="https://www.flixbus.it/" target="_blank" rel="noopener noreferrer" onclick="return openExternalMapLink(event, 'https://www.flixbus.it/')" class="flex items-center gap-2 p-2.5 rounded-xl border border-tortora-200 bg-white hover:border-terracotta-300 hover:bg-terracotta-50 transition min-w-0">
                                     <span class="text-base leading-none shrink-0">🚌</span>
                                     <span class="min-w-0 flex-1">
-                                        <span class="block text-xs sm:text-sm font-bold text-tortora-900 truncate">Slovak Lines</span>
+                                        <span class="block text-xs sm:text-sm font-bold text-tortora-900 truncate">FlixBus</span>
+                                        <span class="block text-[11px] text-terracotta-700 truncate">flixbus.it ↗</span>
+                                    </span>
+                                </a><a href="https://www.slovaklines.sk/en/destinations/vienna" target="_blank" rel="noopener noreferrer" onclick="return openExternalMapLink(event, 'https://www.slovaklines.sk/en/destinations/vienna')" class="flex items-center gap-2 p-2.5 rounded-xl border border-tortora-200 bg-white hover:border-terracotta-300 hover:bg-terracotta-50 transition min-w-0">
+                                    <span class="text-base leading-none shrink-0">🚌</span>
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block text-xs sm:text-sm font-bold text-tortora-900 truncate">Slovak Lines (piano B)</span>
                                         <span class="block text-[11px] text-terracotta-700 truncate">slovaklines.sk ↗</span>
                                     </span>
                                 </a></div>
@@ -11134,8 +11140,8 @@
         },
         {
                 "id": "chk-v3-2",
-                "label": "🚌 Bus Slovak Lines BTS ➔ Wien Hbf, 24/12 ore 14:40",
-                "tip": "slovaklines.sk o app, da circa €7,90 a persona. Verso il 20/12 ricontrolla l'orario del 24.",
+                "label": "🚌 FlixBus 901 BTS ➔ Vienna VIB, 24/12 ore 15:45",
+                "tip": "flixbus.it o app, circa €10,98 a persona, con opzione di cambio. Verso il 20/12 ricontrolla l'orario del 24. Piano B: Slovak Lines 16:00 da Nivy.",
                 "done": false
         },
         {
@@ -11375,6 +11381,20 @@
 
         // Aggiornamento una tantum: voli e hotel confermati (Palermo ⇄ Bratislava).
         const LOGISTICS_V2_KEY = 'tour_natale_2026_logistics_v2';
+        const CHK_FLIX_KEY = 'tour_natale_2026_chk_flix_v1';
+        function applyChecklistFlixOnce() {
+            try {
+                if (localStorage.getItem(CHK_FLIX_KEY) === '1') return;
+                const def = DEFAULT_CHECKLIST.find(x => x.id === 'chk-v3-2');
+                const item = (state.checklist || []).find(x => x && x.id === 'chk-v3-2');
+                if (def && item) { item.label = def.label; item.tip = def.tip; }
+                localStorage.setItem(CHK_FLIX_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento checklist bus:', e);
+            }
+        }
+
         function applyLogisticsV2Once() {
             try {
                 if (localStorage.getItem(LOGISTICS_V2_KEY) === '1') return;
@@ -13254,6 +13274,7 @@
                 applyTripV3Once();
                 applyItineraryV4Once();
                 applyLogisticsV2Once();
+                applyChecklistFlixOnce();
                 renderOverview();
                 renderTipsChecklist();
                 filterAttractions();
