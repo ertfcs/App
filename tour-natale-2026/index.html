@@ -10693,14 +10693,14 @@
                         },
                         {
                                 "id": "v3-25-6",
-                                "name": "☕ Café Sacher o Café Mozart",
-                                "mapQuery": "Café Mozart, Albertinaplatz 2, 1010 Wien, Austria",
-                                "startTime": "17:57",
-                                "durationMin": 52,
-                                "time": "17:57 - 18:49",
-                                "notes": "A 1–2 min a piedi. Guarda la fila al Sacher: se è lunga, vai al Mozart. Apertura del 25 da verificare. *In base al tempo a disposizione.",
-                                "transitFromPrev": "17:44 ➔ 17:57 • 🚶 13 min a piedi",
-                                "travelMinFromPrev": 13,
+                                "name": "☕ Café Sperl (Gumpendorfer Straße 11)",
+                                "mapQuery": "Café Sperl, Gumpendorfer Straße 11, 1060 Wien, Austria",
+                                "startTime": "17:56",
+                                "durationMin": 39,
+                                "time": "17:56 - 18:35",
+                                "notes": "Caffè viennese autentico del 1880, con i tavoli da biliardo: di solito senza fila. Alternative: Café Sacher o Café Mozart, accanto all'Albertina (si decide alla Karlskirche, perché sono in direzioni opposte: 13 min a piedi e pausa fino alle 18:49). Apertura del 25 da verificare (nei festivi di solito 10–20). Senza glutine: la Sperl-Torte contiene farina, chiedere. *In base al tempo a disposizione.",
+                                "transitFromPrev": "17:44 ➔ 17:56 • 🚶 12 min a piedi",
+                                "travelMinFromPrev": 12,
                                 "isTransit": false
                         },
                         {
@@ -10711,6 +10711,8 @@
                                 "durationMin": 11,
                                 "time": "18:49 - 19:00",
                                 "notes": "Foto dell'Opera illuminata dall'alto. Niente museo.",
+                                "transitFromPrev": "18:35 ➔ 18:49 • 🚶 14 min a piedi",
+                                "travelMinFromPrev": 14,
                                 "isTransit": false
                         },
                         {
@@ -11440,7 +11442,7 @@
         {
                 "id": "chk-v3-17",
                 "label": "⏰ Verso il 20/12: aperture del 24–26",
-                "tip": "McDonald's Universitätsring la sera del 24, Café Sacher/Mozart il 25, Demel e Sing Your Song il 26, orario Slovak Lines del 24.",
+                "tip": "McDonald's Universitätsring la sera del 24, Café Sperl (o Sacher/Mozart) il 25, Demel e Sing Your Song il 26, FlixBus delle 15:45 del 24.",
                 "done": false
         },
         {
@@ -11691,6 +11693,20 @@
         }
 
         const CHK_FLIX_KEY = 'tour_natale_2026_chk_flix_v1';
+        const CHK_SPERL_KEY = 'tour_natale_2026_chk_sperl_v1';
+        function applyChecklistSperlOnce() {
+            try {
+                if (localStorage.getItem(CHK_SPERL_KEY) === '1') return;
+                const def = DEFAULT_CHECKLIST.find(x => x.id === 'chk-v3-17');
+                const item = (state.checklist || []).find(x => x && x.id === 'chk-v3-17');
+                if (def && item) item.tip = def.tip;
+                localStorage.setItem(CHK_SPERL_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento checklist aperture:', e);
+            }
+        }
+
         function applyChecklistFlixOnce() {
             try {
                 if (localStorage.getItem(CHK_FLIX_KEY) === '1') return;
@@ -11772,6 +11788,21 @@
                 saveState();
             } catch (e) {
                 console.warn('Errore aggiornamento itinerario v8:', e);
+            }
+        }
+
+
+        // Aggiornamento una tantum v9 dell'itinerario
+        // (orario di partenza e arrivo, linea con direzione e fermate, minuti a piedi).
+        const ITINERARY_V9_KEY = 'tour_natale_2026_itinerary_v9';
+        function applyItineraryV9Once() {
+            try {
+                if (localStorage.getItem(ITINERARY_V9_KEY) === '1') return;
+                state.itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+                localStorage.setItem(ITINERARY_V9_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento itinerario v9:', e);
             }
         }
 
@@ -13658,8 +13689,10 @@
                 applyItineraryV6Once();
                 applyItineraryV7Once();
                 applyItineraryV8Once();
+                applyItineraryV9Once();
                 applyLogisticsV2Once();
                 applyChecklistFlixOnce();
+                applyChecklistSperlOnce();
                 applyVerifiedPricesOnce();
                 applyResearchedPricesOnce();
                 applyBastionPriceOnce();
