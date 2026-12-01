@@ -10558,6 +10558,12 @@
                                 "durationMin": 41,
                                 "time": "15:00 - 15:41",
                                 "notes": "Volo dentro Schengen: niente controllo passaporti; solo bagaglio a mano. Uscita dal terminal verso le 15:20, poi 4 min a piedi fino alla fermata FlixBus.",
+                                "booking": {
+                                        "status": "todo",
+                                        "title": "FlixBus 901 per Vienna",
+                                        "price": "circa €10,98 a persona (con opzione di cambio)",
+                                        "slot": "15:45 ➔ Vienna Erdberg (VIB) 17:25 • corsa del 24 confermata"
+                                },
                                 "isTransit": false
                         },
                         {
@@ -10893,6 +10899,11 @@
                                 "notes": "37 min di margine prima del treno: tempo per trovare il binario e comprare snack e acqua per il viaggio (o vagone ristorante).",
                                 "transitFromPrev": "09:30 ➔ 10:05 • 🚶 6 min a piedi + 🚇 U3 (direzione Ottakring) 7 fermate + 🚇 U1 (direzione Alaudagasse/Oberlaa) 3 fermate + 🚶 7 min a piedi",
                                 "travelMinFromPrev": 35,
+                                "booking": {
+                                        "status": "todo",
+                                        "title": "Treno EC 143 per Budapest-Kelenföld",
+                                        "slot": "10:42 ➔ 13:02 • con prenotazione del posto (oebb.at o jegy.mav.hu)"
+                                },
                                 "isTransit": false
                         },
                         {
@@ -11233,6 +11244,12 @@
                                 "notes": "29 min di margine: la stazione è grande, guardare subito il tabellone.",
                                 "transitFromPrev": "08:45 ➔ 09:01 • 🚶 7 min a piedi + 🚇 M3 (direzione Újpest-központ) 2 fermate + 🚶 3 min a piedi",
                                 "travelMinFromPrev": 16,
+                                "booking": {
+                                        "status": "todo",
+                                        "title": "Treno EC 278 per Bratislava",
+                                        "price": "€18 a persona (2ª classe)",
+                                        "slot": "09:30 ➔ Bratislava hl. st. 11:55 • con prenotazione del posto (jegy.mav.hu)"
+                                },
                                 "isTransit": false
                         },
                         {
@@ -11245,6 +11262,11 @@
                                 "notes": "Prenotato tramite Booking (circa 5,95 € a biglietto, aperto 24/7, cancellazione gratuita fino alla mezzanotte del 27/12). Verificare se 1 biglietto = 1 valigia. Deposito al piano -1, senza ascensore.",
                                 "transitFromPrev": "11:55 ➔ 12:01 • 🚶 6 min a piedi",
                                 "travelMinFromPrev": 6,
+                                "booking": {
+                                        "status": "done",
+                                        "title": "Deposito valigie (Booking)",
+                                        "price": "circa €5,95 a biglietto"
+                                },
                                 "isTransit": false
                         },
                         {
@@ -11317,6 +11339,12 @@
                                 "notes": "Volo alle 19:50 (arrivo a Palermo 21:55): circa 4h10 di margine (scelta voluta: eventualmente si regola l'orario del Bolt sul posto). Solo bagaglio a mano: controllare misure e peso della compagnia.",
                                 "transitFromPrev": "15:00 ➔ 15:38 • 🚗 Bolt XL con fermata al deposito valigie (Leškova 9A) ➔ aeroporto",
                                 "travelMinFromPrev": 38,
+                                "booking": {
+                                        "status": "onsite",
+                                        "title": "Bolt XL (6 posti) dal Castello",
+                                        "price": "circa €24,90 in tutto, con la fermata al deposito",
+                                        "slot": "verso le 15:00, si chiama sul posto con l'app Bolt"
+                                },
                                 "isTransit": false
                         }
                 ]
@@ -11905,6 +11933,21 @@
                 saveState();
             } catch (e) {
                 console.warn('Errore aggiornamento itinerario v14:', e);
+            }
+        }
+
+
+        // Aggiornamento una tantum v15 dell'itinerario
+        // (orario di partenza e arrivo, linea con direzione e fermate, minuti a piedi).
+        const ITINERARY_V15_KEY = 'tour_natale_2026_itinerary_v15';
+        function applyItineraryV15Once() {
+            try {
+                if (localStorage.getItem(ITINERARY_V15_KEY) === '1') return;
+                state.itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+                localStorage.setItem(ITINERARY_V15_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento itinerario v15:', e);
             }
         }
 
@@ -12517,12 +12560,14 @@
             const slot = String(b.slot || '').trim();
             const noSlot = /^senza/i.test(slot);
             let head, cls;
-            if (b.status === 'done') { head = `✅ Prenotato${slot ? ` • ore ${escapeHtml(slot)}` : ''}`; cls = 'bk-done'; }
-            else if (b.status === 'optional') { head = '🎟️ Biglietto facoltativo'; cls = 'bk-opt'; }
-            else { head = noSlot ? '🎟️ Biglietto da comprare' : '🎟️ Da prenotare'; cls = 'bk-todo'; }
+            const t = b.title ? ` • ${escapeHtml(b.title)}` : '';
+            if (b.status === 'done') { head = `✅ Prenotato${t}${slot && !b.title ? ` • ore ${escapeHtml(slot)}` : ''}`; cls = 'bk-done'; }
+            else if (b.status === 'optional') { head = `🎟️ Biglietto facoltativo${t}`; cls = 'bk-opt'; }
+            else if (b.status === 'onsite') { head = `📱 Sul posto${t}`; cls = 'bk-opt'; }
+            else { head = (noSlot ? '🎟️ Biglietto da comprare' : '🎟️ Da prenotare') + t; cls = 'bk-todo'; }
             const rows = [];
             if (b.price) rows.push(`<div><span class="bk-k">💶 Prezzo</span> <strong>${escapeHtml(b.price)}</strong></div>`);
-            if (b.status !== 'done' && slot) rows.push(`<div><span class="bk-k">🕘 ${noSlot ? 'Orario' : 'Slot da prenotare'}</span> <strong>${escapeHtml(slot)}</strong></div>`);
+            if ((b.status !== 'done' || b.title) && slot) rows.push(`<div><span class="bk-k">🕘 ${noSlot || b.status === 'onsite' ? 'Orario' : (b.title ? 'Corsa' : 'Slot da prenotare')}</span> <strong>${escapeHtml(slot)}</strong></div>`);
             if (b.extra) rows.push(`<div class="bk-x">ℹ️ ${escapeHtml(b.extra)}</div>`);
             return `<div class="bk-box ${cls}"><div class="bk-h">${head}</div>${rows.join('')}</div>`;
         }
@@ -13797,6 +13842,7 @@
                 applyItineraryV12Once();
                 applyItineraryV13Once();
                 applyItineraryV14Once();
+                applyItineraryV15Once();
                 applyLogisticsV2Once();
                 applyOutboundTimesOnce();
                 applyReturnTimesOnce();
