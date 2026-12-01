@@ -7617,7 +7617,7 @@
                                 <span>1️⃣ 24 Dic • FlixBus 901 BTS ➔ Vienna VIB (Erdberg)</span>
                                 <span class="bg-white px-2 py-0.5 rounded-lg border border-tortora-200 text-xs">15:45 ➔ 17:25 • circa €10,98</span>
                             </div>
-                            <p class="text-tortora-700 text-xs leading-relaxed">Dall'aeroporto di Bratislava (4 min a piedi dal terminal) alla <strong>Vienna Central Bus Station VIB</strong>, poi 13 min a piedi fino all'hotel. Prendi il biglietto con l'opzione di cambio. Verso il 20/12 ricontrolla l'orario del 24.<br><strong>Piano B se il volo ritarda:</strong> Bolt XL fino a Bratislava Nivy, poi Slovak Lines delle 16:00 (o 16:08 da Most SNP) ➔ Wien Hbf 17:25, da circa €9,90.</p>
+                            <p class="text-tortora-700 text-xs leading-relaxed">Dall'aeroporto di Bratislava (4 min a piedi dal terminal) a <strong>Vienna Erdberg (VIB)</strong>, 4 fermate senza cambi, poi 12 min a piedi fino all'hotel. ✅ Corsa del 24 confermata su flixbus.it. Prendi il biglietto con l'opzione di cambio.<br><strong>Piano B se il volo ritarda:</strong> Bolt XL fino a Bratislava Nivy, poi Slovak Lines delle 16:00 (o 16:08 da Most SNP) ➔ Wien Hbf 17:25, da circa €9,90.</p>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"><a href="https://www.flixbus.it/" target="_blank" rel="noopener noreferrer" onclick="return openExternalMapLink(event, 'https://www.flixbus.it/')" class="flex items-center gap-2 p-2.5 rounded-xl border border-tortora-200 bg-white hover:border-terracotta-300 hover:bg-terracotta-50 transition min-w-0">
                                     <span class="text-base leading-none shrink-0">🚌</span>
                                     <span class="min-w-0 flex-1">
@@ -7708,7 +7708,7 @@
                             <li>• <strong>Vigilia (24 Dic):</strong> A Vienna negozi, supermercati e quasi tutti i mercatini (Stephansplatz, Belvedere) chiudono tra le <strong>14:00 e le 16:00</strong> (Rathausplatz alle 18:30).</li>
                             <li>• <strong>25 &amp; 26 Dicembre a Vienna:</strong> I supermercati sono chiusi (aperti solo quelli nelle grandi stazioni come <em>Wien Hauptbahnhof</em> e <em>Wien Mitte</em>).</li>
                             <li>• <strong>Mercato Centrale Budapest:</strong> chiuso la domenica (27 Dic); lunedì 28 di solito aperto 6–17.</li>
-                            <li>• <strong>Da ricontrollare verso il 20 dicembre:</strong> FlixBus delle 15:45 del 24; aperture di McDonald's Universitätsring (sera del 24), Café Sperl e Café Gloriette (25), Demel e Sing Your Song (26), Gerbeaud e Szimpla (27), Enjoy Bistro e museo del Castello di Bratislava (29).</li>
+                            <li>• <strong>Da ricontrollare verso il 20 dicembre:</strong> aperture di McDonald's Universitätsring (sera del 24), Café Sperl e Café Gloriette (25), Demel e Sing Your Song (26), Gerbeaud e Szimpla (27), Enjoy Bistro e museo del Castello di Bratislava (29).</li>
                         </ul>
                     </div>
 
@@ -10568,7 +10568,7 @@
                                 "durationMin": 38,
                                 "time": "17:37 - 18:15",
                                 "notes": "Check-in, zaini in camera, abiti caldi.",
-                                "transitFromPrev": "15:41 ➔ 17:37 • 🚶 4 min a piedi + 🚌 FlixBus 901 ➔ Vienna Central Bus Station VIB + 🚶 12 min a piedi",
+                                "transitFromPrev": "15:41 ➔ 17:37 • 🚶 4 min a piedi + 🚌 FlixBus 901 ➔ Vienna Erdberg (VIB) + 🚶 12 min a piedi",
                                 "travelMinFromPrev": 116,
                                 "isTransit": false
                         },
@@ -11335,7 +11335,7 @@
         {
                 "id": "chk-v3-2",
                 "label": "🚌 FlixBus 901 BTS ➔ Vienna VIB, 24/12 ore 15:45",
-                "tip": "flixbus.it o app, circa €10,98 a persona, con opzione di cambio. Verso il 20/12 ricontrolla l'orario del 24. Piano B: Slovak Lines 16:00 da Nivy.",
+                "tip": "flixbus.it o app, circa €10,98 a persona, con opzione di cambio. Corsa del 24 confermata: 15:45 ➔ Vienna Erdberg (VIB) 17:25. Piano B: Slovak Lines 16:00 da Nivy.",
                 "done": false
         },
         {
@@ -11890,6 +11890,21 @@
                 saveState();
             } catch (e) {
                 console.warn('Errore aggiornamento itinerario v13:', e);
+            }
+        }
+
+
+        // Aggiornamento una tantum v14 dell'itinerario
+        // (orario di partenza e arrivo, linea con direzione e fermate, minuti a piedi).
+        const ITINERARY_V14_KEY = 'tour_natale_2026_itinerary_v14';
+        function applyItineraryV14Once() {
+            try {
+                if (localStorage.getItem(ITINERARY_V14_KEY) === '1') return;
+                state.itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+                localStorage.setItem(ITINERARY_V14_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento itinerario v14:', e);
             }
         }
 
@@ -13781,6 +13796,7 @@
                 applyItineraryV11Once();
                 applyItineraryV12Once();
                 applyItineraryV13Once();
+                applyItineraryV14Once();
                 applyLogisticsV2Once();
                 applyOutboundTimesOnce();
                 applyReturnTimesOnce();
