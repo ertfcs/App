@@ -61,6 +61,7 @@ const light = {
   onOlive: "#FFFFFF",
   oliveSoft: "#8A9A86", // olive-500
   terracottaSoft: "#FBF1ED", // terracotta-50 tint
+  sea: "#CFE4EA", // game field background
 
   success: "#4B7A52",
   onSuccess: "#FFFFFF",

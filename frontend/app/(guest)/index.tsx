@@ -280,6 +280,15 @@ export default function HomeScreen() {
             </Pressable>
           </View>
 
+          {/* Gioco CTA */}
+          <View style={s.section}>
+            <Pressable testID="home-game-cta" style={s.miniCta} onPress={() => router.push("/game")}>
+              <Text style={{ fontSize: 26 }}>⛵</Text>
+              <Text style={s.miniCtaTitle}>Schiva gli scogli</Text>
+              <Text style={s.miniCtaSub}>Un gioco per passare il tempo</Text>
+            </Pressable>
+          </View>
+
           {/* Food CTA */}
           <Pressable testID="home-food-cta" style={s.section} onPress={() => router.push("/food")}>
             <View style={s.foodCta}>
