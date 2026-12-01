@@ -10695,12 +10695,12 @@
                                 "id": "v3-25-6",
                                 "name": "☕ Café Sperl (Gumpendorfer Straße 11)",
                                 "mapQuery": "Café Sperl, Gumpendorfer Straße 11, 1060 Wien, Austria",
-                                "startTime": "17:56",
-                                "durationMin": 39,
-                                "time": "17:56 - 18:35",
+                                "startTime": "17:57",
+                                "durationMin": 38,
+                                "time": "17:57 - 18:35",
                                 "notes": "Caffè viennese autentico del 1880, con i tavoli da biliardo: di solito senza fila. Alternative: Café Sacher o Café Mozart, accanto all'Albertina (si decide alla Karlskirche, perché sono in direzioni opposte: 13 min a piedi e pausa fino alle 18:49). Apertura del 25 da verificare (nei festivi di solito 10–20). Senza glutine: la Sperl-Torte contiene farina, chiedere. *In base al tempo a disposizione.",
-                                "transitFromPrev": "17:44 ➔ 17:56 • 🚶 12 min a piedi",
-                                "travelMinFromPrev": 12,
+                                "transitFromPrev": "17:44 ➔ 17:57 • 🚶 13 min a piedi",
+                                "travelMinFromPrev": 13,
                                 "isTransit": false
                         },
                         {
@@ -11803,6 +11803,21 @@
                 saveState();
             } catch (e) {
                 console.warn('Errore aggiornamento itinerario v9:', e);
+            }
+        }
+
+
+        // Aggiornamento una tantum v10 dell'itinerario
+        // (orario di partenza e arrivo, linea con direzione e fermate, minuti a piedi).
+        const ITINERARY_V10_KEY = 'tour_natale_2026_itinerary_v10';
+        function applyItineraryV10Once() {
+            try {
+                if (localStorage.getItem(ITINERARY_V10_KEY) === '1') return;
+                state.itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+                localStorage.setItem(ITINERARY_V10_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento itinerario v10:', e);
             }
         }
 
@@ -13690,6 +13705,7 @@
                 applyItineraryV7Once();
                 applyItineraryV8Once();
                 applyItineraryV9Once();
+                applyItineraryV10Once();
                 applyLogisticsV2Once();
                 applyChecklistFlixOnce();
                 applyChecklistSperlOnce();
