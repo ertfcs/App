@@ -9330,8 +9330,8 @@
                         "logo": "https://www.salvatorepumo.it/wp-content/uploads/2024/05/logo-ryanair-oggi.jpg",
                         "dep": "Palermo",
                         "arr": "Bratislava Airport (BTS)",
-                        "depTime": "24 Dicembre 2026",
-                        "arrTime": "Ore 15:00 (Stimato)",
+                        "depTime": "24 Dicembre 2026 • Ore 13:00",
+                        "arrTime": "Ore 15:00",
                         "price": "€42,61"
                 },
                 "return": {
@@ -11720,6 +11720,20 @@
             }
         }
 
+        // Solo il volo d'andata (orari confermati): non tocca gli altri dati di voli e hotel.
+        const OUTBOUND_V3_KEY = 'tour_natale_2026_outbound_v3';
+        function applyOutboundTimesOnce() {
+            try {
+                if (localStorage.getItem(OUTBOUND_V3_KEY) === '1') return;
+                const o = state.logistics && state.logistics.flights && state.logistics.flights.outbound;
+                if (o) { o.depTime = DEFAULT_LOGISTICS.flights.outbound.depTime; o.arrTime = DEFAULT_LOGISTICS.flights.outbound.arrTime; }
+                localStorage.setItem(OUTBOUND_V3_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento volo di andata:', e);
+            }
+        }
+
         function applyLogisticsV2Once() {
             try {
                 if (localStorage.getItem(LOGISTICS_V2_KEY) === '1') return;
@@ -13723,6 +13737,7 @@
                 applyItineraryV10Once();
                 applyItineraryV11Once();
                 applyLogisticsV2Once();
+                applyOutboundTimesOnce();
                 applyChecklistFlixOnce();
                 applyChecklistSperlOnce();
                 applyVerifiedPricesOnce();
