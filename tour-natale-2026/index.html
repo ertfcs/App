@@ -7517,18 +7517,9 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <!-- Checklist Prenotazioni -->
                 <div class="soft-card rounded-3xl p-6 space-y-4">
-                    <div data-admin-only="1" class="hidden flex items-center justify-between border-b border-tortora-200 pb-3">
-                        <h3 class="font-bold text-lg text-tortora-950 flex items-center gap-2">
-                            ✅ Checklist Prenotazioni Anticipate
-                        </h3>
-                        <span class="text-xs text-tortora-500 font-semibold">Salva lo stato nel browser</span>
-                    </div>
-                    <p data-admin-only="1" class="hidden text-xs text-tortora-600">Spunta man mano i biglietti che hai già acquistato per non rischiare il sold-out di Natale:</p>
-                    <div data-admin-only="1" id="tips-checklist-container" class="hidden space-y-2 text-xs sm:text-sm">
-            </div>
 
                     <!-- Link ufficiali per prenotare -->
-                    <div class="pt-3 mt-1 border-t border-tortora-200 space-y-3">
+                    <div class="space-y-3">
                         <div>
                             <h4 class="font-bold text-sm sm:text-base text-tortora-950">🔗 Prenota sui siti ufficiali</h4>
                             <p class="text-xs text-tortora-600 mt-0.5">Un tocco e apri la biglietteria ufficiale. ⚠️ Esistono molti siti falsi o rivenditori con prezzi maggiorati: compra solo da questi indirizzi. Schönbrunn e Sisi vendono online solo tramite imperialtickets.com.</p>
@@ -9339,8 +9330,8 @@
                         "logo": "https://placehold.co/100x100/564A3F/F9F7F4?text=Airline",
                         "dep": "Bratislava Airport (BTS)",
                         "arr": "Palermo",
-                        "depTime": "29 Dicembre 2026",
-                        "arrTime": "Ore 21:55 (Stimato)",
+                        "depTime": "29 Dicembre 2026 • Ore 19:50",
+                        "arrTime": "Ore 21:55",
                         "price": "€105,62"
                 }
         },
@@ -11329,9 +11320,9 @@
                                 "name": "✈️ Aeroporto di Bratislava (BTS): check-in e controlli",
                                 "mapQuery": "Bratislava Airport, Ivanská cesta, 820 01 Bratislava, Slovakia",
                                 "startTime": "15:38",
-                                "durationMin": 202,
-                                "time": "15:38 - 19:00",
-                                "notes": "Volo alle 19:00: circa 3h20 di margine (scelta voluta: eventualmente si regola l'orario del Bolt sul posto). Solo bagaglio a mano: controllare misure e peso della compagnia.",
+                                "durationMin": 252,
+                                "time": "15:38 - 19:50",
+                                "notes": "Volo alle 19:50 (arrivo a Palermo 21:55): circa 4h10 di margine (scelta voluta: eventualmente si regola l'orario del Bolt sul posto). Solo bagaglio a mano: controllare misure e peso della compagnia.",
                                 "transitFromPrev": "15:00 ➔ 15:38 • 🚗 Bolt XL con fermata al deposito valigie (Leškova 9A) ➔ aeroporto",
                                 "travelMinFromPrev": 38,
                                 "isTransit": false
@@ -11722,6 +11713,19 @@
 
         // Solo il volo d'andata (orari confermati): non tocca gli altri dati di voli e hotel.
         const OUTBOUND_V3_KEY = 'tour_natale_2026_outbound_v3';
+        const RETURN_V3_KEY = 'tour_natale_2026_return_v3';
+        function applyReturnTimesOnce() {
+            try {
+                if (localStorage.getItem(RETURN_V3_KEY) === '1') return;
+                const r = state.logistics && state.logistics.flights && state.logistics.flights.return;
+                if (r) { r.depTime = DEFAULT_LOGISTICS.flights.return.depTime; r.arrTime = DEFAULT_LOGISTICS.flights.return.arrTime; }
+                localStorage.setItem(RETURN_V3_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento volo di ritorno:', e);
+            }
+        }
+
         function applyOutboundTimesOnce() {
             try {
                 if (localStorage.getItem(OUTBOUND_V3_KEY) === '1') return;
@@ -11847,6 +11851,21 @@
                 saveState();
             } catch (e) {
                 console.warn('Errore aggiornamento itinerario v11:', e);
+            }
+        }
+
+
+        // Aggiornamento una tantum v12 dell'itinerario
+        // (orario di partenza e arrivo, linea con direzione e fermate, minuti a piedi).
+        const ITINERARY_V12_KEY = 'tour_natale_2026_itinerary_v12';
+        function applyItineraryV12Once() {
+            try {
+                if (localStorage.getItem(ITINERARY_V12_KEY) === '1') return;
+                state.itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+                localStorage.setItem(ITINERARY_V12_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento itinerario v12:', e);
             }
         }
 
@@ -13736,8 +13755,10 @@
                 applyItineraryV9Once();
                 applyItineraryV10Once();
                 applyItineraryV11Once();
+                applyItineraryV12Once();
                 applyLogisticsV2Once();
                 applyOutboundTimesOnce();
+                applyReturnTimesOnce();
                 applyChecklistFlixOnce();
                 applyChecklistSperlOnce();
                 applyVerifiedPricesOnce();
