@@ -9641,7 +9641,7 @@
                 "desc": "Belvedere fiabesco su Szentháromság tér con torri bianche e vista mozzafiato sul Danubio accanto alla Chiesa di Mattia.",
                 "hours": "Aperto 24/7 (Torri superiori 09:00-19:00)",
                 "duration": "2-3 ore",
-                "price": "Terrazze inferiori gratis; torri superiori 1.700 Ft (circa €4,30) dalle 9 alle 19, gratis prima e dopo (spesso gratis anche tra Natale e Capodanno)",
+                "price": "Terrazze inferiori sempre gratis; terrazza superiore a pagamento solo dal 2 gennaio al 23 dicembre 2026 (1.700 Ft, circa €4,30): dal 24 dicembre gratis",
                 "transit": "🚌 Bus 16 da Deák Ferenc tér ➔ Fermata Szentháromság tér",
                 "tips": "Stupendo da fotografare sia all'alba che al tramonto.",
                 "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR62ON7Sz9W4JDFRNYkDrEIL-XeGGZJvwWnuBWt-MQ4SyXvU8Rbew4UYYc&s=10",
@@ -11114,7 +11114,7 @@
                                 "startTime": "11:44",
                                 "durationMin": 36,
                                 "time": "11:44 - 12:20",
-                                "notes": "Non ha un interno: è una grande terrazza panoramica neogotica, con torrette, scalinate e camminamenti all'aperto. Terrazze inferiori sempre gratis; quelle superiori a pagamento solo in alta stagione: in inverno di solito sono gratis, quindi il 28 dicembre probabilmente si sale ovunque senza pagare.",
+                                "notes": "Non ha un interno: è una grande terrazza panoramica neogotica, con torrette, scalinate e camminamenti all'aperto. Terrazze inferiori sempre gratis; la terrazza superiore è a pagamento solo dal 2 gennaio al 23 dicembre 2026, quindi il 28 dicembre si sale ovunque gratis (fonte: budavarikapu.hu).",
                                 "transitFromPrev": "11:43 ➔ 11:44 • 🚶 1 min a piedi",
                                 "travelMinFromPrev": 1,
                                 "isTransit": false
@@ -11643,6 +11643,20 @@
             }
         }
 
+        const PRICES_V3_KEY = 'tour_natale_2026_prices_v3';
+        function applyBastionPriceOnce() {
+            try {
+                if (localStorage.getItem(PRICES_V3_KEY) === '1') return;
+                const def = DEFAULT_ATTRACTIONS.find(a => a.id === 'bud-3');
+                const cur = (state.attractions || []).find(a => a && a.id === 'bud-3');
+                if (def && cur) cur.price = def.price;
+                localStorage.setItem(PRICES_V3_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento prezzo Bastione:', e);
+            }
+        }
+
         const PRICES_V2_KEY = 'tour_natale_2026_prices_v2';
         function applyResearchedPricesOnce() {
             try {
@@ -11743,6 +11757,21 @@
                 saveState();
             } catch (e) {
                 console.warn('Errore aggiornamento itinerario v7:', e);
+            }
+        }
+
+
+        // Aggiornamento una tantum v8 dell'itinerario
+        // (orario di partenza e arrivo, linea con direzione e fermate, minuti a piedi).
+        const ITINERARY_V8_KEY = 'tour_natale_2026_itinerary_v8';
+        function applyItineraryV8Once() {
+            try {
+                if (localStorage.getItem(ITINERARY_V8_KEY) === '1') return;
+                state.itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+                localStorage.setItem(ITINERARY_V8_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento itinerario v8:', e);
             }
         }
 
@@ -13628,10 +13657,12 @@
                 applyItineraryV5Once();
                 applyItineraryV6Once();
                 applyItineraryV7Once();
+                applyItineraryV8Once();
                 applyLogisticsV2Once();
                 applyChecklistFlixOnce();
                 applyVerifiedPricesOnce();
                 applyResearchedPricesOnce();
+                applyBastionPriceOnce();
                 applyAttractionsV4Once();
                 applyFoodsV2Once();
                 applyNewPhotosOnce();
