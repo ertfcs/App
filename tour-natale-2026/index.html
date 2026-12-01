@@ -11153,7 +11153,7 @@
                                 "startTime": "14:26",
                                 "durationMin": 14,
                                 "time": "14:26 - 14:40",
-                                "notes": "Sosta breve per le foto: Monumento del Millennio con i sette capi magiari; il Castello di Vajdahunyad e la pista di pattinaggio si vedono andando alle terme.",
+                                "notes": "Sosta breve per le foto: Monumento del Millennio con i sette capi magiari; il Castello di Vajdahunyad e la pista di pattinaggio si vedono andando alle terme. 🔀 Alternativa — 🛒 Mercato Centrale: Mercato 14:25–15:45, passeggiata in Váci utca, pausa al B&B, New York Café alle 18:15 come prima",
                                 "transitFromPrev": "14:00 ➔ 14:26 • 🚶 4 min a piedi + 🚇 M2 (direzione Örs vezér tere) 2 fermate + 🚇 M1 (direzione Mexikói út) 7 fermate + 🚶 3 min a piedi",
                                 "travelMinFromPrev": 26,
                                 "isTransit": false
@@ -11967,6 +11967,21 @@
                 saveState();
             } catch (e) {
                 console.warn('Errore aggiornamento itinerario v16:', e);
+            }
+        }
+
+
+        // Aggiornamento una tantum v17 dell'itinerario
+        // (orario di partenza e arrivo, linea con direzione e fermate, minuti a piedi).
+        const ITINERARY_V17_KEY = 'tour_natale_2026_itinerary_v17';
+        function applyItineraryV17Once() {
+            try {
+                if (localStorage.getItem(ITINERARY_V17_KEY) === '1') return;
+                state.itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+                localStorage.setItem(ITINERARY_V17_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento itinerario v17:', e);
             }
         }
 
@@ -13863,6 +13878,7 @@
                 applyItineraryV14Once();
                 applyItineraryV15Once();
                 applyItineraryV16Once();
+                applyItineraryV17Once();
                 applyLogisticsV2Once();
                 applyOutboundTimesOnce();
                 applyReturnTimesOnce();
