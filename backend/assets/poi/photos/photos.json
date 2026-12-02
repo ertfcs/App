@@ -138,5 +138,65 @@
  "Saline e Mulini di Trapani": {
   "file": "saline-trapani.jpg",
   "credit": null
+ },
+ "Chiesa di San Cataldo": {
+  "file": "san-cataldo.jpg",
+  "credit": null
+ },
+ "Ponte dell'Ammiraglio": {
+  "file": "ponte-ammiraglio.jpg",
+  "credit": null
+ },
+ "Chiesa del Gesù (Casa Professa)": {
+  "file": "gesu.jpg",
+  "credit": null
+ },
+ "Piazza San Domenico": {
+  "file": "piazza-san-domenico.jpg",
+  "credit": null
+ },
+ "Monastero di Santa Caterina e terrazze": {
+  "file": "santa-caterina.jpg",
+  "credit": null
+ },
+ "Museo delle Marionette Antonio Pasqualino": {
+  "file": "marionette.jpg",
+  "credit": null
+ },
+ "Galleria d'Arte Moderna (GAM)": {
+  "file": "gam.jpg",
+  "credit": null
+ },
+ "Palazzo Chiaramonte-Steri": {
+  "file": "steri.jpg",
+  "credit": null
+ },
+ "Palazzina Cinese e Museo Pitrè": {
+  "file": "palazzina-cinese.jpg",
+  "credit": null
+ },
+ "Villa Malfitano Whitaker": {
+  "file": "villa-malfitano.jpg",
+  "credit": "Vincenzo Russo – Terradamare"
+ },
+ "Museo del Mare (Arsenale)": {
+  "file": "museo-mare.jpg",
+  "credit": null
+ },
+ "Castello a Mare": {
+  "file": "castello-a-mare.jpg",
+  "credit": null
+ },
+ "Murales Falcone e Borsellino (Palermo)": {
+  "file": "murales.jpg",
+  "credit": null
+ },
+ "Molo Trapezoidale (Porto di Palermo)": {
+  "file": "molo-trapezoidale.jpg",
+  "credit": null
+ },
+ "Foro Italico Umberto I": {
+  "file": "foro-italico.jpg",
+  "credit": null
  }
 }

@@ -120,3 +120,41 @@ async def apply_poi_corrections(db) -> int:
     await db.app_meta.update_one({"_id": marker}, {"$set": {"done": sorted(touched)}}, upsert=True)
     logger.info("POI corrections %s applied to %d attractions", data["date"], len(touched))
     return len(touched)
+
+
+CHANGES = Path(__file__).parent / "assets" / "poi" / "changes_2026_12.json"
+
+
+async def apply_poi_changes(db) -> None:
+    """Once: rename and remove attractions decided with Matteo (December 2026).
+    A renamed attraction keeps its id, photo and admin edits; texts still equal to the old built-in ones are
+    cleared so the new texts in content.json are applied. Removed attractions are deleted from the catalog."""
+    if not CHANGES.exists():
+        return
+    data = json.loads(CHANGES.read_text(encoding="utf-8"))
+    marker = f"poi_changes_{data['date']}"
+    if await db.app_meta.find_one({"_id": marker}):
+        return
+    meta = await db.app_meta.find_one({"_id": MARKER}) or {}
+    applied = meta.get("applied", {})
+    for old_name, info in data.get("rename", {}).items():
+        doc = await db.pois.find_one({"name": old_name}, {"_id": 0})
+        if not doc or await db.pois.find_one({"name": info["new"]}):
+            continue
+        unset = {f: "" for f, v in info.get("old", {}).items() if f in doc and doc.get(f) == v}
+        if doc.get("description") and doc.get("description") == info.get("old_default"):
+            unset["description"] = ""
+        upd = {"$set": {"name": info["new"], "lat": info["lat"], "lng": info["lng"]}}
+        if unset:
+            upd["$unset"] = unset
+        await db.pois.update_one({"name": old_name}, upd)
+        applied.pop(old_name, None)
+        applied.pop(info["new"], None)
+        logger.info("Renamed attraction %s -> %s", old_name, info["new"])
+    for name in data.get("remove", []):
+        res = await db.pois.delete_one({"name": name})
+        applied.pop(name, None)
+        if res.deleted_count:
+            logger.info("Removed attraction %s", name)
+    await db.app_meta.update_one({"_id": MARKER}, {"$set": {"applied": applied}}, upsert=True)
+    await db.app_meta.update_one({"_id": marker}, {"$set": {"done": True}}, upsert=True)

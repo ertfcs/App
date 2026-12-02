@@ -32,7 +32,7 @@ from llm_client import LlmChat, UserMessage, TextDelta, StreamDone, ImageContent
 
 # Carmelo IA helpers
 from poi_tickets import apply_poi_tickets
-from poi_content import apply_poi_content, apply_poi_corrections, split_quattro_canti
+from poi_content import apply_poi_changes, apply_poi_content, apply_poi_corrections, split_quattro_canti
 import seo
 from carmelo_ai import (
     MODELS as CARMELO_MODELS,
@@ -540,6 +540,8 @@ async def startup_event():
     # "Quattro Canti" (stesso id: itinerari e preferiti restano validi); "Piazza Pretoria e Fontana Pretoria"
     # viene aggiunta dal seed qui sotto. Solo se il nome non è stato già cambiato dall'admin.
     await split_quattro_canti(db)
+    # Dicembre 2026: "Oratori del Serpotta" diventa "Piazza San Domenico"; tolti Cantieri Culturali e Stand Florio.
+    await apply_poi_changes(db)
 
     # Seed POIs: inserimento idempotente per nome (case-insensitive).
     # Ad ogni avvio aggiunge solo i POI di DEFAULT_POIS che non esistono ancora,
@@ -3048,7 +3050,7 @@ DEFAULT_POIS = [
     {"name": "Ponte dell'Ammiraglio", "category": "art", "lat": 38.1049, "lng": 13.3745, "description": "Ponte in pietra costruito intorno al 1131 dall'ammiraglio Giorgio d'Antiochia sul fiume Or", "town": "Palermo", "province": "PA"},
     {"name": "Museo delle Marionette Antonio Pasqualino", "category": "art", "lat": 38.1188, "lng": 13.3715, "description": "Il museo dell'Opera dei Pupi, patrimonio immateriale UNESCO", "town": "Palermo", "province": "PA"},
     {"name": "Chiesa del Gesù (Casa Professa)", "category": "art", "lat": 38.1124, "lng": 13.36, "description": "La chiesa barocca più ricca di Palermo", "town": "Palermo", "province": "PA"},
-    {"name": "Oratori del Serpotta (Santa Cita e San Domenico)", "category": "art", "lat": 38.1215, "lng": 13.3637, "description": "Due oratori decorati da Giacomo Serpotta con stucchi bianchissimi che sembrano marmo", "town": "Palermo", "province": "PA"},
+    {"name": "Piazza San Domenico", "category": "art", "lat": 38.1203, "lng": 13.3628, "description": "Piazza barocca con la Colonna dell'Immacolata e la Chiesa di San Domenico, pantheon dei siciliani illustri", "town": "Palermo", "province": "PA"},
     {"name": "Monastero di Santa Caterina e terrazze", "category": "art", "lat": 38.1155, "lng": 13.3618, "description": "Chiesa barocca e monastero di clausura affacciati su Piazza Pretoria", "town": "Palermo", "province": "PA"},
     {"name": "Galleria d'Arte Moderna (GAM)", "category": "art", "lat": 38.1173, "lng": 13.3651, "description": "Museo dell'arte siciliana e italiana tra Ottocento e Novecento, in un ex convento con un b", "town": "Palermo", "province": "PA"},
     {"name": "Museo Pepoli (Trapani)", "category": "art", "lat": 38.0186, "lng": 12.5397, "description": "Il museo di Trapani, in un ex convento accanto al Santuario dell'Annunziata", "town": "Trapani", "province": "TP"},
@@ -3132,8 +3134,6 @@ DEFAULT_POIS = [
     {"name": "Palazzina Cinese e Museo Pitrè", "category": "art", "lat": 38.1721, "lng": 13.3435, "description": "Residenza reale in stile cinoiserie nel Parco della Favorita, adiacente al museo etnografico Pitrè.", "town": "Palermo", "province": "PA"},
     {"name": "Parco della Favorita", "category": "nature", "lat": 38.1730, "lng": 13.3450, "description": "Grande parco reale borbonico ai piedi di Monte Pellegrino: sentieri, agrumeti e ville storiche.", "town": "Palermo", "province": "PA"},
     {"name": "Quartiere della Kalsa (Piazza Magione)", "category": "art", "lat": 38.1128, "lng": 13.3708, "description": "Cuore antico di Palermo: la chiesa normanna della Magione, piazza spaziosa, locali e street art.", "town": "Palermo", "province": "PA"},
-    {"name": "Stand Florio all'Arenella", "category": "art", "lat": 38.1655, "lng": 13.3722, "description": "Padiglione neogotico voluto dalla famiglia Florio sul mare dell'Arenella, oggi sede di eventi.", "town": "Palermo", "province": "PA"},
-    {"name": "Cantieri Culturali alla Zisa", "category": "art", "lat": 38.1214, "lng": 13.3418, "description": "Ex fabbrica Ducrot riconvertita a polo culturale: mostre, teatro, cinema d'autore e concerti.", "town": "Palermo", "province": "PA"},
     {"name": "Antico Mercato del Borgo Vecchio", "category": "art", "lat": 38.1272, "lng": 13.3591, "description": "Mercato notturno tra Via Villafranca e Piazza Ucciardone: brace, panelle e vita popolare fino a tarda notte.", "town": "Palermo", "province": "PA"},
     {"name": "Museo del Mare (Arsenale)", "category": "art", "lat": 38.1278, "lng": 13.3695, "description": "Storia marinara di Palermo nell'Arsenale settecentesco, accanto al Molo Trapezoidale.", "town": "Palermo", "province": "PA"},
     {"name": "Area archeologica di Solunto", "category": "art", "lat": 38.0928, "lng": 13.5406, "description": "Antica città punica-romana con vista mozzafiato sul Golfo di Palermo.", "town": "Santa Flavia", "province": "PA"},

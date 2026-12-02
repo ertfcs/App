@@ -4087,119 +4087,6 @@
    "how_to": "🚗 In auto da Trappeto circa 45 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi."
   }
  },
- "Stand Florio all'Arenella": {
-  "description": "Padiglione neogotico fatto costruire dai Florio sul mare dell'Arenella. Oggi ospita eventi e matrimoni.",
-  "hours": "Aperto in occasione di eventi e mostre",
-  "price": "Variabile secondo l'evento",
-  "duration": "30 minuti",
-  "how_to": "🚗 In auto da Trappeto circa 45 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
-  "notes": "Visitabile soprattutto in occasione di eventi: verifica prima.",
-  "must_see": false,
-  "maps_query": "Stand Florio all'Arenella, Palermo, Sicilia",
-  "to_verify": [
-   "hours",
-   "how_to",
-   "price"
-  ],
-  "i18n": {
-   "en": {
-    "description": "Neo-Gothic pavilion built by the Florio family on the sea at Arenella. Today it hosts events and weddings.",
-    "hours": "Open for events and exhibitions",
-    "price": "Depends on the event",
-    "duration": "30 minutes",
-    "notes": "Mainly open for events: check first.",
-    "how_to": "🚗 By car from Trappeto approx. 45 min (approx. 45 km). 🚆 Alternatively, train from Balestrate station to Palermo Centrale (about 1 hour). The centre is easy to explore on foot."
-   },
-   "es": {
-    "description": "Pabellón neogótico construido por los Florio junto al mar de la Arenella. Hoy acoge eventos y bodas.",
-    "hours": "Abierto con motivo de eventos y exposiciones",
-    "price": "Según el evento",
-    "duration": "30 minutos",
-    "notes": "Visitable sobre todo con motivo de eventos: compruébalo antes.",
-    "how_to": "🚗 En coche desde Trappeto aprox. 45 min (aprox. 45 km). 🚆 Como alternativa, tren desde la estación de Balestrate a Palermo Centrale (aprox. 1 hora). El centro se recorre bien a pie."
-   },
-   "fr": {
-    "description": "Pavillon néogothique construit par les Florio au bord de la mer de l'Arenella. Il accueille aujourd'hui événements et mariages.",
-    "hours": "Ouvert lors d'événements et d'expositions",
-    "price": "Selon l'événement",
-    "duration": "30 minutes",
-    "notes": "Visitable surtout lors d'événements : vérifiez avant.",
-    "how_to": "🚗 En voiture depuis Trappeto env. 45 min (env. 45 km). 🚆 Sinon, train de la gare de Balestrate à Palermo Centrale (env. 1 heure). Le centre se visite facilement à pied."
-   },
-   "de": {
-    "description": "Neugotischer Pavillon, den die Florios am Meer der Arenella bauen ließen. Heute für Events und Hochzeiten genutzt.",
-    "hours": "Bei Veranstaltungen und Ausstellungen geöffnet",
-    "price": "Je nach Veranstaltung",
-    "duration": "30 Minuten",
-    "notes": "Vor allem bei Veranstaltungen zugänglich: vorher prüfen.",
-    "how_to": "🚗 Mit dem Auto ab Trappeto ca. 45 min (ca. 45 km). 🚆 Alternativ Zug vom Bahnhof Balestrate nach Palermo Centrale (ca. 1 Stunde). Das Zentrum erkundet man gut zu Fuß."
-   }
-  },
-  "i18n_src": {
-   "description": "Padiglione neogotico fatto costruire dai Florio sul mare dell'Arenella. Oggi ospita eventi e matrimoni.",
-   "hours": "Aperto in occasione di eventi e mostre",
-   "price": "Variabile secondo l'evento",
-   "duration": "30 minuti",
-   "notes": "Visitabile soprattutto in occasione di eventi: verifica prima.",
-   "how_to": "🚗 In auto da Trappeto circa 45 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi."
-  }
- },
- "Cantieri Culturali alla Zisa": {
-  "description": "Ex fabbrica di mobili Ducrot trasformata in un grande polo culturale. Ospita mostre, cinema d'autore, teatro, concerti e il Centro sperimentale di cinematografia.",
-  "hours": "Spazi aperti tutti i giorni; mostre ed eventi con orari propri",
-  "price": "Ingresso libero · eventi a pagamento",
-  "duration": "1–2 ore",
-  "how_to": "🚗 In auto da Trappeto circa 40 min (circa 40 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
-  "notes": "Controlla il programma degli eventi prima di andare: spesso ci sono festival e mercatini nel weekend.",
-  "must_see": false,
-  "maps_query": "Cantieri Culturali alla Zisa, Palermo, Sicilia",
-  "to_verify": [
-   "hours",
-   "how_to"
-  ],
-  "i18n": {
-   "en": {
-    "description": "A former Ducrot furniture factory turned into a large cultural centre. It hosts exhibitions, art-house cinema, theatre, concerts and the national film school.",
-    "hours": "Open spaces every day; exhibitions and events have their own hours",
-    "price": "Free entry · paid events",
-    "duration": "1–2 hours",
-    "notes": "Check the events programme before you go: there are often festivals and markets at weekends.",
-    "how_to": "🚗 By car from Trappeto approx. 40 min (approx. 40 km). 🚆 Alternatively, train from Balestrate station to Palermo Centrale (about 1 hour). The centre is easy to explore on foot."
-   },
-   "es": {
-    "description": "Antigua fábrica de muebles Ducrot convertida en un gran polo cultural. Acoge exposiciones, cine de autor, teatro, conciertos y la escuela nacional de cine.",
-    "hours": "Espacios abiertos todos los días; exposiciones y eventos con horario propio",
-    "price": "Entrada libre · eventos de pago",
-    "duration": "1–2 horas",
-    "notes": "Consulta el programa de eventos antes de ir: a menudo hay festivales y mercadillos el fin de semana.",
-    "how_to": "🚗 En coche desde Trappeto aprox. 40 min (aprox. 40 km). 🚆 Como alternativa, tren desde la estación de Balestrate a Palermo Centrale (aprox. 1 hora). El centro se recorre bien a pie."
-   },
-   "fr": {
-    "description": "Ancienne fabrique de meubles Ducrot transformée en grand pôle culturel. Elle accueille expositions, cinéma d'auteur, théâtre, concerts et l'école nationale de cinéma.",
-    "hours": "Espaces ouverts tous les jours ; expositions et événements avec horaires propres",
-    "price": "Entrée libre · événements payants",
-    "duration": "1–2 heures",
-    "notes": "Consultez le programme avant d'y aller : il y a souvent festivals et marchés le week-end.",
-    "how_to": "🚗 En voiture depuis Trappeto env. 40 min (env. 40 km). 🚆 Sinon, train de la gare de Balestrate à Palermo Centrale (env. 1 heure). Le centre se visite facilement à pied."
-   },
-   "de": {
-    "description": "Ehemalige Möbelfabrik Ducrot, heute ein großes Kulturzentrum. Ausstellungen, Programmkino, Theater, Konzerte und die nationale Filmschule.",
-    "hours": "Gelände täglich offen; Ausstellungen und Events mit eigenen Zeiten",
-    "price": "Eintritt frei · Veranstaltungen kostenpflichtig",
-    "duration": "1–2 Stunden",
-    "notes": "Vorher das Programm prüfen: Am Wochenende gibt es oft Festivals und Märkte.",
-    "how_to": "🚗 Mit dem Auto ab Trappeto ca. 40 min (ca. 40 km). 🚆 Alternativ Zug vom Bahnhof Balestrate nach Palermo Centrale (ca. 1 Stunde). Das Zentrum erkundet man gut zu Fuß."
-   }
-  },
-  "i18n_src": {
-   "description": "Ex fabbrica di mobili Ducrot trasformata in un grande polo culturale. Ospita mostre, cinema d'autore, teatro, concerti e il Centro sperimentale di cinematografia.",
-   "hours": "Spazi aperti tutti i giorni; mostre ed eventi con orari propri",
-   "price": "Ingresso libero · eventi a pagamento",
-   "duration": "1–2 ore",
-   "notes": "Controlla il programma degli eventi prima di andare: spesso ci sono festival e mercatini nel weekend.",
-   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 40 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi."
-  }
- },
  "Antico Mercato del Borgo Vecchio": {
   "description": "Il mercato più notturno di Palermo: di giorno frutta e pesce, la sera bracieri, panelle e musica tra Via Villafranca e Piazza Ucciardone. Un tuffo nella Palermo popolare e verace.",
   "hours": "Mattina mercato; la sera, soprattutto nel weekend, bracieri e locali",
@@ -6756,62 +6643,6 @@
   "notes": "È a due passi dal mercato di Ballarò: si visitano insieme.",
   "info_updated": "2026-12-02"
  },
- "Oratori del Serpotta (Santa Cita e San Domenico)": {
-  "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
-  "must_see": false,
-  "maps_query": "Oratorio di Santa Cita, Via Valverde, Palermo",
-  "to_verify": [
-   "how_to"
-  ],
-  "i18n": {
-   "en": {
-    "how_to": "🚗 By car from Trappeto approx. 40 min (approx. 45 km). 🚆 Alternatively, train from Balestrate station to Palermo Centrale (about 1 hour). The centre is easy to explore on foot.",
-    "description": "Two oratories decorated by Giacomo Serpotta with gleaming white stucco that looks like marble: cherubs, allegories and the Battle of Lepanto. The Rosary oratory of San Domenico also holds an altarpiece by Van Dyck.",
-    "hours": "Daily except Tuesday 10:00–13:30 and 14:00–18:00 (March–October) · 9:00–13:30 and 14:00–17:00 (November–February)",
-    "price": "€6 single ticket for both oratories",
-    "duration": "1 hour",
-    "notes": "Little known but among the most beautiful sights in Palermo: they are rarely crowded."
-   },
-   "es": {
-    "how_to": "🚗 En coche desde Trappeto aprox. 40 min (aprox. 45 km). 🚆 Como alternativa, tren desde la estación de Balestrate a Palermo Centrale (aprox. 1 hora). El centro se recorre bien a pie.",
-    "description": "Dos oratorios decorados por Giacomo Serpotta con estucos blanquísimos que parecen mármol: angelotes, alegorías y la batalla de Lepanto. En el oratorio del Rosario de San Domenico hay también un retablo de Van Dyck.",
-    "hours": "Todos los días salvo martes 10:00–13:30 y 14:00–18:00 (marzo–octubre) · 9:00–13:30 y 14:00–17:00 (noviembre–febrero)",
-    "price": "6 € entrada única para los dos oratorios",
-    "duration": "1 hora",
-    "notes": "Poco conocidos pero de lo más bonito de Palermo: casi nunca hay mucha gente."
-   },
-   "fr": {
-    "how_to": "🚗 En voiture depuis Trappeto env. 40 min (env. 45 km). 🚆 Sinon, train de la gare de Balestrate à Palermo Centrale (env. 1 heure). Le centre se visite facilement à pied.",
-    "description": "Deux oratoires décorés par Giacomo Serpotta de stucs d'un blanc éclatant qui ressemblent à du marbre : putti, allégories et la bataille de Lépante. L'oratoire du Rosaire de San Domenico abrite aussi un retable de Van Dyck.",
-    "hours": "Tous les jours sauf mardi 10h00–13h30 et 14h00–18h00 (mars–octobre) · 9h00–13h30 et 14h00–17h00 (novembre–février)",
-    "price": "6 € billet unique pour les deux oratoires",
-    "duration": "1 heure",
-    "notes": "Peu connus mais parmi les plus belles choses de Palerme : il y a presque toujours peu de monde."
-   },
-   "de": {
-    "how_to": "🚗 Mit dem Auto ab Trappeto ca. 40 min (ca. 45 km). 🚆 Alternativ Zug vom Bahnhof Balestrate nach Palermo Centrale (ca. 1 Stunde). Das Zentrum erkundet man gut zu Fuß.",
-    "description": "Zwei Oratorien, von Giacomo Serpotta mit strahlend weißem Stuck geschmückt, der wie Marmor wirkt: Putten, Allegorien und die Schlacht von Lepanto. Im Rosenkranz-Oratorium von San Domenico hängt auch ein Altarbild von Van Dyck.",
-    "hours": "Täglich außer Dienstag 10:00–13:30 und 14:00–18:00 (März–Oktober) · 9:00–13:30 und 14:00–17:00 (November–Februar)",
-    "price": "6 € Einzelticket für beide Oratorien",
-    "duration": "1 Stunde",
-    "notes": "Wenig bekannt, aber mit das Schönste in Palermo: fast immer wenig Besucher."
-   }
-  },
-  "i18n_src": {
-   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
-   "description": "Due oratori decorati da Giacomo Serpotta con stucchi bianchissimi che sembrano marmo: putti, allegorie e la scena della battaglia di Lepanto. Nell'oratorio del Rosario di San Domenico c'è anche una pala di Van Dyck.",
-   "hours": "Tutti i giorni tranne martedì 10:00–13:30 e 14:00–18:00 (marzo–ottobre) · 9:00–13:30 e 14:00–17:00 (novembre–febbraio)",
-   "price": "€6 biglietto unico per i due oratori",
-   "duration": "1 ora",
-   "notes": "Poco conosciuti ma tra le cose più belle di Palermo: c'è quasi sempre poca gente."
-  },
-  "description": "Due oratori decorati da Giacomo Serpotta con stucchi bianchissimi che sembrano marmo: putti, allegorie e la scena della battaglia di Lepanto. Nell'oratorio del Rosario di San Domenico c'è anche una pala di Van Dyck.",
-  "hours": "Tutti i giorni tranne martedì 10:00–13:30 e 14:00–18:00 (marzo–ottobre) · 9:00–13:30 e 14:00–17:00 (novembre–febbraio)",
-  "price": "€6 biglietto unico per i due oratori",
-  "duration": "1 ora",
-  "notes": "Poco conosciuti ma tra le cose più belle di Palermo: c'è quasi sempre poca gente.",
-  "info_updated": "2026-12-02"
- },
  "Monastero di Santa Caterina e terrazze": {
   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
   "must_see": false,
@@ -6995,5 +6826,62 @@
   "notes": "Abbinalo al Santuario dell'Annunziata, che è accanto.",
   "discount": "Gratis la 1ª domenica del mese (siti regionali)",
   "info_updated": "2026-12-02"
+ },
+ "Piazza San Domenico": {
+  "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
+  "must_see": false,
+  "maps_query": "Piazza San Domenico, Palermo",
+  "to_verify": [
+   "how_to",
+   "hours"
+  ],
+  "description": "Piazza barocca su via Roma, a due passi dalla Vucciria. Al centro la Colonna dell'Immacolata del Settecento; sul fondo la grande facciata della Chiesa di San Domenico, il \"pantheon\" dei siciliani illustri dove riposa anche Giovanni Falcone.",
+  "hours": "Piazza sempre accessibile · Chiesa di San Domenico aperta di solito la mattina e il pomeriggio (orari variabili, chiusa durante le funzioni)",
+  "price": "Piazza e chiesa gratis · Oratorio del Rosario di San Domenico (stucchi del Serpotta e pala di Van Dyck): €6 biglietto unico con l'Oratorio di Santa Cita",
+  "duration": "30 minuti (1 ora e mezza con gli oratori)",
+  "notes": "Dietro la chiesa, in via dei Bambinai, c'è l'Oratorio del Rosario di San Domenico: stucchi bianchissimi di Giacomo Serpotta e una pala di Van Dyck. Gli oratori sono chiusi il martedì.",
+  "info_updated": "2026-12-02",
+  "i18n": {
+   "en": {
+    "how_to": "🚗 By car from Trappeto approx. 40 min (approx. 45 km). 🚆 Alternatively, train from Balestrate station to Palermo Centrale (about 1 hour). The centre is easy to explore on foot.",
+    "description": "Baroque square on Via Roma, a short walk from the Vucciria. In the middle stands the 18th-century Column of the Immaculate Conception; at the end, the great façade of the Church of San Domenico, the \"pantheon\" of illustrious Sicilians where Giovanni Falcone is also buried.",
+    "hours": "Square always open · Church of San Domenico usually open in the morning and afternoon (times vary, closed during services)",
+    "price": "Square and church free · Rosary Oratory of San Domenico (Serpotta stuccoes and a Van Dyck altarpiece): €6 combined ticket with the Oratory of Santa Cita",
+    "duration": "30 minutes (1 hour 30 with the oratories)",
+    "notes": "Behind the church, in Via dei Bambinai, is the Rosary Oratory of San Domenico: gleaming white stuccoes by Giacomo Serpotta and an altarpiece by Van Dyck. The oratories are closed on Tuesdays."
+   },
+   "es": {
+    "how_to": "🚗 En coche desde Trappeto aprox. 40 min (aprox. 45 km). 🚆 Como alternativa, tren desde la estación de Balestrate a Palermo Centrale (aprox. 1 hora). El centro se recorre bien a pie.",
+    "description": "Plaza barroca en la Via Roma, a dos pasos de la Vucciria. En el centro, la Columna de la Inmaculada del siglo XVIII; al fondo, la gran fachada de la iglesia de San Domenico, el \"panteón\" de los sicilianos ilustres donde también descansa Giovanni Falcone.",
+    "hours": "Plaza siempre accesible · Iglesia de San Domenico abierta normalmente por la mañana y por la tarde (horarios variables, cerrada durante las misas)",
+    "price": "Plaza e iglesia gratis · Oratorio del Rosario de San Domenico (estucos de Serpotta y retablo de Van Dyck): 6 € entrada única con el Oratorio de Santa Cita",
+    "duration": "30 minutos (1 hora y media con los oratorios)",
+    "notes": "Detrás de la iglesia, en la Via dei Bambinai, está el Oratorio del Rosario de San Domenico: estucos blanquísimos de Giacomo Serpotta y un retablo de Van Dyck. Los oratorios cierran los martes."
+   },
+   "fr": {
+    "how_to": "🚗 En voiture depuis Trappeto env. 40 min (env. 45 km). 🚆 Sinon, train de la gare de Balestrate à Palermo Centrale (env. 1 heure). Le centre se visite facilement à pied.",
+    "description": "Place baroque sur la Via Roma, à deux pas de la Vucciria. Au centre, la colonne de l'Immaculée du XVIIIe siècle ; au fond, la grande façade de l'église San Domenico, le « panthéon » des Siciliens illustres où repose aussi Giovanni Falcone.",
+    "hours": "Place toujours accessible · Église San Domenico ouverte en général le matin et l'après-midi (horaires variables, fermée pendant les offices)",
+    "price": "Place et église gratuites · Oratoire du Rosaire de San Domenico (stucs de Serpotta et retable de Van Dyck) : 6 € billet unique avec l'oratoire de Santa Cita",
+    "duration": "30 minutes (1 h 30 avec les oratoires)",
+    "notes": "Derrière l'église, Via dei Bambinai, se trouve l'oratoire du Rosaire de San Domenico : stucs d'un blanc éclatant de Giacomo Serpotta et retable de Van Dyck. Les oratoires sont fermés le mardi."
+   },
+   "de": {
+    "how_to": "🚗 Mit dem Auto ab Trappeto ca. 40 min (ca. 45 km). 🚆 Alternativ Zug vom Bahnhof Balestrate nach Palermo Centrale (ca. 1 Stunde). Das Zentrum erkundet man gut zu Fuß.",
+    "description": "Barocker Platz an der Via Roma, nur wenige Schritte von der Vucciria. In der Mitte steht die Säule der Unbefleckten Empfängnis aus dem 18. Jahrhundert, am Ende die große Fassade der Kirche San Domenico, das „Pantheon“ berühmter Sizilianer, in dem auch Giovanni Falcone ruht.",
+    "hours": "Platz jederzeit zugänglich · Kirche San Domenico meist vormittags und nachmittags geöffnet (Zeiten wechseln, während der Gottesdienste geschlossen)",
+    "price": "Platz und Kirche kostenlos · Rosenkranz-Oratorium von San Domenico (Stuck von Serpotta und Altarbild von Van Dyck): 6 € Kombiticket mit dem Oratorium Santa Cita",
+    "duration": "30 Minuten (1,5 Stunden mit den Oratorien)",
+    "notes": "Hinter der Kirche, in der Via dei Bambinai, liegt das Rosenkranz-Oratorium von San Domenico: strahlend weißer Stuck von Giacomo Serpotta und ein Altarbild von Van Dyck. Die Oratorien sind dienstags geschlossen."
+   }
+  },
+  "i18n_src": {
+   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
+   "description": "Piazza barocca su via Roma, a due passi dalla Vucciria. Al centro la Colonna dell'Immacolata del Settecento; sul fondo la grande facciata della Chiesa di San Domenico, il \"pantheon\" dei siciliani illustri dove riposa anche Giovanni Falcone.",
+   "hours": "Piazza sempre accessibile · Chiesa di San Domenico aperta di solito la mattina e il pomeriggio (orari variabili, chiusa durante le funzioni)",
+   "price": "Piazza e chiesa gratis · Oratorio del Rosario di San Domenico (stucchi del Serpotta e pala di Van Dyck): €6 biglietto unico con l'Oratorio di Santa Cita",
+   "duration": "30 minuti (1 ora e mezza con gli oratori)",
+   "notes": "Dietro la chiesa, in via dei Bambinai, c'è l'Oratorio del Rosario di San Domenico: stucchi bianchissimi di Giacomo Serpotta e una pala di Van Dyck. Gli oratori sono chiusi il martedì."
+  }
  }
 }
