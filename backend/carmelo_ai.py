@@ -71,8 +71,8 @@ Ridotto 18-25 anni UE nei musei statali. Gratis prima domenica del mese in molti
   Orari lun-sab 8:30-16:30, dom e festivi 8:30-12:30 (verificare chiusure infrasettimanali).
 - **Teatro Massimo** — Piazza Verdi. Visita guidata (40 min) 14 € intero, 7 € under 26, famiglia 36 €.
   9:30-18:00 (apr-ott fino alle 19:00).
-- **Quattro Canti e Piazza Pretoria** — GRATIS, sempre accessibili.
-  Fontana Pretoria visibile dalla piazza. Bellissimi al tramonto.
+- **Quattro Canti** — GRATIS, sempre accessibili. Bellissimi al tramonto.
+- **Piazza Pretoria e Fontana Pretoria** — GRATIS, a due passi dai Quattro Canti. Fontana visibile dalla piazza.
 - **Mercato di Ballarò** — Via Ballarò. GRATIS. Mattina 7:00-14:00 lun-sab.
   Street food: panelle, sfincione, arancine, frittola.
 - **Mercato della Vucciria** — Piazza Caracciolo. Di giorno è un mercato modesto;

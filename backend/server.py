@@ -32,7 +32,7 @@ from llm_client import LlmChat, UserMessage, TextDelta, StreamDone, ImageContent
 
 # Carmelo IA helpers
 from poi_tickets import apply_poi_tickets
-from poi_content import apply_poi_content
+from poi_content import apply_poi_content, split_quattro_canti
 from carmelo_ai import (
     MODELS as CARMELO_MODELS,
     MODEL_LABELS as CARMELO_MODEL_LABELS,
@@ -533,6 +533,11 @@ async def startup_event():
         defaults = CommissionRatesIn().model_dump()
         defaults["_id"] = "commission_rates"
         await db.settings.insert_one(defaults)
+
+    # Dicembre 2026: "Quattro Canti e Piazza Pretoria" diviso in due schede. La scheda esistente diventa
+    # "Quattro Canti" (stesso id: itinerari e preferiti restano validi); "Piazza Pretoria e Fontana Pretoria"
+    # viene aggiunta dal seed qui sotto. Solo se il nome non è stato già cambiato dall'admin.
+    await split_quattro_canti(db)
 
     # Seed POIs: inserimento idempotente per nome (case-insensitive).
     # Ad ogni avvio aggiunge solo i POI di DEFAULT_POIS che non esistono ancora,
@@ -2953,7 +2958,8 @@ DEFAULT_POIS = [
     {"name": "Palazzo dei Normanni e Cappella Palatina", "category": "art", "lat": 38.1110, "lng": 13.3520, "description": "Cappella con mosaici bizantini straordinari.", "town": "Palermo", "province": "PA"},
     {"name": "Teatro Massimo", "category": "art", "lat": 38.1206, "lng": 13.3567, "description": "Il più grande teatro lirico d'Italia.", "town": "Palermo", "province": "PA"},
     {"name": "Teatro Politeama Garibaldi", "category": "art", "lat": 38.1245, "lng": 13.3567, "description": "Teatro ottocentesco affacciato su Piazza Ruggero Settimo, sede dell'Orchestra Sinfonica Siciliana.", "town": "Palermo", "province": "PA"},
-    {"name": "Quattro Canti e Piazza Pretoria", "category": "art", "lat": 38.1153, "lng": 13.3617, "description": "Cuore barocco di Palermo.", "town": "Palermo", "province": "PA"},
+    {"name": "Quattro Canti", "category": "art", "lat": 38.1159, "lng": 13.3614, "description": "Cuore barocco di Palermo.", "town": "Palermo", "province": "PA"},
+    {"name": "Piazza Pretoria e Fontana Pretoria", "category": "art", "lat": 38.1151, "lng": 13.3622, "description": "La fontana cinquecentesca detta della vergogna.", "town": "Palermo", "province": "PA"},
     {"name": "Mercato di Ballarò", "category": "art", "lat": 38.1117, "lng": 13.3589, "description": "Storico mercato popolare di Palermo, profumi e voci.", "town": "Palermo", "province": "PA"},
     {"name": "Mercato della Vucciria", "category": "art", "lat": 38.1198, "lng": 13.3653, "description": "Mercato leggendario reso famoso da Guttuso.", "town": "Palermo", "province": "PA"},
     {"name": "Catacombe dei Cappuccini", "category": "art", "lat": 38.1108, "lng": 13.3406, "description": "Affascinante e inquietante cripta con migliaia di mummie.", "town": "Palermo", "province": "PA"},

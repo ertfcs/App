@@ -228,61 +228,6 @@
    "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi."
   }
  },
- "Quattro Canti e Piazza Pretoria": {
-  "description": "L'incrocio barocco al centro di Palermo, con le quattro facciate scolpite. A pochi passi la Fontana Pretoria, detta \"della vergogna\" per le sue statue nude.",
-  "hours": "Sempre accessibile",
-  "price": "Gratis",
-  "duration": "30 minuti",
-  "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
-  "notes": "Punto di partenza ideale per visitare il centro a piedi.",
-  "must_see": true,
-  "maps_query": "Quattro Canti e Piazza Pretoria, Palermo, Sicilia",
-  "to_verify": [
-   "how_to"
-  ],
-  "i18n": {
-   "en": {
-    "description": "The baroque crossroads at the heart of Palermo, with four carved façades. A few steps away is the Pretoria Fountain, nicknamed the \"fountain of shame\" for its nude statues.",
-    "hours": "Always open",
-    "price": "Free",
-    "duration": "30 minutes",
-    "notes": "The ideal starting point to explore the centre on foot.",
-    "how_to": "🚗 By car from Trappeto approx. 40 min (approx. 45 km). 🚆 Alternatively, train from Balestrate station to Palermo Centrale (about 1 hour). The centre is easy to explore on foot."
-   },
-   "es": {
-    "description": "El cruce barroco en el centro de Palermo, con sus cuatro fachadas esculpidas. A pocos pasos, la Fuente Pretoria, llamada \"de la vergüenza\" por sus estatuas desnudas.",
-    "hours": "Siempre accesible",
-    "price": "Gratis",
-    "duration": "30 minutos",
-    "notes": "Punto de partida ideal para visitar el centro a pie.",
-    "how_to": "🚗 En coche desde Trappeto aprox. 40 min (aprox. 45 km). 🚆 Como alternativa, tren desde la estación de Balestrate a Palermo Centrale (aprox. 1 hora). El centro se recorre bien a pie."
-   },
-   "fr": {
-    "description": "Le carrefour baroque au cœur de Palerme, avec ses quatre façades sculptées. À deux pas, la fontaine Pretoria, dite « de la honte » pour ses statues nues.",
-    "hours": "Toujours accessible",
-    "price": "Gratuit",
-    "duration": "30 minutes",
-    "notes": "Point de départ idéal pour visiter le centre à pied.",
-    "how_to": "🚗 En voiture depuis Trappeto env. 40 min (env. 45 km). 🚆 Sinon, train de la gare de Balestrate à Palermo Centrale (env. 1 heure). Le centre se visite facilement à pied."
-   },
-   "de": {
-    "description": "Die barocke Kreuzung im Herzen Palermos mit vier skulptierten Fassaden. Wenige Schritte entfernt der Prätoriabrunnen, wegen seiner nackten Statuen „Brunnen der Schande“ genannt.",
-    "hours": "Immer zugänglich",
-    "price": "Gratis",
-    "duration": "30 Minuten",
-    "notes": "Idealer Ausgangspunkt, um das Zentrum zu Fuß zu erkunden.",
-    "how_to": "🚗 Mit dem Auto ab Trappeto ca. 40 min (ca. 45 km). 🚆 Alternativ Zug vom Bahnhof Balestrate nach Palermo Centrale (ca. 1 Stunde). Das Zentrum erkundet man gut zu Fuß."
-   }
-  },
-  "i18n_src": {
-   "description": "L'incrocio barocco al centro di Palermo, con le quattro facciate scolpite. A pochi passi la Fontana Pretoria, detta \"della vergogna\" per le sue statue nude.",
-   "hours": "Sempre accessibile",
-   "price": "Gratis",
-   "duration": "30 minuti",
-   "notes": "Punto di partenza ideale per visitare il centro a piedi.",
-   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi."
-  }
- },
  "Mercato di Ballarò": {
   "description": "Il mercato più vivace e multiculturale di Palermo, tra colori, voci e profumi. Qui si assaggiano panelle, crocchè, arancine e sfincione.",
   "hours": "Tutti i giorni circa 7:00–14:00 (domenica ridotto)",
@@ -6499,6 +6444,118 @@
    "duration": "1 ora",
    "notes": "Compra il sale integrale di Trapani come souvenir.",
    "how_to": "🚗 In auto da Trappeto circa 1 h (circa 70 km)"
+  }
+ },
+ "Quattro Canti": {
+  "description": "L'incrocio barocco al centro di Palermo, dove via Maqueda incrocia il Cassaro (corso Vittorio Emanuele). Le quattro facciate curve sono decorate con fontane, le statue delle quattro stagioni, dei re spagnoli e delle sante patrone dei quattro quartieri storici.",
+  "hours": "Sempre accessibile",
+  "price": "Gratis",
+  "duration": "15 minuti",
+  "notes": "Punto di partenza ideale per visitare il centro a piedi: la Fontana Pretoria è a pochi passi.",
+  "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
+  "must_see": true,
+  "maps_query": "Quattro Canti, Palermo, Sicilia",
+  "to_verify": [
+   "how_to"
+  ],
+  "i18n": {
+   "en": {
+    "description": "The Baroque crossroads at the heart of Palermo, where Via Maqueda meets the Cassaro (Corso Vittorio Emanuele). Its four curved façades are decorated with fountains and statues of the four seasons, the Spanish kings and the patron saints of the four historic quarters.",
+    "hours": "Always open",
+    "price": "Free",
+    "duration": "15 minutes",
+    "notes": "The ideal starting point for exploring the centre on foot: the Pretoria Fountain is just steps away.",
+    "how_to": "🚗 By car from Trappeto approx. 40 min (approx. 45 km). 🚆 Alternatively, train from Balestrate station to Palermo Centrale (about 1 hour). The centre is easy to explore on foot."
+   },
+   "es": {
+    "description": "El cruce barroco en el corazón de Palermo, donde la via Maqueda se cruza con el Cassaro (corso Vittorio Emanuele). Sus cuatro fachadas curvas están decoradas con fuentes y estatuas de las cuatro estaciones, de los reyes españoles y de las santas patronas de los cuatro barrios históricos.",
+    "hours": "Siempre accesible",
+    "price": "Gratis",
+    "duration": "15 minutos",
+    "notes": "Punto de partida ideal para recorrer el centro a pie: la Fuente Pretoria está a pocos pasos.",
+    "how_to": "🚗 En coche desde Trappeto aprox. 40 min (aprox. 45 km). 🚆 Como alternativa, tren desde la estación de Balestrate a Palermo Centrale (aprox. 1 hora). El centro se recorre bien a pie."
+   },
+   "fr": {
+    "description": "Le carrefour baroque au cœur de Palerme, où la via Maqueda croise le Cassaro (corso Vittorio Emanuele). Ses quatre façades courbes sont ornées de fontaines et de statues des quatre saisons, des rois espagnols et des saintes patronnes des quatre quartiers historiques.",
+    "hours": "Toujours accessible",
+    "price": "Gratuit",
+    "duration": "15 minutes",
+    "notes": "Point de départ idéal pour visiter le centre à pied : la fontaine Pretoria est à deux pas.",
+    "how_to": "🚗 En voiture depuis Trappeto env. 40 min (env. 45 km). 🚆 Sinon, train de la gare de Balestrate à Palermo Centrale (env. 1 heure). Le centre se visite facilement à pied."
+   },
+   "de": {
+    "description": "Die barocke Kreuzung im Herzen Palermos, wo die Via Maqueda auf den Cassaro (Corso Vittorio Emanuele) trifft. Die vier geschwungenen Fassaden sind mit Brunnen und Statuen der vier Jahreszeiten, der spanischen Könige und der Schutzheiligen der vier historischen Viertel geschmückt.",
+    "hours": "Immer zugänglich",
+    "price": "Kostenlos",
+    "duration": "15 Minuten",
+    "notes": "Idealer Ausgangspunkt, um das Zentrum zu Fuß zu erkunden: Der Prätorianische Brunnen ist nur wenige Schritte entfernt.",
+    "how_to": "🚗 Mit dem Auto ab Trappeto ca. 40 min (ca. 45 km). 🚆 Alternativ Zug vom Bahnhof Balestrate nach Palermo Centrale (ca. 1 Stunde). Das Zentrum erkundet man gut zu Fuß."
+   }
+  },
+  "i18n_src": {
+   "description": "L'incrocio barocco al centro di Palermo, dove via Maqueda incrocia il Cassaro (corso Vittorio Emanuele). Le quattro facciate curve sono decorate con fontane, le statue delle quattro stagioni, dei re spagnoli e delle sante patrone dei quattro quartieri storici.",
+   "hours": "Sempre accessibile",
+   "price": "Gratis",
+   "duration": "15 minuti",
+   "notes": "Punto di partenza ideale per visitare il centro a piedi: la Fontana Pretoria è a pochi passi.",
+   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi."
+  }
+ },
+ "Piazza Pretoria e Fontana Pretoria": {
+  "description": "Piazza scenografica dominata dalla Fontana Pretoria, capolavoro del Cinquecento con decine di statue di divinità e figure mitologiche: i palermitani la chiamano \"Fontana della Vergogna\" per i suoi nudi. Sulla piazza si affacciano Palazzo delle Aquile, sede del Comune, e la chiesa di Santa Caterina.",
+  "hours": "Piazza sempre accessibile; la fontana è recintata e si ammira dall'esterno",
+  "price": "Gratis",
+  "duration": "20 minuti",
+  "notes": "Per vederla dall'alto sali sulla terrazza del monastero di Santa Caterina, a pagamento.",
+  "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
+  "must_see": true,
+  "maps_query": "Fontana Pretoria, Palermo, Sicilia",
+  "to_verify": [
+   "how_to",
+   "hours",
+   "notes"
+  ],
+  "i18n": {
+   "en": {
+    "description": "A theatrical square dominated by the Pretoria Fountain, a 16th-century masterpiece with dozens of statues of gods and mythological figures: locals call it the \"Fountain of Shame\" because of its nudes. Palazzo delle Aquile, the town hall, and the church of Santa Caterina overlook the square.",
+    "hours": "Square always open; the fountain is fenced and can be admired from outside",
+    "price": "Free",
+    "duration": "20 minutes",
+    "notes": "For a view from above, go up to the terrace of the Santa Caterina monastery (paid entry).",
+    "how_to": "🚗 By car from Trappeto approx. 40 min (approx. 45 km). 🚆 Alternatively, train from Balestrate station to Palermo Centrale (about 1 hour). The centre is easy to explore on foot."
+   },
+   "es": {
+    "description": "Plaza escenográfica dominada por la Fuente Pretoria, obra maestra del siglo XVI con decenas de estatuas de divinidades y figuras mitológicas: los palermitanos la llaman \"Fuente de la Vergüenza\" por sus desnudos. A la plaza dan el Palazzo delle Aquile, sede del Ayuntamiento, y la iglesia de Santa Caterina.",
+    "hours": "Plaza siempre accesible; la fuente está vallada y se admira desde fuera",
+    "price": "Gratis",
+    "duration": "20 minutos",
+    "notes": "Para verla desde arriba, sube a la terraza del monasterio de Santa Caterina (de pago).",
+    "how_to": "🚗 En coche desde Trappeto aprox. 40 min (aprox. 45 km). 🚆 Como alternativa, tren desde la estación de Balestrate a Palermo Centrale (aprox. 1 hora). El centro se recorre bien a pie."
+   },
+   "fr": {
+    "description": "Place spectaculaire dominée par la fontaine Pretoria, chef-d'œuvre du XVIe siècle aux dizaines de statues de divinités et de figures mythologiques : les Palermitains l'appellent « fontaine de la Honte » à cause de ses nus. Sur la place donnent le Palazzo delle Aquile, siège de la mairie, et l'église Santa Caterina.",
+    "hours": "Place toujours accessible ; la fontaine est clôturée et s'admire de l'extérieur",
+    "price": "Gratuit",
+    "duration": "20 minutes",
+    "notes": "Pour la voir d'en haut, montez sur la terrasse du monastère Santa Caterina (payant).",
+    "how_to": "🚗 En voiture depuis Trappeto env. 40 min (env. 45 km). 🚆 Sinon, train de la gare de Balestrate à Palermo Centrale (env. 1 heure). Le centre se visite facilement à pied."
+   },
+   "de": {
+    "description": "Eindrucksvoller Platz mit dem Prätorianischen Brunnen, einem Meisterwerk des 16. Jahrhunderts mit Dutzenden Statuen von Göttern und mythologischen Figuren: Die Palermitaner nennen ihn wegen der Akte „Brunnen der Schande“. Am Platz liegen der Palazzo delle Aquile, das Rathaus, und die Kirche Santa Caterina.",
+    "hours": "Platz immer zugänglich; der Brunnen ist eingezäunt und von außen zu bewundern",
+    "price": "Kostenlos",
+    "duration": "20 Minuten",
+    "notes": "Für den Blick von oben auf die Terrasse des Klosters Santa Caterina steigen (kostenpflichtig).",
+    "how_to": "🚗 Mit dem Auto ab Trappeto ca. 40 min (ca. 45 km). 🚆 Alternativ Zug vom Bahnhof Balestrate nach Palermo Centrale (ca. 1 Stunde). Das Zentrum erkundet man gut zu Fuß."
+   }
+  },
+  "i18n_src": {
+   "description": "Piazza scenografica dominata dalla Fontana Pretoria, capolavoro del Cinquecento con decine di statue di divinità e figure mitologiche: i palermitani la chiamano \"Fontana della Vergogna\" per i suoi nudi. Sulla piazza si affacciano Palazzo delle Aquile, sede del Comune, e la chiesa di Santa Caterina.",
+   "hours": "Piazza sempre accessibile; la fontana è recintata e si ammira dall'esterno",
+   "price": "Gratis",
+   "duration": "20 minuti",
+   "notes": "Per vederla dall'alto sali sulla terrazza del monastero di Santa Caterina, a pagamento.",
+   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi."
   }
  }
 }

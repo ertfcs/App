@@ -49,3 +49,34 @@ async def apply_poi_content(db, default_descriptions: dict) -> int:
         applied[name] = sorted(done)
     await db.app_meta.update_one({"_id": MARKER}, {"$set": {"applied": applied}}, upsert=True)
     return updated
+
+
+OLD_QC, NEW_QC = "Quattro Canti e Piazza Pretoria", "Quattro Canti"
+
+
+async def split_quattro_canti(db) -> bool:
+    """Rename the old combined attraction to "Quattro Canti", keeping its id, photo and admin edits.
+    Texts still equal to the old built-in ones are cleared so the new texts are applied."""
+    doc = await db.pois.find_one({"name": OLD_QC}, {"_id": 0})
+    if not doc or await db.pois.find_one({"name": NEW_QC}):
+        return False
+    content = json.loads(CONTENT.read_text(encoding="utf-8")) if CONTENT.exists() else {}
+    old_src = (doc.get("i18n_src") or {})
+    patch = {"name": NEW_QC, "lat": 38.1159, "lng": 13.3614, "maps_query": "Quattro Canti, Palermo, Sicilia"}
+    unset = {}
+    for f in ("description", "duration", "notes"):
+        if doc.get(f) and doc.get(f) == old_src.get(f):
+            unset[f] = ""
+    if doc.get("description") == "Cuore barocco di Palermo.":
+        unset["description"] = ""
+    upd = {"$set": patch}
+    if unset:
+        upd["$unset"] = unset
+    await db.pois.update_one({"name": OLD_QC}, upd)
+    meta = await db.app_meta.find_one({"_id": MARKER}) or {}
+    applied = meta.get("applied", {})
+    applied.pop(OLD_QC, None)
+    applied.pop(NEW_QC, None)
+    await db.app_meta.update_one({"_id": MARKER}, {"$set": {"applied": applied}}, upsert=True)
+    logger.info("Split %s -> %s (content entry present: %s)", OLD_QC, NEW_QC, NEW_QC in content)
+    return True
