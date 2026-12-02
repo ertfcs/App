@@ -28,6 +28,7 @@ BUSINESS = {
     "streetAddress": "Via Gioacchino Rossini, 40",
     "postalCode": "90040",
     "telephone": "+39 388 161 1514",
+    "email": "info@appartamentomatteo.it",
     "sameAs": [
         "https://www.booking.com/hotel/it/appartamento-matteo-trappeto.html",
         "https://www.google.com/search?kgmid=/g/11mcsd_xvc",
@@ -239,6 +240,22 @@ LABELS = {
                  "de": "Die gesuchte Seite gibt es nicht."},
 }
 STATIC = list(T.keys())
+UPDATED = {"it": "Informazioni aggiornate a {date}", "en": "Information updated {date}", "es": "Información actualizada en {date}",
+           "fr": "Informations mises à jour en {date}", "de": "Informationen aktualisiert im {date}"}
+MONTH_NAMES = {
+    "it": ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"],
+    "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+    "fr": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+    "de": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
+}
+
+
+def updated_label(iso: Optional[str], lang: str) -> Optional[str]:
+    m = re.match(r"(\d{4})-(\d{2})", iso or "")
+    if not m or not 1 <= int(m.group(2)) <= 12:
+        return None
+    return f"{MONTH_NAMES[lang][int(m.group(2)) - 1]} {m.group(1)}"
 CSS = ("#root>.seo{box-sizing:border-box;max-width:720px;margin:0 auto;padding:24px 16px;overflow:auto;height:100%;"
        "font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#2C2A28;background:#FAF8F5}"
        "#root>.seo h1{font:600 26px/1.2 Georgia,serif;margin:0 0 12px}#root>.seo a{color:#B4613F}"
@@ -354,6 +371,9 @@ async def body_html(db, page: dict, lang: str, base: str, explicit: bool) -> str
         parts.append("</ul>")
         if p.get("ticket_url"):
             parts.append(f'<p><a href="{e(p["ticket_url"])}" rel="nofollow">{e(p["ticket_url"])}</a></p>')
+        upd = updated_label(p.get("info_updated"), lang)
+        if upd:
+            parts.append(f"<p><small>{e(UPDATED[lang].format(date=upd))}</small></p>")
         parts.append(f"<p>{link('places', NAV['places'][lang])}</p>")
     elif kind == "dish":
         d = page["dish"]
@@ -418,7 +438,7 @@ async def json_ld(db, page: dict, lang: str, base: str, url: str, image: str):
         amen = [AMENITIES.get(a, {}).get(lang, a) if lang != "it" else a for a in (prop.get("amenities") or [])][:20]
         lodging = {
             "@type": "LodgingBusiness", "@id": f"{base}/#lodging", "name": "Appartamento Matteo",
-            "description": page["desc"], "url": url, "image": image, "telephone": BUSINESS["telephone"],
+            "description": page["desc"], "url": url, "image": image, "telephone": BUSINESS["telephone"], "email": BUSINESS["email"],
             "address": {"@type": "PostalAddress", "streetAddress": BUSINESS["streetAddress"], "addressLocality": "Trappeto",
                         "addressRegion": "PA", "postalCode": BUSINESS["postalCode"], "addressCountry": "IT"},
             "geo": {"@type": "GeoCoordinates", "latitude": HOME_GEO[0], "longitude": HOME_GEO[1]},
@@ -519,3 +539,54 @@ async def og_image(db) -> Response:
     logo = Path(__file__).parent / "assets" / "matteo-logo.jpg"
     return Response(logo.read_bytes(), media_type="image/jpeg", headers={"Cache-Control": "public, max-age=86400"})
 
+
+
+async def llms_txt(db, request: Request) -> Response:
+    """Plain-text summary for AI assistants (llmstxt.org): what the place is, prices, contacts, guide pages.
+    Built from the live data, so prices and counts stay current."""
+    base = base_url(request)
+    prop = await db.settings.find_one({"_id": "property"}, {"_id": 0}) or {}
+    fees = await db.settings.find_one({"_id": "fees"}, {"_id": 0}) or {}
+    n_pois = await db.pois.count_documents({})
+    eur = lambda v: f"€{float(v):g}"  # noqa: E731
+    amen = ", ".join(AMENITIES.get(a, {}).get("en", a) for a in (prop.get("amenities") or []))
+    lines = [
+        "# Appartamento Matteo",
+        "",
+        "> Holiday apartment in Trappeto (province of Palermo), on the north-west coast of Sicily, between Palermo and"
+        " Trapani. Booked directly on this website, with no booking fees; the booking includes a code that unlocks the"
+        " host's guide to sights, beaches, festivals and Sicilian food.",
+        "",
+        "## Facts",
+        f"- Address: {BUSINESS['streetAddress']}, {BUSINESS['postalCode']} Trappeto (PA), Italy",
+        f"- Phone and WhatsApp: {BUSINESS['telephone']}",
+        f"- Email: {BUSINESS['email']}",
+        f"- Guests: up to {prop.get('max_guests') or 5}; bedrooms: {prop.get('rooms') or 2}; bathrooms: {prop.get('bathrooms') or 1}",
+        f"- Amenities: {amen}" if amen else "",
+        "- Languages of the site: Italian, English, Spanish, French, German (add ?lang=it|en|es|fr|de to any page)",
+        "",
+        "## Prices (direct booking)",
+        f"- From {eur(fees.get('base_price_per_night', 80))} per night for {int(fees.get('base_guests', 2))} guests"
+        + (f"; on Booking.com from {eur(fees['base_booking_price_per_night'])}" if fees.get("base_booking_price_per_night") else ""),
+        f"- Extra guest: {eur(fees.get('extra_person_per_night', 15))} per night; cleaning: {eur(fees.get('cleaning_fee', 40))} per stay",
+        f"- Air conditioning: {eur(fees.get('ac_per_night', 5))} per night; tourist tax: {eur(fees.get('tourist_tax_per_person_per_night', 2))} per person per night",
+        "- Prices vary by date: check availability and the exact quote on the booking page.",
+        "",
+        "## Pages",
+        f"- [Home]({base}/?lang=en): the apartment, photos and what is included",
+        f"- [Book]({base}/booking?lang=en): availability calendar and price for your dates",
+        f"- [Places and attractions]({base}/places?lang=en): {n_pois} sights between Palermo and Trapani with hours, prices,"
+        " directions from Trappeto and official ticket links (one page each, listed in the sitemap)",
+        f"- [Beaches]({base}/beaches?lang=en): {len(GUIDE['beaches'])} beaches and which ones suit today's wind",
+        f"- [Sicilian food]({base}/food?lang=en): {len(GUIDE['dishes'])} traditional dishes of Palermo and Trapani",
+        f"- [Festivals]({base}/festivals?lang=en): food fairs, patron-saint feasts and holidays in every town of the two provinces",
+        f"- [Itineraries]({base}/map?lang=en): suggested day trips from Trappeto",
+        f"- [Information and contact]({base}/info?lang=en)",
+        "",
+        "## Optional",
+        f"- [Sitemap]({base}/sitemap.xml): every page in every language",
+        f"- [Booking.com listing]({BUSINESS['sameAs'][0]})",
+        "",
+    ]
+    return Response("\n".join(l for l in lines if l is not None) , media_type="text/plain; charset=utf-8",
+                    headers={"Cache-Control": "public, max-age=3600"})

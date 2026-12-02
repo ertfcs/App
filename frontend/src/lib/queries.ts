@@ -47,6 +47,7 @@ export type Poi = {
   to_verify?: string[];
   i18n?: Record<string, Record<string, string>>;
   i18n_src?: Record<string, string>;
+  info_updated?: string; // YYYY-MM-DD: when hours, prices and directions were last updated
 };
 
 /** Text of a field in the current language. Falls back to the Italian text when there is no translation,
@@ -89,6 +90,14 @@ export const useProperty = () =>
     queryKey: ["property"],
     queryFn: async () => (await api.get<Property>("/property")).data,
   });
+
+/** "novembre 2026" / "November 2026": month and year the attraction's information was last updated. */
+export function infoUpdatedLabel(poi: Poi, lang: string): string | null {
+  if (!poi.info_updated) return null;
+  const d = new Date(poi.info_updated + "T12:00:00");
+  if (Number.isNaN(d.getTime())) return null;
+  return d.toLocaleDateString((lang || "it").slice(0, 2), { month: "long", year: "numeric" });
+}
 
 /** Photos come as /api/files/... addresses (older ones as data URLs); make them loadable on every platform. */
 export const withPhotoUris = (list: Photo[]) => list.map((p) => ({ ...p, data_url: mediaUri(p.data_url) }));

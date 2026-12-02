@@ -112,6 +112,10 @@ def setup(app: FastAPI, db=None) -> None:
         async def sitemap(request: Request):
             return await seo.sitemap_xml(db, request)
 
+        @app.api_route("/llms.txt", methods=["GET", "HEAD"], include_in_schema=False)
+        async def llms(request: Request):
+            return await seo.llms_txt(db, request)
+
         @app.api_route("/robots.txt", methods=["GET", "HEAD"], include_in_schema=False)
         async def robots(request: Request):
             return seo.robots_txt(request)

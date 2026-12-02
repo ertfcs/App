@@ -15,6 +15,7 @@ FIELDS = ("description", "hours", "price", "duration", "discount", "how_to", "no
 # Italian text is still the one it was translated from (i18n_src); after an admin edit it shows the Italian text.
 ALWAYS = ("i18n", "i18n_src")
 MARKER = "poi_content_v1"
+CONTENT_DATE = "2026-11-30"  # when the texts, hours and prices in content.json were compiled
 
 
 async def apply_poi_content(db, default_descriptions: dict) -> int:
@@ -43,6 +44,8 @@ async def apply_poi_content(db, default_descriptions: dict) -> int:
         for field in ALWAYS:
             if field in info and doc.get(field) != info[field]:
                 patch[field] = info[field]
+        if not doc.get("info_updated"):
+            patch["info_updated"] = CONTENT_DATE
         if patch:
             await db.pois.update_one({"name": name}, {"$set": patch})
             updated += 1

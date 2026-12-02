@@ -3179,6 +3179,7 @@ async def create_poi(body: PoiIn, _: str = Depends(get_current_admin)):
     doc = {
         "id": str(uuid.uuid4()),
         **body.model_dump(),
+        "info_updated": now_utc().date().isoformat(),
         "created_at": now_utc().isoformat(),
     }
     await db.pois.insert_one(doc)
@@ -3194,6 +3195,7 @@ async def update_poi(poi_id: str, body: PoiIn, _: str = Depends(get_current_admi
     for k in ("i18n", "i18n_src"):  # translations are managed by the app, never cleared by an admin save
         if data.get(k) is None:
             data.pop(k, None)
+    data["info_updated"] = now_utc().date().isoformat()  # shown to guests as "information updated on"
     res = await db.pois.update_one({"id": poi_id}, {"$set": data})
     if res.matched_count == 0:
         raise HTTPException(status_code=404, detail="POI non trovato")

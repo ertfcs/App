@@ -424,7 +424,8 @@
       "how_to": "Cómo llegar",
       "note": "Nota:",
       "add": "Añadir al itinerario",
-      "open_map": "Abrir en Google Maps"
+      "open_map": "Abrir en Google Maps",
+      "updated": "Información actualizada en {{date}}"
     }
   },
   "home_new": {

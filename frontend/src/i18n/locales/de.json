@@ -424,7 +424,8 @@
       "how_to": "Anreise",
       "note": "Hinweis:",
       "add": "Zur Route hinzufügen",
-      "open_map": "In Google Maps öffnen"
+      "open_map": "In Google Maps öffnen",
+      "updated": "Informationen aktualisiert im {{date}}"
     }
   },
   "home_new": {

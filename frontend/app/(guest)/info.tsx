@@ -153,10 +153,15 @@ export default function InfoScreen() {
             <Icon name="email-outline" size={20} color={colors.olive} />
             <Text style={s.contactTxt}>info@appartamentomatteo.it</Text>
           </Pressable>
-          <View style={s.contactRow}>
+          <Pressable
+            testID="contact-address"
+            style={s.contactRow}
+            onPress={() => Linking.openURL("https://www.google.com/maps/search/?api=1&query=Appartamento%20Matteo%2C%20Via%20Gioacchino%20Rossini%2040%2C%2090040%20Trappeto%20PA")}
+            accessibilityRole="link"
+          >
             <Icon name="map-marker-outline" size={20} color={colors.olive} />
-            <Text style={s.contactTxt}>Trappeto (PA), Sicilia</Text>
-          </View>
+            <Text style={[s.contactTxt, { flexShrink: 1 }]}>Via Gioacchino Rossini, 40 · 90040 Trappeto (PA), Sicilia</Text>
+          </Pressable>
           <Text style={s.copyright}>{t("footer.copyright", { year: new Date().getFullYear() })}</Text>
         </Card>
 

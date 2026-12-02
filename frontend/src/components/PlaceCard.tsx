@@ -7,7 +7,7 @@ import { Icon, IconName } from "@/src/components/Icon";
 import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
 import { mediaUri } from "@/src/lib/api";
-import { poiText, type Poi } from "@/src/lib/queries";
+import { infoUpdatedLabel, poiText, type Poi } from "@/src/lib/queries";
 import { useItinerary } from "@/src/lib/itinerary";
 
 // Attraction card: photo with badges, description, practical info, tip, "add to itinerary" + map button.
@@ -107,6 +107,11 @@ export function PlaceCard({ poi, override }: { poi: Poi; override?: PlaceOverrid
                 <Icon name="open-in-new" size={14} color={colors.brandPrimary} />
               </Pressable>
             ) : null}
+            {infoUpdatedLabel(poi, i18n.language) ? (
+              <Text style={s.updated} testID={`place-updated-${poi.id}`}>
+                {t("ui.place.updated", { date: infoUpdatedLabel(poi, i18n.language) })}
+              </Text>
+            ) : null}
           </View>
         ) : null}
 
@@ -161,6 +166,7 @@ const useStyles = makeStyles((c) => ({
   rowLabel: { color: c.onSurface, fontWeight: "700" },
   link: { flexDirection: "row", alignItems: "center", gap: 4, flexWrap: "wrap" },
   linkTxt: { color: c.brandPrimary, fontSize: 13, fontWeight: "700", fontFamily: fonts.body },
+  updated: { color: c.muted, fontSize: 11, fontFamily: fonts.body, marginTop: 2 },
   tip: { color: c.onSurface, fontSize: 13, lineHeight: 18, fontFamily: fonts.body, backgroundColor: c.terracottaSoft, padding: 10, borderRadius: radius.md, overflow: "hidden" },
   tipTitle: { color: c.brandPrimary, fontWeight: "700" },
   actions: { flexDirection: "row", gap: spacing.sm, marginTop: "auto", paddingTop: 4 },

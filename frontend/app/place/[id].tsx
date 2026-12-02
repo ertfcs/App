@@ -10,7 +10,7 @@ import { Button, Card, EmptyState, useToast } from "@/src/components/ui";
 import { Icon, IconName } from "@/src/components/Icon";
 import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
-import { usePois , poiText } from "@/src/lib/queries";
+import { usePois, poiText, infoUpdatedLabel } from "@/src/lib/queries";
 import { useItinerary } from "@/src/lib/itinerary";
 import { mediaUri } from "@/src/lib/api";
 
@@ -114,6 +114,11 @@ export default function PlaceDetail() {
                 onPress={() => Linking.openURL(poi.ticket_url!).catch(() => {})}
               />
             ) : null}
+            {infoUpdatedLabel(poi, i18n.language) ? (
+              <Text style={s.updated} testID="place-updated">
+                {t("ui.place.updated", { date: infoUpdatedLabel(poi, i18n.language) })}
+              </Text>
+            ) : null}
           </View>
         </View>
       </ScrollView>
@@ -123,6 +128,7 @@ export default function PlaceDetail() {
 
 const useStyles = makeStyles((c) => ({
   screen: { flex: 1, backgroundColor: c.surface },
+  updated: { color: c.muted, fontSize: 12, fontFamily: fonts.body, textAlign: "center" },
   hero: { height: 260 },
   heroImg: { width: "100%", height: "100%" },
   heroOverlay: { position: "absolute", left: 0, right: 0, bottom: 0, top: 0 },
