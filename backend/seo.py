@@ -22,7 +22,25 @@ LANGS = ["it", "en", "es", "fr", "de"]
 OG_LOCALE = {"it": "it_IT", "en": "en_GB", "es": "es_ES", "fr": "fr_FR", "de": "de_DE"}
 GUIDE = json.loads((Path(__file__).parent / "assets" / "seo" / "guide.json").read_text(encoding="utf-8"))
 DISHES = {d["id"]: d for d in GUIDE["dishes"]}
-HOME_GEO = (38.0667, 13.0333)
+HOME_GEO = (38.0676, 13.0363)  # Via Gioacchino Rossini, Trappeto (street position from OpenStreetMap)
+# Same data as the Google Business profile, so search engines and AI tools link site and profile.
+BUSINESS = {
+    "streetAddress": "Via Gioacchino Rossini, 40",
+    "postalCode": "90040",
+    "telephone": "+39 388 161 1514",
+    "sameAs": [
+        "https://www.booking.com/hotel/it/appartamento-matteo-trappeto.html",
+        "https://www.google.com/search?kgmid=/g/11mcsd_xvc",
+    ],
+}
+AMENITIES = {
+    "Wi-Fi gratuito": {"en": "Free Wi-Fi", "es": "Wi-Fi gratis", "fr": "Wi-Fi gratuit", "de": "Kostenloses WLAN"},
+    "Aria condizionata": {"en": "Air conditioning", "es": "Aire acondicionado", "fr": "Climatisation", "de": "Klimaanlage"},
+    "Cucina attrezzata": {"en": "Equipped kitchen", "es": "Cocina equipada", "fr": "Cuisine équipée", "de": "Ausgestattete Küche"},
+    "TV": {"en": "TV", "es": "TV", "fr": "TV", "de": "TV"},
+    "Lavatrice": {"en": "Washing machine", "es": "Lavadora", "fr": "Lave-linge", "de": "Waschmaschine"},
+    "Terrazza": {"en": "Terrace", "es": "Terraza", "fr": "Terrasse", "de": "Terrasse"},
+}
 
 # Page texts: title (about 60 characters) and description (about 155) per language.
 T = {
@@ -349,6 +367,9 @@ async def body_html(db, page: dict, lang: str, base: str, explicit: bool) -> str
     else:
         h1 = NAV[page.get("path", "")][lang] if kind != "home" else "Appartamento Matteo · Trappeto"
         parts.append(f"<h1>{e(h1)}</h1><p>{e(page['desc'])}</p>")
+        if kind == "home":
+            parts.append(f"<address>{e(BUSINESS['streetAddress'])}, {e(BUSINESS['postalCode'])} Trappeto (PA), Italia · "
+                         f'<a href="tel:{e(BUSINESS["telephone"].replace(" ", ""))}">{e(BUSINESS["telephone"])}</a></address>')
         if kind == "places":
             pois = await db.pois.find({}, {"_id": 0, "id": 1, "name": 1, "town": 1}).sort("name", 1).to_list(1000)
             parts.append("<ul>" + "".join(f"<li>{link('place/' + p['id'], p['name'])} · {e(p.get('town'))}</li>" for p in pois) + "</ul>")
@@ -394,17 +415,20 @@ async def json_ld(db, page: dict, lang: str, base: str, url: str, image: str):
     kind = page["kind"]
     if kind == "home":
         prop = await db.settings.find_one({"_id": "property"}, {"_id": 0}) or {}
-        data = {
-            "@context": "https://schema.org", "@type": "LodgingBusiness", "name": "Appartamento Matteo",
-            "description": page["desc"], "url": url, "image": image,
-            "address": {"@type": "PostalAddress", "addressLocality": "Trappeto", "addressRegion": "PA",
-                        "postalCode": "90040", "addressCountry": "IT"},
+        amen = [AMENITIES.get(a, {}).get(lang, a) if lang != "it" else a for a in (prop.get("amenities") or [])][:20]
+        lodging = {
+            "@type": "LodgingBusiness", "@id": f"{base}/#lodging", "name": "Appartamento Matteo",
+            "description": page["desc"], "url": url, "image": image, "telephone": BUSINESS["telephone"],
+            "address": {"@type": "PostalAddress", "streetAddress": BUSINESS["streetAddress"], "addressLocality": "Trappeto",
+                        "addressRegion": "PA", "postalCode": BUSINESS["postalCode"], "addressCountry": "IT"},
             "geo": {"@type": "GeoCoordinates", "latitude": HOME_GEO[0], "longitude": HOME_GEO[1]},
+            "sameAs": BUSINESS["sameAs"],
             "numberOfRooms": prop.get("rooms") or None,
-            "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": a, "value": True}
-                               for a in (prop.get("amenities") or [])][:20] or None,
+            "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": a, "value": True} for a in amen] or None,
         }
-        return {k: v for k, v in data.items() if v}
+        site = {"@type": "WebSite", "@id": f"{base}/#website", "name": "Appartamento Matteo", "url": f"{base}/",
+                "inLanguage": LANGS, "publisher": {"@id": f"{base}/#lodging"}}
+        return {"@context": "https://schema.org", "@graph": [site, {k: v for k, v in lodging.items() if v}]}
     if kind == "place":
         p = page["poi"]
         data = {"@context": "https://schema.org", "@type": "TouristAttraction", "name": p["name"],
