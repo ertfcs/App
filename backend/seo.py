@@ -369,6 +369,8 @@ async def json_ld(db, page: dict, lang: str, base: str, url: str, image: str):
 def inject(index_html: str, head: str, body: str, lang: str, noindex: bool = False) -> str:
     out = re.sub(r"<title>.*?</title>", "", index_html, count=1, flags=re.S)
     out = re.sub(r'<html lang="[^"]*"', f'<html lang="{lang}"', out, count=1)
+    # The readable content below replaces the default English "enable JavaScript" notice.
+    out = re.sub(r"<noscript>.*?</noscript>", "", out, count=1, flags=re.S)
     if noindex:
         head += '<meta name="robots" content="noindex, nofollow">'
     out = out.replace("</head>", head + "</head>", 1)
