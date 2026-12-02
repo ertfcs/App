@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import { Calendar } from "react-native-calendars";
+import { Calendar, LocaleConfig } from "react-native-calendars";
 import { useTranslation } from "react-i18next";
 import { router } from "expo-router";
 
@@ -23,6 +23,25 @@ function daysBetween(start: string, end: string): string[] {
     cur.setDate(cur.getDate() + 1);
   }
   return out;
+}
+
+// Month and day names in the 5 languages of the site (from the browser's own translations).
+function setupCalendarLocale(lng: string) {
+  const code = (lng || "it").slice(0, 2);
+  if (!LocaleConfig.locales[code]) {
+    const month = (m: number, style: "long" | "short") => new Date(2026, m, 1).toLocaleDateString(code, { month: style });
+    const day = (d: number, style: "long" | "short") => new Date(2026, 1, d + 1).toLocaleDateString(code, { weekday: style }); // 1 Feb 2026 is a Sunday
+    const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
+    LocaleConfig.locales[code] = {
+      monthNames: Array.from({ length: 12 }, (_, m) => cap(month(m, "long"))),
+      monthNamesShort: Array.from({ length: 12 }, (_, m) => cap(month(m, "short"))),
+      dayNames: Array.from({ length: 7 }, (_, d) => cap(day(d, "long"))),
+      dayNamesShort: Array.from({ length: 7 }, (_, d) => cap(day(d, "short"))),
+      today: "",
+    };
+  }
+  LocaleConfig.defaultLocale = code;
+  return code;
 }
 
 // Tap the arrival day, then the departure day. Booked days can't be chosen or crossed.
@@ -91,10 +110,12 @@ export function DateRangeCalendar({
   };
 
   const fests = lastDay ? festMap[lastDay] ?? [] : [];
+  const calLocale = setupCalendarLocale(i18n.language);
 
   return (
     <View>
       <Calendar
+        key={calLocale}
         testID={testID}
         markingType="period"
         markedDates={marked}
@@ -145,12 +166,12 @@ function Legend({ color, label }: { color: string; label: string }) {
 
 // "Tap arrival" / "Now tap departure" / "12 → 15 Jun · 3 nights" line under a calendar.
 export function RangeHint({ value, onClear }: { value: DateRange; onClear: () => void }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const s = useStyles();
   const { colors } = useTheme();
   const nights = value.start && value.end ? daysBetween(value.start, value.end).length - 1 : 0;
   const fmt = (iso: string) =>
-    new Date(iso + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short" });
+    new Date(iso + "T00:00:00").toLocaleDateString(i18n.language, { day: "numeric", month: "short" });
   return (
     <View style={s.hint} testID="range-hint">
       <Icon name={nights > 0 ? "calendar-check" : "gesture-tap"} size={18} color={colors.brandPrimary} />

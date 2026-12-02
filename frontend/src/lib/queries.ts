@@ -56,8 +56,21 @@ export function poiText(poi: Poi, field: keyof Poi & string, lang: string): stri
   const code = (lang || "it").slice(0, 2);
   if (code === "it" || !it) return it;
   const tr = poi.i18n?.[code]?.[field];
-  return tr && poi.i18n_src?.[field] === it ? tr : it;
+  if (tr && poi.i18n_src?.[field] === it) return tr;
+  return COMMON_VALUES[it.trim()]?.[code] ?? it;
 }
+
+// Short values that also come from other sources (ticket data, admin) without a stored translation.
+const COMMON_VALUES: Record<string, Record<string, string>> = {
+  Gratis: { en: "Free", es: "Gratis", fr: "Gratuit", de: "Kostenlos" },
+  "Sempre accessibile": { en: "Always open", es: "Siempre accesible", fr: "Toujours accessible", de: "Immer zugänglich" },
+  "Orari variabili: controlla prima di andare": {
+    en: "Hours vary: check before you go",
+    es: "Horario variable: compruébalo antes de ir",
+    fr: "Horaires variables : vérifiez avant d'y aller",
+    de: "Wechselnde Öffnungszeiten: vorher prüfen",
+  },
+};
 
 export type Faq = { id: string; category: string; question: string; answer: string };
 

@@ -158,6 +158,46 @@ PAGE_TEMPLATES = {
             "es": "Página no encontrada · Appartamento Matteo", "fr": "Page introuvable · Appartamento Matteo",
             "de": "Seite nicht gefunden · Appartamento Matteo"},
 }
+SHORT = {  # shorter forms, used when the full title would be cut in search results
+    "place": {"it": "{name}: orari e come arrivare", "en": "{name}: hours and directions", "es": "{name}: horarios y cómo llegar",
+              "fr": "{name} : horaires et accès", "de": "{name}: Öffnungszeiten und Anfahrt"},
+    "dish": {"it": "{name}: piatto tipico siciliano", "en": "{name}: Sicilian dish", "es": "{name}: plato siciliano",
+             "fr": "{name} : plat sicilien", "de": "{name}: sizilianisches Gericht"},
+}
+TITLE_MAX = 70
+
+
+def fit(candidates: list) -> str:
+    """First candidate short enough for search results, else the shortest one."""
+    for c in candidates:
+        if len(c) <= TITLE_MAX:
+            return c
+    return min(candidates, key=len)
+
+
+def place_title(p: dict, lang: str) -> str:
+    name, town = p["name"], p.get("town") or "Sicilia"
+    with_town = town.lower() not in name.lower()
+    cands = []
+    if with_town:
+        cands.append(PAGE_TEMPLATES["place"][lang].format(name=name, town=town))
+    cands.append(SHORT["place"][lang].format(name=name))
+    if with_town:
+        cands.append(f"{name} ({town})")
+    cands.append(name)
+    return fit(cands)
+
+
+def dish_title(d: dict, lang: str) -> str:
+    name = d["name"]
+    region = re.sub(r"\s*\([A-Z]{2}\)$", "", d.get("region") or "Sicilia")  # "Marsala (TP)" -> "Marsala"
+    cands = []
+    if region.lower() not in name.lower():
+        cands.append(PAGE_TEMPLATES["dish"][lang].format(name=name, region=region))
+    cands += [SHORT["dish"][lang].format(name=name), name]
+    return fit(cands)
+
+
 NAV = {  # label of each section in the crawlable footer
     "": {"it": "Home", "en": "Home", "es": "Inicio", "fr": "Accueil", "de": "Start"},
     "services": {"it": "Servizi", "en": "Services", "es": "Servicios", "fr": "Services", "de": "Leistungen"},
@@ -218,11 +258,26 @@ def pick_lang(request: Request) -> tuple[str, bool]:
     return "en", False  # crawlers send no language; their browser renders the app in English
 
 
+# Short values that also come from other sources (ticket data, admin) without a stored translation.
+# Same list as COMMON_VALUES in frontend/src/lib/queries.ts.
+COMMON_VALUES = {
+    "Gratis": {"en": "Free", "es": "Gratis", "fr": "Gratuit", "de": "Kostenlos"},
+    "Sempre accessibile": {"en": "Always open", "es": "Siempre accesible", "fr": "Toujours accessible", "de": "Immer zugänglich"},
+    "Orari variabili: controlla prima di andare": {
+        "en": "Hours vary: check before you go", "es": "Horario variable: compruébalo antes de ir",
+        "fr": "Horaires variables : vérifiez avant d'y aller", "de": "Wechselnde Öffnungszeiten: vorher prüfen"},
+}
+
+
 def poi_text(p: dict, field: str, lang: str) -> str:
     v = p.get(field) or ""
-    if lang != "it" and (p.get("i18n_src") or {}).get(field) == v:
-        return ((p.get("i18n") or {}).get(lang) or {}).get(field) or v
-    return v
+    if lang == "it" or not v:
+        return v
+    if (p.get("i18n_src") or {}).get(field) == v:
+        tr = ((p.get("i18n") or {}).get(lang) or {}).get(field)
+        if tr:
+            return tr
+    return COMMON_VALUES.get(v.strip(), {}).get(lang) or v
 
 
 def page_url(base: str, path: str, lang: Optional[str]) -> str:
@@ -240,9 +295,7 @@ async def resolve(db, path: str, lang: str):
         p = await db.pois.find_one({"id": m.group(1)}, {"_id": 0})
         if not p:
             return None
-        town = p.get("town") or "Sicilia"
-        return {"kind": "place", "poi": p,
-                "title": PAGE_TEMPLATES["place"][lang].format(name=p["name"], town=town),
+        return {"kind": "place", "poi": p, "title": place_title(p, lang),
                 "desc": cut(poi_text(p, "description", lang)) or T["places"][lang][1]}
     m = re.fullmatch(r"food/([a-z0-9-]{2,64})", path)
     if m:
@@ -263,7 +316,7 @@ async def resolve(db, path: str, lang: str):
                 tx["ingredients"] = o["ingredients"]
         d["tx"] = tx
         return {"kind": "dish", "dish": d,
-                "title": PAGE_TEMPLATES["dish"][lang].format(name=d["name"], region=d.get("region") or "Sicilia"),
+                "title": dish_title(d, lang),
                 "desc": cut(tx.get("description", "")) or T["food"][lang][1]}
     return None
 
