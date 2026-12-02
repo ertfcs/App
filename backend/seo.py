@@ -443,6 +443,12 @@ async def json_ld(db, page: dict, lang: str, base: str, url: str, image: str):
     return None
 
 
+# Ownership checks of search engine consoles (Google Search Console, Bing Webmaster Tools).
+SITE_VERIFICATION = [
+    ("google-site-verification", "TmCzf6b7xIZU_EMjrq5M28WdyPzWSIh7XsNvVPOvMXQ"),
+]
+
+
 def inject(index_html: str, head: str, body: str, lang: str, noindex: bool = False) -> str:
     out = re.sub(r"<title>.*?</title>", "", index_html, count=1, flags=re.S)
     out = re.sub(r'<html lang="[^"]*"', f'<html lang="{lang}"', out, count=1)
@@ -450,6 +456,7 @@ def inject(index_html: str, head: str, body: str, lang: str, noindex: bool = Fal
     out = re.sub(r"<noscript>.*?</noscript>", "", out, count=1, flags=re.S)
     if noindex:
         head += '<meta name="robots" content="noindex, nofollow">'
+    head = "".join(f'<meta name="{n}" content="{e(c)}">' for n, c in SITE_VERIFICATION) + head
     out = out.replace("</head>", head + "</head>", 1)
     out = out.replace('<div id="root"></div>', f'<div id="root">{body}</div>', 1)
     return out
