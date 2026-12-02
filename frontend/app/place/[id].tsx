@@ -57,6 +57,11 @@ export default function PlaceDetail() {
               <Icon name="image-off-outline" size={40} color={colors.onOlive} />
             </View>
           )}
+          {poi.image_url && poi.image_credit ? (
+            <Text style={s.credit} numberOfLines={1}>
+              Foto: {poi.image_credit}
+            </Text>
+          ) : null}
           <LinearGradient colors={["transparent", "rgba(44,42,40,0.7)"]} style={s.heroOverlay} />
           <View style={s.heroContent}>
             <View style={s.catBadge}>
@@ -131,6 +136,7 @@ const useStyles = makeStyles((c) => ({
   updated: { color: c.muted, fontSize: 12, fontFamily: fonts.body, textAlign: "center" },
   hero: { height: 260 },
   heroImg: { width: "100%", height: "100%" },
+  credit: { position: "absolute", right: 6, top: 6, maxWidth: "80%", fontSize: 10, color: "#FFFFFF", backgroundColor: "rgba(0,0,0,0.55)", paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4, overflow: "hidden" },
   heroOverlay: { position: "absolute", left: 0, right: 0, bottom: 0, top: 0 },
   heroContent: { position: "absolute", left: spacing.md, right: spacing.md, bottom: spacing.md, gap: 6 },
   catBadge: { alignSelf: "flex-start", backgroundColor: c.brandPrimary, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill },

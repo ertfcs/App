@@ -110,7 +110,7 @@ async def apply_poi_corrections(db) -> int:
             touched.add(it["name"])
     for name, fields in data["verified"].items():
         doc = await db.pois.find_one({"name": name}, {"_id": 0, "to_verify": 1})
-        if not doc:
+        if doc is None:
             continue
         left = [f for f in (doc.get("to_verify") or []) if f not in fields]
         await db.pois.update_one({"name": name}, {"$set": {"to_verify": left}})

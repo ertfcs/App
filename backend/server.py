@@ -338,6 +338,7 @@ class PoiIn(BaseModel):
     to_verify: Optional[List[str]] = None  # campi da ricontrollare (solo admin)
     i18n: Optional[dict] = None        # traduzioni {lingua: {campo: testo}} (non modificate dall'admin)
     i18n_src: Optional[dict] = None    # testo italiano da cui è stata fatta ogni traduzione
+    image_credit: Optional[str] = None  # "Foto: ..." shown on the photo (required by some licences)
 
 
 class DiscountCodeIn(BaseModel):
@@ -564,6 +565,12 @@ async def startup_event():
     if n_content:
         logger.info("Texts and practical info filled for %d POIs", n_content)
     await apply_poi_corrections(db)
+    try:
+        n_photos = await apply_poi_photos()
+        if n_photos:
+            logger.info("Attached %d bundled photos to attractions", n_photos)
+    except Exception as e:
+        logger.warning("Bundled attraction photos not attached (will retry at next start): %s", e)
 
     # Seed foto Galleria privata (Dashboard → Galleria) dal batch fornito dall'host.
     # Idempotente e "definitivo": usa un registro persistente delle seed_key
@@ -871,6 +878,38 @@ async def move_inline_photos_to_files() -> int:
             await coll.update_one({"id": doc["id"]}, {"$set": {"data_url": url}})
             moved += 1
     return moved
+
+
+POI_PHOTOS = ROOT_DIR / "assets" / "poi" / "photos"
+
+
+async def apply_poi_photos() -> int:
+    """Attach the attraction photos bundled in assets/poi/photos (photos.json: name -> file, credit).
+    Each photo is attached once, only to an attraction that has no photo yet; if the admin later removes
+    or replaces it, it is not added again."""
+    index = POI_PHOTOS / "photos.json"
+    if not index.exists():
+        return 0
+    done_doc = await db.app_meta.find_one({"_id": "poi_photos_seed"}) or {}
+    done = set(done_doc.get("done", []))
+    added = 0
+    for name, info in json.loads(index.read_text(encoding="utf-8")).items():
+        if name in done:
+            continue
+        doc = await db.pois.find_one({"name": name}, {"_id": 0, "id": 1, "image_url": 1})
+        if doc is None:
+            continue
+        if not doc.get("image_url"):
+            data = (POI_PHOTOS / info["file"]).read_bytes()
+            url = await store_photo_bytes(data, "image/jpeg", info["file"])
+            patch = {"image_url": url}
+            if info.get("credit"):
+                patch["image_credit"] = info["credit"]
+            await db.pois.update_one({"name": name}, {"$set": patch})
+            added += 1
+        done.add(name)
+        await db.app_meta.update_one({"_id": "poi_photos_seed"}, {"$set": {"done": sorted(done)}}, upsert=True)
+    return added
 
 
 @api.get("/photos", response_model=List[PhotoOut])
@@ -3202,7 +3241,7 @@ async def update_poi(poi_id: str, body: PoiIn, _: str = Depends(get_current_admi
     if body.category not in ("art", "beach", "nature"):
         raise HTTPException(status_code=400, detail="Categoria non valida")
     data = body.model_dump()
-    for k in ("i18n", "i18n_src"):  # translations are managed by the app, never cleared by an admin save
+    for k in ("i18n", "i18n_src", "image_credit"):  # managed by the app, never cleared by an admin save
         if data.get(k) is None:
             data.pop(k, None)
     data["info_updated"] = now_utc().date().isoformat()  # shown to guests as "information updated on"

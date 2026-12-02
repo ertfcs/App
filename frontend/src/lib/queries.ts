@@ -47,6 +47,7 @@ export type Poi = {
   to_verify?: string[];
   i18n?: Record<string, Record<string, string>>;
   i18n_src?: Record<string, string>;
+  image_credit?: string; // shown on the photo, e.g. Wikimedia author and licence
   info_updated?: string; // YYYY-MM-DD: when hours, prices and directions were last updated
 };
 

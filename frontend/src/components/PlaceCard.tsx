@@ -73,9 +73,9 @@ export function PlaceCard({ poi, override }: { poi: Poi; override?: PlaceOverrid
           </Text>
           {poi.must_see ? <Text style={[s.badge, s.badgeStar]}>{t("ui.ex.must")}</Text> : null}
         </View>
-        {override?.credit ? (
+        {image && (override?.credit ?? poi.image_credit) ? (
           <Text style={s.credit} numberOfLines={1}>
-            Foto: {override.credit}
+            Foto: {override?.credit ?? poi.image_credit}
           </Text>
         ) : null}
       </View>
