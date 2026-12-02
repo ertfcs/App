@@ -482,5 +482,10 @@
     "add_short": "Itinerary",
     "added_short": "Added",
     "suggested_empty": "Matteo's recommended itineraries are coming soon. Meanwhile, create your own below."
+  },
+  "not_found": {
+    "title": "Page not found",
+    "text": "The page you are looking for does not exist or has moved.",
+    "home": "Back to home"
   }
 }

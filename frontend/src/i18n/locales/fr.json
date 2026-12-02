@@ -482,5 +482,10 @@
     "add_short": "Itinéraire",
     "added_short": "Ajouté",
     "suggested_empty": "Les itinéraires conseillés par Matteo arrivent bientôt. En attendant, créez le vôtre ci-dessous."
+  },
+  "not_found": {
+    "title": "Page introuvable",
+    "text": "La page que vous cherchez n'existe pas ou a été déplacée.",
+    "home": "Retour à l'accueil"
   }
 }

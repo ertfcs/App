@@ -482,5 +482,10 @@
     "add_short": "Itinerario",
     "added_short": "Añadido",
     "suggested_empty": "Los itinerarios recomendados por Matteo llegan pronto. Mientras tanto, crea el tuyo aquí abajo."
+  },
+  "not_found": {
+    "title": "Página no encontrada",
+    "text": "La página que buscas no existe o se ha movido.",
+    "home": "Volver al inicio"
   }
 }

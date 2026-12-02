@@ -482,5 +482,10 @@
       "add": "Aggiungi all'itinerario",
       "open_map": "Apri in Google Maps"
     }
+  },
+  "not_found": {
+    "title": "Pagina non trovata",
+    "text": "La pagina che cerchi non esiste o è stata spostata.",
+    "home": "Torna alla home"
   }
 }

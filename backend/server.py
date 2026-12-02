@@ -33,6 +33,7 @@ from llm_client import LlmChat, UserMessage, TextDelta, StreamDone, ImageContent
 # Carmelo IA helpers
 from poi_tickets import apply_poi_tickets
 from poi_content import apply_poi_content, split_quattro_canti
+import seo
 from carmelo_ai import (
     MODELS as CARMELO_MODELS,
     MODEL_LABELS as CARMELO_MODEL_LABELS,
@@ -2498,52 +2499,15 @@ async def list_public_itineraries(lang: str = "it"):
     return {"itineraries": [_itin_for_public(d) for d in docs]}
 
 
+@api.get("/og-image.jpg", include_in_schema=False)
+async def og_image():
+    return await seo.og_image(db)
+
+
 @api.get("/sitemap.xml")
-async def sitemap(request: Request):
-    """Dynamic XML sitemap: home, places, itineraries listings + one URL per POI and
-    per published itinerary, each with hreflang alternates for the 5 languages."""
-    proto = request.headers.get("x-forwarded-proto", "https")
-    host = (request.headers.get("x-forwarded-host") or request.headers.get("host") or "").split(",")[0].strip()
-    base = f"{proto}://{host}".rstrip("/")
-    langs = ["it", "en", "es", "fr", "de"]
-
-    def esc(s: str) -> str:
-        return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
-
-    def url_entry(path: str, priority: str = "0.7", changefreq: str = "weekly") -> str:
-        loc = f"{base}{path}"
-        alts = "".join(
-            f'<xhtml:link rel="alternate" hreflang="{l}" href="{esc(loc)}?lang={l}"/>' for l in langs
-        )
-        alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{esc(loc)}"/>'
-        return (
-            f"<url><loc>{esc(loc)}</loc>"
-            f"<changefreq>{changefreq}</changefreq><priority>{priority}</priority>"
-            f"{alts}</url>"
-        )
-
-    parts = [
-        '<?xml version="1.0" encoding="UTF-8"?>',
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-        'xmlns:xhtml="http://www.w3.org/1999/xhtml">',
-        url_entry("/", "1.0", "weekly"),
-        url_entry("/luoghi", "0.9", "weekly"),
-        url_entry("/itinerari", "0.8", "weekly"),
-        url_entry("/mappa", "0.7", "monthly"),
-    ]
-
-    pois = await db.pois.find({}, {"_id": 0, "id": 1, "name": 1}).to_list(1000)
-    for p in pois:
-        slug = f"{content_slugify(p.get('name', 'luogo'))}-{(p.get('id') or '')[:8]}"
-        parts.append(url_entry(f"/luoghi/{slug}", "0.6", "monthly"))
-
-    itins = await db.carmelo_itineraries.find({"published": True}, {"_id": 0, "slug": 1}).to_list(500)
-    for it in itins:
-        if it.get("slug"):
-            parts.append(url_entry(f"/itinerari/{it['slug']}", "0.7", "monthly"))
-
-    parts.append("</urlset>")
-    return Response(content="".join(parts), media_type="application/xml")
+async def sitemap_api(request: Request):
+    """Same sitemap as /sitemap.xml (kept for links to the old address)."""
+    return await seo.sitemap_xml(db, request)
 
 
 @api.get("/itineraries/{slug}")
@@ -5674,4 +5638,4 @@ async def shutdown_db_client():
 # Password gate + exported web app on the same origin (used when hosting on Render).
 import site_hosting  # noqa: E402
 
-site_hosting.setup(app)
+site_hosting.setup(app, db)

@@ -15,6 +15,8 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
 
+import seo
+
 COOKIE = "am_site"
 LOGIN_PATH = "/__accesso"
 
@@ -60,7 +62,7 @@ def _login_page(next_url: str, error: bool, status: int = 401) -> HTMLResponse:
     return HTMLResponse(page, status_code=status, headers={"Cache-Control": "no-store"})
 
 
-def setup(app: FastAPI) -> None:
+def setup(app: FastAPI, db=None) -> None:
     password = (os.environ.get("SITE_PASSWORD") or "").strip()
 
     @app.get("/healthz", include_in_schema=False)
@@ -104,11 +106,24 @@ def setup(app: FastAPI) -> None:
     if (dist / "index.html").is_file():
         index = dist / "index.html"
 
-        @app.get("/{path:path}", include_in_schema=False)
-        async def frontend(path: str):
+        index_html = index.read_text(encoding="utf-8")
+
+        @app.api_route("/sitemap.xml", methods=["GET", "HEAD"], include_in_schema=False)
+        async def sitemap(request: Request):
+            return await seo.sitemap_xml(db, request)
+
+        @app.api_route("/robots.txt", methods=["GET", "HEAD"], include_in_schema=False)
+        async def robots(request: Request):
+            return seo.robots_txt(request)
+
+        @app.api_route("/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
+        async def frontend(path: str, request: Request):
             if path.startswith("api/"):
                 raise HTTPException(status_code=404, detail="Not Found")
             f = (dist / path).resolve()
             if path and f.is_file() and dist in f.parents:
                 return FileResponse(f)
-            return FileResponse(index, headers={"Cache-Control": "no-cache"})
+            if db is None:
+                return FileResponse(index, headers={"Cache-Control": "no-cache"})
+            # Each page gets its own title, description, language links and readable content (see seo.py).
+            return await seo.render(db, request, path, index_html)

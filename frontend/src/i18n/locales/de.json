@@ -482,5 +482,10 @@
     "add_short": "Route",
     "added_short": "Hinzugefügt",
     "suggested_empty": "Matteos empfohlene Routen kommen bald. Erstelle bis dahin unten deine eigene."
+  },
+  "not_found": {
+    "title": "Seite nicht gefunden",
+    "text": "Die gesuchte Seite gibt es nicht oder sie wurde verschoben.",
+    "home": "Zur Startseite"
   }
 }
