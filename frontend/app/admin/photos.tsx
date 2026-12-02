@@ -10,7 +10,7 @@ import { Icon, IconName } from "@/src/components/Icon";
 import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
 import { useAuth } from "@/src/lib/auth";
-import { api } from "@/src/lib/api";
+import { api, mediaUri } from "@/src/lib/api";
 import { pickImageDataUrl } from "@/src/lib/upload";
 import { confirmAction } from "@/src/lib/confirm";
 import { PhotoViewer } from "@/src/components/PhotoViewer";
@@ -105,7 +105,7 @@ export default function AdminPhotos() {
             {list.map((p, i) => (
               <View key={p.id} style={s.cell} testID={`photo-${p.id}`}>
                 <Pressable onPress={() => setViewerIndex(i)} testID={`photo-open-${p.id}`} accessibilityRole="imagebutton" accessibilityLabel="Ingrandisci foto">
-                  <Image source={{ uri: p.data_url }} style={s.img} contentFit="cover" />
+                  <Image source={{ uri: mediaUri(p.data_url) }} style={s.img} contentFit="cover" />
                 </Pressable>
                 <Pressable testID={`photo-del-${p.id}`} style={[s.btn, s.del]} onPress={async () => (await confirmAction("Eliminare questa foto?")) && run(() => api.delete(`${base}/${p.id}`), "Foto eliminata")} hitSlop={6}>
                   <Icon name="close" size={16} color={colors.onError} />
@@ -130,7 +130,7 @@ export default function AdminPhotos() {
           </View>
         )}
       </ScrollView>
-      <PhotoViewer photos={list.map((p) => ({ id: p.id, uri: p.data_url }))} index={viewerIndex} onClose={() => setViewerIndex(null)} />
+      <PhotoViewer photos={list.map((p) => ({ id: p.id, uri: mediaUri(p.data_url) }))} index={viewerIndex} onClose={() => setViewerIndex(null)} />
     </View>
   );
 }

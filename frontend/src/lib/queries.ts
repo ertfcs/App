@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { api } from "./api";
+import { api, mediaUri } from "./api";
 
 export type Property = {
   name: string;
@@ -90,16 +90,21 @@ export const useProperty = () =>
     queryFn: async () => (await api.get<Property>("/property")).data,
   });
 
+/** Photos come as /api/files/... addresses (older ones as data URLs); make them loadable on every platform. */
+export const withPhotoUris = (list: Photo[]) => list.map((p) => ({ ...p, data_url: mediaUri(p.data_url) }));
+
 export const usePhotos = () =>
   useQuery({
     queryKey: ["photos"],
     queryFn: async () => (await api.get<Photo[]>("/photos")).data,
+    select: withPhotoUris,
   });
 
 export const useGalleryPhotos = () =>
   useQuery({
     queryKey: ["gallery-photos"],
     queryFn: async () => (await api.get<Photo[]>("/gallery-photos")).data,
+    select: withPhotoUris,
   });
 
 /** All photos for guests: the house first, then the gallery. */

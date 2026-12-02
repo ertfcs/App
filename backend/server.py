@@ -264,7 +264,7 @@ class TokenOut(BaseModel):
 
 
 class PhotoIn(BaseModel):
-    data_url: str  # base64 data URL
+    data_url: str  # upload: base64 data URL; stored and returned: /api/files/... address
     filename: Optional[str] = None
 
 
@@ -644,8 +644,7 @@ async def startup_event():
                 for i, (filename, url) in enumerate(missing):
                     try:
                         raw_bytes, mime = _read_seed_image(url)
-                        b64 = base64.b64encode(raw_bytes).decode("ascii")
-                        data_url = f"data:{mime};base64,{b64}"
+                        data_url = await store_photo_bytes(raw_bytes, mime, filename)
                         await db.private_photos.insert_one({
                             "id": str(uuid.uuid4()),
                             "seed_key": filename,
@@ -717,8 +716,7 @@ async def startup_event():
                 for i, (filename, url) in enumerate(missing_public):
                     try:
                         raw_bytes, mime = _read_seed_image(url)
-                        b64 = base64.b64encode(raw_bytes).decode("ascii")
-                        data_url = f"data:{mime};base64,{b64}"
+                        data_url = await store_photo_bytes(raw_bytes, mime, filename)
                         await db.photos.insert_one({
                             "id": str(uuid.uuid4()),
                             "seed_key": filename,
@@ -742,6 +740,15 @@ async def startup_event():
                 logger.info("Seeded %d foto in Sezione Pubblica", len(newly_consumed))
         except Exception as e:
             logger.warning("Public photos seed error: %s", e)
+
+    # Photos saved before December 2026 kept the whole image (base64) inside the database document,
+    # so every page that listed photos downloaded all of them at once. Move them to file storage.
+    try:
+        moved = await move_inline_photos_to_files()
+        if moved:
+            logger.info("Moved %d photos from the database to file storage", moved)
+    except Exception as e:
+        logger.warning("Photo move to file storage failed (will retry at next start): %s", e)
 
 
 # ============================================================
@@ -796,7 +803,75 @@ async def update_property(body: PropertyIn, _: str = Depends(get_current_admin))
 
 # ============================================================
 # Photos
+# The image itself lives in file storage (object_storage) and is served by /api/files/... with long
+# caching; the photo document keeps only its address in "data_url" (name kept for compatibility).
 # ============================================================
+PHOTO_MAX_BYTES = 10 * 1024 * 1024
+
+
+async def store_photo_bytes(data: bytes, mime: str, filename: Optional[str] = None) -> str:
+    if not (mime or "").startswith("image/"):
+        raise HTTPException(status_code=400, detail="Carica un'immagine")
+    if len(data) > PHOTO_MAX_BYTES:
+        raise HTTPException(status_code=400, detail="Immagine troppo grande (max 10 MB)")
+    ext = mime.split("/")[-1].replace("jpeg", "jpg")
+    path = f"{object_storage.APP_NAME}/photos/{uuid.uuid4()}.{ext}"
+    res = await asyncio.to_thread(object_storage.put_object, path, data, mime)
+    await db.files.insert_one({
+        "id": str(uuid.uuid4()),
+        "storage_path": res["path"],
+        "original_filename": filename,
+        "content_type": mime,
+        "size": len(data),
+        "is_deleted": False,
+        "created_at": now_utc().isoformat(),
+    })
+    return f"/api/files/{res['path']}"
+
+
+async def store_photo(data_url: str, filename: Optional[str] = None) -> str:
+    """Save an uploaded photo (data URL) to file storage and return its /api/files address."""
+    if data_url.startswith("/api/files/"):
+        return data_url
+    if not data_url.startswith("data:") or "," not in data_url:
+        raise HTTPException(status_code=400, detail="Formato immagine non valido")
+    header, b64 = data_url.split(",", 1)
+    mime = header[5:].split(";")[0] or "image/jpeg"
+    try:
+        data = base64.b64decode(b64, validate=True)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Immagine non valida")
+    return await store_photo_bytes(data, mime, filename)
+
+
+async def photo_bytes(data_url: str) -> tuple:
+    """(bytes, mime) of a photo, whether it is still inline or already in file storage."""
+    if data_url.startswith("/api/files/"):
+        return await asyncio.to_thread(object_storage.get_object, data_url[len("/api/files/"):])
+    header, b64 = data_url.split(",", 1)
+    return base64.b64decode(b64), header[5:].split(";")[0] or "image/jpeg"
+
+
+async def release_photo_file(data_url: Optional[str]) -> None:
+    """Stop serving a deleted photo's file when no other photo uses it."""
+    if not data_url or not data_url.startswith("/api/files/"):
+        return
+    for coll in (db.photos, db.private_photos):
+        if await coll.find_one({"data_url": data_url}, {"_id": 1}):
+            return
+    await db.files.update_one({"storage_path": data_url[len("/api/files/"):]}, {"$set": {"is_deleted": True}})
+
+
+async def move_inline_photos_to_files() -> int:
+    moved = 0
+    for coll in (db.photos, db.private_photos):
+        async for doc in coll.find({"data_url": {"$regex": "^data:"}}, {"_id": 0, "id": 1, "data_url": 1, "filename": 1}):
+            url = await store_photo(doc["data_url"], doc.get("filename"))
+            await coll.update_one({"id": doc["id"]}, {"$set": {"data_url": url}})
+            moved += 1
+    return moved
+
+
 @api.get("/photos", response_model=List[PhotoOut])
 async def list_photos():
     cur = db.photos.find({}, {"_id": 0}).sort("order", 1)
@@ -809,7 +884,7 @@ async def upload_photo(body: PhotoIn, _: str = Depends(get_current_admin)):
     count = await db.photos.count_documents({})
     photo = {
         "id": str(uuid.uuid4()),
-        "data_url": body.data_url,
+        "data_url": await store_photo(body.data_url, body.filename),
         "filename": body.filename,
         "order": count,
         "created_at": now_utc().isoformat(),
@@ -821,9 +896,11 @@ async def upload_photo(body: PhotoIn, _: str = Depends(get_current_admin)):
 
 @api.delete("/photos/{photo_id}")
 async def delete_photo(photo_id: str, _: str = Depends(get_current_admin)):
+    doc = await db.photos.find_one({"id": photo_id}, {"_id": 0, "data_url": 1})
     res = await db.photos.delete_one({"id": photo_id})
     if res.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Foto non trovata")
+    await release_photo_file((doc or {}).get("data_url"))
     return {"ok": True}
 
 
@@ -855,7 +932,7 @@ async def upload_private_photo(body: PhotoIn, _: str = Depends(get_current_admin
     count = await db.private_photos.count_documents({})
     photo = {
         "id": str(uuid.uuid4()),
-        "data_url": body.data_url,
+        "data_url": await store_photo(body.data_url, body.filename),
         "filename": body.filename,
         "order": count,
         "created_at": now_utc().isoformat(),
@@ -867,9 +944,11 @@ async def upload_private_photo(body: PhotoIn, _: str = Depends(get_current_admin
 
 @api.delete("/private-photos/{photo_id}")
 async def delete_private_photo(photo_id: str, _: str = Depends(get_current_admin)):
+    doc = await db.private_photos.find_one({"id": photo_id}, {"_id": 0, "data_url": 1})
     res = await db.private_photos.delete_one({"id": photo_id})
     if res.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Foto non trovata")
+    await release_photo_file((doc or {}).get("data_url"))
     return {"ok": True}
 
 
@@ -4299,8 +4378,12 @@ async def marketing_image(body: MarketingImageIn, _: str = Depends(get_current_a
 
     try:
         if ref_data_url:
-            # Strip the data URL prefix to get raw base64 for ImageContent
-            b64 = ref_data_url.split(",", 1)[1] if "," in ref_data_url else ref_data_url
+            # Raw base64 for ImageContent: from file storage, or from an inline data URL
+            if ref_data_url.startswith("/api/files/"):
+                raw, _mime = await photo_bytes(ref_data_url)
+                b64 = base64.b64encode(raw).decode("ascii")
+            else:
+                b64 = ref_data_url.split(",", 1)[1] if "," in ref_data_url else ref_data_url
             edit_prompt = (
                 "Questa è una foto REALE di 'Appartamento Matteo' a Trappeto, Sicilia nord-occidentale. "
                 "Crea una versione ottimizzata per i social ASSOLUTAMENTE FEDELE al luogo reale mostrato: "

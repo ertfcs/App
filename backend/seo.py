@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Optional
 
 from fastapi import Request
-from fastapi.responses import HTMLResponse, Response
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
 
 LANGS = ["it", "en", "es", "fr", "de"]
 OG_LOCALE = {"it": "it_IT", "en": "en_GB", "es": "es_ES", "fr": "fr_FR", "de": "de_DE"}
@@ -479,6 +479,8 @@ async def og_image(db) -> Response:
     """First apartment photo as a real image, for link previews (WhatsApp, Facebook) and JSON-LD."""
     doc = await db.photos.find_one({}, {"_id": 0, "data_url": 1}, sort=[("order", 1)])
     data_url = (doc or {}).get("data_url") or ""
+    if data_url.startswith("/api/files/"):
+        return RedirectResponse(data_url, status_code=302)
     if data_url.startswith("data:") and "," in data_url:
         header, b64 = data_url.split(",", 1)
         mime = header[5:].split(";")[0] or "image/jpeg"
