@@ -1,48 +1,46 @@
 {
  "Cattedrale di Palermo": {
   "description": "Il simbolo di Palermo. Iniziata nel 1185, mescola stili normanno, gotico, catalano e neoclassico. Dentro ci sono le tombe reali di Ruggero II e Federico II; dai tetti si vede tutta la città.",
-  "hours": "Apr–ott lun–sab 9:30–18:00, dom 10:00–18:00 (orari ridotti in inverno)",
-  "price": "Chiesa gratis · Tetti €7 (11–17 anni €4) · Area monumentale €8–13 · Pass completo fino a €18",
+  "hours": "Chiesa: lun–sab 7:00–19:00 · Area monumentale (tesoro, cripta, tetti): apr–ott lun–sab 9:30–18:00, dom 10:00–18:00; nov–mar lun–ven 9:30–14:00, sab 9:30–17:30, dom 9:00–12:30",
+  "price": "Chiesa gratis · Area monumentale da €1 a €18 secondo il percorso (tetti inclusi nei percorsi completi)",
   "duration": "1–2 ore (con tetti e tesoro)",
   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
   "notes": "Acquista solo sul sito ufficiale o in biglietteria.",
   "must_see": true,
   "maps_query": "Cattedrale di Palermo, Palermo, Sicilia",
   "to_verify": [
-   "hours",
    "how_to",
-   "notes",
-   "price"
+   "notes"
   ],
   "i18n": {
    "en": {
     "description": "The symbol of Palermo. Begun in 1185, it mixes Norman, Gothic, Catalan and Neoclassical styles. Inside are the royal tombs of Roger II and Frederick II; from the roofs you can see the whole city.",
-    "hours": "Apr–Oct Mon–Sat 9:30–18:00, Sun 10:00–18:00 (shorter hours in winter)",
-    "price": "Church free · Roofs €7 (ages 11–17 €4) · Monumental area €8–13 · Full pass up to €18",
+    "hours": "Church: Mon–Sat 7:00–19:00 · Monumental area (treasury, crypt, roofs): Apr–Oct Mon–Sat 9:30–18:00, Sun 10:00–18:00; Nov–Mar Mon–Fri 9:30–14:00, Sat 9:30–17:30, Sun 9:00–12:30",
+    "price": "Church free · Monumental area €1 to €18 depending on the route (roofs included in the full routes)",
     "duration": "1–2 hours (with roofs and treasury)",
     "notes": "Buy only on the official website or at the ticket office.",
     "how_to": "🚗 By car from Trappeto approx. 40 min (approx. 45 km). 🚆 Alternatively, train from Balestrate station to Palermo Centrale (about 1 hour). The centre is easy to explore on foot."
    },
    "es": {
     "description": "El símbolo de Palermo. Iniciada en 1185, mezcla estilos normando, gótico, catalán y neoclásico. Dentro están las tumbas reales de Roger II y Federico II; desde los tejados se ve toda la ciudad.",
-    "hours": "Abr–oct lun–sáb 9:30–18:00, dom 10:00–18:00 (horario reducido en invierno)",
-    "price": "Iglesia gratis · Tejados 7 € (11–17 años 4 €) · Zona monumental 8–13 € · Pase completo hasta 18 €",
+    "hours": "Iglesia: lun–sáb 7:00–19:00 · Área monumental (tesoro, cripta, tejados): abr–oct lun–sáb 9:30–18:00, dom 10:00–18:00; nov–mar lun–vie 9:30–14:00, sáb 9:30–17:30, dom 9:00–12:30",
+    "price": "Iglesia gratis · Área monumental de 1 € a 18 € según el recorrido (tejados incluidos en los recorridos completos)",
     "duration": "1–2 horas (con tejados y tesoro)",
     "notes": "Compra solo en la web oficial o en taquilla.",
     "how_to": "🚗 En coche desde Trappeto aprox. 40 min (aprox. 45 km). 🚆 Como alternativa, tren desde la estación de Balestrate a Palermo Centrale (aprox. 1 hora). El centro se recorre bien a pie."
    },
    "fr": {
     "description": "Le symbole de Palerme. Commencée en 1185, elle mêle styles normand, gothique, catalan et néoclassique. À l'intérieur, les tombeaux royaux de Roger II et Frédéric II ; depuis les toits on voit toute la ville.",
-    "hours": "Avr–oct lun–sam 9h30–18h00, dim 10h00–18h00 (horaires réduits en hiver)",
-    "price": "Église gratuite · Toits 7 € (11–17 ans 4 €) · Zone monumentale 8–13 € · Pass complet jusqu'à 18 €",
+    "hours": "Église : lun–sam 7h00–19h00 · Zone monumentale (trésor, crypte, toits) : avr–oct lun–sam 9h30–18h00, dim 10h00–18h00 ; nov–mars lun–ven 9h30–14h00, sam 9h30–17h30, dim 9h00–12h30",
+    "price": "Église gratuite · Zone monumentale de 1 € à 18 € selon le parcours (toits inclus dans les parcours complets)",
     "duration": "1–2 heures (avec toits et trésor)",
     "notes": "Achetez uniquement sur le site officiel ou à la billetterie.",
     "how_to": "🚗 En voiture depuis Trappeto env. 40 min (env. 45 km). 🚆 Sinon, train de la gare de Balestrate à Palermo Centrale (env. 1 heure). Le centre se visite facilement à pied."
    },
    "de": {
     "description": "Das Wahrzeichen Palermos. 1185 begonnen, mischt sie normannischen, gotischen, katalanischen und klassizistischen Stil. Drinnen liegen die Königsgräber von Roger II. und Friedrich II.; von den Dächern sieht man die ganze Stadt.",
-    "hours": "Apr–Okt Mo–Sa 9:30–18:00, So 10:00–18:00 (im Winter verkürzt)",
-    "price": "Kirche gratis · Dächer 7 € (11–17 Jahre 4 €) · Monumentalbereich 8–13 € · Komplettpass bis 18 €",
+    "hours": "Kirche: Mo–Sa 7:00–19:00 · Monumentalbereich (Schatz, Krypta, Dächer): Apr–Okt Mo–Sa 9:30–18:00, So 10:00–18:00; Nov–Mär Mo–Fr 9:30–14:00, Sa 9:30–17:30, So 9:00–12:30",
+    "price": "Kirche kostenlos · Monumentalbereich 1 € bis 18 € je nach Rundgang (Dächer in den Komplettrundgängen enthalten)",
     "duration": "1–2 Stunden (mit Dächern und Schatzkammer)",
     "notes": "Nur auf der offiziellen Website oder an der Kasse kaufen.",
     "how_to": "🚗 Mit dem Auto ab Trappeto ca. 40 min (ca. 45 km). 🚆 Alternativ Zug vom Bahnhof Balestrate nach Palermo Centrale (ca. 1 Stunde). Das Zentrum erkundet man gut zu Fuß."
@@ -50,8 +48,8 @@
   },
   "i18n_src": {
    "description": "Il simbolo di Palermo. Iniziata nel 1185, mescola stili normanno, gotico, catalano e neoclassico. Dentro ci sono le tombe reali di Ruggero II e Federico II; dai tetti si vede tutta la città.",
-   "hours": "Apr–ott lun–sab 9:30–18:00, dom 10:00–18:00 (orari ridotti in inverno)",
-   "price": "Chiesa gratis · Tetti €7 (11–17 anni €4) · Area monumentale €8–13 · Pass completo fino a €18",
+   "hours": "Chiesa: lun–sab 7:00–19:00 · Area monumentale (tesoro, cripta, tetti): apr–ott lun–sab 9:30–18:00, dom 10:00–18:00; nov–mar lun–ven 9:30–14:00, sab 9:30–17:30, dom 9:00–12:30",
+   "price": "Chiesa gratis · Area monumentale da €1 a €18 secondo il percorso (tetti inclusi nei percorsi completi)",
    "duration": "1–2 ore (con tetti e tesoro)",
    "notes": "Acquista solo sul sito ufficiale o in biglietteria.",
    "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi."
@@ -59,47 +57,45 @@
  },
  "Palazzo dei Normanni e Cappella Palatina": {
   "description": "La reggia dei re normanni, oggi sede del Parlamento siciliano. La Cappella Palatina è uno scrigno di mosaici bizantini e soffitti arabi, patrimonio UNESCO.",
-  "hours": "Lun–sab 8:30–16:30, dom e festivi 8:30–12:30 (verificare le chiusure infrasettimanali)",
-  "price": "€19 (18–25 anni €17, over 65 €15,50, 14–17 anni €11)",
+  "hours": "Lun, gio, ven e sab 8:30–16:30 · dom e festivi 8:30–12:30 · martedì e mercoledì si visita solo la Cappella Palatina",
+  "price": "€19 (Palazzo Reale + Cappella Palatina) · martedì e mercoledì solo Cappella €15,50",
   "duration": "1–2 ore",
   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 40 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
   "notes": "Arriva presto la mattina per evitare le code; abbigliamento adeguato.",
   "must_see": true,
   "maps_query": "Palazzo dei Normanni e Cappella Palatina, Palermo, Sicilia",
   "to_verify": [
-   "hours",
-   "how_to",
-   "price"
+   "how_to"
   ],
   "i18n": {
    "en": {
     "description": "The palace of the Norman kings, today seat of the Sicilian Parliament. The Palatine Chapel is a treasure chest of Byzantine mosaics and Arab ceilings, a UNESCO site.",
-    "hours": "Mon–Sat 8:30–16:30, Sun and holidays 8:30–12:30 (check midweek closures)",
-    "price": "€19 (ages 18–25 €17, over 65 €15.50, ages 14–17 €11)",
+    "hours": "Mon, Thu, Fri and Sat 8:30–16:30 · Sun and holidays 8:30–12:30 · on Tuesday and Wednesday only the Palatine Chapel can be visited",
+    "price": "€19 (Royal Palace + Palatine Chapel) · Tuesday and Wednesday chapel only €15.50",
     "duration": "1–2 hours",
     "notes": "Arrive early in the morning to avoid queues; dress appropriately.",
     "how_to": "🚗 By car from Trappeto approx. 40 min (approx. 40 km). 🚆 Alternatively, train from Balestrate station to Palermo Centrale (about 1 hour). The centre is easy to explore on foot."
    },
    "es": {
     "description": "El palacio de los reyes normandos, hoy sede del Parlamento siciliano. La Capilla Palatina es un cofre de mosaicos bizantinos y techos árabes, patrimonio de la UNESCO.",
-    "hours": "Lun–sáb 8:30–16:30, dom y festivos 8:30–12:30 (comprobar cierres entre semana)",
-    "price": "19 € (18–25 años 17 €, mayores de 65 15,50 €, 14–17 años 11 €)",
+    "hours": "Lun, jue, vie y sáb 8:30–16:30 · dom y festivos 8:30–12:30 · martes y miércoles solo se visita la Capilla Palatina",
+    "price": "19 € (Palacio Real + Capilla Palatina) · martes y miércoles solo Capilla 15,50 €",
     "duration": "1–2 horas",
     "notes": "Llega temprano por la mañana para evitar colas; vestimenta adecuada.",
     "how_to": "🚗 En coche desde Trappeto aprox. 40 min (aprox. 40 km). 🚆 Como alternativa, tren desde la estación de Balestrate a Palermo Centrale (aprox. 1 hora). El centro se recorre bien a pie."
    },
    "fr": {
     "description": "Le palais des rois normands, aujourd'hui siège du Parlement sicilien. La chapelle Palatine est un écrin de mosaïques byzantines et de plafonds arabes, classé à l'UNESCO.",
-    "hours": "Lun–sam 8h30–16h30, dim et jours fériés 8h30–12h30 (vérifier les fermetures en semaine)",
-    "price": "19 € (18–25 ans 17 €, plus de 65 ans 15,50 €, 14–17 ans 11 €)",
+    "hours": "Lun, jeu, ven et sam 8h30–16h30 · dim et jours fériés 8h30–12h30 · mardi et mercredi, seule la chapelle Palatine se visite",
+    "price": "19 € (Palais royal + chapelle Palatine) · mardi et mercredi chapelle seule 15,50 €",
     "duration": "1–2 heures",
     "notes": "Arrivez tôt le matin pour éviter les files ; tenue correcte exigée.",
     "how_to": "🚗 En voiture depuis Trappeto env. 40 min (env. 40 km). 🚆 Sinon, train de la gare de Balestrate à Palermo Centrale (env. 1 heure). Le centre se visite facilement à pied."
    },
    "de": {
     "description": "Der Palast der normannischen Könige, heute Sitz des sizilianischen Parlaments. Die Cappella Palatina ist eine Schatzkammer aus byzantinischen Mosaiken und arabischen Decken, UNESCO-Welterbe.",
-    "hours": "Mo–Sa 8:30–16:30, So und Feiertage 8:30–12:30 (Schließtage unter der Woche prüfen)",
-    "price": "19 € (18–25 Jahre 17 €, über 65 15,50 €, 14–17 Jahre 11 €)",
+    "hours": "Mo, Do, Fr und Sa 8:30–16:30 · So und Feiertage 8:30–12:30 · Di und Mi nur die Cappella Palatina zu besichtigen",
+    "price": "19 € (Königspalast + Cappella Palatina) · Di und Mi nur Kapelle 15,50 €",
     "duration": "1–2 Stunden",
     "notes": "Früh morgens kommen, um Schlangen zu vermeiden; angemessene Kleidung.",
     "how_to": "🚗 Mit dem Auto ab Trappeto ca. 40 min (ca. 40 km). 🚆 Alternativ Zug vom Bahnhof Balestrate nach Palermo Centrale (ca. 1 Stunde). Das Zentrum erkundet man gut zu Fuß."
@@ -107,8 +103,8 @@
   },
   "i18n_src": {
    "description": "La reggia dei re normanni, oggi sede del Parlamento siciliano. La Cappella Palatina è uno scrigno di mosaici bizantini e soffitti arabi, patrimonio UNESCO.",
-   "hours": "Lun–sab 8:30–16:30, dom e festivi 8:30–12:30 (verificare le chiusure infrasettimanali)",
-   "price": "€19 (18–25 anni €17, over 65 €15,50, 14–17 anni €11)",
+   "hours": "Lun, gio, ven e sab 8:30–16:30 · dom e festivi 8:30–12:30 · martedì e mercoledì si visita solo la Cappella Palatina",
+   "price": "€19 (Palazzo Reale + Cappella Palatina) · martedì e mercoledì solo Cappella €15,50",
    "duration": "1–2 ore",
    "notes": "Arriva presto la mattina per evitare le code; abbigliamento adeguato.",
    "how_to": "🚗 In auto da Trappeto circa 40 min (circa 40 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi."
@@ -124,9 +120,7 @@
   "must_see": false,
   "maps_query": "Teatro Massimo, Palermo, Sicilia",
   "to_verify": [
-   "hours",
-   "how_to",
-   "price"
+   "how_to"
   ],
   "i18n": {
    "en": {
@@ -342,48 +336,46 @@
  },
  "Catacombe dei Cappuccini": {
   "description": "Lunghi corridoi sotterranei dove riposano migliaia di corpi mummificati tra il '500 e l'800, vestiti con gli abiti dell'epoca. Un luogo unico al mondo, toccante e un po' inquietante.",
-  "hours": "9:00–12:30 e 15:00–17:30",
-  "price": "€5 (ridotto €3)",
+  "hours": "Tutti i giorni 9:00–17:30 (ultimo ingresso 17:10)",
+  "price": "€5",
   "duration": "45 minuti",
   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 40 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
   "notes": "Biglietti solo in loco: non esistono rivenditori online autorizzati.",
   "must_see": false,
   "maps_query": "Catacombe dei Cappuccini, Palermo, Sicilia",
   "to_verify": [
-   "hours",
    "how_to",
-   "notes",
-   "price"
+   "notes"
   ],
   "i18n": {
    "en": {
     "description": "Long underground corridors where thousands of bodies mummified between the 1500s and 1800s rest, dressed in period clothes. A place unique in the world, moving and a little unsettling.",
-    "hours": "9:00–12:30 and 15:00–17:30",
-    "price": "€5 (reduced €3)",
+    "hours": "Daily 9:00–17:30 (last entry 17:10)",
+    "price": "€5",
     "duration": "45 minutes",
     "notes": "Tickets on site only: there are no authorised online sellers.",
     "how_to": "🚗 By car from Trappeto approx. 40 min (approx. 40 km). 🚆 Alternatively, train from Balestrate station to Palermo Centrale (about 1 hour). The centre is easy to explore on foot."
    },
    "es": {
     "description": "Largos pasillos subterráneos donde descansan miles de cuerpos momificados entre los siglos XVI y XIX, vestidos con ropa de la época. Un lugar único en el mundo, conmovedor y algo inquietante.",
-    "hours": "9:00–12:30 y 15:00–17:30",
-    "price": "5 € (reducida 3 €)",
+    "hours": "Todos los días 9:00–17:30 (última entrada 17:10)",
+    "price": "5 €",
     "duration": "45 minutos",
     "notes": "Entradas solo en el lugar: no hay vendedores online autorizados.",
     "how_to": "🚗 En coche desde Trappeto aprox. 40 min (aprox. 40 km). 🚆 Como alternativa, tren desde la estación de Balestrate a Palermo Centrale (aprox. 1 hora). El centro se recorre bien a pie."
    },
    "fr": {
     "description": "De longs couloirs souterrains où reposent des milliers de corps momifiés entre le XVIe et le XIXe siècle, vêtus des habits de l'époque. Un lieu unique au monde, émouvant et un peu troublant.",
-    "hours": "9h00–12h30 et 15h00–17h30",
-    "price": "5 € (réduit 3 €)",
+    "hours": "Tous les jours 9h00–17h30 (dernière entrée 17h10)",
+    "price": "5 €",
     "duration": "45 minutes",
     "notes": "Billets sur place uniquement : il n'existe pas de revendeurs en ligne autorisés.",
     "how_to": "🚗 En voiture depuis Trappeto env. 40 min (env. 40 km). 🚆 Sinon, train de la gare de Balestrate à Palermo Centrale (env. 1 heure). Le centre se visite facilement à pied."
    },
    "de": {
     "description": "Lange unterirdische Gänge, in denen Tausende zwischen dem 16. und 19. Jahrhundert mumifizierte Körper in zeitgenössischer Kleidung ruhen. Ein weltweit einzigartiger Ort, bewegend und etwas unheimlich.",
-    "hours": "9:00–12:30 und 15:00–17:30",
-    "price": "5 € (ermäßigt 3 €)",
+    "hours": "Täglich 9:00–17:30 (letzter Einlass 17:10)",
+    "price": "5 €",
     "duration": "45 Minuten",
     "notes": "Tickets nur vor Ort: Es gibt keine autorisierten Online-Verkäufer.",
     "how_to": "🚗 Mit dem Auto ab Trappeto ca. 40 min (ca. 40 km). 🚆 Alternativ Zug vom Bahnhof Balestrate nach Palermo Centrale (ca. 1 Stunde). Das Zentrum erkundet man gut zu Fuß."
@@ -391,8 +383,8 @@
   },
   "i18n_src": {
    "description": "Lunghi corridoi sotterranei dove riposano migliaia di corpi mummificati tra il '500 e l'800, vestiti con gli abiti dell'epoca. Un luogo unico al mondo, toccante e un po' inquietante.",
-   "hours": "9:00–12:30 e 15:00–17:30",
-   "price": "€5 (ridotto €3)",
+   "hours": "Tutti i giorni 9:00–17:30 (ultimo ingresso 17:10)",
+   "price": "€5",
    "duration": "45 minuti",
    "notes": "Biglietti solo in loco: non esistono rivenditori online autorizzati.",
    "how_to": "🚗 In auto da Trappeto circa 40 min (circa 40 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi."
@@ -400,8 +392,8 @@
  },
  "Duomo di Monreale": {
   "description": "Uno dei capolavori dell'arte normanna: oltre 6.000 metri quadrati di mosaici dorati raccontano la Bibbia. Il chiostro con le sue colonne decorate è incantevole.",
-  "hours": "Lun–sab circa 8:30–12:45 e 14:30–17:00, dom 8:00–10:00 e 14:30–17:00 · terrazze e chiostro con orari propri",
-  "price": "Cattedrale + terrazze + museo €6 · Chiostro €8 (ridotto €4) · Cumulativo €12",
+  "hours": "Cattedrale: lun–sab 9:00–12:45 e 14:00–16:45, dom e festivi 14:00–17:00 · Chiostro: lun–sab 9:00–18:30, dom e festivi 9:00–13:00",
+  "price": "Cattedrale gratis · Chiostro €8 · Biglietto integrato chiostro e percorsi del Duomo €12",
   "duration": "1–2 ore",
   "how_to": "🚗 In auto da Trappeto circa 35 min (circa 35 km)",
   "notes": "Sali sulle terrazze per la vista sulla Conca d'Oro; abbigliamento adeguato per entrare.",
@@ -409,15 +401,13 @@
   "maps_query": "Duomo di Monreale, Monreale, Sicilia",
   "to_verify": [
    "discount",
-   "hours",
-   "how_to",
-   "price"
+   "how_to"
   ],
   "i18n": {
    "en": {
     "description": "A masterpiece of Norman art: more than 6,000 square metres of golden mosaics tell the Bible. The cloister with its decorated columns is enchanting.",
-    "hours": "Mon–Sat approx. 8:30–12:45 and 14:30–17:00, Sun 8:00–10:00 and 14:30–17:00 · terraces and cloister have their own hours",
-    "price": "Cathedral + terraces + museum €6 · Cloister €8 (reduced €4) · Combined €12",
+    "hours": "Cathedral: Mon–Sat 9:00–12:45 and 14:00–16:45, Sun and holidays 14:00–17:00 · Cloister: Mon–Sat 9:00–18:30, Sun and holidays 9:00–13:00",
+    "price": "Cathedral free · Cloister €8 · Combined cloister and cathedral routes ticket €12",
     "duration": "1–2 hours",
     "discount": "Cloister: Free on the 1st Sunday of the month (regional sites)",
     "notes": "Go up to the terraces for the view over the Conca d'Oro; appropriate clothing required to enter.",
@@ -425,8 +415,8 @@
    },
    "es": {
     "description": "Una obra maestra del arte normando: más de 6.000 metros cuadrados de mosaicos dorados cuentan la Biblia. El claustro con sus columnas decoradas es encantador.",
-    "hours": "Lun–sáb aprox. 8:30–12:45 y 14:30–17:00, dom 8:00–10:00 y 14:30–17:00 · terrazas y claustro con horario propio",
-    "price": "Catedral + terrazas + museo 6 € · Claustro 8 € (reducida 4 €) · Combinada 12 €",
+    "hours": "Catedral: lun–sáb 9:00–12:45 y 14:00–16:45, dom y festivos 14:00–17:00 · Claustro: lun–sáb 9:00–18:30, dom y festivos 9:00–13:00",
+    "price": "Catedral gratis · Claustro 8 € · Entrada combinada claustro y recorridos de la catedral 12 €",
     "duration": "1–2 horas",
     "discount": "Claustro: Gratis el 1.er domingo del mes (sitios regionales)",
     "notes": "Sube a las terrazas para ver la Conca d'Oro; vestimenta adecuada para entrar.",
@@ -434,8 +424,8 @@
    },
    "fr": {
     "description": "Un chef-d'œuvre de l'art normand : plus de 6 000 mètres carrés de mosaïques dorées racontent la Bible. Le cloître et ses colonnes décorées est enchanteur.",
-    "hours": "Lun–sam env. 8h30–12h45 et 14h30–17h00, dim 8h00–10h00 et 14h30–17h00 · terrasses et cloître avec horaires propres",
-    "price": "Cathédrale + terrasses + musée 6 € · Cloître 8 € (réduit 4 €) · Combiné 12 €",
+    "hours": "Cathédrale : lun–sam 9h00–12h45 et 14h00–16h45, dim et jours fériés 14h00–17h00 · Cloître : lun–sam 9h00–18h30, dim et jours fériés 9h00–13h00",
+    "price": "Cathédrale gratuite · Cloître 8 € · Billet combiné cloître et parcours de la cathédrale 12 €",
     "duration": "1–2 heures",
     "discount": "Cloître: Gratuit le 1er dimanche du mois (sites régionaux)",
     "notes": "Montez sur les terrasses pour la vue sur la Conca d'Oro ; tenue correcte exigée pour entrer.",
@@ -443,8 +433,8 @@
    },
    "de": {
     "description": "Ein Meisterwerk normannischer Kunst: über 6.000 Quadratmeter goldene Mosaiken erzählen die Bibel. Der Kreuzgang mit seinen verzierten Säulen ist bezaubernd.",
-    "hours": "Mo–Sa ca. 8:30–12:45 und 14:30–17:00, So 8:00–10:00 und 14:30–17:00 · Terrassen und Kreuzgang mit eigenen Zeiten",
-    "price": "Dom + Terrassen + Museum 6 € · Kreuzgang 8 € (ermäßigt 4 €) · Kombi 12 €",
+    "hours": "Dom: Mo–Sa 9:00–12:45 und 14:00–16:45, So und Feiertage 14:00–17:00 · Kreuzgang: Mo–Sa 9:00–18:30, So und Feiertage 9:00–13:00",
+    "price": "Dom kostenlos · Kreuzgang 8 € · Kombiticket Kreuzgang und Dom-Rundgänge 12 €",
     "duration": "1–2 Stunden",
     "discount": "Kreuzgang: Am 1. Sonntag im Monat gratis (regionale Stätten)",
     "notes": "Auf die Terrassen steigen für den Blick über die Conca d'Oro; angemessene Kleidung zum Eintritt.",
@@ -453,14 +443,15 @@
   },
   "i18n_src": {
    "description": "Uno dei capolavori dell'arte normanna: oltre 6.000 metri quadrati di mosaici dorati raccontano la Bibbia. Il chiostro con le sue colonne decorate è incantevole.",
-   "hours": "Lun–sab circa 8:30–12:45 e 14:30–17:00, dom 8:00–10:00 e 14:30–17:00 · terrazze e chiostro con orari propri",
-   "price": "Cattedrale + terrazze + museo €6 · Chiostro €8 (ridotto €4) · Cumulativo €12",
+   "hours": "Cattedrale: lun–sab 9:00–12:45 e 14:00–16:45, dom e festivi 14:00–17:00 · Chiostro: lun–sab 9:00–18:30, dom e festivi 9:00–13:00",
+   "price": "Cattedrale gratis · Chiostro €8 · Biglietto integrato chiostro e percorsi del Duomo €12",
    "duration": "1–2 ore",
    "discount": "Chiostro: Gratis la 1ª domenica del mese (siti regionali)",
    "notes": "Sali sulle terrazze per la vista sulla Conca d'Oro; abbigliamento adeguato per entrare.",
    "how_to": "🚗 In auto da Trappeto circa 35 min (circa 35 km)"
   },
-  "discount": "Chiostro: Gratis la 1ª domenica del mese (siti regionali)"
+  "discount": "Chiostro: Gratis la 1ª domenica del mese (siti regionali)",
+  "ticket_url": "https://www.coopculture.it/it/prodotti/biglietto-chiostro-di-santa-maria-nuova-monreale/"
  },
  "Duomo di Cefalù": {
   "description": "Cattedrale arabo-normanna voluta da Ruggero II, con le due torri e il grande Cristo Pantocratore a mosaico nell'abside. Patrimonio UNESCO.",
@@ -518,7 +509,8 @@
    "duration": "1 ora",
    "notes": "I biglietti includono l'Osterio Magno.",
    "how_to": "🚗 In auto da Trappeto circa 1 h 35 min (circa 120 km)"
-  }
+  },
+  "ticket_url": "https://duomocefalu.it/"
  },
  "Centro storico di Cefalù": {
   "description": "Vicoli medievali stretti tra la Rocca e il mare, con il Duomo normanno al centro. Il lavatoio arabo e la spiaggia sotto le case sono una cartolina.",
@@ -757,11 +749,9 @@
   "must_see": true,
   "maps_query": "Tempio di Segesta, Calatafimi-Segesta, Sicilia",
   "to_verify": [
-   "discount",
    "hours",
    "how_to",
-   "notes",
-   "price"
+   "notes"
   ],
   "i18n": {
    "en": {
@@ -769,7 +759,7 @@
     "hours": "Daily approx. 9:00–19:30 (in winter until sunset)",
     "price": "€14 (reduced €7) · €16/€9 during exhibitions",
     "duration": "1–2 hours (with the theatre)",
-    "discount": "Free on the 1st Sunday of the month (regional sites)",
+    "discount": "Free on the 1st Sunday of the month (regional sites) · Archeopass Segesta + Selinunte + Gibellina €25.40 (reduced €14.20), valid 7 days",
     "notes": "One ticket for temple and theatre; paid shuttle inside the park to the theatre.",
     "how_to": "🚗 By car from Trappeto approx. 35 min (approx. 35 km)"
    },
@@ -778,7 +768,7 @@
     "hours": "Todos los días aprox. 9:00–19:30 (en invierno hasta el atardecer)",
     "price": "14 € (reducida 7 €) · 16 €/9 € con exposiciones",
     "duration": "1–2 horas (con el teatro)",
-    "discount": "Gratis el 1.er domingo del mes (sitios regionales)",
+    "discount": "Gratis el 1.er domingo del mes (sitios regionales) · Archeopass Segesta + Selinunte + Gibellina 25,40 € (reducida 14,20 €), válido 7 días",
     "notes": "Una sola entrada para templo y teatro; lanzadera interna de pago hasta el teatro.",
     "how_to": "🚗 En coche desde Trappeto aprox. 35 min (aprox. 35 km)"
    },
@@ -787,7 +777,7 @@
     "hours": "Tous les jours env. 9h00–19h30 (en hiver jusqu'au coucher du soleil)",
     "price": "14 € (réduit 7 €) · 16 €/9 € avec expositions",
     "duration": "1–2 heures (avec le théâtre)",
-    "discount": "Gratuit le 1er dimanche du mois (sites régionaux)",
+    "discount": "Gratuit le 1er dimanche du mois (sites régionaux) · Archeopass Ségeste + Sélinonte + Gibellina 25,40 € (réduit 14,20 €), valable 7 jours",
     "notes": "Un seul billet pour le temple et le théâtre ; navette interne payante jusqu'au théâtre.",
     "how_to": "🚗 En voiture depuis Trappeto env. 35 min (env. 35 km)"
    },
@@ -796,7 +786,7 @@
     "hours": "Täglich ca. 9:00–19:30 (im Winter bis Sonnenuntergang)",
     "price": "14 € (ermäßigt 7 €) · 16 €/9 € bei Ausstellungen",
     "duration": "1–2 Stunden (mit dem Theater)",
-    "discount": "Am 1. Sonntag im Monat gratis (regionale Stätten)",
+    "discount": "Am 1. Sonntag im Monat gratis (regionale Stätten) · Archeopass Segesta + Selinunt + Gibellina 25,40 € (ermäßigt 14,20 €), 7 Tage gültig",
     "notes": "Ein Ticket für Tempel und Theater; kostenpflichtiger Shuttle zum Theater.",
     "how_to": "🚗 Mit dem Auto ab Trappeto ca. 35 min (ca. 35 km)"
    }
@@ -806,11 +796,12 @@
    "hours": "Tutti i giorni circa 9:00–19:30 (in inverno fino al tramonto)",
    "price": "€14 (ridotto €7) · €16/€9 con mostre in corso",
    "duration": "1–2 ore (con il teatro)",
-   "discount": "Gratis la 1ª domenica del mese (siti regionali)",
+   "discount": "Gratis la 1ª domenica del mese (siti regionali) · Archeopass Segesta + Selinunte + Gibellina €25,40 (ridotto €14,20), valido 7 giorni",
    "notes": "Un solo biglietto per tempio e teatro; navetta interna per il teatro a pagamento.",
    "how_to": "🚗 In auto da Trappeto circa 35 min (circa 35 km)"
   },
-  "discount": "Gratis la 1ª domenica del mese (siti regionali)"
+  "discount": "Gratis la 1ª domenica del mese (siti regionali) · Archeopass Segesta + Selinunte + Gibellina €25,40 (ridotto €14,20), valido 7 giorni",
+  "ticket_url": "https://www.coopculture.it/it/prodotti/biglietto-parco-archeologico-di-segesta/"
  },
  "Teatro greco di Segesta": {
   "description": "Teatro del III secolo a.C. in cima al Monte Barbaro, con vista sulle colline e sul golfo di Castellammare. D'estate ospita spettacoli all'alba e al tramonto.",
@@ -822,11 +813,9 @@
   "must_see": false,
   "maps_query": "Teatro greco di Segesta, Calatafimi-Segesta, Sicilia",
   "to_verify": [
-   "discount",
    "hours",
    "how_to",
-   "notes",
-   "price"
+   "notes"
   ],
   "i18n": {
    "en": {
@@ -834,7 +823,7 @@
     "hours": "Daily approx. 9:00–19:30 (in winter until sunset)",
     "price": "Included in the Segesta Park ticket (€14, reduced €7)",
     "duration": "1 hour",
-    "discount": "Free on the 1st Sunday of the month (regional sites)",
+    "discount": "Free on the 1st Sunday of the month (regional sites) · Archeopass Segesta + Selinunte + Gibellina €25.40 (reduced €14.20), valid 7 days",
     "notes": "A shuttle runs from the car park up to the theatre.",
     "how_to": "🚗 By car from Trappeto approx. 35 min (approx. 35 km)"
    },
@@ -843,7 +832,7 @@
     "hours": "Todos los días aprox. 9:00–19:30 (en invierno hasta el atardecer)",
     "price": "Incluido en la entrada del Parque de Segesta (14 €, reducida 7 €)",
     "duration": "1 hora",
-    "discount": "Gratis el 1.er domingo del mes (sitios regionales)",
+    "discount": "Gratis el 1.er domingo del mes (sitios regionales) · Archeopass Segesta + Selinunte + Gibellina 25,40 € (reducida 14,20 €), válido 7 días",
     "notes": "Desde el aparcamiento sale una lanzadera que sube al teatro.",
     "how_to": "🚗 En coche desde Trappeto aprox. 35 min (aprox. 35 km)"
    },
@@ -852,7 +841,7 @@
     "hours": "Tous les jours env. 9h00–19h30 (en hiver jusqu'au coucher du soleil)",
     "price": "Inclus dans le billet du parc de Ségeste (14 €, réduit 7 €)",
     "duration": "1 heure",
-    "discount": "Gratuit le 1er dimanche du mois (sites régionaux)",
+    "discount": "Gratuit le 1er dimanche du mois (sites régionaux) · Archeopass Ségeste + Sélinonte + Gibellina 25,40 € (réduit 14,20 €), valable 7 jours",
     "notes": "Une navette part du parking et monte au théâtre.",
     "how_to": "🚗 En voiture depuis Trappeto env. 35 min (env. 35 km)"
    },
@@ -861,7 +850,7 @@
     "hours": "Täglich ca. 9:00–19:30 (im Winter bis Sonnenuntergang)",
     "price": "Im Ticket des Parks von Segesta enthalten (14 €, ermäßigt 7 €)",
     "duration": "1 Stunde",
-    "discount": "Am 1. Sonntag im Monat gratis (regionale Stätten)",
+    "discount": "Am 1. Sonntag im Monat gratis (regionale Stätten) · Archeopass Segesta + Selinunt + Gibellina 25,40 € (ermäßigt 14,20 €), 7 Tage gültig",
     "notes": "Vom Parkplatz fährt ein Shuttle hinauf zum Theater.",
     "how_to": "🚗 Mit dem Auto ab Trappeto ca. 35 min (ca. 35 km)"
    }
@@ -871,15 +860,16 @@
    "hours": "Tutti i giorni circa 9:00–19:30 (in inverno fino al tramonto)",
    "price": "Incluso nel biglietto del Parco di Segesta (€14, ridotto €7)",
    "duration": "1 ora",
-   "discount": "Gratis la 1ª domenica del mese (siti regionali)",
+   "discount": "Gratis la 1ª domenica del mese (siti regionali) · Archeopass Segesta + Selinunte + Gibellina €25,40 (ridotto €14,20), valido 7 giorni",
    "notes": "Dal parcheggio parte una navetta che sale al teatro.",
    "how_to": "🚗 In auto da Trappeto circa 35 min (circa 35 km)"
   },
-  "discount": "Gratis la 1ª domenica del mese (siti regionali)"
+  "discount": "Gratis la 1ª domenica del mese (siti regionali) · Archeopass Segesta + Selinunte + Gibellina €25,40 (ridotto €14,20), valido 7 giorni",
+  "ticket_url": "https://www.coopculture.it/it/prodotti/biglietto-parco-archeologico-di-segesta/"
  },
  "Parco archeologico di Selinunte": {
   "description": "Uno dei parchi archeologici più grandi d'Europa, con templi dorici affacciati sul mare. Il Tempio E, ricostruito, è spettacolare al tramonto.",
-  "hours": "Tutti i giorni circa 9:00–19:00 (in inverno fino alle 17:00)",
+  "hours": "Tutti i giorni dalle 9:00 · ultimo ingresso alle 16:00 dal 25 ottobre al 28 febbraio, più tardi nel resto dell'anno",
   "price": "€17 (ridotto €10), incluso supplemento mostra €3",
   "duration": "mezza giornata",
   "how_to": "🚗 In auto da Trappeto circa 1 h 10 min (circa 80 km)",
@@ -887,65 +877,63 @@
   "must_see": true,
   "maps_query": "Parco archeologico di Selinunte, Castelvetrano, Sicilia",
   "to_verify": [
-   "discount",
-   "hours",
    "how_to",
-   "notes",
-   "price"
+   "notes"
   ],
   "i18n": {
    "en": {
     "description": "One of the largest archaeological parks in Europe, with Doric temples overlooking the sea. The rebuilt Temple E is spectacular at sunset.",
-    "hours": "Daily approx. 9:00–19:00 (in winter until 17:00)",
+    "hours": "Daily from 9:00 · last entry 16:00 from 25 October to 28 February, later the rest of the year",
     "price": "€17 (reduced €10), including €3 exhibition supplement",
     "duration": "Half a day",
-    "discount": "Free on the 1st Sunday of the month (regional sites)",
+    "discount": "Free on the 1st Sunday of the month (regional sites) · Archeopass Segesta + Selinunte + Gibellina €25.40 (reduced €14.20), valid 7 days",
     "notes": "Very large and with little shade: use the electric shuttles inside, bring water and a hat.",
     "how_to": "🚗 By car from Trappeto approx. 1 h 10 min (approx. 80 km)"
    },
    "es": {
     "description": "Uno de los parques arqueológicos más grandes de Europa, con templos dóricos frente al mar. El Templo E, reconstruido, es espectacular al atardecer.",
-    "hours": "Todos los días aprox. 9:00–19:00 (en invierno hasta las 17:00)",
+    "hours": "Todos los días desde las 9:00 · última entrada a las 16:00 del 25 de octubre al 28 de febrero, más tarde el resto del año",
     "price": "17 € (reducida 10 €), incluido suplemento exposición de 3 €",
     "duration": "Medio día",
-    "discount": "Gratis el 1.er domingo del mes (sitios regionales)",
+    "discount": "Gratis el 1.er domingo del mes (sitios regionales) · Archeopass Segesta + Selinunte + Gibellina 25,40 € (reducida 14,20 €), válido 7 días",
     "notes": "Muy extenso y con poca sombra: usa los vehículos eléctricos internos, agua y sombrero.",
     "how_to": "🚗 En coche desde Trappeto aprox. 1 h 10 min (aprox. 80 km)"
    },
    "fr": {
     "description": "L'un des plus grands parcs archéologiques d'Europe, avec des temples doriques face à la mer. Le temple E, reconstruit, est spectaculaire au coucher du soleil.",
-    "hours": "Tous les jours env. 9h00–19h00 (en hiver jusqu'à 17h00)",
+    "hours": "Tous les jours dès 9h00 · dernière entrée à 16h00 du 25 octobre au 28 février, plus tard le reste de l'année",
     "price": "17 € (réduit 10 €), supplément exposition de 3 € inclus",
     "duration": "Une demi-journée",
-    "discount": "Gratuit le 1er dimanche du mois (sites régionaux)",
+    "discount": "Gratuit le 1er dimanche du mois (sites régionaux) · Archeopass Ségeste + Sélinonte + Gibellina 25,40 € (réduit 14,20 €), valable 7 jours",
     "notes": "Très étendu et peu ombragé : utilisez les navettes électriques, prenez de l'eau et un chapeau.",
     "how_to": "🚗 En voiture depuis Trappeto env. 1 h 10 min (env. 80 km)"
    },
    "de": {
     "description": "Einer der größten archäologischen Parks Europas mit dorischen Tempeln am Meer. Der wiederaufgebaute Tempel E ist bei Sonnenuntergang spektakulär.",
-    "hours": "Täglich ca. 9:00–19:00 (im Winter bis 17:00)",
+    "hours": "Täglich ab 9:00 · letzter Einlass 16:00 vom 25. Oktober bis 28. Februar, sonst später",
     "price": "17 € (ermäßigt 10 €), inkl. 3 € Ausstellungszuschlag",
     "duration": "Ein halber Tag",
-    "discount": "Am 1. Sonntag im Monat gratis (regionale Stätten)",
+    "discount": "Am 1. Sonntag im Monat gratis (regionale Stätten) · Archeopass Segesta + Selinunt + Gibellina 25,40 € (ermäßigt 14,20 €), 7 Tage gültig",
     "notes": "Sehr weitläufig und wenig Schatten: die Elektro-Shuttles nutzen, Wasser und Hut mitnehmen.",
     "how_to": "🚗 Mit dem Auto ab Trappeto ca. 1 h 10 min (ca. 80 km)"
    }
   },
   "i18n_src": {
    "description": "Uno dei parchi archeologici più grandi d'Europa, con templi dorici affacciati sul mare. Il Tempio E, ricostruito, è spettacolare al tramonto.",
-   "hours": "Tutti i giorni circa 9:00–19:00 (in inverno fino alle 17:00)",
+   "hours": "Tutti i giorni dalle 9:00 · ultimo ingresso alle 16:00 dal 25 ottobre al 28 febbraio, più tardi nel resto dell'anno",
    "price": "€17 (ridotto €10), incluso supplemento mostra €3",
    "duration": "mezza giornata",
-   "discount": "Gratis la 1ª domenica del mese (siti regionali)",
+   "discount": "Gratis la 1ª domenica del mese (siti regionali) · Archeopass Segesta + Selinunte + Gibellina €25,40 (ridotto €14,20), valido 7 giorni",
    "notes": "Molto esteso e poco ombreggiato: usa le navette elettriche interne, acqua e cappello.",
    "how_to": "🚗 In auto da Trappeto circa 1 h 10 min (circa 80 km)"
   },
-  "discount": "Gratis la 1ª domenica del mese (siti regionali)"
+  "discount": "Gratis la 1ª domenica del mese (siti regionali) · Archeopass Segesta + Selinunte + Gibellina €25,40 (ridotto €14,20), valido 7 giorni",
+  "ticket_url": "https://www.coopculture.it/it/prodotti/biglietto-parco-archeologico-di-selinunte-cave-di-cusa-e-pantelleria.-area-archeologica-di-selinunte/"
  },
  "Borgo medievale di Erice": {
   "description": "Borgo di pietra a 750 metri sul mare, tra vicoli acciottolati, chiese e pasticcerie storiche. Nelle giornate limpide si vedono le Egadi e le saline di Trapani.",
-  "hours": "Sempre accessibile",
-  "price": "Ingresso libero · Funivia da Trapani €9 corsa singola, €15 A/R",
+  "hours": "Borgo sempre accessibile · Funivia da Trapani: aperta dal 5 dicembre al 6 gennaio (lun 14–20, mar–gio 8:30–20, ven 8:30–23, sab–dom 9–24), chiusa a novembre e da gennaio a metà marzo · in auto sempre raggiungibile",
+  "price": "Ingresso libero · Funivia €9 corsa singola, €15 andata e ritorno (residenti in Sicilia €6,50 / €11)",
   "duration": "Mezza giornata",
   "how_to": "🚗 In auto da Trappeto circa 55 min (circa 55 km). 🚡 In alternativa funivia Trapani–Erice (circa 10 min)",
   "notes": "La funivia è chiusa il lunedì mattina per manutenzione.",
@@ -953,38 +941,37 @@
   "maps_query": "Borgo medievale di Erice, Erice, Sicilia",
   "to_verify": [
    "how_to",
-   "notes",
-   "price"
+   "notes"
   ],
   "i18n": {
    "en": {
     "description": "A stone village 750 metres above the sea, with cobbled lanes, churches and historic pastry shops. On clear days you can see the Egadi Islands and the Trapani salt pans.",
-    "hours": "Always open",
-    "price": "Free entry · Cable car from Trapani €9 single, €15 return",
+    "hours": "Village always open · Cable car from Trapani: open 5 December–6 January (Mon 14–20, Tue–Thu 8:30–20, Fri 8:30–23, Sat–Sun 9–24), closed in November and from January to mid-March · always reachable by car",
+    "price": "Free entry · Cable car €9 one way, €15 return (Sicily residents €6.50 / €11)",
     "duration": "Half a day",
     "notes": "The cable car is closed on Monday mornings for maintenance.",
     "how_to": "🚗 By car from Trappeto approx. 55 min (approx. 55 km). 🚡 Alternatively, Trapani–Erice cable car (about 10 min)"
    },
    "es": {
     "description": "Pueblo de piedra a 750 metros sobre el mar, entre callejuelas empedradas, iglesias y pastelerías históricas. Los días claros se ven las Égadas y las salinas de Trapani.",
-    "hours": "Siempre accesible",
-    "price": "Entrada libre · Teleférico desde Trapani 9 € ida, 15 € ida y vuelta",
+    "hours": "Pueblo siempre accesible · Teleférico desde Trapani: abierto del 5 de diciembre al 6 de enero (lun 14–20, mar–jue 8:30–20, vie 8:30–23, sáb–dom 9–24), cerrado en noviembre y de enero a mediados de marzo · en coche siempre accesible",
+    "price": "Entrada libre · Teleférico 9 € ida, 15 € ida y vuelta (residentes en Sicilia 6,50 € / 11 €)",
     "duration": "Medio día",
     "notes": "El teleférico cierra los lunes por la mañana por mantenimiento.",
     "how_to": "🚗 En coche desde Trappeto aprox. 55 min (aprox. 55 km). 🚡 Como alternativa, teleférico Trapani–Erice (aprox. 10 min)"
    },
    "fr": {
     "description": "Village de pierre à 750 mètres au-dessus de la mer, entre ruelles pavées, églises et pâtisseries historiques. Par temps clair, on voit les Égades et les salines de Trapani.",
-    "hours": "Toujours accessible",
-    "price": "Entrée libre · Téléphérique depuis Trapani 9 € aller simple, 15 € aller-retour",
+    "hours": "Village toujours accessible · Téléphérique depuis Trapani : ouvert du 5 décembre au 6 janvier (lun 14–20, mar–jeu 8h30–20, ven 8h30–23, sam–dim 9–24), fermé en novembre et de janvier à mi-mars · toujours accessible en voiture",
+    "price": "Entrée libre · Téléphérique 9 € aller simple, 15 € aller-retour (résidents en Sicile 6,50 € / 11 €)",
     "duration": "Une demi-journée",
     "notes": "Le téléphérique est fermé le lundi matin pour maintenance.",
     "how_to": "🚗 En voiture depuis Trappeto env. 55 min (env. 55 km). 🚡 Sinon, téléphérique Trapani–Erice (env. 10 min)"
    },
    "de": {
     "description": "Ein Steindorf 750 Meter über dem Meer mit Pflastergassen, Kirchen und historischen Konditoreien. An klaren Tagen sieht man die Ägadischen Inseln und die Salinen von Trapani.",
-    "hours": "Immer zugänglich",
-    "price": "Eintritt frei · Seilbahn ab Trapani 9 € einfach, 15 € hin und zurück",
+    "hours": "Ort immer zugänglich · Seilbahn ab Trapani: geöffnet 5. Dezember–6. Januar (Mo 14–20, Di–Do 8:30–20, Fr 8:30–23, Sa–So 9–24), im November und von Januar bis Mitte März geschlossen · mit dem Auto immer erreichbar",
+    "price": "Eintritt frei · Seilbahn 9 € einfach, 15 € hin und zurück (Einwohner Siziliens 6,50 € / 11 €)",
     "duration": "Ein halber Tag",
     "notes": "Die Seilbahn ist montags vormittags wegen Wartung geschlossen.",
     "how_to": "🚗 Mit dem Auto ab Trappeto ca. 55 min (ca. 55 km). 🚡 Alternativ Seilbahn Trapani–Erice (ca. 10 Min.)"
@@ -992,8 +979,8 @@
   },
   "i18n_src": {
    "description": "Borgo di pietra a 750 metri sul mare, tra vicoli acciottolati, chiese e pasticcerie storiche. Nelle giornate limpide si vedono le Egadi e le saline di Trapani.",
-   "hours": "Sempre accessibile",
-   "price": "Ingresso libero · Funivia da Trapani €9 corsa singola, €15 A/R",
+   "hours": "Borgo sempre accessibile · Funivia da Trapani: aperta dal 5 dicembre al 6 gennaio (lun 14–20, mar–gio 8:30–20, ven 8:30–23, sab–dom 9–24), chiusa a novembre e da gennaio a metà marzo · in auto sempre raggiungibile",
+   "price": "Ingresso libero · Funivia €9 corsa singola, €15 andata e ritorno (residenti in Sicilia €6,50 / €11)",
    "duration": "Mezza giornata",
    "notes": "La funivia è chiusa il lunedì mattina per manutenzione.",
    "how_to": "🚗 In auto da Trappeto circa 55 min (circa 55 km). 🚡 In alternativa funivia Trapani–Erice (circa 10 min)"
@@ -1283,48 +1270,46 @@
  },
  "Isola di Mozia (Mothia)": {
   "description": "Piccola isola nella laguna dello Stagnone dove sorgeva una città fenicia. Il museo custodisce il Giovinetto di Mozia, una delle statue greche più belle al mondo.",
-  "hours": "Barche e museo circa 9:30–18:30 in estate (ridotto in inverno)",
-  "price": "Isola e museo €12 (ragazzi €6) + barca ~€3,50",
+  "hours": "Apr–ott 9:30–18:30 (il museo chiude 13:30–14:30) · nov–mar 9:00–15:00 · la barca si paga a parte",
+  "price": "Isola e museo €12 (ridotto fino a 18 anni €6, gratis fino a 5 anni) + barca",
   "duration": "Mezza giornata",
   "how_to": "🚗 In auto fino all'imbarcadero per Mozia, allo Stagnone (circa 1 h 5 min), poi ⛴️ barca (circa 10 min)",
   "notes": "Barche dagli imbarcaderi dello Stagnone ogni 30 minuti circa.",
   "must_see": true,
   "maps_query": "Isola di Mozia (Mothia), Marsala, Sicilia",
   "to_verify": [
-   "hours",
    "how_to",
-   "notes",
-   "price"
+   "notes"
   ],
   "i18n": {
    "en": {
     "description": "A small island in the Stagnone lagoon where a Phoenician city once stood. The museum holds the Motya Charioteer, one of the most beautiful Greek statues in the world.",
-    "hours": "Boats and museum approx. 9:30–18:30 in summer (shorter in winter)",
-    "price": "Island and museum €12 (children €6) + boat ~€3.50",
+    "hours": "Apr–Oct 9:30–18:30 (museum closed 13:30–14:30) · Nov–Mar 9:00–15:00 · the boat is paid separately",
+    "price": "Island and museum €12 (under 18 €6, free under 5) + boat",
     "duration": "Half a day",
     "notes": "Boats from the Stagnone landing stages roughly every 30 minutes.",
     "how_to": "🚗 By car to the landing stage for Mozia, at the Stagnone (approx. 1 h 5 min), then ⛴️ boat (approx. 10 min)"
    },
    "es": {
     "description": "Pequeña isla en la laguna del Stagnone donde se alzaba una ciudad fenicia. El museo guarda el Joven de Motia, una de las estatuas griegas más bellas del mundo.",
-    "hours": "Barcas y museo aprox. 9:30–18:30 en verano (reducido en invierno)",
-    "price": "Isla y museo 12 € (niños 6 €) + barca ~3,50 €",
+    "hours": "Abr–oct 9:30–18:30 (el museo cierra 13:30–14:30) · nov–mar 9:00–15:00 · la barca se paga aparte",
+    "price": "Isla y museo 12 € (menores de 18 6 €, gratis hasta 5 años) + barca",
     "duration": "Medio día",
     "notes": "Barcas desde los embarcaderos del Stagnone cada 30 minutos aproximadamente.",
     "how_to": "🚗 En coche hasta el embarcadero de Mozia, en el Stagnone (aprox. 1 h 5 min), luego ⛴️ barca (aprox. 10 min)"
    },
    "fr": {
     "description": "Petite île de la lagune du Stagnone où s'élevait une cité phénicienne. Le musée abrite l'Éphèbe de Motyé, l'une des plus belles statues grecques au monde.",
-    "hours": "Bateaux et musée env. 9h30–18h30 en été (réduit en hiver)",
-    "price": "Île et musée 12 € (enfants 6 €) + bateau ~3,50 €",
+    "hours": "Avr–oct 9h30–18h30 (musée fermé 13h30–14h30) · nov–mars 9h00–15h00 · le bateau se paie à part",
+    "price": "Île et musée 12 € (moins de 18 ans 6 €, gratuit jusqu'à 5 ans) + bateau",
     "duration": "Une demi-journée",
     "notes": "Bateaux depuis les embarcadères du Stagnone environ toutes les 30 minutes.",
     "how_to": "🚗 En voiture jusqu'à l'embarcadère pour Mozia, au Stagnone (env. 1 h 5 min), puis ⛴️ bateau (env. 10 min)"
    },
    "de": {
     "description": "Kleine Insel in der Lagune des Stagnone, auf der eine phönizische Stadt stand. Das Museum beherbergt den Jüngling von Motya, eine der schönsten griechischen Statuen der Welt.",
-    "hours": "Boote und Museum ca. 9:30–18:30 im Sommer (im Winter kürzer)",
-    "price": "Insel und Museum 12 € (Kinder 6 €) + Boot ~3,50 €",
+    "hours": "Apr–Okt 9:30–18:30 (Museum 13:30–14:30 geschlossen) · Nov–Mär 9:00–15:00 · das Boot wird extra bezahlt",
+    "price": "Insel und Museum 12 € (unter 18 6 €, bis 5 Jahre gratis) + Boot",
     "duration": "Ein halber Tag",
     "notes": "Boote von den Anlegern des Stagnone etwa alle 30 Minuten.",
     "how_to": "🚗 Mit dem Auto zum Anleger nach Mozia am Stagnone (ca. 1 h 5 min), dann ⛴️ Boot (ca. 10 Min.)"
@@ -1332,12 +1317,13 @@
   },
   "i18n_src": {
    "description": "Piccola isola nella laguna dello Stagnone dove sorgeva una città fenicia. Il museo custodisce il Giovinetto di Mozia, una delle statue greche più belle al mondo.",
-   "hours": "Barche e museo circa 9:30–18:30 in estate (ridotto in inverno)",
-   "price": "Isola e museo €12 (ragazzi €6) + barca ~€3,50",
+   "hours": "Apr–ott 9:30–18:30 (il museo chiude 13:30–14:30) · nov–mar 9:00–15:00 · la barca si paga a parte",
+   "price": "Isola e museo €12 (ridotto fino a 18 anni €6, gratis fino a 5 anni) + barca",
    "duration": "Mezza giornata",
    "notes": "Barche dagli imbarcaderi dello Stagnone ogni 30 minuti circa.",
    "how_to": "🚗 In auto fino all'imbarcadero per Mozia, allo Stagnone (circa 1 h 5 min), poi ⛴️ barca (circa 10 min)"
-  }
+  },
+  "ticket_url": "https://www.fondazionewhitaker.it/organizza-la-visita/"
  },
  "Casbah di Mazara del Vallo": {
   "description": "Il quartiere arabo di Mazara, un labirinto di vicoli stretti decorati con ceramiche colorate. Racconta secoli di incontri tra Sicilia e Nord Africa.",
@@ -2738,15 +2724,14 @@
  },
  "Riserva dello Zingaro": {
   "description": "La prima riserva naturale della Sicilia: 7 km di costa intatta con calette turchesi e sentieri tra palme nane. Nessuna strada, solo natura.",
-  "hours": "Tutti i giorni, circa 7:00–19:30 in estate (in inverno 8:00–16:00)",
-  "price": "€5 (ridotto €3)",
+  "hours": "Tutti i giorni, circa 8:00–16:00 in inverno e 7:00–19:30 in estate · dopo l'incendio del 2025 alcuni sentieri possono restare chiusi",
+  "price": "€5 (ridotto €3) · solo pagamento con carta",
   "duration": "Una giornata",
   "how_to": "🚗 In auto da Trappeto circa 30 min (circa 35 km). 🥾 Dall'ingresso sud (Scopello) si prosegue solo a piedi",
   "notes": "Solo pagamento elettronico, niente contanti.",
   "must_see": true,
   "maps_query": "Riserva dello Zingaro, San Vito Lo Capo, Sicilia",
   "to_verify": [
-   "hours",
    "how_to",
    "notes",
    "price"
@@ -2754,32 +2739,32 @@
   "i18n": {
    "en": {
     "description": "Sicily's first nature reserve: 7 km of untouched coast with turquoise coves and trails among dwarf palms. No roads, only nature.",
-    "hours": "Daily, approx. 7:00–19:30 in summer (in winter 8:00–16:00)",
-    "price": "€5 (reduced €3)",
+    "hours": "Daily, about 8:00–16:00 in winter and 7:00–19:30 in summer · after the 2025 fire some trails may stay closed",
+    "price": "€5 (reduced €3) · card payment only",
     "duration": "A full day",
     "notes": "Electronic payment only, no cash.",
     "how_to": "🚗 By car from Trappeto approx. 30 min (approx. 35 km). 🥾 From the south entrance (Scopello) you continue on foot only"
    },
    "es": {
     "description": "La primera reserva natural de Sicilia: 7 km de costa intacta con calas turquesa y senderos entre palmitos. Sin carreteras, solo naturaleza.",
-    "hours": "Todos los días, aprox. 7:00–19:30 en verano (en invierno 8:00–16:00)",
-    "price": "5 € (reducida 3 €)",
+    "hours": "Todos los días, aprox. 8:00–16:00 en invierno y 7:00–19:30 en verano · tras el incendio de 2025 algunos senderos pueden seguir cerrados",
+    "price": "5 € (reducida 3 €) · solo pago con tarjeta",
     "duration": "Un día entero",
     "notes": "Solo pago electrónico, sin efectivo.",
     "how_to": "🚗 En coche desde Trappeto aprox. 30 min (aprox. 35 km). 🥾 Desde la entrada sur (Scopello) se sigue solo a pie"
    },
    "fr": {
     "description": "La première réserve naturelle de Sicile : 7 km de côte intacte avec des criques turquoise et des sentiers parmi les palmiers nains. Pas de routes, seulement la nature.",
-    "hours": "Tous les jours, env. 7h00–19h30 en été (en hiver 8h00–16h00)",
-    "price": "5 € (réduit 3 €)",
+    "hours": "Tous les jours, env. 8h00–16h00 en hiver et 7h00–19h30 en été · après l'incendie de 2025, certains sentiers peuvent rester fermés",
+    "price": "5 € (réduit 3 €) · paiement par carte uniquement",
     "duration": "Une journée",
     "notes": "Paiement électronique uniquement, pas d'espèces.",
     "how_to": "🚗 En voiture depuis Trappeto env. 30 min (env. 35 km). 🥾 Depuis l'entrée sud (Scopello), on continue uniquement à pied"
    },
    "de": {
     "description": "Siziliens erstes Naturreservat: 7 km unberührte Küste mit türkisen Buchten und Pfaden zwischen Zwergpalmen. Keine Straßen, nur Natur.",
-    "hours": "Täglich, ca. 7:00–19:30 im Sommer (im Winter 8:00–16:00)",
-    "price": "5 € (ermäßigt 3 €)",
+    "hours": "Täglich, ca. 8:00–16:00 im Winter und 7:00–19:30 im Sommer · nach dem Brand 2025 können einige Wege gesperrt sein",
+    "price": "5 € (ermäßigt 3 €) · nur Kartenzahlung",
     "duration": "Ein ganzer Tag",
     "notes": "Nur Kartenzahlung, kein Bargeld.",
     "how_to": "🚗 Mit dem Auto ab Trappeto ca. 30 min (ca. 35 km). 🥾 Ab dem Südeingang (Scopello) geht es nur zu Fuß weiter"
@@ -2787,8 +2772,8 @@
   },
   "i18n_src": {
    "description": "La prima riserva naturale della Sicilia: 7 km di costa intatta con calette turchesi e sentieri tra palme nane. Nessuna strada, solo natura.",
-   "hours": "Tutti i giorni, circa 7:00–19:30 in estate (in inverno 8:00–16:00)",
-   "price": "€5 (ridotto €3)",
+   "hours": "Tutti i giorni, circa 8:00–16:00 in inverno e 7:00–19:30 in estate · dopo l'incendio del 2025 alcuni sentieri possono restare chiusi",
+   "price": "€5 (ridotto €3) · solo pagamento con carta",
    "duration": "Una giornata",
    "notes": "Solo pagamento elettronico, niente contanti.",
    "how_to": "🚗 In auto da Trappeto circa 30 min (circa 35 km). 🥾 Dall'ingresso sud (Scopello) si prosegue solo a piedi"
@@ -2850,7 +2835,7 @@
   }
  },
  "Stagnone di Marsala": {
-  "description": "Laguna salata con tramonti leggendari e kitesurf.",
+  "description": "La laguna più grande della Sicilia, con acqua bassissima, saline con i mulini a vento e l'isola fenicia di Mozia al centro. Al tramonto i colori sulle saline sono spettacolari; con il vento è uno dei posti migliori d'Europa per il kitesurf.",
   "hours": "Saline visibili sempre dalla strada · mulini e museo del sale con orari stagionali",
   "price": "Vista gratis · visita ai mulini a pagamento",
   "duration": "1–2 ore (mezza giornata con Mozia)",
@@ -2865,7 +2850,7 @@
   ],
   "i18n": {
    "en": {
-    "description": "A salt lagoon with legendary sunsets and kitesurfing.",
+    "description": "Sicily's largest lagoon, with very shallow water, salt pans with windmills and the Phoenician island of Mozia in the middle. At sunset the colours over the salt pans are spectacular; when it is windy it is one of Europe's best kitesurfing spots.",
     "hours": "Salt pans always visible from the road · windmills and salt museum with seasonal hours",
     "price": "View free · windmill tour with fee",
     "duration": "1–2 hours (half a day with Mozia)",
@@ -2873,7 +2858,7 @@
     "how_to": "🚗 By car from Trappeto approx. 1 h 10 min (approx. 75 km)"
    },
    "es": {
-    "description": "Laguna salada con atardeceres legendarios y kitesurf.",
+    "description": "La laguna más grande de Sicilia, con agua muy baja, salinas con molinos de viento y la isla fenicia de Mozia en el centro. Al atardecer los colores sobre las salinas son espectaculares; con viento es uno de los mejores lugares de Europa para el kitesurf.",
     "hours": "Salinas siempre visibles desde la carretera · molinos y museo de la sal con horario de temporada",
     "price": "Vista gratis · visita a los molinos de pago",
     "duration": "1–2 horas (medio día con Mozia)",
@@ -2881,7 +2866,7 @@
     "how_to": "🚗 En coche desde Trappeto aprox. 1 h 10 min (aprox. 75 km)"
    },
    "fr": {
-    "description": "Lagune salée aux couchers de soleil légendaires et au kitesurf.",
+    "description": "La plus grande lagune de Sicile, aux eaux très peu profondes, avec des salines, des moulins à vent et l'île phénicienne de Mozia au centre. Au coucher du soleil, les couleurs sur les salines sont spectaculaires ; par vent, c'est l'un des meilleurs spots de kitesurf d'Europe.",
     "hours": "Salines toujours visibles depuis la route · moulins et musée du sel avec horaires saisonniers",
     "price": "Vue gratuite · visite des moulins payante",
     "duration": "1–2 heures (une demi-journée avec Mozia)",
@@ -2889,7 +2874,7 @@
     "how_to": "🚗 En voiture depuis Trappeto env. 1 h 10 min (env. 75 km)"
    },
    "de": {
-    "description": "Salzlagune mit legendären Sonnenuntergängen und Kitesurfen.",
+    "description": "Siziliens größte Lagune mit sehr flachem Wasser, Salinen mit Windmühlen und der phönizischen Insel Mozia in der Mitte. Bei Sonnenuntergang sind die Farben über den Salinen spektakulär; bei Wind ist sie einer der besten Kitesurf-Spots Europas.",
     "hours": "Salinen immer von der Straße aus sichtbar · Mühlen und Salzmuseum mit saisonalen Zeiten",
     "price": "Aussicht gratis · Mühlenbesichtigung kostenpflichtig",
     "duration": "1–2 Stunden (halber Tag mit Mozia)",
@@ -2898,7 +2883,7 @@
    }
   },
   "i18n_src": {
-   "description": "Laguna salata con tramonti leggendari e kitesurf.",
+   "description": "La laguna più grande della Sicilia, con acqua bassissima, saline con i mulini a vento e l'isola fenicia di Mozia al centro. Al tramonto i colori sulle saline sono spettacolari; con il vento è uno dei posti migliori d'Europa per il kitesurf.",
    "hours": "Saline visibili sempre dalla strada · mulini e museo del sale con orari stagionali",
    "price": "Vista gratis · visita ai mulini a pagamento",
    "duration": "1–2 ore (mezza giornata con Mozia)",
@@ -3187,7 +3172,7 @@
  },
  "Palazzo della Zisa": {
   "description": "Palazzo estivo dei re normanni costruito da maestranze arabe, con la fontana e la sala decorata a mosaico. Patrimonio UNESCO, con un museo d'arte islamica.",
-  "hours": "Tutti i giorni circa 9:00–19:00 (domenica e festivi fino alle 13:30)",
+  "hours": "Mar–sab 9:00–18:30 · dom e festivi 9:00–13:00 · lunedì chiuso",
   "price": "€8",
   "duration": "1 ora",
   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 40 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
@@ -3196,14 +3181,12 @@
   "maps_query": "Palazzo della Zisa, Palermo, Sicilia",
   "to_verify": [
    "discount",
-   "hours",
-   "how_to",
-   "price"
+   "how_to"
   ],
   "i18n": {
    "en": {
     "description": "Summer palace of the Norman kings built by Arab craftsmen, with its fountain and mosaic-decorated hall. A UNESCO site with a museum of Islamic art.",
-    "hours": "Daily approx. 9:00–19:00 (Sundays and holidays until 13:30)",
+    "hours": "Tue–Sat 9:00–18:30 · Sun and holidays 9:00–13:00 · closed on Monday",
     "price": "€8",
     "duration": "1 hour",
     "discount": "Free on the 1st Sunday of the month (regional sites)",
@@ -3212,7 +3195,7 @@
    },
    "es": {
     "description": "Palacio de verano de los reyes normandos construido por artesanos árabes, con la fuente y la sala decorada con mosaicos. Patrimonio de la UNESCO, con un museo de arte islámico.",
-    "hours": "Todos los días aprox. 9:00–19:00 (domingos y festivos hasta las 13:30)",
+    "hours": "Mar–sáb 9:00–18:30 · dom y festivos 9:00–13:00 · lunes cerrado",
     "price": "8 €",
     "duration": "1 hora",
     "discount": "Gratis el 1.er domingo del mes (sitios regionales)",
@@ -3221,7 +3204,7 @@
    },
    "fr": {
     "description": "Palais d'été des rois normands construit par des artisans arabes, avec sa fontaine et sa salle ornée de mosaïques. Classé à l'UNESCO, avec un musée d'art islamique.",
-    "hours": "Tous les jours env. 9h00–19h00 (dimanches et jours fériés jusqu'à 13h30)",
+    "hours": "Mar–sam 9h00–18h30 · dim et jours fériés 9h00–13h00 · fermé le lundi",
     "price": "8 €",
     "duration": "1 heure",
     "discount": "Gratuit le 1er dimanche du mois (sites régionaux)",
@@ -3230,7 +3213,7 @@
    },
    "de": {
     "description": "Sommerpalast der normannischen Könige, von arabischen Handwerkern erbaut, mit Brunnen und Mosaiksaal. UNESCO-Welterbe mit einem Museum für islamische Kunst.",
-    "hours": "Täglich ca. 9:00–19:00 (sonn- und feiertags bis 13:30)",
+    "hours": "Di–Sa 9:00–18:30 · So und Feiertage 9:00–13:00 · montags geschlossen",
     "price": "8 €",
     "duration": "1 Stunde",
     "discount": "Am 1. Sonntag im Monat gratis (regionale Stätten)",
@@ -3240,18 +3223,19 @@
   },
   "i18n_src": {
    "description": "Palazzo estivo dei re normanni costruito da maestranze arabe, con la fontana e la sala decorata a mosaico. Patrimonio UNESCO, con un museo d'arte islamica.",
-   "hours": "Tutti i giorni circa 9:00–19:00 (domenica e festivi fino alle 13:30)",
+   "hours": "Mar–sab 9:00–18:30 · dom e festivi 9:00–13:00 · lunedì chiuso",
    "price": "€8",
    "duration": "1 ora",
    "discount": "Gratis la 1ª domenica del mese (siti regionali)",
    "notes": "Davanti al palazzo c'è il giardino del Genoardo, piacevole per una sosta.",
    "how_to": "🚗 In auto da Trappeto circa 40 min (circa 40 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi."
   },
-  "discount": "Gratis la 1ª domenica del mese (siti regionali)"
+  "discount": "Gratis la 1ª domenica del mese (siti regionali)",
+  "ticket_url": "https://www.coopculture.it/it/prodotti/biglietto-castello-della-zisa/"
  },
  "Chiesa della Martorana": {
   "description": "Chiesa normanna del XII secolo coperta di mosaici bizantini a fondo oro, patrimonio UNESCO. Accanto c'è la piccola chiesa di San Cataldo con le cupole rosse.",
-  "hours": "Lun–sab circa 9:30–13:00 e 15:30–17:30, dom 9:00–10:30",
+  "hours": "Lun–sab 10:00–18:30 (in inverno fino alle 18:00) · dom 13:00–18:30",
   "price": "€4 (€3 con il Circuito del Sacro)",
   "duration": "30–45 minuti",
   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
@@ -3259,14 +3243,12 @@
   "must_see": false,
   "maps_query": "Chiesa della Martorana, Palermo, Sicilia",
   "to_verify": [
-   "hours",
-   "how_to",
-   "price"
+   "how_to"
   ],
   "i18n": {
    "en": {
     "description": "12th-century Norman church covered in gold-ground Byzantine mosaics, a UNESCO site. Next door is the small church of San Cataldo with its red domes.",
-    "hours": "Mon–Sat approx. 9:30–13:00 and 15:30–17:30, Sun 9:00–10:30",
+    "hours": "Mon–Sat 10:00–18:30 (until 18:00 in winter) · Sun 13:00–18:30",
     "price": "€4 (€3 with the Sacred Circuit)",
     "duration": "30–45 minutes",
     "notes": "It's in Piazza Bellini, a few steps from the Quattro Canti: visit them together.",
@@ -3274,7 +3256,7 @@
    },
    "es": {
     "description": "Iglesia normanda del siglo XII cubierta de mosaicos bizantinos de fondo dorado, patrimonio de la UNESCO. Al lado está la pequeña iglesia de San Cataldo con sus cúpulas rojas.",
-    "hours": "Lun–sáb aprox. 9:30–13:00 y 15:30–17:30, dom 9:00–10:30",
+    "hours": "Lun–sáb 10:00–18:30 (en invierno hasta las 18:00) · dom 13:00–18:30",
     "price": "4 € (3 € con el Circuito de lo Sagrado)",
     "duration": "30–45 minutos",
     "notes": "Está en la piazza Bellini, a dos pasos de los Quattro Canti: visítalos juntos.",
@@ -3282,7 +3264,7 @@
    },
    "fr": {
     "description": "Église normande du XIIe siècle couverte de mosaïques byzantines à fond d'or, classée à l'UNESCO. À côté, la petite église San Cataldo et ses coupoles rouges.",
-    "hours": "Lun–sam env. 9h30–13h00 et 15h30–17h30, dim 9h00–10h30",
+    "hours": "Lun–sam 10h00–18h30 (jusqu'à 18h00 en hiver) · dim 13h00–18h30",
     "price": "4 € (3 € avec le Circuit du Sacré)",
     "duration": "30–45 minutes",
     "notes": "Elle est piazza Bellini, à deux pas des Quattro Canti : visitez-les ensemble.",
@@ -3290,7 +3272,7 @@
    },
    "de": {
     "description": "Normannische Kirche aus dem 12. Jahrhundert mit byzantinischen Goldgrundmosaiken, UNESCO-Welterbe. Daneben die kleine Kirche San Cataldo mit roten Kuppeln.",
-    "hours": "Mo–Sa ca. 9:30–13:00 und 15:30–17:30, So 9:00–10:30",
+    "hours": "Mo–Sa 10:00–18:30 (im Winter bis 18:00) · So 13:00–18:30",
     "price": "4 € (3 € mit dem Circuito del Sacro)",
     "duration": "30–45 Minuten",
     "notes": "Sie liegt an der Piazza Bellini, wenige Schritte von den Quattro Canti: zusammen besuchen.",
@@ -3299,7 +3281,7 @@
   },
   "i18n_src": {
    "description": "Chiesa normanna del XII secolo coperta di mosaici bizantini a fondo oro, patrimonio UNESCO. Accanto c'è la piccola chiesa di San Cataldo con le cupole rosse.",
-   "hours": "Lun–sab circa 9:30–13:00 e 15:30–17:30, dom 9:00–10:30",
+   "hours": "Lun–sab 10:00–18:30 (in inverno fino alle 18:00) · dom 13:00–18:30",
    "price": "€4 (€3 con il Circuito del Sacro)",
    "duration": "30–45 minuti",
    "notes": "È in Piazza Bellini, a due passi dai Quattro Canti: visitale insieme.",
@@ -3308,7 +3290,7 @@
  },
  "Museo Archeologico Salinas": {
   "description": "Il più importante museo archeologico della Sicilia, in un ex convento con chiostri. Custodisce le metope di Selinunte e reperti fenici, greci e romani.",
-  "hours": "Mar–sab circa 9:30–18:30, dom 9:30–13:30, lunedì chiuso",
+  "hours": "Mar–sab 9:00–18:30 · dom 9:00–13:00 · lunedì chiuso",
   "price": "€8",
   "duration": "1–2 ore",
   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
@@ -3317,14 +3299,12 @@
   "maps_query": "Museo Archeologico Salinas, Palermo, Sicilia",
   "to_verify": [
    "discount",
-   "hours",
-   "how_to",
-   "price"
+   "how_to"
   ],
   "i18n": {
    "en": {
     "description": "Sicily's most important archaeological museum, in a former convent with cloisters. It holds the Selinunte metopes and Phoenician, Greek and Roman finds.",
-    "hours": "Tue–Sat approx. 9:30–18:30, Sun 9:30–13:30, closed Monday",
+    "hours": "Tue–Sat 9:00–18:30 · Sun 9:00–13:00 · closed on Monday",
     "price": "€8",
     "duration": "1–2 hours",
     "discount": "Free on the 1st Sunday of the month (regional sites)",
@@ -3333,7 +3313,7 @@
    },
    "es": {
     "description": "El museo arqueológico más importante de Sicilia, en un antiguo convento con claustros. Guarda las metopas de Selinunte y hallazgos fenicios, griegos y romanos.",
-    "hours": "Mar–sáb aprox. 9:30–18:30, dom 9:30–13:30, lunes cerrado",
+    "hours": "Mar–sáb 9:00–18:30 · dom 9:00–13:00 · lunes cerrado",
     "price": "8 €",
     "duration": "1–2 horas",
     "discount": "Gratis el 1.er domingo del mes (sitios regionales)",
@@ -3342,7 +3322,7 @@
    },
    "fr": {
     "description": "Le plus important musée archéologique de Sicile, dans un ancien couvent avec cloîtres. Il conserve les métopes de Sélinonte et des pièces phéniciennes, grecques et romaines.",
-    "hours": "Mar–sam env. 9h30–18h30, dim 9h30–13h30, fermé le lundi",
+    "hours": "Mar–sam 9h00–18h30 · dim 9h00–13h00 · fermé le lundi",
     "price": "8 €",
     "duration": "1–2 heures",
     "discount": "Gratuit le 1er dimanche du mois (sites régionaux)",
@@ -3351,7 +3331,7 @@
    },
    "de": {
     "description": "Siziliens wichtigstes archäologisches Museum in einem ehemaligen Kloster mit Kreuzgängen. Es zeigt die Metopen von Selinunt sowie phönizische, griechische und römische Funde.",
-    "hours": "Di–Sa ca. 9:30–18:30, So 9:30–13:30, montags geschlossen",
+    "hours": "Di–Sa 9:00–18:30 · So 9:00–13:00 · montags geschlossen",
     "price": "8 €",
     "duration": "1–2 Stunden",
     "discount": "Am 1. Sonntag im Monat gratis (regionale Stätten)",
@@ -3361,14 +3341,15 @@
   },
   "i18n_src": {
    "description": "Il più importante museo archeologico della Sicilia, in un ex convento con chiostri. Custodisce le metope di Selinunte e reperti fenici, greci e romani.",
-   "hours": "Mar–sab circa 9:30–18:30, dom 9:30–13:30, lunedì chiuso",
+   "hours": "Mar–sab 9:00–18:30 · dom 9:00–13:00 · lunedì chiuso",
    "price": "€8",
    "duration": "1–2 ore",
    "discount": "Gratis la 1ª domenica del mese (siti regionali)",
    "notes": "Ideale nelle giornate calde o piovose.",
    "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi."
   },
-  "discount": "Gratis la 1ª domenica del mese (siti regionali)"
+  "discount": "Gratis la 1ª domenica del mese (siti regionali)",
+  "ticket_url": "https://www.coopculture.it/it/prodotti/biglietto-museo-archeologico-regionale-antonino-salinas/"
  },
  "San Giovanni degli Eremiti": {
   "description": "Chiesa normanna con cinque cupole rosse di stile arabo e un chiostro romantico. Il giardino è profumato di agrumi e fiori.",
@@ -3381,9 +3362,7 @@
   "maps_query": "San Giovanni degli Eremiti, Palermo, Sicilia",
   "to_verify": [
    "discount",
-   "hours",
-   "how_to",
-   "price"
+   "how_to"
   ],
   "i18n": {
    "en": {
@@ -3445,9 +3424,7 @@
   "maps_query": "Palazzo Abatellis (Galleria Regionale), Palermo, Sicilia",
   "to_verify": [
    "discount",
-   "hours",
-   "how_to",
-   "price"
+   "how_to"
   ],
   "i18n": {
    "en": {
@@ -3500,7 +3477,7 @@
  },
  "Palazzo Chiaramonte-Steri": {
   "description": "Palazzo trecentesco che fu sede dell'Inquisizione: nelle celle restano i graffiti dei prigionieri. Nella sala grande è esposta la Vucciria di Guttuso.",
-  "hours": "Mar–dom circa 10:00–19:00, lunedì chiuso",
+  "hours": "Tutti i giorni 9:00–19:00 (marzo–ottobre) e 9:00–17:00 (novembre–febbraio), con visita guidata",
   "price": "€8 (ridotto €5) · con Orto Botanico €12",
   "duration": "1 ora",
   "how_to": "🚗 In auto da Trappeto circa 45 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
@@ -3508,14 +3485,12 @@
   "must_see": false,
   "maps_query": "Palazzo Chiaramonte-Steri, Palermo, Sicilia",
   "to_verify": [
-   "hours",
-   "how_to",
-   "price"
+   "how_to"
   ],
   "i18n": {
    "en": {
     "description": "14th-century palace that was the seat of the Inquisition: prisoners' graffiti remain in the cells. The great hall displays Guttuso's Vucciria.",
-    "hours": "Tue–Sun approx. 10:00–19:00, closed Monday",
+    "hours": "Daily 9:00–19:00 (March–October) and 9:00–17:00 (November–February), with a guided tour",
     "price": "€8 (reduced €5) · with Botanical Garden €12",
     "duration": "1 hour",
     "notes": "Guided tours recommended to understand the prison graffiti.",
@@ -3523,7 +3498,7 @@
    },
    "es": {
     "description": "Palacio del siglo XIV que fue sede de la Inquisición: en las celdas quedan los grafitis de los prisioneros. En el salón principal se expone la Vucciria de Guttuso.",
-    "hours": "Mar–dom aprox. 10:00–19:00, lunes cerrado",
+    "hours": "Todos los días 9:00–19:00 (marzo–octubre) y 9:00–17:00 (noviembre–febrero), con visita guiada",
     "price": "8 € (reducida 5 €) · con el Jardín Botánico 12 €",
     "duration": "1 hora",
     "notes": "Se recomiendan visitas guiadas para entender los grafitis de las cárceles.",
@@ -3531,7 +3506,7 @@
    },
    "fr": {
     "description": "Palais du XIVe siècle qui fut le siège de l'Inquisition : les cellules gardent les graffitis des prisonniers. La grande salle expose la Vucciria de Guttuso.",
-    "hours": "Mar–dim env. 10h00–19h00, fermé le lundi",
+    "hours": "Tous les jours 9h00–19h00 (mars–octobre) et 9h00–17h00 (novembre–février), avec visite guidée",
     "price": "8 € (réduit 5 €) · avec le Jardin botanique 12 €",
     "duration": "1 heure",
     "notes": "Visites guidées conseillées pour comprendre les graffitis des prisons.",
@@ -3539,7 +3514,7 @@
    },
    "de": {
     "description": "Palast aus dem 14. Jahrhundert, einst Sitz der Inquisition: In den Zellen sind die Graffiti der Gefangenen erhalten. Im großen Saal hängt Guttusos Vucciria.",
-    "hours": "Di–So ca. 10:00–19:00, montags geschlossen",
+    "hours": "Täglich 9:00–19:00 (März–Oktober) und 9:00–17:00 (November–Februar), mit Führung",
     "price": "8 € (ermäßigt 5 €) · mit Botanischem Garten 12 €",
     "duration": "1 Stunde",
     "notes": "Führungen empfohlen, um die Graffiti der Kerker zu verstehen.",
@@ -3548,12 +3523,13 @@
   },
   "i18n_src": {
    "description": "Palazzo trecentesco che fu sede dell'Inquisizione: nelle celle restano i graffiti dei prigionieri. Nella sala grande è esposta la Vucciria di Guttuso.",
-   "hours": "Mar–dom circa 10:00–19:00, lunedì chiuso",
+   "hours": "Tutti i giorni 9:00–19:00 (marzo–ottobre) e 9:00–17:00 (novembre–febbraio), con visita guidata",
    "price": "€8 (ridotto €5) · con Orto Botanico €12",
    "duration": "1 ora",
    "notes": "Visite guidate consigliate per capire i graffiti delle carceri.",
    "how_to": "🚗 In auto da Trappeto circa 45 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi."
-  }
+  },
+  "ticket_url": "https://www.coopculture.it/it/prodotti/biglietto-steri-palazzo-chiaromonte/"
  },
  "Mercato del Capo": {
   "description": "Il più antico mercato di Palermo, tra bancarelle di pesce, spezie e frutta e le \"abbanniate\" dei venditori. Ottimo per lo street food.",
@@ -3678,8 +3654,7 @@
   "to_verify": [
    "hours",
    "how_to",
-   "notes",
-   "price"
+   "notes"
   ],
   "i18n": {
    "en": {
@@ -3722,7 +3697,8 @@
    "duration": "1–2 ore",
    "notes": "Fresco e ombreggiato: perfetto nelle ore calde.",
    "how_to": "🚗 In auto da Trappeto circa 45 min (circa 45 km)"
-  }
+  },
+  "ticket_url": "https://www.coopculture.it/it/prodotti/biglietto-orto-botanico-delluniversita-degli-studi-di-palermo/"
  },
  "Molo Trapezoidale (Porto di Palermo)": {
   "description": "Il nuovo waterfront del porto di Palermo, con passeggiata sul mare, locali e vista su Monte Pellegrino. Spesso ospita eventi e concerti.",
@@ -3891,48 +3867,46 @@
  },
  "Villa Malfitano Whitaker": {
   "description": "Villa liberty della famiglia Whitaker, circondata da un parco con piante rare. All'interno arredi e collezioni originali di inizio Novecento.",
-  "hours": "Aperture variabili, spesso solo mattina",
-  "price": "Circa €6–8",
+  "hours": "Visite lun–sab alle 9:30, 11:00, 12:30 e 13:30 · domenica e festivi solo gruppi su prenotazione",
+  "price": "Parco e villa €15 (ridotto fino a 18 anni €6) · integrato con Mozia €25",
   "duration": "1 ora",
   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 40 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
   "notes": "Visite su orari variabili: verifica prima di andare.",
   "must_see": false,
   "maps_query": "Villa Malfitano Whitaker, Palermo, Sicilia",
   "to_verify": [
-   "hours",
    "how_to",
-   "notes",
-   "price"
+   "notes"
   ],
   "i18n": {
    "en": {
     "description": "Art Nouveau villa of the Whitaker family, surrounded by a park with rare plants. Inside, original early-20th-century furnishings and collections.",
-    "hours": "Varying opening times, often mornings only",
-    "price": "Approx. €6–8",
+    "hours": "Tours Mon–Sat at 9:30, 11:00, 12:30 and 13:30 · Sundays and holidays groups only, by booking",
+    "price": "Park and villa €15 (under 18 €6) · combined with Mozia €25",
     "duration": "1 hour",
     "notes": "Visits at varying times: check before you go.",
     "how_to": "🚗 By car from Trappeto approx. 40 min (approx. 40 km). 🚆 Alternatively, train from Balestrate station to Palermo Centrale (about 1 hour). The centre is easy to explore on foot."
    },
    "es": {
     "description": "Villa modernista de la familia Whitaker, rodeada de un parque con plantas raras. Dentro, mobiliario y colecciones originales de principios del siglo XX.",
-    "hours": "Apertura variable, a menudo solo por la mañana",
-    "price": "Aprox. 6–8 €",
+    "hours": "Visitas lun–sáb a las 9:30, 11:00, 12:30 y 13:30 · domingos y festivos solo grupos con reserva",
+    "price": "Parque y villa 15 € (menores de 18 6 €) · combinada con Mozia 25 €",
     "duration": "1 hora",
     "notes": "Visitas en horarios variables: compruébalo antes de ir.",
     "how_to": "🚗 En coche desde Trappeto aprox. 40 min (aprox. 40 km). 🚆 Como alternativa, tren desde la estación de Balestrate a Palermo Centrale (aprox. 1 hora). El centro se recorre bien a pie."
    },
    "fr": {
     "description": "Villa Art nouveau de la famille Whitaker, entourée d'un parc aux plantes rares. À l'intérieur, mobilier et collections d'origine du début du XXe siècle.",
-    "hours": "Ouverture variable, souvent le matin seulement",
-    "price": "Env. 6–8 €",
+    "hours": "Visites lun–sam à 9h30, 11h00, 12h30 et 13h30 · dimanche et jours fériés groupes uniquement, sur réservation",
+    "price": "Parc et villa 15 € (moins de 18 ans 6 €) · combiné avec Mozia 25 €",
     "duration": "1 heure",
     "notes": "Visites à horaires variables : vérifiez avant d'y aller.",
     "how_to": "🚗 En voiture depuis Trappeto env. 40 min (env. 40 km). 🚆 Sinon, train de la gare de Balestrate à Palermo Centrale (env. 1 heure). Le centre se visite facilement à pied."
    },
    "de": {
     "description": "Jugendstilvilla der Familie Whitaker, umgeben von einem Park mit seltenen Pflanzen. Innen originale Einrichtung und Sammlungen vom Anfang des 20. Jahrhunderts.",
-    "hours": "Wechselnde Öffnungszeiten, oft nur vormittags",
-    "price": "Ca. 6–8 €",
+    "hours": "Führungen Mo–Sa um 9:30, 11:00, 12:30 und 13:30 · So und Feiertage nur Gruppen mit Anmeldung",
+    "price": "Park und Villa 15 € (unter 18 6 €) · Kombi mit Mozia 25 €",
     "duration": "1 Stunde",
     "notes": "Besichtigung zu wechselnden Zeiten: vorher prüfen.",
     "how_to": "🚗 Mit dem Auto ab Trappeto ca. 40 min (ca. 40 km). 🚆 Alternativ Zug vom Bahnhof Balestrate nach Palermo Centrale (ca. 1 Stunde). Das Zentrum erkundet man gut zu Fuß."
@@ -3940,56 +3914,55 @@
   },
   "i18n_src": {
    "description": "Villa liberty della famiglia Whitaker, circondata da un parco con piante rare. All'interno arredi e collezioni originali di inizio Novecento.",
-   "hours": "Aperture variabili, spesso solo mattina",
-   "price": "Circa €6–8",
+   "hours": "Visite lun–sab alle 9:30, 11:00, 12:30 e 13:30 · domenica e festivi solo gruppi su prenotazione",
+   "price": "Parco e villa €15 (ridotto fino a 18 anni €6) · integrato con Mozia €25",
    "duration": "1 ora",
    "notes": "Visite su orari variabili: verifica prima di andare.",
    "how_to": "🚗 In auto da Trappeto circa 40 min (circa 40 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi."
-  }
+  },
+  "ticket_url": "https://www.fondazionewhitaker.it/organizza-la-visita/"
  },
  "Palazzina Cinese e Museo Pitrè": {
   "description": "Residenza reale in stile cinese voluta dai Borbone nel Parco della Favorita. Accanto, il Museo Pitrè racconta la vita e le tradizioni siciliane.",
-  "hours": "Aperture variabili, spesso mar–dom mattina",
-  "price": "Circa €5",
+  "hours": "Palazzina Cinese: mar–gio 9:00–13:00 · ven–sab 9:00–18:00 · 1ª domenica del mese 9:00–13:00 · lunedì chiusa",
+  "price": "€4 · gratis la 1ª domenica del mese",
   "duration": "1–2 ore",
   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
   "notes": "Aperture variabili: verifica prima di andare; nel parco si passeggia volentieri.",
   "must_see": false,
   "maps_query": "Palazzina Cinese e Museo Pitrè, Palermo, Sicilia",
   "to_verify": [
-   "hours",
-   "how_to",
-   "price"
+   "how_to"
   ],
   "i18n": {
    "en": {
     "description": "Chinese-style royal residence built by the Bourbons in the Favorita Park. Next door, the Pitrè Museum tells of Sicilian life and traditions.",
-    "hours": "Varying opening times, often Tue–Sun mornings",
-    "price": "Approx. €5",
+    "hours": "Chinese Palace: Tue–Thu 9:00–13:00 · Fri–Sat 9:00–18:00 · 1st Sunday of the month 9:00–13:00 · closed on Monday",
+    "price": "€4 · free on the 1st Sunday of the month",
     "duration": "1–2 hours",
     "notes": "Varying opening times: check before you go; the park is pleasant for a stroll.",
     "how_to": "🚗 By car from Trappeto approx. 40 min (approx. 45 km). 🚆 Alternatively, train from Balestrate station to Palermo Centrale (about 1 hour). The centre is easy to explore on foot."
    },
    "es": {
     "description": "Residencia real de estilo chino mandada construir por los Borbones en el Parque de la Favorita. Al lado, el Museo Pitrè cuenta la vida y las tradiciones sicilianas.",
-    "hours": "Apertura variable, a menudo mar–dom por la mañana",
-    "price": "Aprox. 5 €",
+    "hours": "Palacete Chino: mar–jue 9:00–13:00 · vie–sáb 9:00–18:00 · 1.er domingo del mes 9:00–13:00 · lunes cerrado",
+    "price": "4 € · gratis el 1.er domingo del mes",
     "duration": "1–2 horas",
     "notes": "Apertura variable: compruébalo antes de ir; en el parque se pasea a gusto.",
     "how_to": "🚗 En coche desde Trappeto aprox. 40 min (aprox. 45 km). 🚆 Como alternativa, tren desde la estación de Balestrate a Palermo Centrale (aprox. 1 hora). El centro se recorre bien a pie."
    },
    "fr": {
     "description": "Résidence royale de style chinois voulue par les Bourbons dans le parc de la Favorita. À côté, le musée Pitrè raconte la vie et les traditions siciliennes.",
-    "hours": "Ouverture variable, souvent mar–dim le matin",
-    "price": "Env. 5 €",
+    "hours": "Palais chinois : mar–jeu 9h00–13h00 · ven–sam 9h00–18h00 · 1er dimanche du mois 9h00–13h00 · fermé le lundi",
+    "price": "4 € · gratuit le 1er dimanche du mois",
     "duration": "1–2 heures",
     "notes": "Ouverture variable : vérifiez avant d'y aller ; le parc est agréable pour se promener.",
     "how_to": "🚗 En voiture depuis Trappeto env. 40 min (env. 45 km). 🚆 Sinon, train de la gare de Balestrate à Palermo Centrale (env. 1 heure). Le centre se visite facilement à pied."
    },
    "de": {
     "description": "Königliche Residenz im chinesischen Stil, von den Bourbonen im Park der Favorita erbaut. Daneben erzählt das Museo Pitrè vom sizilianischen Leben und Brauchtum.",
-    "hours": "Wechselnde Öffnungszeiten, oft Di–So vormittags",
-    "price": "Ca. 5 €",
+    "hours": "Chinesischer Palast: Di–Do 9:00–13:00 · Fr–Sa 9:00–18:00 · 1. Sonntag im Monat 9:00–13:00 · montags geschlossen",
+    "price": "4 € · am 1. Sonntag im Monat gratis",
     "duration": "1–2 Stunden",
     "notes": "Wechselnde Öffnungszeiten: vorher prüfen; im Park spaziert man gern.",
     "how_to": "🚗 Mit dem Auto ab Trappeto ca. 40 min (ca. 45 km). 🚆 Alternativ Zug vom Bahnhof Balestrate nach Palermo Centrale (ca. 1 Stunde). Das Zentrum erkundet man gut zu Fuß."
@@ -3997,8 +3970,8 @@
   },
   "i18n_src": {
    "description": "Residenza reale in stile cinese voluta dai Borbone nel Parco della Favorita. Accanto, il Museo Pitrè racconta la vita e le tradizioni siciliane.",
-   "hours": "Aperture variabili, spesso mar–dom mattina",
-   "price": "Circa €5",
+   "hours": "Palazzina Cinese: mar–gio 9:00–13:00 · ven–sab 9:00–18:00 · 1ª domenica del mese 9:00–13:00 · lunedì chiusa",
+   "price": "€4 · gratis la 1ª domenica del mese",
    "duration": "1–2 ore",
    "notes": "Aperture variabili: verifica prima di andare; nel parco si passeggia volentieri.",
    "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi."
@@ -6557,5 +6530,470 @@
    "notes": "Per vederla dall'alto sali sulla terrazza del monastero di Santa Caterina, a pagamento.",
    "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi."
   }
+ },
+ "Chiesa di San Cataldo": {
+  "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
+  "must_see": false,
+  "maps_query": "Chiesa di San Cataldo, Piazza Bellini, Palermo",
+  "to_verify": [
+   "how_to"
+  ],
+  "i18n": {
+   "en": {
+    "how_to": "🚗 By car from Trappeto approx. 40 min (approx. 45 km). 🚆 Alternatively, train from Balestrate station to Palermo Centrale (about 1 hour). The centre is easy to explore on foot.",
+    "description": "A small 12th-century Norman church with three red domes, next to the Martorana. Inside it is bare and atmospheric, with its original mosaic floor: part of the Arab-Norman UNESCO site.",
+    "hours": "Daily 10:00–13:30 and 14:00–18:00 (March–October) · 9:00–13:30 and 14:00–17:00 (November–February)",
+    "price": "€2.50",
+    "duration": "15 minutes",
+    "notes": "Combine it with the Martorana, on the same square."
+   },
+   "es": {
+    "how_to": "🚗 En coche desde Trappeto aprox. 40 min (aprox. 45 km). 🚆 Como alternativa, tren desde la estación de Balestrate a Palermo Centrale (aprox. 1 hora). El centro se recorre bien a pie.",
+    "description": "Pequeña iglesia normanda del siglo XII con tres cúpulas rojas, junto a la Martorana. Por dentro es austera y sugerente, con el suelo de mosaico original: forma parte del sitio UNESCO árabe-normando.",
+    "hours": "Todos los días 10:00–13:30 y 14:00–18:00 (marzo–octubre) · 9:00–13:30 y 14:00–17:00 (noviembre–febrero)",
+    "price": "2,50 €",
+    "duration": "15 minutos",
+    "notes": "Combínala con la Martorana, en la misma plaza."
+   },
+   "fr": {
+    "how_to": "🚗 En voiture depuis Trappeto env. 40 min (env. 45 km). 🚆 Sinon, train de la gare de Balestrate à Palermo Centrale (env. 1 heure). Le centre se visite facilement à pied.",
+    "description": "Petite église normande du XIIe siècle aux trois coupoles rouges, à côté de la Martorana. L'intérieur, dépouillé et saisissant, conserve son sol en mosaïque d'origine : elle fait partie du site UNESCO arabo-normand.",
+    "hours": "Tous les jours 10h00–13h30 et 14h00–18h00 (mars–octobre) · 9h00–13h30 et 14h00–17h00 (novembre–février)",
+    "price": "2,50 €",
+    "duration": "15 minutes",
+    "notes": "À combiner avec la Martorana, sur la même place."
+   },
+   "de": {
+    "how_to": "🚗 Mit dem Auto ab Trappeto ca. 40 min (ca. 45 km). 🚆 Alternativ Zug vom Bahnhof Balestrate nach Palermo Centrale (ca. 1 Stunde). Das Zentrum erkundet man gut zu Fuß.",
+    "description": "Kleine normannische Kirche aus dem 12. Jahrhundert mit drei roten Kuppeln neben der Martorana. Innen schlicht und stimmungsvoll, mit originalem Mosaikboden: Teil der arabisch-normannischen UNESCO-Stätte.",
+    "hours": "Täglich 10:00–13:30 und 14:00–18:00 (März–Oktober) · 9:00–13:30 und 14:00–17:00 (November–Februar)",
+    "price": "2,50 €",
+    "duration": "15 Minuten",
+    "notes": "Am besten zusammen mit der Martorana am selben Platz besuchen."
+   }
+  },
+  "i18n_src": {
+   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
+   "description": "Piccola chiesa normanna del XII secolo con tre cupolette rosse, accanto alla Martorana. Dentro è spoglia e suggestiva, con il pavimento originale a mosaico: fa parte del sito UNESCO arabo-normanno.",
+   "hours": "Tutti i giorni 10:00–13:30 e 14:00–18:00 (marzo–ottobre) · 9:00–13:30 e 14:00–17:00 (novembre–febbraio)",
+   "price": "€2,50",
+   "duration": "15 minuti",
+   "notes": "Abbinala alla Martorana, che è sulla stessa piazza."
+  },
+  "description": "Piccola chiesa normanna del XII secolo con tre cupolette rosse, accanto alla Martorana. Dentro è spoglia e suggestiva, con il pavimento originale a mosaico: fa parte del sito UNESCO arabo-normanno.",
+  "hours": "Tutti i giorni 10:00–13:30 e 14:00–18:00 (marzo–ottobre) · 9:00–13:30 e 14:00–17:00 (novembre–febbraio)",
+  "price": "€2,50",
+  "duration": "15 minuti",
+  "notes": "Abbinala alla Martorana, che è sulla stessa piazza.",
+  "info_updated": "2026-12-02"
+ },
+ "Ponte dell'Ammiraglio": {
+  "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
+  "must_see": false,
+  "maps_query": "Ponte dell'Ammiraglio, Palermo",
+  "to_verify": [
+   "how_to"
+  ],
+  "i18n": {
+   "en": {
+    "how_to": "🚗 By car from Trappeto approx. 40 min (approx. 45 km). 🚆 Alternatively, train from Balestrate station to Palermo Centrale (about 1 hour). The centre is easy to explore on foot.",
+    "description": "A stone bridge built around 1131 by Admiral George of Antioch over the Oreto river, which has since been diverted: it now stands in a garden. One of the monuments of the Arab-Norman UNESCO site, also linked to Garibaldi's arrival in 1860.",
+    "hours": "Always open",
+    "price": "Free",
+    "duration": "15 minutes",
+    "notes": "It is a little outside the historic centre: easy by car or bus."
+   },
+   "es": {
+    "how_to": "🚗 En coche desde Trappeto aprox. 40 min (aprox. 45 km). 🚆 Como alternativa, tren desde la estación de Balestrate a Palermo Centrale (aprox. 1 hora). El centro se recorre bien a pie.",
+    "description": "Puente de piedra construido hacia 1131 por el almirante Jorge de Antioquía sobre el río Oreto, hoy desviado: queda en medio de un jardín. Es uno de los monumentos del sitio UNESCO árabe-normando, ligado también a la llegada de Garibaldi en 1860.",
+    "hours": "Siempre accesible",
+    "price": "Gratis",
+    "duration": "15 minutos",
+    "notes": "Está algo fuera del centro histórico: cómodo en coche o en autobús."
+   },
+   "fr": {
+    "how_to": "🚗 En voiture depuis Trappeto env. 40 min (env. 45 km). 🚆 Sinon, train de la gare de Balestrate à Palermo Centrale (env. 1 heure). Le centre se visite facilement à pied.",
+    "description": "Pont de pierre construit vers 1131 par l'amiral Georges d'Antioche sur l'Oreto, rivière depuis détournée : il se dresse aujourd'hui dans un jardin. Monument du site UNESCO arabo-normand, il est aussi lié à l'arrivée de Garibaldi en 1860.",
+    "hours": "Toujours accessible",
+    "price": "Gratuit",
+    "duration": "15 minutes",
+    "notes": "Il est un peu à l'écart du centre historique : facile en voiture ou en bus."
+   },
+   "de": {
+    "how_to": "🚗 Mit dem Auto ab Trappeto ca. 40 min (ca. 45 km). 🚆 Alternativ Zug vom Bahnhof Balestrate nach Palermo Centrale (ca. 1 Stunde). Das Zentrum erkundet man gut zu Fuß.",
+    "description": "Steinbrücke, um 1131 von Admiral Georg von Antiochia über den später umgeleiteten Fluss Oreto gebaut: Heute steht sie in einem Garten. Eines der Monumente der arabisch-normannischen UNESCO-Stätte, auch mit Garibaldis Ankunft 1860 verbunden.",
+    "hours": "Immer zugänglich",
+    "price": "Kostenlos",
+    "duration": "15 Minuten",
+    "notes": "Liegt etwas außerhalb der Altstadt: bequem mit Auto oder Bus."
+   }
+  },
+  "i18n_src": {
+   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
+   "description": "Ponte in pietra costruito intorno al 1131 dall'ammiraglio Giorgio d'Antiochia sul fiume Oreto, oggi deviato: resta in mezzo a un giardino. È uno dei monumenti del sito UNESCO arabo-normanno, legato anche all'arrivo di Garibaldi nel 1860.",
+   "hours": "Sempre accessibile",
+   "price": "Gratis",
+   "duration": "15 minuti",
+   "notes": "È un po' fuori dal centro storico: comodo in auto o in bus."
+  },
+  "description": "Ponte in pietra costruito intorno al 1131 dall'ammiraglio Giorgio d'Antiochia sul fiume Oreto, oggi deviato: resta in mezzo a un giardino. È uno dei monumenti del sito UNESCO arabo-normanno, legato anche all'arrivo di Garibaldi nel 1860.",
+  "hours": "Sempre accessibile",
+  "price": "Gratis",
+  "duration": "15 minuti",
+  "notes": "È un po' fuori dal centro storico: comodo in auto o in bus.",
+  "info_updated": "2026-12-02"
+ },
+ "Museo delle Marionette Antonio Pasqualino": {
+  "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
+  "must_see": false,
+  "maps_query": "Museo Internazionale delle Marionette Antonio Pasqualino, Palermo",
+  "to_verify": [
+   "how_to"
+  ],
+  "i18n": {
+   "en": {
+    "how_to": "🚗 By car from Trappeto approx. 40 min (approx. 45 km). 🚆 Alternatively, train from Balestrate station to Palermo Centrale (about 1 hour). The centre is easy to explore on foot.",
+    "description": "The museum of the Opera dei Pupi, UNESCO intangible heritage: thousands of Sicilian and world puppets, with puppet shows full of paladins, Saracens and duels.",
+    "hours": "Tue–Sat 10:00–18:00 · Sun, Mon and holidays 10:00–14:00 · shows: see the museum website",
+    "price": "€5 · €10 with the puppet show",
+    "duration": "1 hour (2 with the show)",
+    "notes": "With children, the puppet show is a must."
+   },
+   "es": {
+    "how_to": "🚗 En coche desde Trappeto aprox. 40 min (aprox. 45 km). 🚆 Como alternativa, tren desde la estación de Balestrate a Palermo Centrale (aprox. 1 hora). El centro se recorre bien a pie.",
+    "description": "El museo de la Opera dei Pupi, patrimonio inmaterial de la UNESCO: miles de marionetas sicilianas y del mundo, con espectáculos de pupi con paladines, sarracenos y duelos.",
+    "hours": "Mar–sáb 10:00–18:00 · dom, lun y festivos 10:00–14:00 · espectáculos: ver la web del museo",
+    "price": "5 € · 10 € con el espectáculo de pupi",
+    "duration": "1 hora (2 con el espectáculo)",
+    "notes": "Con niños, el espectáculo de pupi es imprescindible."
+   },
+   "fr": {
+    "how_to": "🚗 En voiture depuis Trappeto env. 40 min (env. 45 km). 🚆 Sinon, train de la gare de Balestrate à Palermo Centrale (env. 1 heure). Le centre se visite facilement à pied.",
+    "description": "Le musée de l'Opera dei Pupi, patrimoine immatériel de l'UNESCO : des milliers de marionnettes siciliennes et du monde, avec des spectacles de pupi, paladins, Sarrasins et duels.",
+    "hours": "Mar–sam 10h00–18h00 · dim, lun et jours fériés 10h00–14h00 · spectacles : voir le site du musée",
+    "price": "5 € · 10 € avec le spectacle de pupi",
+    "duration": "1 heure (2 avec le spectacle)",
+    "notes": "Avec des enfants, le spectacle de pupi est incontournable."
+   },
+   "de": {
+    "how_to": "🚗 Mit dem Auto ab Trappeto ca. 40 min (ca. 45 km). 🚆 Alternativ Zug vom Bahnhof Balestrate nach Palermo Centrale (ca. 1 Stunde). Das Zentrum erkundet man gut zu Fuß.",
+    "description": "Das Museum der Opera dei Pupi, immaterielles UNESCO-Erbe: Tausende sizilianische und internationale Marionetten, mit Pupi-Vorstellungen voller Paladine, Sarazenen und Duelle.",
+    "hours": "Di–Sa 10:00–18:00 · So, Mo und Feiertage 10:00–14:00 · Vorstellungen: siehe Website des Museums",
+    "price": "5 € · 10 € mit Pupi-Vorstellung",
+    "duration": "1 Stunde (2 mit Vorstellung)",
+    "notes": "Mit Kindern ist die Pupi-Vorstellung ein Muss."
+   }
+  },
+  "i18n_src": {
+   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
+   "description": "Il museo dell'Opera dei Pupi, patrimonio immateriale UNESCO: migliaia di marionette siciliane e del mondo, con spettacoli di pupi con paladini, saraceni e duelli.",
+   "hours": "Mar–sab 10:00–18:00 · dom, lun e festivi 10:00–14:00 · spettacoli: vedi sito del museo",
+   "price": "€5 · €10 con lo spettacolo di pupi",
+   "duration": "1 ora (2 con lo spettacolo)",
+   "notes": "Con i bambini lo spettacolo di pupi è un'esperienza da non perdere."
+  },
+  "description": "Il museo dell'Opera dei Pupi, patrimonio immateriale UNESCO: migliaia di marionette siciliane e del mondo, con spettacoli di pupi con paladini, saraceni e duelli.",
+  "hours": "Mar–sab 10:00–18:00 · dom, lun e festivi 10:00–14:00 · spettacoli: vedi sito del museo",
+  "price": "€5 · €10 con lo spettacolo di pupi",
+  "duration": "1 ora (2 con lo spettacolo)",
+  "notes": "Con i bambini lo spettacolo di pupi è un'esperienza da non perdere.",
+  "ticket_url": "https://www.museodellemarionette.it/",
+  "info_updated": "2026-12-02"
+ },
+ "Chiesa del Gesù (Casa Professa)": {
+  "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
+  "must_see": false,
+  "maps_query": "Chiesa del Gesù Casa Professa, Palermo",
+  "to_verify": [
+   "how_to"
+  ],
+  "i18n": {
+   "en": {
+    "how_to": "🚗 By car from Trappeto approx. 40 min (approx. 45 km). 🚆 Alternatively, train from Balestrate station to Palermo Centrale (about 1 hour). The centre is easy to explore on foot.",
+    "description": "Palermo's richest Baroque church: every wall is covered with \"marmi mischi\", inlays of coloured stones, and stucco. Next door is the museum of the Jesuit Casa Professa.",
+    "hours": "Mon–Sat and holidays 9:30–18:30 (16:30 in winter) · Sunday services only",
+    "price": "Church €2 · museum and church €6",
+    "duration": "30 minutes",
+    "notes": "It is just steps from Ballarò market: visit them together."
+   },
+   "es": {
+    "how_to": "🚗 En coche desde Trappeto aprox. 40 min (aprox. 45 km). 🚆 Como alternativa, tren desde la estación de Balestrate a Palermo Centrale (aprox. 1 hora). El centro se recorre bien a pie.",
+    "description": "La iglesia barroca más rica de Palermo: cada pared está cubierta de \"marmi mischi\", taraceas de piedras de colores, y estucos. Al lado está el museo de la Casa Profesa de los jesuitas.",
+    "hours": "Lun–sáb y festivos 9:30–18:30 (16:30 en invierno) · domingo solo misas",
+    "price": "Iglesia 2 € · museo e iglesia 6 €",
+    "duration": "30 minutos",
+    "notes": "Está a dos pasos del mercado de Ballarò: se visitan juntos."
+   },
+   "fr": {
+    "how_to": "🚗 En voiture depuis Trappeto env. 40 min (env. 45 km). 🚆 Sinon, train de la gare de Balestrate à Palermo Centrale (env. 1 heure). Le centre se visite facilement à pied.",
+    "description": "L'église baroque la plus riche de Palerme : chaque mur est couvert de « marmi mischi », marqueteries de pierres colorées, et de stucs. À côté se trouve le musée de la Casa Professa des Jésuites.",
+    "hours": "Lun–sam et jours fériés 9h30–18h30 (16h30 en hiver) · dimanche messes uniquement",
+    "price": "Église 2 € · musée et église 6 €",
+    "duration": "30 minutes",
+    "notes": "Elle est à deux pas du marché de Ballarò : à visiter ensemble."
+   },
+   "de": {
+    "how_to": "🚗 Mit dem Auto ab Trappeto ca. 40 min (ca. 45 km). 🚆 Alternativ Zug vom Bahnhof Balestrate nach Palermo Centrale (ca. 1 Stunde). Das Zentrum erkundet man gut zu Fuß.",
+    "description": "Palermos prächtigste Barockkirche: Jede Wand ist mit „Marmi mischi“, Intarsien aus farbigem Stein, und Stuck bedeckt. Daneben liegt das Museum der jesuitischen Casa Professa.",
+    "hours": "Mo–Sa und Feiertage 9:30–18:30 (im Winter 16:30) · sonntags nur Messen",
+    "price": "Kirche 2 € · Museum und Kirche 6 €",
+    "duration": "30 Minuten",
+    "notes": "Nur ein paar Schritte vom Ballarò-Markt: am besten zusammen besuchen."
+   }
+  },
+  "i18n_src": {
+   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
+   "description": "La chiesa barocca più ricca di Palermo: ogni parete è coperta di marmi mischi e tramischi, intarsi di pietre colorate, e stucchi. Accanto c'è il museo della Casa Professa dei Gesuiti.",
+   "hours": "Lun–sab e festivi 9:30–18:30 (16:30 in inverno) · domenica solo messe",
+   "price": "Chiesa €2 · museo e chiesa €6",
+   "duration": "30 minuti",
+   "notes": "È a due passi dal mercato di Ballarò: si visitano insieme."
+  },
+  "description": "La chiesa barocca più ricca di Palermo: ogni parete è coperta di marmi mischi e tramischi, intarsi di pietre colorate, e stucchi. Accanto c'è il museo della Casa Professa dei Gesuiti.",
+  "hours": "Lun–sab e festivi 9:30–18:30 (16:30 in inverno) · domenica solo messe",
+  "price": "Chiesa €2 · museo e chiesa €6",
+  "duration": "30 minuti",
+  "notes": "È a due passi dal mercato di Ballarò: si visitano insieme.",
+  "info_updated": "2026-12-02"
+ },
+ "Oratori del Serpotta (Santa Cita e San Domenico)": {
+  "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
+  "must_see": false,
+  "maps_query": "Oratorio di Santa Cita, Via Valverde, Palermo",
+  "to_verify": [
+   "how_to"
+  ],
+  "i18n": {
+   "en": {
+    "how_to": "🚗 By car from Trappeto approx. 40 min (approx. 45 km). 🚆 Alternatively, train from Balestrate station to Palermo Centrale (about 1 hour). The centre is easy to explore on foot.",
+    "description": "Two oratories decorated by Giacomo Serpotta with gleaming white stucco that looks like marble: cherubs, allegories and the Battle of Lepanto. The Rosary oratory of San Domenico also holds an altarpiece by Van Dyck.",
+    "hours": "Daily except Tuesday 10:00–13:30 and 14:00–18:00 (March–October) · 9:00–13:30 and 14:00–17:00 (November–February)",
+    "price": "€6 single ticket for both oratories",
+    "duration": "1 hour",
+    "notes": "Little known but among the most beautiful sights in Palermo: they are rarely crowded."
+   },
+   "es": {
+    "how_to": "🚗 En coche desde Trappeto aprox. 40 min (aprox. 45 km). 🚆 Como alternativa, tren desde la estación de Balestrate a Palermo Centrale (aprox. 1 hora). El centro se recorre bien a pie.",
+    "description": "Dos oratorios decorados por Giacomo Serpotta con estucos blanquísimos que parecen mármol: angelotes, alegorías y la batalla de Lepanto. En el oratorio del Rosario de San Domenico hay también un retablo de Van Dyck.",
+    "hours": "Todos los días salvo martes 10:00–13:30 y 14:00–18:00 (marzo–octubre) · 9:00–13:30 y 14:00–17:00 (noviembre–febrero)",
+    "price": "6 € entrada única para los dos oratorios",
+    "duration": "1 hora",
+    "notes": "Poco conocidos pero de lo más bonito de Palermo: casi nunca hay mucha gente."
+   },
+   "fr": {
+    "how_to": "🚗 En voiture depuis Trappeto env. 40 min (env. 45 km). 🚆 Sinon, train de la gare de Balestrate à Palermo Centrale (env. 1 heure). Le centre se visite facilement à pied.",
+    "description": "Deux oratoires décorés par Giacomo Serpotta de stucs d'un blanc éclatant qui ressemblent à du marbre : putti, allégories et la bataille de Lépante. L'oratoire du Rosaire de San Domenico abrite aussi un retable de Van Dyck.",
+    "hours": "Tous les jours sauf mardi 10h00–13h30 et 14h00–18h00 (mars–octobre) · 9h00–13h30 et 14h00–17h00 (novembre–février)",
+    "price": "6 € billet unique pour les deux oratoires",
+    "duration": "1 heure",
+    "notes": "Peu connus mais parmi les plus belles choses de Palerme : il y a presque toujours peu de monde."
+   },
+   "de": {
+    "how_to": "🚗 Mit dem Auto ab Trappeto ca. 40 min (ca. 45 km). 🚆 Alternativ Zug vom Bahnhof Balestrate nach Palermo Centrale (ca. 1 Stunde). Das Zentrum erkundet man gut zu Fuß.",
+    "description": "Zwei Oratorien, von Giacomo Serpotta mit strahlend weißem Stuck geschmückt, der wie Marmor wirkt: Putten, Allegorien und die Schlacht von Lepanto. Im Rosenkranz-Oratorium von San Domenico hängt auch ein Altarbild von Van Dyck.",
+    "hours": "Täglich außer Dienstag 10:00–13:30 und 14:00–18:00 (März–Oktober) · 9:00–13:30 und 14:00–17:00 (November–Februar)",
+    "price": "6 € Einzelticket für beide Oratorien",
+    "duration": "1 Stunde",
+    "notes": "Wenig bekannt, aber mit das Schönste in Palermo: fast immer wenig Besucher."
+   }
+  },
+  "i18n_src": {
+   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
+   "description": "Due oratori decorati da Giacomo Serpotta con stucchi bianchissimi che sembrano marmo: putti, allegorie e la scena della battaglia di Lepanto. Nell'oratorio del Rosario di San Domenico c'è anche una pala di Van Dyck.",
+   "hours": "Tutti i giorni tranne martedì 10:00–13:30 e 14:00–18:00 (marzo–ottobre) · 9:00–13:30 e 14:00–17:00 (novembre–febbraio)",
+   "price": "€6 biglietto unico per i due oratori",
+   "duration": "1 ora",
+   "notes": "Poco conosciuti ma tra le cose più belle di Palermo: c'è quasi sempre poca gente."
+  },
+  "description": "Due oratori decorati da Giacomo Serpotta con stucchi bianchissimi che sembrano marmo: putti, allegorie e la scena della battaglia di Lepanto. Nell'oratorio del Rosario di San Domenico c'è anche una pala di Van Dyck.",
+  "hours": "Tutti i giorni tranne martedì 10:00–13:30 e 14:00–18:00 (marzo–ottobre) · 9:00–13:30 e 14:00–17:00 (novembre–febbraio)",
+  "price": "€6 biglietto unico per i due oratori",
+  "duration": "1 ora",
+  "notes": "Poco conosciuti ma tra le cose più belle di Palermo: c'è quasi sempre poca gente.",
+  "info_updated": "2026-12-02"
+ },
+ "Monastero di Santa Caterina e terrazze": {
+  "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
+  "must_see": false,
+  "maps_query": "Monastero di Santa Caterina, Piazza Bellini, Palermo",
+  "to_verify": [
+   "how_to",
+   "price"
+  ],
+  "i18n": {
+   "en": {
+    "how_to": "🚗 By car from Trappeto approx. 40 min (approx. 45 km). 🚆 Alternatively, train from Balestrate station to Palermo Centrale (about 1 hour). The centre is easy to explore on foot.",
+    "description": "A Baroque church and former enclosed convent overlooking Piazza Pretoria. You can visit the cloister, the terraces with views over the Pretoria Fountain and the domes, and the pastry shop that still makes the nuns' sweets.",
+    "hours": "Daily 10:00–18:00 (March–October) · 9:00–17:00 (November–February) · last entry 45 minutes before",
+    "price": "Church €3 · convent and terrace from about €5",
+    "duration": "1 hour",
+    "notes": "Try the \"minne di Sant'Agata\" or a cannolo from the convent's pastry shop."
+   },
+   "es": {
+    "how_to": "🚗 En coche desde Trappeto aprox. 40 min (aprox. 45 km). 🚆 Como alternativa, tren desde la estación de Balestrate a Palermo Centrale (aprox. 1 hora). El centro se recorre bien a pie.",
+    "description": "Iglesia barroca y antiguo convento de clausura que dan a la Piazza Pretoria. Se visitan el claustro, las terrazas con vistas a la Fuente Pretoria y a las cúpulas, y la dulcería que aún prepara los dulces de las monjas.",
+    "hours": "Todos los días 10:00–18:00 (marzo–octubre) · 9:00–17:00 (noviembre–febrero) · última entrada 45 minutos antes",
+    "price": "Iglesia 3 € · monasterio y terraza desde unos 5 €",
+    "duration": "1 hora",
+    "notes": "Prueba las \"minne di Sant'Agata\" o el cannolo de la dulcería del monasterio."
+   },
+   "fr": {
+    "how_to": "🚗 En voiture depuis Trappeto env. 40 min (env. 45 km). 🚆 Sinon, train de la gare de Balestrate à Palermo Centrale (env. 1 heure). Le centre se visite facilement à pied.",
+    "description": "Église baroque et ancien couvent cloîtré donnant sur la Piazza Pretoria. On visite le cloître, les terrasses avec vue sur la fontaine Pretoria et les coupoles, et la pâtisserie qui prépare encore les douceurs des religieuses.",
+    "hours": "Tous les jours 10h00–18h00 (mars–octobre) · 9h00–17h00 (novembre–février) · dernière entrée 45 minutes avant",
+    "price": "Église 3 € · couvent et terrasse dès env. 5 €",
+    "duration": "1 heure",
+    "notes": "Goûtez les « minne di Sant'Agata » ou le cannolo de la pâtisserie du couvent."
+   },
+   "de": {
+    "how_to": "🚗 Mit dem Auto ab Trappeto ca. 40 min (ca. 45 km). 🚆 Alternativ Zug vom Bahnhof Balestrate nach Palermo Centrale (ca. 1 Stunde). Das Zentrum erkundet man gut zu Fuß.",
+    "description": "Barockkirche und ehemaliges Klausurkloster an der Piazza Pretoria. Zu sehen sind der Kreuzgang, die Terrassen mit Blick auf den Prätorianischen Brunnen und die Kuppeln sowie die Dolceria, die noch die Süßigkeiten der Nonnen macht.",
+    "hours": "Täglich 10:00–18:00 (März–Oktober) · 9:00–17:00 (November–Februar) · letzter Einlass 45 Minuten vorher",
+    "price": "Kirche 3 € · Kloster und Terrasse ab ca. 5 €",
+    "duration": "1 Stunde",
+    "notes": "Probiere die „Minne di Sant'Agata“ oder einen Cannolo aus der Klosterkonditorei."
+   }
+  },
+  "i18n_src": {
+   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
+   "description": "Chiesa barocca e monastero di clausura affacciati su Piazza Pretoria. Si visitano il chiostro, le terrazze con la vista sulla Fontana Pretoria e sulle cupole, e la dolceria che prepara ancora i dolci delle monache.",
+   "hours": "Tutti i giorni 10:00–18:00 (marzo–ottobre) · 9:00–17:00 (novembre–febbraio) · ultimo ingresso 45 minuti prima",
+   "price": "Chiesa €3 · monastero e terrazza da circa €5",
+   "duration": "1 ora",
+   "notes": "Assaggia le \"minne di Sant'Agata\" o il cannolo della dolceria del monastero."
+  },
+  "description": "Chiesa barocca e monastero di clausura affacciati su Piazza Pretoria. Si visitano il chiostro, le terrazze con la vista sulla Fontana Pretoria e sulle cupole, e la dolceria che prepara ancora i dolci delle monache.",
+  "hours": "Tutti i giorni 10:00–18:00 (marzo–ottobre) · 9:00–17:00 (novembre–febbraio) · ultimo ingresso 45 minuti prima",
+  "price": "Chiesa €3 · monastero e terrazza da circa €5",
+  "duration": "1 ora",
+  "notes": "Assaggia le \"minne di Sant'Agata\" o il cannolo della dolceria del monastero.",
+  "ticket_url": "https://en.monasterosantacaterina.com/",
+  "info_updated": "2026-12-02"
+ },
+ "Galleria d'Arte Moderna (GAM)": {
+  "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
+  "must_see": false,
+  "maps_query": "Galleria d'Arte Moderna, Via Sant'Anna 21, Palermo",
+  "to_verify": [
+   "how_to"
+  ],
+  "i18n": {
+   "en": {
+    "how_to": "🚗 By car from Trappeto approx. 40 min (approx. 45 km). 🚆 Alternatively, train from Balestrate station to Palermo Centrale (about 1 hour). The centre is easy to explore on foot.",
+    "description": "Museum of Sicilian and Italian art of the 19th and 20th centuries, in a former convent with a lovely cloister, in the heart of the Kalsa.",
+    "hours": "Daily 9:30–18:30",
+    "price": "€10",
+    "duration": "1–2 hours",
+    "notes": "A good choice for a rainy day.",
+    "discount": "Free on the 1st Sunday of the month"
+   },
+   "es": {
+    "how_to": "🚗 En coche desde Trappeto aprox. 40 min (aprox. 45 km). 🚆 Como alternativa, tren desde la estación de Balestrate a Palermo Centrale (aprox. 1 hora). El centro se recorre bien a pie.",
+    "description": "Museo del arte siciliano e italiano de los siglos XIX y XX, en un antiguo convento con un bonito claustro, en el corazón de la Kalsa.",
+    "hours": "Todos los días 9:30–18:30",
+    "price": "10 €",
+    "duration": "1–2 horas",
+    "notes": "Buena opción para un día de lluvia.",
+    "discount": "Gratis el 1.er domingo del mes"
+   },
+   "fr": {
+    "how_to": "🚗 En voiture depuis Trappeto env. 40 min (env. 45 km). 🚆 Sinon, train de la gare de Balestrate à Palermo Centrale (env. 1 heure). Le centre se visite facilement à pied.",
+    "description": "Musée de l'art sicilien et italien des XIXe et XXe siècles, dans un ancien couvent au beau cloître, au cœur de la Kalsa.",
+    "hours": "Tous les jours 9h30–18h30",
+    "price": "10 €",
+    "duration": "1–2 heures",
+    "notes": "Un bon choix pour un jour de pluie.",
+    "discount": "Gratuit le 1er dimanche du mois"
+   },
+   "de": {
+    "how_to": "🚗 Mit dem Auto ab Trappeto ca. 40 min (ca. 45 km). 🚆 Alternativ Zug vom Bahnhof Balestrate nach Palermo Centrale (ca. 1 Stunde). Das Zentrum erkundet man gut zu Fuß.",
+    "description": "Museum für sizilianische und italienische Kunst des 19. und 20. Jahrhunderts in einem ehemaligen Kloster mit schönem Kreuzgang, mitten in der Kalsa.",
+    "hours": "Täglich 9:30–18:30",
+    "price": "10 €",
+    "duration": "1–2 Stunden",
+    "notes": "Gute Wahl für einen Regentag.",
+    "discount": "Am 1. Sonntag im Monat gratis"
+   }
+  },
+  "i18n_src": {
+   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
+   "description": "Museo dell'arte siciliana e italiana tra Ottocento e Novecento, in un ex convento con un bel chiostro, nel cuore della Kalsa.",
+   "hours": "Tutti i giorni 9:30–18:30",
+   "price": "€10",
+   "duration": "1–2 ore",
+   "notes": "Buona scelta per un giorno di pioggia.",
+   "discount": "Gratis la 1ª domenica del mese"
+  },
+  "description": "Museo dell'arte siciliana e italiana tra Ottocento e Novecento, in un ex convento con un bel chiostro, nel cuore della Kalsa.",
+  "hours": "Tutti i giorni 9:30–18:30",
+  "price": "€10",
+  "duration": "1–2 ore",
+  "notes": "Buona scelta per un giorno di pioggia.",
+  "discount": "Gratis la 1ª domenica del mese",
+  "info_updated": "2026-12-02"
+ },
+ "Museo Pepoli (Trapani)": {
+  "how_to": "🚗 In auto da Trappeto circa 1 h (circa 70 km)",
+  "must_see": false,
+  "maps_query": "Museo Regionale Agostino Pepoli, Trapani",
+  "to_verify": [
+   "how_to",
+   "hours",
+   "price"
+  ],
+  "i18n": {
+   "en": {
+    "how_to": "🚗 By car from Trappeto approx. 1 h (approx. 70 km)",
+    "description": "Trapani's museum, in a former convent next to the Sanctuary of the Annunziata: famous for its unique coral nativity scenes and jewellery, as well as sculpture and painting.",
+    "hours": "Tue–Sat morning and early afternoon, Sun morning only, closed Monday (check hours before you go)",
+    "price": "About €6 (reduced €3)",
+    "duration": "1–2 hours",
+    "notes": "Combine it with the Sanctuary of the Annunziata next door.",
+    "discount": "Free on the 1st Sunday of the month (regional sites)"
+   },
+   "es": {
+    "how_to": "🚗 En coche desde Trappeto aprox. 1 h (aprox. 70 km)",
+    "description": "El museo de Trapani, en un antiguo convento junto al Santuario de la Anunciada: famoso por sus belenes y joyas de coral, únicos en el mundo, además de esculturas y pinturas.",
+    "hours": "Mar–sáb por la mañana y primera tarde, dom solo mañana, lunes cerrado (comprueba el horario antes de ir)",
+    "price": "Aprox. 6 € (reducida 3 €)",
+    "duration": "1–2 horas",
+    "notes": "Combínalo con el Santuario de la Anunciada, que está al lado.",
+    "discount": "Gratis el 1.er domingo del mes (sitios regionales)"
+   },
+   "fr": {
+    "how_to": "🚗 En voiture depuis Trappeto env. 1 h (env. 70 km)",
+    "description": "Le musée de Trapani, dans un ancien couvent près du sanctuaire de l'Annunziata : célèbre pour ses crèches et bijoux en corail, uniques au monde, ainsi que pour ses sculptures et peintures.",
+    "hours": "Mar–sam le matin et en début d'après-midi, dim le matin seulement, fermé le lundi (vérifiez les horaires avant d'y aller)",
+    "price": "Env. 6 € (réduit 3 €)",
+    "duration": "1–2 heures",
+    "notes": "À combiner avec le sanctuaire de l'Annunziata, juste à côté.",
+    "discount": "Gratuit le 1er dimanche du mois (sites régionaux)"
+   },
+   "de": {
+    "how_to": "🚗 Mit dem Auto ab Trappeto ca. 1 h (ca. 70 km)",
+    "description": "Trapanis Museum in einem ehemaligen Kloster neben dem Heiligtum der Annunziata: berühmt für weltweit einzigartige Korallenkrippen und -schmuck sowie Skulpturen und Gemälde.",
+    "hours": "Di–Sa vormittags und frühen Nachmittag, So nur vormittags, montags geschlossen (Öffnungszeiten vorher prüfen)",
+    "price": "Ca. 6 € (ermäßigt 3 €)",
+    "duration": "1–2 Stunden",
+    "notes": "Am besten mit dem benachbarten Heiligtum der Annunziata verbinden.",
+    "discount": "Am 1. Sonntag im Monat gratis (regionale Stätten)"
+   }
+  },
+  "i18n_src": {
+   "how_to": "🚗 In auto da Trappeto circa 1 h (circa 70 km)",
+   "description": "Il museo di Trapani, in un ex convento accanto al Santuario dell'Annunziata: famoso per i presepi e i gioielli in corallo, unici al mondo, oltre a sculture e pitture.",
+   "hours": "Mar–sab mattina e primo pomeriggio, dom solo mattina, lunedì chiuso (verifica gli orari prima di andare)",
+   "price": "Circa €6 (ridotto €3)",
+   "duration": "1–2 ore",
+   "notes": "Abbinalo al Santuario dell'Annunziata, che è accanto.",
+   "discount": "Gratis la 1ª domenica del mese (siti regionali)"
+  },
+  "description": "Il museo di Trapani, in un ex convento accanto al Santuario dell'Annunziata: famoso per i presepi e i gioielli in corallo, unici al mondo, oltre a sculture e pitture.",
+  "hours": "Mar–sab mattina e primo pomeriggio, dom solo mattina, lunedì chiuso (verifica gli orari prima di andare)",
+  "price": "Circa €6 (ridotto €3)",
+  "duration": "1–2 ore",
+  "notes": "Abbinalo al Santuario dell'Annunziata, che è accanto.",
+  "discount": "Gratis la 1ª domenica del mese (siti regionali)",
+  "info_updated": "2026-12-02"
  }
 }

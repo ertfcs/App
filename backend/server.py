@@ -32,7 +32,7 @@ from llm_client import LlmChat, UserMessage, TextDelta, StreamDone, ImageContent
 
 # Carmelo IA helpers
 from poi_tickets import apply_poi_tickets
-from poi_content import apply_poi_content, split_quattro_canti
+from poi_content import apply_poi_content, apply_poi_corrections, split_quattro_canti
 import seo
 from carmelo_ai import (
     MODELS as CARMELO_MODELS,
@@ -563,6 +563,7 @@ async def startup_event():
     n_content = await apply_poi_content(db, {p["name"]: p.get("description") for p in DEFAULT_POIS})
     if n_content:
         logger.info("Texts and practical info filled for %d POIs", n_content)
+    await apply_poi_corrections(db)
 
     # Seed foto Galleria privata (Dashboard → Galleria) dal batch fornito dall'host.
     # Idempotente e "definitivo": usa un registro persistente delle seed_key
@@ -3003,6 +3004,15 @@ DEFAULT_POIS = [
     {"name": "Teatro Politeama Garibaldi", "category": "art", "lat": 38.1245, "lng": 13.3567, "description": "Teatro ottocentesco affacciato su Piazza Ruggero Settimo, sede dell'Orchestra Sinfonica Siciliana.", "town": "Palermo", "province": "PA"},
     {"name": "Quattro Canti", "category": "art", "lat": 38.1159, "lng": 13.3614, "description": "Cuore barocco di Palermo.", "town": "Palermo", "province": "PA"},
     {"name": "Piazza Pretoria e Fontana Pretoria", "category": "art", "lat": 38.1151, "lng": 13.3622, "description": "La fontana cinquecentesca detta della vergogna.", "town": "Palermo", "province": "PA"},
+    # December 2026: monuments listed by the City of Palermo that were missing
+    {"name": "Chiesa di San Cataldo", "category": "art", "lat": 38.1151, "lng": 13.3621, "description": "Piccola chiesa normanna del XII secolo con tre cupolette rosse, accanto alla Martorana", "town": "Palermo", "province": "PA"},
+    {"name": "Ponte dell'Ammiraglio", "category": "art", "lat": 38.1049, "lng": 13.3745, "description": "Ponte in pietra costruito intorno al 1131 dall'ammiraglio Giorgio d'Antiochia sul fiume Or", "town": "Palermo", "province": "PA"},
+    {"name": "Museo delle Marionette Antonio Pasqualino", "category": "art", "lat": 38.1188, "lng": 13.3715, "description": "Il museo dell'Opera dei Pupi, patrimonio immateriale UNESCO", "town": "Palermo", "province": "PA"},
+    {"name": "Chiesa del Gesù (Casa Professa)", "category": "art", "lat": 38.1124, "lng": 13.36, "description": "La chiesa barocca più ricca di Palermo", "town": "Palermo", "province": "PA"},
+    {"name": "Oratori del Serpotta (Santa Cita e San Domenico)", "category": "art", "lat": 38.1215, "lng": 13.3637, "description": "Due oratori decorati da Giacomo Serpotta con stucchi bianchissimi che sembrano marmo", "town": "Palermo", "province": "PA"},
+    {"name": "Monastero di Santa Caterina e terrazze", "category": "art", "lat": 38.1155, "lng": 13.3618, "description": "Chiesa barocca e monastero di clausura affacciati su Piazza Pretoria", "town": "Palermo", "province": "PA"},
+    {"name": "Galleria d'Arte Moderna (GAM)", "category": "art", "lat": 38.1173, "lng": 13.3651, "description": "Museo dell'arte siciliana e italiana tra Ottocento e Novecento, in un ex convento con un b", "town": "Palermo", "province": "PA"},
+    {"name": "Museo Pepoli (Trapani)", "category": "art", "lat": 38.0186, "lng": 12.5397, "description": "Il museo di Trapani, in un ex convento accanto al Santuario dell'Annunziata", "town": "Trapani", "province": "TP"},
     {"name": "Mercato di Ballarò", "category": "art", "lat": 38.1117, "lng": 13.3589, "description": "Storico mercato popolare di Palermo, profumi e voci.", "town": "Palermo", "province": "PA"},
     {"name": "Mercato della Vucciria", "category": "art", "lat": 38.1198, "lng": 13.3653, "description": "Mercato leggendario reso famoso da Guttuso.", "town": "Palermo", "province": "PA"},
     {"name": "Catacombe dei Cappuccini", "category": "art", "lat": 38.1108, "lng": 13.3406, "description": "Affascinante e inquietante cripta con migliaia di mummie.", "town": "Palermo", "province": "PA"},

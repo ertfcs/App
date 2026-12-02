@@ -10,7 +10,7 @@ from pathlib import Path
 
 logger = logging.getLogger(__name__)
 CONTENT = Path(__file__).parent / "assets" / "poi" / "content.json"
-FIELDS = ("description", "hours", "price", "duration", "discount", "how_to", "notes", "must_see", "maps_query", "to_verify")
+FIELDS = ("description", "hours", "price", "duration", "discount", "how_to", "notes", "must_see", "maps_query", "to_verify", "ticket_url")
 # Translations are not edited in the admin: always refreshed. The app shows a translation only while the
 # Italian text is still the one it was translated from (i18n_src); after an admin edit it shows the Italian text.
 ALWAYS = ("i18n", "i18n_src")
@@ -45,7 +45,7 @@ async def apply_poi_content(db, default_descriptions: dict) -> int:
             if field in info and doc.get(field) != info[field]:
                 patch[field] = info[field]
         if not doc.get("info_updated"):
-            patch["info_updated"] = CONTENT_DATE
+            patch["info_updated"] = info.get("info_updated") or CONTENT_DATE
         if patch:
             await db.pois.update_one({"name": name}, {"$set": patch})
             updated += 1
@@ -83,3 +83,40 @@ async def split_quattro_canti(db) -> bool:
     await db.app_meta.update_one({"_id": MARKER}, {"$set": {"applied": applied}}, upsert=True)
     logger.info("Split %s -> %s (content entry present: %s)", OLD_QC, NEW_QC, NEW_QC in content)
     return True
+
+
+CORRECTIONS = Path(__file__).parent / "assets" / "poi" / "corrections_2026_12.json"
+
+
+async def apply_poi_corrections(db) -> int:
+    """Once: bring outdated hours/prices up to date (December 2026 check against official sources).
+    A field is replaced only while it still holds the old text, so changes made in the admin are kept.
+    Fields confirmed by official sources leave the "Da verificare" list."""
+    if not CORRECTIONS.exists():
+        return 0
+    data = json.loads(CORRECTIONS.read_text(encoding="utf-8"))
+    marker = f"poi_corrections_{data['date']}"
+    if await db.app_meta.find_one({"_id": marker}):
+        return 0
+    content = json.loads(CONTENT.read_text(encoding="utf-8")) if CONTENT.exists() else {}
+    touched = set()
+    for it in data["items"]:
+        doc = await db.pois.find_one({"name": it["name"]}, {"_id": 0})
+        new = (content.get(it["name"]) or {}).get(it["field"])
+        if not doc or new is None:
+            continue
+        if (doc.get(it["field"]) or "") == it["old"] and doc.get(it["field"]) != new:
+            await db.pois.update_one({"name": it["name"]}, {"$set": {it["field"]: new}})
+            touched.add(it["name"])
+    for name, fields in data["verified"].items():
+        doc = await db.pois.find_one({"name": name}, {"_id": 0, "to_verify": 1})
+        if not doc:
+            continue
+        left = [f for f in (doc.get("to_verify") or []) if f not in fields]
+        await db.pois.update_one({"name": name}, {"$set": {"to_verify": left}})
+        touched.add(name)
+    if touched:
+        await db.pois.update_many({"name": {"$in": sorted(touched)}}, {"$set": {"info_updated": data["date"]}})
+    await db.app_meta.update_one({"_id": marker}, {"$set": {"done": sorted(touched)}}, upsert=True)
+    logger.info("POI corrections %s applied to %d attractions", data["date"], len(touched))
+    return len(touched)

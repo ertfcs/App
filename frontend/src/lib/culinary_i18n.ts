@@ -700,7 +700,7 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
     "Dark chocolate",
     "Batter"
    ],
-   "funFact": "Created in Palermo in 1901 for the premiere of Pietro Mascagni's opera \"Iris\"."
+   "funFact": "Created in Palermo in 1901, while Pietro Mascagni's opera \"Iris\" was being staged in the city."
   },
   "es": {
    "description": "Suave brioche redondo relleno de crema dulce de ricotta y chocolate, rebozado y frito (o al horno).",
@@ -710,7 +710,7 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
     "Chocolate negro",
     "Rebozado"
    ],
-   "funFact": "Nació en Palermo en 1901 con motivo del estreno de la ópera \"Iris\" de Pietro Mascagni."
+   "funFact": "Nació en Palermo en 1901, cuando en la ciudad se representaba la ópera \"Iris\" de Pietro Mascagni."
   },
   "fr": {
    "description": "Brioche ronde et moelleuse, fourrée de crème de ricotta sucrée et de chocolat, passée dans la pâte à frire puis frite (ou cuite au four).",
@@ -720,7 +720,7 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
     "Chocolat noir",
     "Pâte à frire"
    ],
-   "funFact": "Née à Palerme en 1901 lors de la première de l'opéra « Iris » de Pietro Mascagni."
+   "funFact": "Née à Palerme en 1901, alors que l'opéra « Iris » de Pietro Mascagni était joué en ville."
   },
   "de": {
    "description": "Weiche, runde Brioche mit süßer Ricotta-Schoko-Creme, durch Teig gezogen und frittiert (oder gebacken).",
@@ -730,7 +730,7 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
     "Zartbitterschokolade",
     "Backteig"
    ],
-   "funFact": "Entstanden 1901 in Palermo zur Uraufführung von Pietro Mascagnis Oper „Iris“."
+   "funFact": "Entstanden 1901 in Palermo, als dort Pietro Mascagnis Oper „Iris“ aufgeführt wurde."
   }
  },
  "ravazzata": {
@@ -1175,6 +1175,286 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
     "Petersilie"
    ],
    "funFact": "Die Soße wird nie gekocht: Die Hitze der frisch abgegossenen Pasta genügt, um die jodige Süße der Seeigel zu entfalten."
+  }
+ },
+ "cuccia": {
+  "en": {
+   "description": "Boiled durum wheat served with sheep's ricotta cream, chocolate and candied fruit: the sweet of 13 December, St Lucy's Day.",
+   "ingredients": [
+    "Durum wheat",
+    "Sheep's ricotta",
+    "Sugar",
+    "Chocolate or candied fruit",
+    "Cinnamon"
+   ],
+   "funFact": "It recalls the ship full of wheat that ended a famine in 1646: that is why on 13 December Palermo eats no bread or pasta."
+  },
+  "es": {
+   "description": "Trigo duro hervido servido con crema de ricotta de oveja, chocolate y fruta confitada: el dulce del 13 de diciembre, día de Santa Lucía.",
+   "ingredients": [
+    "Trigo duro",
+    "Ricotta de oveja",
+    "Azúcar",
+    "Chocolate o fruta confitada",
+    "Canela"
+   ],
+   "funFact": "Recuerda el barco cargado de trigo que en 1646 acabó con una hambruna: por eso el 13 de diciembre en Palermo no se come pan ni pasta."
+  },
+  "fr": {
+   "description": "Blé dur bouilli servi avec une crème de ricotta de brebis, du chocolat et des fruits confits : le dessert du 13 décembre, jour de la Sainte-Lucie.",
+   "ingredients": [
+    "Blé dur",
+    "Ricotta de brebis",
+    "Sucre",
+    "Chocolat ou fruits confits",
+    "Cannelle"
+   ],
+   "funFact": "Elle rappelle le navire chargé de blé qui mit fin à une famine en 1646 : c'est pourquoi le 13 décembre, Palerme ne mange ni pain ni pâtes."
+  },
+  "de": {
+   "description": "Gekochter Hartweizen mit Schafsricotta-Creme, Schokolade und kandierten Früchten: die Süßspeise des 13. Dezember, des Tages der hl. Lucia.",
+   "ingredients": [
+    "Hartweizen",
+    "Schafsricotta",
+    "Zucker",
+    "Schokolade oder kandierte Früchte",
+    "Zimt"
+   ],
+   "funFact": "Sie erinnert an das Weizenschiff, das 1646 eine Hungersnot beendete: Darum isst Palermo am 13. Dezember weder Brot noch Pasta."
+  }
+ },
+ "buccellato": {
+  "en": {
+   "description": "A large shortcrust ring filled with dried figs, raisins, almonds, walnuts, orange peel and chocolate, decorated with icing and sprinkles: Palermo's Christmas sweet.",
+   "ingredients": [
+    "Shortcrust pastry",
+    "Dried figs",
+    "Raisins and almonds",
+    "Orange peel",
+    "Chocolate"
+   ],
+   "funFact": "The name comes from the Latin \"buccellatum\", the ring-shaped bread of Roman soldiers."
+  },
+  "es": {
+   "description": "Gran rosca de masa quebrada rellena de higos secos, pasas, almendras, nueces, piel de naranja y chocolate, decorada con glaseado y fideos de colores: el dulce de la Navidad palermitana.",
+   "ingredients": [
+    "Masa quebrada",
+    "Higos secos",
+    "Pasas y almendras",
+    "Piel de naranja",
+    "Chocolate"
+   ],
+   "funFact": "El nombre viene del latín \"buccellatum\", el pan en forma de rosca de los soldados romanos."
+  },
+  "fr": {
+   "description": "Grande couronne de pâte sablée fourrée de figues sèches, raisins secs, amandes, noix, écorce d'orange et chocolat, décorée de glaçage et de vermicelles : le dessert du Noël palermitain.",
+   "ingredients": [
+    "Pâte sablée",
+    "Figues sèches",
+    "Raisins secs et amandes",
+    "Écorce d'orange",
+    "Chocolat"
+   ],
+   "funFact": "Le nom vient du latin « buccellatum », le pain en couronne des soldats romains."
+  },
+  "de": {
+   "description": "Großer Mürbeteigkranz, gefüllt mit getrockneten Feigen, Rosinen, Mandeln, Walnüssen, Orangenschale und Schokolade, verziert mit Glasur und Streuseln: das Weihnachtsgebäck Palermos.",
+   "ingredients": [
+    "Mürbeteig",
+    "Getrocknete Feigen",
+    "Rosinen und Mandeln",
+    "Orangenschale",
+    "Schokolade"
+   ],
+   "funFact": "Der Name stammt vom lateinischen „buccellatum“, dem ringförmigen Brot der römischen Soldaten."
+  }
+ },
+ "ossa-di-morto": {
+  "en": {
+   "description": "Hard bone-shaped biscuits with a caramelised base and hand-painted sugar figures: the sweets Palermo children find on 2 November.",
+   "ingredients": [
+    "Flour",
+    "Sugar",
+    "Cloves",
+    "Water",
+    "Food colourings (sugar figures)"
+   ],
+   "funFact": "By tradition, on the night between 1 and 2 November the dead bring gifts to children: sweets, sugar figures and Martorana fruit."
+  },
+  "es": {
+   "description": "Galletas duras con forma de hueso y base caramelizada, y figuritas de azúcar pintadas a mano: los dulces que los niños palermitanos encuentran el 2 de noviembre.",
+   "ingredients": [
+    "Harina",
+    "Azúcar",
+    "Clavo",
+    "Agua",
+    "Colorantes alimentarios (figuritas)"
+   ],
+   "funFact": "Según la tradición, la noche del 1 al 2 de noviembre los difuntos traen regalos a los niños: dulces, figuritas de azúcar y fruta martorana."
+  },
+  "fr": {
+   "description": "Biscuits durs en forme d'os à la base caramélisée et figurines en sucre peintes à la main : les douceurs que les enfants de Palerme trouvent le 2 novembre.",
+   "ingredients": [
+    "Farine",
+    "Sucre",
+    "Clous de girofle",
+    "Eau",
+    "Colorants alimentaires (figurines)"
+   ],
+   "funFact": "Selon la tradition, dans la nuit du 1er au 2 novembre, les défunts apportent des cadeaux aux enfants : douceurs, figurines en sucre et fruits de la Martorana."
+  },
+  "de": {
+   "description": "Harte Kekse in Knochenform mit karamellisiertem Boden und handbemalte Zuckerfiguren: die Süßigkeiten, die Kinder in Palermo am 2. November finden.",
+   "ingredients": [
+    "Mehl",
+    "Zucker",
+    "Gewürznelken",
+    "Wasser",
+    "Lebensmittelfarben (Figuren)"
+   ],
+   "funFact": "Der Tradition nach bringen die Verstorbenen in der Nacht vom 1. auf den 2. November den Kindern Geschenke: Süßes, Zuckerfiguren und Martorana-Früchte."
+  }
+ },
+ "broccoli-arriminati": {
+  "en": {
+   "description": "Pasta with green cauliflower (Palermo's \"broccolo\") slowly stewed with anchovies, raisins, pine nuts and saffron, finished with toasted breadcrumbs.",
+   "ingredients": [
+    "Bucatini or short pasta",
+    "Green cauliflower",
+    "Anchovies",
+    "Raisins and pine nuts",
+    "Saffron",
+    "Toasted breadcrumbs"
+   ],
+   "funFact": "\"Arriminati\" means \"stirred\" in Sicilian: the cauliflower is stirred until it almost turns into a cream."
+  },
+  "es": {
+   "description": "Pasta con coliflor verde (el \"brócoli\" palermitano) guisada lentamente con anchoas, pasas, piñones y azafrán, terminada con miga tostada.",
+   "ingredients": [
+    "Bucatini o pasta corta",
+    "Coliflor verde",
+    "Anchoas",
+    "Pasas y piñones",
+    "Azafrán",
+    "Miga tostada"
+   ],
+   "funFact": "\"Arriminati\" en siciliano significa \"removidos\": la coliflor se remueve hasta que casi se convierte en crema."
+  },
+  "fr": {
+   "description": "Pâtes au chou-fleur vert (le « broccolo » palermitain) longuement mijoté avec anchois, raisins secs, pignons et safran, finies à la chapelure grillée.",
+   "ingredients": [
+    "Bucatini ou pâtes courtes",
+    "Chou-fleur vert",
+    "Anchois",
+    "Raisins secs et pignons",
+    "Safran",
+    "Chapelure grillée"
+   ],
+   "funFact": "« Arriminati » signifie « remués » en sicilien : on remue le chou-fleur jusqu'à ce qu'il devienne presque une crème."
+  },
+  "de": {
+   "description": "Pasta mit grünem Blumenkohl (dem palermitanischen „Broccolo“), lange geschmort mit Sardellen, Rosinen, Pinienkernen und Safran, mit gerösteten Bröseln vollendet.",
+   "ingredients": [
+    "Bucatini oder kurze Pasta",
+    "Grüner Blumenkohl",
+    "Sardellen",
+    "Rosinen und Pinienkerne",
+    "Safran",
+    "Geröstete Brösel"
+   ],
+   "funFact": "„Arriminati“ heißt auf Sizilianisch „gerührt“: Der Blumenkohl wird gerührt, bis er fast zur Creme wird."
+  }
+ },
+ "pasta-tenerumi": {
+  "en": {
+   "description": "A summer soup with tenerumi, the tender leaves of the long Sicilian courgette, with tomato, garlic and broken spaghetti, often with ricotta salata.",
+   "ingredients": [
+    "Tenerumi (long courgette leaves)",
+    "Tomato",
+    "Garlic",
+    "Broken spaghetti",
+    "Ricotta salata"
+   ],
+   "funFact": "You only find them in summer at Palermo's markets: they are the leaves and shoots of the long \"cucuzza\"."
+  },
+  "es": {
+   "description": "Sopa veraniega con tenerumi, las hojas tiernas del calabacín largo siciliano, con tomate, ajo y espaguetis partidos, a menudo con ricotta salada.",
+   "ingredients": [
+    "Tenerumi (hojas de calabacín largo)",
+    "Tomate",
+    "Ajo",
+    "Espaguetis partidos",
+    "Ricotta salada"
+   ],
+   "funFact": "Solo se encuentran en verano en los mercados de Palermo: son las hojas y los brotes de la \"cucuzza\" larga."
+  },
+  "fr": {
+   "description": "Soupe d'été aux tenerumi, les feuilles tendres de la longue courgette sicilienne, avec tomate, ail et spaghettis cassés, souvent avec de la ricotta salée.",
+   "ingredients": [
+    "Tenerumi (feuilles de longue courgette)",
+    "Tomate",
+    "Ail",
+    "Spaghettis cassés",
+    "Ricotta salée"
+   ],
+   "funFact": "On ne les trouve qu'en été sur les marchés de Palerme : ce sont les feuilles et les pousses de la longue « cucuzza »."
+  },
+  "de": {
+   "description": "Sommersuppe mit Tenerumi, den zarten Blättern der langen sizilianischen Zucchini, mit Tomate, Knoblauch und gebrochenen Spaghetti, oft mit Ricotta salata.",
+   "ingredients": [
+    "Tenerumi (Blätter der langen Zucchini)",
+    "Tomate",
+    "Knoblauch",
+    "Gebrochene Spaghetti",
+    "Ricotta salata"
+   ],
+   "funFact": "Es gibt sie nur im Sommer auf Palermos Märkten: die Blätter und Triebe der langen „Cucuzza“."
+  }
+ },
+ "granita-brioche": {
+  "en": {
+   "description": "Almond, coffee, mulberry or lemon granita served with a brioche col tuppo: the Sicilian summer breakfast.",
+   "ingredients": [
+    "Almonds, coffee, mulberries or lemon",
+    "Sugar",
+    "Water",
+    "Brioche col tuppo",
+    "Whipped cream (optional)"
+   ],
+   "funFact": "The \"tuppo\" is the little ball on top of the brioche: you pull it off first and dip it in the granita."
+  },
+  "es": {
+   "description": "Granizado de almendra, café, moras o limón servido con el brioche col tuppo: el desayuno siciliano de verano.",
+   "ingredients": [
+    "Almendras, café, moras o limón",
+    "Azúcar",
+    "Agua",
+    "Brioche col tuppo",
+    "Nata (opcional)"
+   ],
+   "funFact": "El \"tuppo\" es la bolita de la parte de arriba del brioche: se arranca primero y se moja en el granizado."
+  },
+  "fr": {
+   "description": "Granité à l'amande, au café, à la mûre ou au citron servi avec la brioche col tuppo : le petit-déjeuner sicilien de l'été.",
+   "ingredients": [
+    "Amandes, café, mûres ou citron",
+    "Sucre",
+    "Eau",
+    "Brioche col tuppo",
+    "Crème fouettée (facultative)"
+   ],
+   "funFact": "Le « tuppo » est la petite boule sur le dessus de la brioche : on la détache en premier pour la tremper dans le granité."
+  },
+  "de": {
+   "description": "Granita mit Mandel, Kaffee, Maulbeere oder Zitrone, serviert mit der Brioche col tuppo: das sizilianische Sommerfrühstück.",
+   "ingredients": [
+    "Mandeln, Kaffee, Maulbeeren oder Zitrone",
+    "Zucker",
+    "Wasser",
+    "Brioche col tuppo",
+    "Sahne (optional)"
+   ],
+   "funFact": "Der „Tuppo“ ist die Kugel oben auf der Brioche: Man zupft sie zuerst ab und tunkt sie in die Granita."
   }
  },
  "sfincione-bagherese": {
@@ -2312,7 +2592,7 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
    "description": "The world's most famous capers, picked on the island's volcanic rocks and preserved in coarse sea salt.",
    "ingredients": [
     "Caper buds",
-    "Pantelleria PGI sea salt"
+    "Sea salt"
    ],
    "funFact": "Thanks to the volcanic soil they develop an unmistakable, lasting aroma."
   },
@@ -2320,7 +2600,7 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
    "description": "Las alcaparras más famosas del mundo, recogidas en las rocas volcánicas de la isla y conservadas en sal marina gruesa.",
    "ingredients": [
     "Botones de alcaparra",
-    "Sal marina IGP de Pantelleria"
+    "Sal marina"
    ],
    "funFact": "Gracias al suelo volcánico desarrollan un perfil aromático inconfundible y persistente."
   },
@@ -2328,7 +2608,7 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
    "description": "Les câpres les plus célèbres au monde, cueillies sur les roches volcaniques de l'île et conservées au gros sel marin.",
    "ingredients": [
     "Boutons de câpres",
-    "Sel marin IGP de Pantelleria"
+    "Sel marin"
    ],
    "funFact": "Grâce au sol volcanique, elles développent un arôme reconnaissable et persistant."
   },
@@ -2336,7 +2616,7 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
    "description": "Die berühmtesten Kapern der Welt, auf dem Vulkangestein der Insel gepflückt und in grobem Meersalz eingelegt.",
    "ingredients": [
     "Kapernknospen",
-    "Meersalz g.g.A. aus Pantelleria"
+    "Meersalz"
    ],
    "funFact": "Dank des vulkanischen Bodens entwickeln sie ein unverwechselbares, anhaltendes Aroma."
   }
