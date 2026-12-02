@@ -102,5 +102,41 @@
  "Palazzo Abatellis (Galleria Regionale)": {
   "file": "abatellis4.jpg",
   "credit": null
+ },
+ "Spiaggia di Trappeto": {
+  "file": "trappeto.jpg",
+  "credit": null
+ },
+ "Teatro greco di Segesta": {
+  "file": "segesta-teatro.jpg",
+  "credit": null
+ },
+ "Orto Botanico di Palermo": {
+  "file": "orto-botanico.jpg",
+  "credit": null
+ },
+ "Museo Archeologico Salinas": {
+  "file": "salinas.jpg",
+  "credit": null
+ },
+ "Monte Pellegrino e Santuario di Santa Rosalia": {
+  "file": "santa-rosalia.jpg",
+  "credit": null
+ },
+ "Mercato della Vucciria": {
+  "file": "vucciria.jpg",
+  "credit": null
+ },
+ "Mercato del Capo": {
+  "file": "capo.jpg",
+  "credit": null
+ },
+ "Centro storico di Cefalù": {
+  "file": "cefalu-centro.jpg",
+  "credit": null
+ },
+ "Saline e Mulini di Trapani": {
+  "file": "saline-trapani.jpg",
+  "credit": null
  }
 }
