@@ -3976,7 +3976,11 @@ class BookingReview(BaseModel):
     name: str
     country: Optional[str] = ""
     flag: Optional[str] = ""
-    rating: int = Field(5, ge=1, le=5)
+    source: str = Field("booking", pattern="^(booking|google)$")
+    rating: int = Field(5, ge=1, le=5)                 # stars (Google, or Booking reviews without a score)
+    score: Optional[float] = Field(None, ge=1, le=10)  # the guest's score as shown on Booking (out of 10)
+    title: Optional[str] = Field("", max_length=200)
+    date: Optional[str] = Field("", max_length=10)    # YYYY-MM-DD, or YYYY-MM when only the month is known
     text: str
     visible: bool = True
 
@@ -3985,6 +3989,9 @@ class BookingReviewsIn(BaseModel):
     booking_url: Optional[str] = ""
     score: Optional[float] = Field(None, ge=0, le=10)
     review_count: Optional[int] = Field(None, ge=0)
+    google_url: Optional[str] = ""
+    google_score: Optional[float] = Field(None, ge=0, le=5)
+    google_count: Optional[int] = Field(None, ge=0)
     reviews: List[BookingReview] = []
 
 
@@ -3992,6 +3999,9 @@ BOOKING_REVIEWS_DEFAULT = {
     "booking_url": "https://www.booking.com/Share-OlPuJb",
     "score": None,
     "review_count": None,
+    "google_url": "",
+    "google_score": None,
+    "google_count": None,
     "reviews": [],
 }
 
@@ -4019,8 +4029,14 @@ async def admin_put_booking_reviews(body: BookingReviewsIn, _: str = Depends(get
     old = {r.get("id"): r for r in (await _get_booking_reviews()).get("reviews", [])}
     for r in data["reviews"]:
         r["id"] = r.get("id") or str(uuid.uuid4())
+        if r["source"] == "google":
+            r["score"] = None
+        elif r.get("score"):
+            r["rating"] = max(1, min(5, round(r["score"] / 2)))
         if old.get(r["id"], {}).get("translations"):
             r["translations"] = old[r["id"]]["translations"]
+    # Fixed order within each source: highest score (or stars) first, then the most recent review
+    data["reviews"].sort(key=lambda r: (r.get("source") == "booking", r.get("score") or r.get("rating", 5) * 2, r.get("date") or ""), reverse=True)
     await db.settings.update_one({"_id": "booking_reviews"}, {"$set": data}, upsert=True)
     return await _get_booking_reviews()
 
@@ -4037,9 +4053,10 @@ async def translate_booking_review(review_id: str, body: ReviewTranslateIn):
     review = next((r for r in d.get("reviews", []) if r.get("id") == review_id and r.get("visible", True)), None)
     if not review:
         raise HTTPException(404, "Recensione non trovata")
+    title = review.get("title") or ""
     cached = (review.get("translations") or {}).get(body.lang)
-    if cached and cached.get("src") == review["text"]:
-        return {"text": cached["text"]}
+    if cached and cached.get("src") == review["text"] and cached.get("title_src", "") == title:
+        return {"text": cached["text"], "title": cached.get("title", "")}
     lang_name = {"it": "Italian", "en": "English", "es": "Spanish", "fr": "French", "de": "German"}[body.lang]
     chat = LlmChat(
         api_key=LLM_API_KEY,
@@ -4051,14 +4068,19 @@ async def translate_booking_review(review_id: str, body: ReviewTranslateIn):
     ).with_model("anthropic", "claude-sonnet-4-5-20250929")
     try:
         text = (await chat.send_message(UserMessage(text=review["text"])) or "").strip().strip('"“”')
+        title_tr = ""
+        if title:
+            chat_t = LlmChat(api_key=LLM_API_KEY, session_id=f"review-tr-title-{review_id}-{body.lang}",
+                             system_message=chat.system_message).with_model("anthropic", "claude-sonnet-4-5-20250929")
+            title_tr = (await chat_t.send_message(UserMessage(text=title)) or "").strip().strip('"“”')
     except Exception as e:
         logger.exception("Review translate error: %s", e)
         raise HTTPException(502, "Traduzione non disponibile, riprova più tardi")
     await db.settings.update_one(
         {"_id": "booking_reviews", "reviews.id": review_id},
-        {"$set": {f"reviews.$.translations.{body.lang}": {"text": text, "src": review["text"]}}},
+        {"$set": {f"reviews.$.translations.{body.lang}": {"text": text, "src": review["text"], "title": title_tr, "title_src": title}}},
     )
-    return {"text": text}
+    return {"text": text, "title": title_tr}
 
 
 # ============================================================

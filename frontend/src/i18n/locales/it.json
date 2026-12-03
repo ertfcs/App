@@ -265,7 +265,14 @@
     "translate": "Traduci",
     "original": "Mostra originale",
     "translating": "Traduzione in corso...",
-    "translate_error": "Traduzione non disponibile"
+    "translate_error": "Traduzione non disponibile",
+    "reviewed": "Recensione del {{date}}",
+    "tab_booking": "Booking.com",
+    "tab_google": "Google",
+    "count_google": "{{count}} recensioni su Google",
+    "published_google": "Recensione pubblicata su Google",
+    "cta_google": "Vedi tutte le recensioni su Google",
+    "reviewed_month": "Recensione di {{date}}"
   },
   "home_festivals": {
     "kicker": "Il territorio",

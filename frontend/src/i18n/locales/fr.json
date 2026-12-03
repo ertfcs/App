@@ -265,7 +265,14 @@
     "translate": "Traduire",
     "original": "Voir l'original",
     "translating": "Traduction en cours...",
-    "translate_error": "Traduction indisponible"
+    "translate_error": "Traduction indisponible",
+    "reviewed": "Avis du {{date}}",
+    "tab_booking": "Booking.com",
+    "tab_google": "Google",
+    "count_google": "{{count}} avis sur Google",
+    "published_google": "Avis publié sur Google",
+    "cta_google": "Voir tous les avis sur Google",
+    "reviewed_month": "Avis de {{date}}"
   },
   "home_festivals": {
     "kicker": "Les environs",

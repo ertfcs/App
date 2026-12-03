@@ -265,7 +265,14 @@
     "translate": "Translate",
     "original": "Show original",
     "translating": "Translating...",
-    "translate_error": "Translation unavailable"
+    "translate_error": "Translation unavailable",
+    "reviewed": "Reviewed on {{date}}",
+    "tab_booking": "Booking.com",
+    "tab_google": "Google",
+    "count_google": "{{count}} reviews on Google",
+    "published_google": "Review published on Google",
+    "cta_google": "See all reviews on Google",
+    "reviewed_month": "Reviewed in {{date}}"
   },
   "home_festivals": {
     "kicker": "Around here",

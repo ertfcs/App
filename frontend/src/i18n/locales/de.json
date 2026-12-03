@@ -265,7 +265,14 @@
     "translate": "Übersetzen",
     "original": "Original anzeigen",
     "translating": "Wird übersetzt...",
-    "translate_error": "Übersetzung nicht verfügbar"
+    "translate_error": "Übersetzung nicht verfügbar",
+    "reviewed": "Bewertung vom {{date}}",
+    "tab_booking": "Booking.com",
+    "tab_google": "Google",
+    "count_google": "{{count}} Bewertungen auf Google",
+    "published_google": "Bewertung veröffentlicht auf Google",
+    "cta_google": "Alle Bewertungen auf Google ansehen",
+    "reviewed_month": "Bewertung aus {{date}}"
   },
   "home_festivals": {
     "kicker": "Die Gegend",

@@ -265,7 +265,14 @@
     "translate": "Traducir",
     "original": "Ver original",
     "translating": "Traduciendo...",
-    "translate_error": "Traducción no disponible"
+    "translate_error": "Traducción no disponible",
+    "reviewed": "Reseña del {{date}}",
+    "tab_booking": "Booking.com",
+    "tab_google": "Google",
+    "count_google": "{{count}} reseñas en Google",
+    "published_google": "Reseña publicada en Google",
+    "cta_google": "Ver todas las reseñas en Google",
+    "reviewed_month": "Reseña de {{date}}"
   },
   "home_festivals": {
     "kicker": "La zona",
