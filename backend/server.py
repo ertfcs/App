@@ -548,7 +548,7 @@ async def startup_event():
     # "Quattro Canti" (stesso id: itinerari e preferiti restano validi); "Piazza Pretoria e Fontana Pretoria"
     # viene aggiunta dal seed qui sotto. Solo se il nome non è stato già cambiato dall'admin.
     await split_quattro_canti(db)
-    # Dicembre 2026: "Oratori del Serpotta" diventa "Piazza San Domenico"; tolti Cantieri Culturali e Stand Florio.
+    # Dicembre 2026: schede rinominate, unite o tolte con Matteo (assets/poi/changes_*.json).
     await apply_poi_changes(db)
     # Dicembre 2026: spiagge-attrazioni collegate alla sezione Spiagge ("both") o mostrate solo lì ("beach").
     await apply_beach_roles(db)
@@ -581,6 +581,9 @@ async def startup_event():
         n_photos = await apply_poi_photos()
         if n_photos:
             logger.info("Attached %d bundled photos to attractions", n_photos)
+        n_beach = await apply_beach_photos()
+        if n_beach:
+            logger.info("Attached %d bundled photos to beaches", n_beach)
     except Exception as e:
         logger.warning("Bundled attraction photos not attached (will retry at next start): %s", e)
 
@@ -987,6 +990,32 @@ async def apply_poi_photos() -> int:
             added += 1
         done.add(name)
         await db.app_meta.update_one({"_id": "poi_photos_seed"}, {"$set": {"done": sorted(done)}}, upsert=True)
+    return added
+
+
+async def apply_beach_photos() -> int:
+    """Attach the beach photos bundled in assets/poi/photos (beach_photos.json: beach id -> file, credit).
+    Each is attached once, only to a beach card without its own photo; an admin change is never overwritten."""
+    index = POI_PHOTOS / "beach_photos.json"
+    if not index.exists():
+        return 0
+    done_doc = await db.app_meta.find_one({"_id": "beach_photos_seed"}) or {}
+    done = set(done_doc.get("done", []))
+    added = 0
+    for beach_id, info in json.loads(index.read_text(encoding="utf-8")).items():
+        if beach_id in done:
+            continue
+        o = await db.beach_overrides.find_one({"id": beach_id}, {"_id": 0, "image": 1}) or {}
+        if not o.get("image"):
+            data = (POI_PHOTOS / info["file"]).read_bytes()
+            url = await store_photo_bytes(data, "image/jpeg", info["file"])
+            patch = {"id": beach_id, "image": url}
+            if info.get("credit"):
+                patch["image_credit"] = info["credit"]
+            await db.beach_overrides.update_one({"id": beach_id}, {"$set": patch}, upsert=True)
+            added += 1
+        done.add(beach_id)
+        await db.app_meta.update_one({"_id": "beach_photos_seed"}, {"$set": {"done": sorted(done)}}, upsert=True)
     return added
 
 
@@ -3202,7 +3231,7 @@ DEFAULT_POIS = [
     {"name": "Spiaggia di Trappeto", "category": "beach", "lat": 38.0815, "lng": 13.0431, "description": "Sabbia fine e mare turchese, perfetta a due passi da casa.", "town": "Trappeto", "province": "PA"},
     {"name": "Spiaggia di Balestrate", "category": "beach", "lat": 38.0506, "lng": 13.0024, "description": "Lunga spiaggia di sabbia, ottimi stabilimenti.", "town": "Balestrate", "province": "PA"},
     {"name": "Spiaggia di Aspra", "category": "beach", "lat": 38.0935, "lng": 13.5283, "description": "Borgo marinaro autentico e calette caratteristiche.", "town": "Bagheria", "province": "PA"},
-    {"name": "Capo Gallo - Cala Rossa", "category": "beach", "lat": 38.2163, "lng": 13.2835, "description": "Cale rocciose nella riserva di Capo Gallo.", "town": "Palermo", "province": "PA"},
+    {"name": "Riserva di Capo Gallo e Cala Rossa", "category": "nature", "lat": 38.2200, "lng": 13.2870, "description": "Promontorio tra Mondello e Sferracavallo con sentieri sul mare e calette rocciose come Cala Rossa.", "town": "Palermo", "province": "PA"},
     {"name": "Pollina - Finale", "category": "beach", "lat": 38.0220, "lng": 14.1660, "description": "Lunghe spiagge di sabbia a est di Cefalù.", "town": "Pollina", "province": "PA"},
 
     # ===== SPIAGGE (Provincia Trapani) =====
@@ -3217,7 +3246,6 @@ DEFAULT_POIS = [
     {"name": "Spiaggia delle Saline (Marsala)", "category": "beach", "lat": 37.8780, "lng": 12.4540, "description": "Spiaggia con vista sulle saline e Mozia.", "town": "Marsala", "province": "TP"},
 
     # ===== NATURA & PANORAMI (Provincia Palermo) =====
-    {"name": "Riserva di Capo Gallo", "category": "nature", "lat": 38.2228, "lng": 13.2900, "description": "Sentieri panoramici sul mare a nord di Palermo.", "town": "Palermo", "province": "PA"},
     {"name": "Monte Pellegrino e Santuario di Santa Rosalia", "category": "nature", "lat": 38.1700, "lng": 13.3550, "description": "Panorama spettacolare sul golfo di Palermo.", "town": "Palermo", "province": "PA"},
     {"name": "Madonie - Piano Battaglia", "category": "nature", "lat": 37.8689, "lng": 14.0119, "description": "Parco delle Madonie, sentieri e d'inverno neve.", "town": "Petralia Sottana", "province": "PA"},
     {"name": "La Rocca di Cefalù", "category": "nature", "lat": 38.0444, "lng": 14.0294, "description": "Salita panoramica con rovine medievali in cima.", "town": "Cefalù", "province": "PA"},
@@ -3250,8 +3278,6 @@ DEFAULT_POIS = [
     {"name": "Villa Malfitano Whitaker", "category": "art", "lat": 38.1252, "lng": 13.3405, "description": "Villa neoclassica della famiglia Whitaker con parco esotico, salone estivo e mobili originali di fine '800.", "town": "Palermo", "province": "PA"},
     {"name": "Palazzina Cinese e Museo Pitrè", "category": "art", "lat": 38.1721, "lng": 13.3435, "description": "Residenza reale in stile cinoiserie nel Parco della Favorita, adiacente al museo etnografico Pitrè.", "town": "Palermo", "province": "PA"},
     {"name": "Parco della Favorita", "category": "nature", "lat": 38.1730, "lng": 13.3450, "description": "Grande parco reale borbonico ai piedi di Monte Pellegrino: sentieri, agrumeti e ville storiche.", "town": "Palermo", "province": "PA"},
-    {"name": "Quartiere della Kalsa (Piazza Magione)", "category": "art", "lat": 38.1128, "lng": 13.3708, "description": "Cuore antico di Palermo: la chiesa normanna della Magione, piazza spaziosa, locali e street art.", "town": "Palermo", "province": "PA"},
-    {"name": "Antico Mercato del Borgo Vecchio", "category": "art", "lat": 38.1272, "lng": 13.3591, "description": "Mercato notturno tra Via Villafranca e Piazza Ucciardone: brace, panelle e vita popolare fino a tarda notte.", "town": "Palermo", "province": "PA"},
     {"name": "Museo del Mare (Arsenale)", "category": "art", "lat": 38.1278, "lng": 13.3695, "description": "Storia marinara di Palermo nell'Arsenale settecentesco, accanto al Molo Trapezoidale.", "town": "Palermo", "province": "PA"},
     {"name": "Area archeologica di Solunto", "category": "art", "lat": 38.0928, "lng": 13.5406, "description": "Antica città punica-romana con vista mozzafiato sul Golfo di Palermo.", "town": "Santa Flavia", "province": "PA"},
     {"name": "Centro storico di Castelbuono", "category": "art", "lat": 37.9358, "lng": 14.0879, "description": "Borgo delle Madonie con castello dei Ventimiglia e tradizione della manna.", "town": "Castelbuono", "province": "PA"},

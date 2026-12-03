@@ -1778,59 +1778,59 @@
    "how_to": "🚗 In auto da Trappeto circa 55 min (circa 65 km)"
   }
  },
- "Capo Gallo - Cala Rossa": {
-  "description": "Calette rocciose nella riserva di Capo Gallo, tra Mondello e Sferracavallo, con acqua limpidissima. Ideale per snorkeling.",
+ "Riserva di Capo Gallo e Cala Rossa": {
+  "description": "Il promontorio tra Mondello e Sferracavallo: sentieri sul mare con panorami su Palermo e calette rocciose come Cala Rossa, con acqua limpidissima e ideale per lo snorkeling.",
   "hours": "Sempre accessibile",
   "price": "Gratis",
   "duration": "Mezza giornata",
   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 40 km)",
-  "notes": "Accesso su scogli: scarpette consigliate; poca ombra.",
+  "notes": "In acqua si entra dagli scogli: scarpette consigliate. Poca ombra: evita le ore più calde.",
   "must_see": false,
-  "maps_query": "Capo Gallo - Cala Rossa, Palermo, Sicilia",
+  "maps_query": "Riserva naturale orientata Capo Gallo, Palermo, Sicilia",
   "to_verify": [
    "how_to"
   ],
   "i18n": {
    "en": {
-    "description": "Rocky coves in the Capo Gallo reserve, between Mondello and Sferracavallo, with crystal-clear water. Ideal for snorkelling.",
+    "description": "The headland between Mondello and Sferracavallo: seaside trails with views over Palermo and rocky coves such as Cala Rossa, with crystal-clear water that is ideal for snorkelling.",
     "hours": "Always open",
     "price": "Free",
     "duration": "Half a day",
-    "notes": "Access over rocks: water shoes recommended; little shade.",
+    "notes": "You get into the water from the rocks: water shoes recommended. Little shade: avoid the hottest hours.",
     "how_to": "🚗 By car from Trappeto approx. 40 min (approx. 40 km)"
    },
    "es": {
-    "description": "Calas rocosas en la reserva de Capo Gallo, entre Mondello y Sferracavallo, con agua cristalina. Ideal para el snorkel.",
+    "description": "El promontorio entre Mondello y Sferracavallo: senderos junto al mar con vistas sobre Palermo y calas rocosas como Cala Rossa, de agua cristalina e ideal para el snorkel.",
     "hours": "Siempre accesible",
     "price": "Gratis",
     "duration": "Medio día",
-    "notes": "Acceso por rocas: se recomiendan escarpines; poca sombra.",
+    "notes": "Al agua se entra desde las rocas: se recomiendan escarpines. Poca sombra: evita las horas de más calor.",
     "how_to": "🚗 En coche desde Trappeto aprox. 40 min (aprox. 40 km)"
    },
    "fr": {
-    "description": "Criques rocheuses dans la réserve de Capo Gallo, entre Mondello et Sferracavallo, à l'eau cristalline. Idéal pour le snorkeling.",
+    "description": "Le promontoire entre Mondello et Sferracavallo : des sentiers en bord de mer avec vue sur Palerme et des criques rocheuses comme Cala Rossa, à l'eau cristalline, idéale pour le snorkeling.",
     "hours": "Toujours accessible",
     "price": "Gratuit",
     "duration": "Une demi-journée",
-    "notes": "Accès par les rochers : chaussures d'eau conseillées ; peu d'ombre.",
+    "notes": "On entre dans l'eau depuis les rochers : chaussures d'eau conseillées. Peu d'ombre : évitez les heures les plus chaudes.",
     "how_to": "🚗 En voiture depuis Trappeto env. 40 min (env. 40 km)"
    },
    "de": {
-    "description": "Felsbuchten im Reservat Capo Gallo zwischen Mondello und Sferracavallo mit glasklarem Wasser. Ideal zum Schnorcheln.",
+    "description": "Das Vorgebirge zwischen Mondello und Sferracavallo: Wege am Meer mit Blick auf Palermo und Felsbuchten wie Cala Rossa mit glasklarem Wasser, ideal zum Schnorcheln.",
     "hours": "Immer zugänglich",
     "price": "Gratis",
     "duration": "Ein halber Tag",
-    "notes": "Zugang über Felsen: Badeschuhe empfohlen; wenig Schatten.",
+    "notes": "Ins Wasser geht es über die Felsen: Badeschuhe empfohlen. Wenig Schatten: die heißesten Stunden meiden.",
     "how_to": "🚗 Mit dem Auto ab Trappeto ca. 40 min (ca. 40 km)"
    }
   },
   "i18n_src": {
-   "description": "Calette rocciose nella riserva di Capo Gallo, tra Mondello e Sferracavallo, con acqua limpidissima. Ideale per snorkeling.",
+   "description": "Il promontorio tra Mondello e Sferracavallo: sentieri sul mare con panorami su Palermo e calette rocciose come Cala Rossa, con acqua limpidissima e ideale per lo snorkeling.",
    "hours": "Sempre accessibile",
    "price": "Gratis",
    "duration": "Mezza giornata",
-   "notes": "Accesso su scogli: scarpette consigliate; poca ombra.",
-   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 40 km)"
+   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 40 km)",
+   "notes": "In acqua si entra dagli scogli: scarpette consigliate. Poca ombra: evita le ore più calde."
   }
  },
  "Pollina - Finale": {
@@ -2383,62 +2383,6 @@
    "duration": "Mezza giornata",
    "notes": "Al tramonto i mulini e le saline si tingono di rosa.",
    "how_to": "🚗 In auto da Trappeto circa 1 h 10 min (circa 80 km)"
-  }
- },
- "Riserva di Capo Gallo": {
-  "description": "Promontorio tra Mondello e Sferracavallo con sentieri sul mare e calette rocciose. Panorami splendidi su Palermo.",
-  "hours": "Sempre accessibile",
-  "price": "Gratis",
-  "duration": "Mezza giornata",
-  "how_to": "🚗 In auto da Trappeto circa 40 min (circa 40 km)",
-  "notes": "Poca ombra: evita le ore più calde.",
-  "must_see": false,
-  "maps_query": "Riserva di Capo Gallo, Palermo, Sicilia",
-  "to_verify": [
-   "how_to",
-   "notes"
-  ],
-  "i18n": {
-   "en": {
-    "description": "Headland between Mondello and Sferracavallo with seaside trails and rocky coves. Splendid views over Palermo.",
-    "hours": "Always open",
-    "price": "Free",
-    "duration": "Half a day",
-    "notes": "Little shade: avoid the hottest hours.",
-    "how_to": "🚗 By car from Trappeto approx. 40 min (approx. 40 km)"
-   },
-   "es": {
-    "description": "Promontorio entre Mondello y Sferracavallo con senderos junto al mar y calas rocosas. Vistas espléndidas sobre Palermo.",
-    "hours": "Siempre accesible",
-    "price": "Gratis",
-    "duration": "Medio día",
-    "notes": "Poca sombra: evita las horas de más calor.",
-    "how_to": "🚗 En coche desde Trappeto aprox. 40 min (aprox. 40 km)"
-   },
-   "fr": {
-    "description": "Promontoire entre Mondello et Sferracavallo avec des sentiers en bord de mer et des criques rocheuses. Vues splendides sur Palerme.",
-    "hours": "Toujours accessible",
-    "price": "Gratuit",
-    "duration": "Une demi-journée",
-    "notes": "Peu d'ombre : évitez les heures les plus chaudes.",
-    "how_to": "🚗 En voiture depuis Trappeto env. 40 min (env. 40 km)"
-   },
-   "de": {
-    "description": "Landzunge zwischen Mondello und Sferracavallo mit Pfaden am Meer und Felsbuchten. Herrlicher Blick auf Palermo.",
-    "hours": "Immer zugänglich",
-    "price": "Gratis",
-    "duration": "Ein halber Tag",
-    "notes": "Wenig Schatten: die heißesten Stunden meiden.",
-    "how_to": "🚗 Mit dem Auto ab Trappeto ca. 40 min (ca. 40 km)"
-   }
-  },
-  "i18n_src": {
-   "description": "Promontorio tra Mondello e Sferracavallo con sentieri sul mare e calette rocciose. Panorami splendidi su Palermo.",
-   "hours": "Sempre accessibile",
-   "price": "Gratis",
-   "duration": "Mezza giornata",
-   "notes": "Poca ombra: evita le ore più calde.",
-   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 40 km)"
   }
  },
  "Monte Pellegrino e Santuario di Santa Rosalia": {
@@ -4030,117 +3974,6 @@
    "duration": "1–2 ore",
    "notes": "Combinalo con la Palazzina Cinese e il Museo Pitrè.",
    "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km)"
-  }
- },
- "Quartiere della Kalsa (Piazza Magione)": {
-  "description": "Il quartiere arabo di Palermo, oggi tra i più vivaci: chiese normanne, palazzi nobiliari e street art. La Magione si affaccia su un grande prato.",
-  "hours": "Sempre accessibile",
-  "price": "Gratis",
-  "duration": "1–2 ore",
-  "how_to": "🚗 In auto da Trappeto circa 45 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
-  "notes": "La sera la piazza si anima di locali e musica.",
-  "must_see": false,
-  "maps_query": "Quartiere della Kalsa (Piazza Magione), Palermo, Sicilia",
-  "to_verify": [
-   "how_to"
-  ],
-  "i18n": {
-   "en": {
-    "description": "Palermo's Arab quarter, today among the liveliest: Norman churches, noble palaces and street art. La Magione overlooks a large lawn.",
-    "hours": "Always open",
-    "price": "Free",
-    "duration": "1–2 hours",
-    "notes": "In the evening the square fills with bars and music.",
-    "how_to": "🚗 By car from Trappeto approx. 45 min (approx. 45 km). 🚆 Alternatively, train from Balestrate station to Palermo Centrale (about 1 hour). The centre is easy to explore on foot."
-   },
-   "es": {
-    "description": "El barrio árabe de Palermo, hoy entre los más animados: iglesias normandas, palacios nobles y arte urbano. La Magione da a un gran prado.",
-    "hours": "Siempre accesible",
-    "price": "Gratis",
-    "duration": "1–2 horas",
-    "notes": "Por la noche la plaza se llena de locales y música.",
-    "how_to": "🚗 En coche desde Trappeto aprox. 45 min (aprox. 45 km). 🚆 Como alternativa, tren desde la estación de Balestrate a Palermo Centrale (aprox. 1 hora). El centro se recorre bien a pie."
-   },
-   "fr": {
-    "description": "Le quartier arabe de Palerme, aujourd'hui parmi les plus animés : églises normandes, palais nobles et street art. La Magione donne sur une grande pelouse.",
-    "hours": "Toujours accessible",
-    "price": "Gratuit",
-    "duration": "1–2 heures",
-    "notes": "Le soir, la place s'anime de bars et de musique.",
-    "how_to": "🚗 En voiture depuis Trappeto env. 45 min (env. 45 km). 🚆 Sinon, train de la gare de Balestrate à Palermo Centrale (env. 1 heure). Le centre se visite facilement à pied."
-   },
-   "de": {
-    "description": "Palermos arabisches Viertel, heute eines der lebhaftesten: normannische Kirchen, Adelspaläste und Street Art. Die Magione blickt auf eine große Wiese.",
-    "hours": "Immer zugänglich",
-    "price": "Gratis",
-    "duration": "1–2 Stunden",
-    "notes": "Abends füllt sich der Platz mit Lokalen und Musik.",
-    "how_to": "🚗 Mit dem Auto ab Trappeto ca. 45 min (ca. 45 km). 🚆 Alternativ Zug vom Bahnhof Balestrate nach Palermo Centrale (ca. 1 Stunde). Das Zentrum erkundet man gut zu Fuß."
-   }
-  },
-  "i18n_src": {
-   "description": "Il quartiere arabo di Palermo, oggi tra i più vivaci: chiese normanne, palazzi nobiliari e street art. La Magione si affaccia su un grande prato.",
-   "hours": "Sempre accessibile",
-   "price": "Gratis",
-   "duration": "1–2 ore",
-   "notes": "La sera la piazza si anima di locali e musica.",
-   "how_to": "🚗 In auto da Trappeto circa 45 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi."
-  }
- },
- "Antico Mercato del Borgo Vecchio": {
-  "description": "Il mercato più notturno di Palermo: di giorno frutta e pesce, la sera bracieri, panelle e musica tra Via Villafranca e Piazza Ucciardone. Un tuffo nella Palermo popolare e verace.",
-  "hours": "Mattina mercato; la sera, soprattutto nel weekend, bracieri e locali",
-  "price": "Ingresso libero",
-  "duration": "1–2 ore (meglio la sera)",
-  "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
-  "notes": "Il venerdì e il sabato sera è affollatissimo: tieni d'occhio borse e telefono.",
-  "must_see": false,
-  "maps_query": "Antico Mercato del Borgo Vecchio, Palermo, Sicilia",
-  "to_verify": [
-   "hours",
-   "how_to"
-  ],
-  "i18n": {
-   "en": {
-    "description": "Palermo's most nocturnal market: fruit and fish by day, at night grills, panelle and music between Via Villafranca and Piazza Ucciardone. A dive into genuine working-class Palermo.",
-    "hours": "Market in the morning; in the evening, especially at weekends, grills and bars",
-    "price": "Free entry",
-    "duration": "1–2 hours (best in the evening)",
-    "notes": "Extremely crowded on Friday and Saturday nights: keep an eye on bags and phone.",
-    "how_to": "🚗 By car from Trappeto approx. 40 min (approx. 45 km). 🚆 Alternatively, train from Balestrate station to Palermo Centrale (about 1 hour). The centre is easy to explore on foot."
-   },
-   "es": {
-    "description": "El mercado más nocturno de Palermo: de día fruta y pescado, de noche brasas, panelle y música entre via Villafranca y piazza Ucciardone. Una inmersión en la Palermo popular y auténtica.",
-    "hours": "Mercado por la mañana; por la noche, sobre todo el fin de semana, brasas y bares",
-    "price": "Entrada libre",
-    "duration": "1–2 horas (mejor por la tarde-noche)",
-    "notes": "El viernes y el sábado por la noche está abarrotado: vigila bolsos y móvil.",
-    "how_to": "🚗 En coche desde Trappeto aprox. 40 min (aprox. 45 km). 🚆 Como alternativa, tren desde la estación de Balestrate a Palermo Centrale (aprox. 1 hora). El centro se recorre bien a pie."
-   },
-   "fr": {
-    "description": "Le marché le plus nocturne de Palerme : fruits et poisson le jour, le soir grillades, panelle et musique entre via Villafranca et piazza Ucciardone. Une plongée dans la Palerme populaire et authentique.",
-    "hours": "Marché le matin ; le soir, surtout le week-end, grillades et bars",
-    "price": "Entrée libre",
-    "duration": "1–2 heures (de préférence le soir)",
-    "notes": "Le vendredi et le samedi soir, c'est bondé : surveillez sacs et téléphone.",
-    "how_to": "🚗 En voiture depuis Trappeto env. 40 min (env. 45 km). 🚆 Sinon, train de la gare de Balestrate à Palermo Centrale (env. 1 heure). Le centre se visite facilement à pied."
-   },
-   "de": {
-    "description": "Palermos nächtlichster Markt: tagsüber Obst und Fisch, abends Grills, Panelle und Musik zwischen Via Villafranca und Piazza Ucciardone. Ein Eintauchen ins echte, volkstümliche Palermo.",
-    "hours": "Vormittags Markt; abends, besonders am Wochenende, Grills und Bars",
-    "price": "Eintritt frei",
-    "duration": "1–2 Stunden (am besten abends)",
-    "notes": "Freitag- und Samstagabend sehr voll: auf Taschen und Handy achten.",
-    "how_to": "🚗 Mit dem Auto ab Trappeto ca. 40 min (ca. 45 km). 🚆 Alternativ Zug vom Bahnhof Balestrate nach Palermo Centrale (ca. 1 Stunde). Das Zentrum erkundet man gut zu Fuß."
-   }
-  },
-  "i18n_src": {
-   "description": "Il mercato più notturno di Palermo: di giorno frutta e pesce, la sera bracieri, panelle e musica tra Via Villafranca e Piazza Ucciardone. Un tuffo nella Palermo popolare e verace.",
-   "hours": "Mattina mercato; la sera, soprattutto nel weekend, bracieri e locali",
-   "price": "Ingresso libero",
-   "duration": "1–2 ore (meglio la sera)",
-   "notes": "Il venerdì e il sabato sera è affollatissimo: tieni d'occhio borse e telefono.",
-   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi."
   }
  },
  "Museo del Mare (Arsenale)": {

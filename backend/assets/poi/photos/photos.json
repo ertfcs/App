@@ -198,5 +198,41 @@
  "Foro Italico Umberto I": {
   "file": "foro-italico.jpg",
   "credit": null
+ },
+ "Piazza Marina e Giardino Garibaldi": {
+  "file": "giardino-garibaldi.jpg",
+  "credit": null
+ },
+ "Parco della Favorita": {
+  "file": "favorita.jpg",
+  "credit": null
+ },
+ "Riserva di Capo Gallo e Cala Rossa": {
+  "file": "capo-gallo.jpg",
+  "credit": null
+ },
+ "Centro storico di Cinisi": {
+  "file": "cinisi.jpg",
+  "credit": null
+ },
+ "Museo del Carretto Siciliano (Terrasini)": {
+  "file": "carretto-terrasini.jpg",
+  "credit": null
+ },
+ "Castello di Carini": {
+  "file": "castello-carini.jpg",
+  "credit": null
+ },
+ "Castello dei Conti di Modica (Alcamo)": {
+  "file": "castello-alcamo.jpg",
+  "credit": null
+ },
+ "Castello arabo-normanno di Castellammare": {
+  "file": "castello-castellammare.jpg",
+  "credit": null
+ },
+ "Piana degli Albanesi": {
+  "file": "piana-albanesi.jpg",
+  "credit": "pianadeglialbanesi.info"
  }
 }

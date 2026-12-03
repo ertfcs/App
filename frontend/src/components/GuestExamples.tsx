@@ -92,8 +92,8 @@ export function dishPhoto(dish: { id: string; image?: string }) {
 }
 
 /** Extra photo/texts for the example beach (same with and without the code). */
-export function beachExtras(beach: { id: string; image?: string }, t: (k: string) => string) {
-  const own = beach.image ? { image: { uri: mediaUri(beach.image) } } : {};
+export function beachExtras(beach: { id: string; image?: string; image_credit?: string }, t: (k: string) => string) {
+  const own = beach.image ? { image: { uri: mediaUri(beach.image) }, credit: beach.image_credit || undefined } : {};
   if (beach.id !== EXAMPLE_BEACH.id) return own;
   return {
     image: beach.image ? { uri: mediaUri(beach.image) } : (EXAMPLE_BEACH.image as number),

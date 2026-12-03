@@ -122,16 +122,18 @@ async def apply_poi_corrections(db) -> int:
     return len(touched)
 
 
-CHANGES = Path(__file__).parent / "assets" / "poi" / "changes_2026_12.json"
+CHANGES_DIR = Path(__file__).parent / "assets" / "poi"
 
 
 async def apply_poi_changes(db) -> None:
-    """Once: rename and remove attractions decided with Matteo (December 2026).
-    A renamed attraction keeps its id, photo and admin edits; texts still equal to the old built-in ones are
-    cleared so the new texts in content.json are applied. Removed attractions are deleted from the catalog."""
-    if not CHANGES.exists():
-        return
-    data = json.loads(CHANGES.read_text(encoding="utf-8"))
+    """Rename and remove attractions decided with Matteo, one file per decision (changes_*.json, each applied once)."""
+    for path in sorted(CHANGES_DIR.glob("changes_*.json")):
+        await _apply_changes_file(db, json.loads(path.read_text(encoding="utf-8")))
+
+
+async def _apply_changes_file(db, data: dict) -> None:
+    """A renamed attraction keeps its id, photo, beach link and admin edits; texts still equal to the old built-in
+    ones are cleared so the new texts in content.json are applied. Removed attractions are deleted from the catalog."""
     marker = f"poi_changes_{data['date']}"
     if await db.app_meta.find_one({"_id": marker}):
         return
@@ -144,7 +146,8 @@ async def apply_poi_changes(db) -> None:
         unset = {f: "" for f, v in info.get("old", {}).items() if f in doc and doc.get(f) == v}
         if doc.get("description") and doc.get("description") == info.get("old_default"):
             unset["description"] = ""
-        upd = {"$set": {"name": info["new"], "lat": info["lat"], "lng": info["lng"]}}
+        upd = {"$set": {"name": info["new"], "lat": info["lat"], "lng": info["lng"],
+                        **({"category": info["category"]} if info.get("category") else {})}}
         if unset:
             upd["$unset"] = unset
         await db.pois.update_one({"name": old_name}, upd)
