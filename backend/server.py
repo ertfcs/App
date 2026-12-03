@@ -768,7 +768,13 @@ async def startup_event():
     except Exception as e:
         logger.warning("Photo move to file storage failed (will retry at next start): %s", e)
 
-    # Guest reviews saved before automatic translation (or whose translation failed): translate them now
+    # Guest reviews saved before automatic translation: bundled translations first, then Claude for the rest
+    try:
+        n = await apply_bundled_review_translations()
+        if n:
+            logger.info("Applied bundled translations to %d reviews", n)
+    except Exception as e:
+        logger.warning("Bundled review translations failed: %s", e)
     _spawn_review_translation()
 
 
@@ -4106,6 +4112,29 @@ async def translate_pending_reviews() -> int:
 
     await asyncio.gather(*(one(r) for r in todo))
     return done
+
+
+async def apply_bundled_review_translations() -> int:
+    """Reviews of December 2026 come with ready translations (assets/reviews_i18n.json), keyed by review id:
+    original text and language plus the other site languages. Applied only to reviews not translated yet."""
+    path = ROOT_DIR / "assets" / "reviews_i18n.json"
+    if not path.exists():
+        return 0
+    bundled = json.loads(path.read_text(encoding="utf-8"))
+    d = await _get_booking_reviews()
+    n = 0
+    for r in d.get("reviews", []):
+        b = bundled.get(r.get("id"))
+        if not b or r.get("i18n"):
+            continue
+        orig = {"title": b["title"], "text": b["text"]}
+        await db.settings.update_one(
+            {"_id": "booking_reviews", "reviews.id": r["id"]},
+            {"$set": {"reviews.$.title": orig["title"], "reviews.$.text": orig["text"], "reviews.$.lang": b["lang"],
+                      "reviews.$.i18n": b["i18n"], "reviews.$.i18n_src": _review_src(orig)}},
+        )
+        n += 1
+    return n
 
 
 def _spawn_review_translation() -> None:
