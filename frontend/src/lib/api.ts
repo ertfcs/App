@@ -11,6 +11,9 @@ export const api = axios.create({ baseURL: API_BASE, timeout: 60000 });
 // Resolve backend-relative media paths (e.g. "/api/files/...") to absolute URLs.
 export const mediaUri = (u?: string | null) => (u && u.startsWith("/api/") ? `${BACKEND_URL}${u}` : u || "");
 
+/** A smaller copy of an uploaded photo (the server resizes it), for thumbnails and previews. */
+export const sizedUri = (u: string, width: number) => (u.includes("/api/files/") && !u.includes("?") ? `${u}?w=${width}` : u);
+
 api.interceptors.request.use(async (cfg) => {
   const token = await storage.secureGet<string>(TOKEN_KEY, "");
   if (token) {

@@ -4,10 +4,13 @@ import { useTranslation } from "react-i18next";
 import { useTheme } from "@/src/theme";
 import { fonts } from "@/src/lib/typography";
 import { Icon, IconName } from "@/src/components/Icon";
+import { useLayout } from "@/src/lib/layout";
 
 export default function GuestLayout() {
   const { colors } = useTheme();
   const { t } = useTranslation();
+  // Tablets and computers use the navigation bar at the top (in Header) instead of the bottom tabs.
+  const { wide } = useLayout();
 
   const makeIcon = (name: IconName) => {
     const TabBarIcon = ({ color, size }: { color: string; size: number }) => (
@@ -26,9 +29,10 @@ export default function GuestLayout() {
           backgroundColor: colors.surfaceSecondary,
           borderTopColor: colors.divider,
           ...(Platform.OS === "web" ? { height: 64 } : {}),
+          ...(wide ? { display: "none" as const } : {}),
         },
         tabBarItemStyle: { alignSelf: "center" },
-        tabBarLabelStyle: { fontFamily: fonts.body, fontSize: 11, fontWeight: "600" },
+        tabBarLabelStyle: { fontFamily: fonts.body, fontSize: 12, fontWeight: "600" },
       }}
     >
       <Tabs.Screen
@@ -36,12 +40,12 @@ export default function GuestLayout() {
         options={{ title: t("nav.home"), tabBarIcon: makeIcon("home-variant") }}
       />
       <Tabs.Screen
-        name="places"
-        options={{ title: "Luoghi", tabBarIcon: makeIcon("map-marker-radius") }}
+        name="services"
+        options={{ title: t("services.tab"), tabBarIcon: makeIcon("room-service-outline") }}
       />
       <Tabs.Screen
         name="map"
-        options={{ title: "Itinerario", tabBarIcon: makeIcon("map-marker-path") }}
+        options={{ title: t("services.itineraries_tab"), tabBarIcon: makeIcon("map-marker-path") }}
       />
       <Tabs.Screen
         name="info"

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { View, Text, Pressable, ScrollView, LayoutAnimation, Platform, UIManager, Linking } from "react-native";
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
+import { apiErrorText } from "@/src/lib/apiError";
 import Animated, { FadeIn } from "react-native-reanimated";
 
 import { Header } from "@/src/components/Header";
@@ -15,12 +16,14 @@ import { useMyQuestions } from "@/src/lib/myQuestions";
 import { MyQuestions } from "@/src/components/MyQuestions";
 import { useQuery } from "@tanstack/react-query";
 import i18n from "@/src/i18n";
+import { useLayout } from "@/src/lib/layout";
 
 if (Platform.OS === "android" && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
 }
 
 export default function InfoScreen() {
+  const layout = useLayout();
   const { t } = useTranslation();
   const s = useStyles();
   const { colors } = useTheme();
@@ -70,8 +73,8 @@ export default function InfoScreen() {
       setQContact("");
       setQMessage("");
       setAskOpen(false);
-    } catch {
-      toast.show(t("booking.toast_error"), "error");
+    } catch (e: any) {
+      toast.show(apiErrorText(e, t, t("booking.toast_error")), "error");
     } finally {
       setSending(false);
     }
@@ -88,7 +91,7 @@ export default function InfoScreen() {
           </Pressable>
         }
       />
-      <ScrollView contentContainerStyle={{ padding: spacing.md, paddingBottom: spacing.xxl }} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={[{ padding: spacing.md, paddingBottom: spacing.xxl }, layout.content]} showsVerticalScrollIndicator={false}>
         {/* Guest question CTA */}
         <Card style={{ backgroundColor: colors.brandPrimary, borderColor: colors.brandPrimary }}>
           <Text style={s.ctaTitle}>{t("map_tutorial.badge")}</Text>
@@ -108,7 +111,8 @@ export default function InfoScreen() {
 
         <MyQuestions ids={myQ.ids} />
 
-        {/* FAQ */}
+        {/* FAQ: hidden until the host has published at least one question */}
+        {faqs.isLoading || (faqs.data ?? []).length > 0 ? (<>
         <Text style={s.sectionTitle}>FAQ</Text>
         {catChips.length > 2 ? (
           <View style={{ marginHorizontal: -spacing.md, marginBottom: spacing.sm }}>
@@ -137,6 +141,7 @@ export default function InfoScreen() {
             })}
           </View>
         )}
+        </>) : null}
 
         {/* Contacts */}
         <Text style={s.sectionTitle}>{t("footer.contacts")}</Text>
@@ -153,10 +158,15 @@ export default function InfoScreen() {
             <Icon name="email-outline" size={20} color={colors.olive} />
             <Text style={s.contactTxt}>info@appartamentomatteo.it</Text>
           </Pressable>
-          <View style={s.contactRow}>
+          <Pressable
+            testID="contact-address"
+            style={s.contactRow}
+            onPress={() => Linking.openURL("https://www.google.com/maps/search/?api=1&query=Appartamento%20Matteo%2C%20Via%20Gioacchino%20Rossini%2040%2C%2090040%20Trappeto%20PA")}
+            accessibilityRole="link"
+          >
             <Icon name="map-marker-outline" size={20} color={colors.olive} />
-            <Text style={s.contactTxt}>Trappeto (PA), Sicilia</Text>
-          </View>
+            <Text style={[s.contactTxt, { flexShrink: 1 }]}>Via Gioacchino Rossini, 40 · 90040 Trappeto (PA), Sicilia</Text>
+          </Pressable>
           <Text style={s.copyright}>{t("footer.copyright", { year: new Date().getFullYear() })}</Text>
         </Card>
 
@@ -165,7 +175,7 @@ export default function InfoScreen() {
         <Card style={{ gap: spacing.sm }}>
           <View style={s.codeRow}>
             <View>
-              <Text style={s.codeLabel}>CIN · Codice Identificativo Nazionale</Text>
+              <Text style={s.codeLabel}>{t("ui.info.cin")}</Text>
               <Text style={s.codeVal} testID="cin-value">IT082074C2NA6HPQMB</Text>
             </View>
             <Icon name="shield-check-outline" size={20} color={colors.olive} />
@@ -173,7 +183,7 @@ export default function InfoScreen() {
           <View style={s.divider} />
           <View style={s.codeRow}>
             <View>
-              <Text style={s.codeLabel}>CIR · Codice Identificativo Regionale</Text>
+              <Text style={s.codeLabel}>{t("ui.info.cir")}</Text>
               <Text style={s.codeVal} testID="cir-value">19082074C252260</Text>
             </View>
             <Icon name="certificate-outline" size={20} color={colors.olive} />
@@ -196,7 +206,7 @@ const useStyles = makeStyles((c) => ({
   contactRow: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
   contactTxt: { color: c.onSurface, fontSize: 15, fontFamily: fonts.body },
   codeRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing.sm },
-  codeLabel: { color: c.muted, fontSize: 11, fontFamily: fonts.body, letterSpacing: 0.5 },
+  codeLabel: { color: c.muted, fontSize: 12, fontFamily: fonts.body, letterSpacing: 0.5 },
   codeVal: { color: c.onSurface, fontSize: 16, fontFamily: fonts.heading, marginTop: 2, letterSpacing: 0.5 },
   divider: { height: 1, backgroundColor: c.divider },
   copyright: { color: c.muted, fontSize: 12, fontFamily: fonts.body, marginTop: spacing.sm },

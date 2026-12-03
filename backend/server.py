@@ -13,10 +13,15 @@ import random
 import asyncio
 import json
 import base64
+import collections
 import csv
+import io
+import re
+import time
+import unicodedata
 from io import BytesIO, StringIO
 from datetime import datetime, timezone, timedelta, date
-from typing import List, Optional
+from typing import Dict, List, Optional
 
 import jwt
 import bcrypt
@@ -28,10 +33,12 @@ from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, Field
 
-from emergentintegrations.llm.chat import LlmChat, UserMessage, TextDelta, StreamDone, ImageContent
+from llm_client import LlmChat, UserMessage, TextDelta, StreamDone, ImageContent
 
 # Carmelo IA helpers
 from poi_tickets import apply_poi_tickets
+from poi_content import apply_beach_roles, apply_poi_changes, apply_poi_content, apply_poi_corrections, split_quattro_canti
+import seo
 from carmelo_ai import (
     MODELS as CARMELO_MODELS,
     MODEL_LABELS as CARMELO_MODEL_LABELS,
@@ -85,9 +92,10 @@ JWT_SECRET = os.environ['JWT_SECRET']
 JWT_ALGORITHM = "HS256"
 ADMIN_USERNAME = os.environ['ADMIN_USERNAME']
 ADMIN_PASSWORD = os.environ['ADMIN_PASSWORD']
-EMERGENT_LLM_KEY = os.environ['EMERGENT_LLM_KEY']
+LLM_API_KEY = ""  # non usata: la chiave è ANTHROPIC_API_KEY (vedi llm_client.py)
 
-app = FastAPI(title="Appartamento Matteo API")
+# The interactive API docs (/docs, /openapi.json) listed every endpoint to anyone: off in production.
+app = FastAPI(title="Appartamento Matteo API", docs_url=None, redoc_url=None, openapi_url=None)
 api = APIRouter(prefix="/api")
 
 logging.basicConfig(level=logging.INFO)
@@ -126,8 +134,6 @@ async def get_current_admin(request: Request) -> str:
     token = None
     if auth.startswith("Bearer "):
         token = auth[7:]
-    if not token:
-        token = request.cookies.get("access_token")
     if not token:
         # fallback per download diretti (es. apertura PDF in nuova scheda su iPad)
         token = request.query_params.get("token")
@@ -262,7 +268,7 @@ class TokenOut(BaseModel):
 
 
 class PhotoIn(BaseModel):
-    data_url: str  # base64 data URL
+    data_url: str  # upload: base64 data URL; stored and returned: /api/files/... address
     filename: Optional[str] = None
 
 
@@ -330,6 +336,17 @@ class PoiIn(BaseModel):
     ticket_url: Optional[str] = None   # sito per i biglietti
     maps_url: Optional[str] = None     # link Google Maps per le indicazioni (se vuoto, generato dalle coordinate)
     image_url: Optional[str] = None    # foto (URL o data URL)
+    how_to: Optional[str] = None       # come arrivare / mezzi (es. "In auto da Trappeto circa 40 min")
+    maps_query: Optional[str] = None   # testo per la ricerca su Google Maps (indirizzo o nome + comune)
+    must_see: Optional[bool] = None    # ★ Imperdibile
+    to_verify: Optional[List[str]] = None  # campi da ricontrollare (solo admin)
+    i18n: Optional[dict] = None        # traduzioni {lingua: {campo: testo}} (non modificate dall'admin)
+    i18n_src: Optional[dict] = None    # testo italiano da cui è stata fatta ogni traduzione
+    image_credit: Optional[str] = None  # "Foto: ..." shown on the photo (required by some licences)
+    # Link with the Beaches section: "attraction" (only here), "both" (attraction and beach), "beach" (only in the
+    # Beaches section: hidden from the attractions list). beach_id = linked beach; "new" creates one from this card.
+    beach_role: Optional[str] = None
+    beach_id: Optional[str] = None
 
 
 class DiscountCodeIn(BaseModel):
@@ -470,6 +487,16 @@ class WhatsAppTestIn(BaseModel):
     text: Optional[str] = None
 
 
+SEED_DIR_BASE = Path(__file__).parent
+
+
+def _read_seed_image(rel_path: str):
+    """Foto di partenza salvate nel progetto (backend/assets/seed/)."""
+    p = SEED_DIR_BASE / rel_path
+    mime = "image/png" if p.suffix.lower() == ".png" else "image/jpeg"
+    return p.read_bytes(), mime
+
+
 # ============================================================
 # Startup
 # ============================================================
@@ -517,6 +544,15 @@ async def startup_event():
         defaults["_id"] = "commission_rates"
         await db.settings.insert_one(defaults)
 
+    # Dicembre 2026: "Quattro Canti e Piazza Pretoria" diviso in due schede. La scheda esistente diventa
+    # "Quattro Canti" (stesso id: itinerari e preferiti restano validi); "Piazza Pretoria e Fontana Pretoria"
+    # viene aggiunta dal seed qui sotto. Solo se il nome non è stato già cambiato dall'admin.
+    await split_quattro_canti(db)
+    # Dicembre 2026: schede rinominate, unite o tolte con Matteo (assets/poi/changes_*.json).
+    await apply_poi_changes(db)
+    # Dicembre 2026: spiagge-attrazioni collegate alla sezione Spiagge ("both") o mostrate solo lì ("beach").
+    await apply_beach_roles(db)
+
     # Seed POIs: inserimento idempotente per nome (case-insensitive).
     # Ad ogni avvio aggiunge solo i POI di DEFAULT_POIS che non esistono ancora,
     # così è facile estendere il catalogo senza dover azzerare il DB.
@@ -537,6 +573,19 @@ async def startup_event():
     n_tickets = await apply_poi_tickets(db)
     if n_tickets:
         logger.info("Ticket info filled for %d POIs", n_tickets)
+    n_content = await apply_poi_content(db, {p["name"]: p.get("description") for p in DEFAULT_POIS})
+    if n_content:
+        logger.info("Texts and practical info filled for %d POIs", n_content)
+    await apply_poi_corrections(db)
+    try:
+        n_photos = await apply_poi_photos()
+        if n_photos:
+            logger.info("Attached %d bundled photos to attractions", n_photos)
+        n_beach = await apply_beach_photos()
+        if n_beach:
+            logger.info("Attached %d bundled photos to beaches", n_beach)
+    except Exception as e:
+        logger.warning("Bundled attraction photos not attached (will retry at next start): %s", e)
 
     # Seed foto Galleria privata (Dashboard → Galleria) dal batch fornito dall'host.
     # Idempotente e "definitivo": usa un registro persistente delle seed_key
@@ -549,26 +598,26 @@ async def startup_event():
     GALLERY_SEED = [
         # Batch fornito dall'host (luglio 2026) — Galleria privata Dashboard
         ("galleria_grotta_madonna_lourdes_belvedere.jpg",
-         "https://customer-assets.emergentagent.com/job_aer-preview/artifacts/4d2sa8vk_IMG-20260713-WA0009.jpg"),
+         "assets/seed/galleria_grotta_madonna_lourdes_belvedere.jpg"),
         ("galleria_vista_porto_palme_cactus_alba.jpg",
-         "https://customer-assets.emergentagent.com/job_aer-preview/artifacts/d0456eqq_IMG-20260713-WA0014.jpg"),
+         "assets/seed/galleria_vista_porto_palme_cactus_alba.jpg"),
         ("galleria_balcone_fiorito_petunie_porto.jpg",
-         "https://customer-assets.emergentagent.com/job_aer-preview/artifacts/dtp3ftb7_IMG-20260713-WA0024.jpg"),
+         "assets/seed/galleria_balcone_fiorito_petunie_porto.jpg"),
         ("galleria_palma_porticciolo_mare_montagne.jpg",
-         "https://customer-assets.emergentagent.com/job_aer-preview/artifacts/gxwdwjyx_IMG-20260713-WA0016.jpg"),
+         "assets/seed/galleria_palma_porticciolo_mare_montagne.jpg"),
         ("galleria_cartello_kiss_me_please_porto.jpg",
-         "https://customer-assets.emergentagent.com/job_aer-preview/artifacts/f7shyoc9_IMG-20260713-WA0011.jpg"),
+         "assets/seed/galleria_cartello_kiss_me_please_porto.jpg"),
         # Batch 2 (luglio 2026) — altre foto iconiche di Trappeto
         ("galleria_belvedere_kiss_me_panchina_rossa.jpg",
-         "https://customer-assets.emergentagent.com/job_aer-preview/artifacts/9ic3lg9d_IMG-20260713-WA0017.jpg"),
+         "assets/seed/galleria_belvedere_kiss_me_panchina_rossa.jpg"),
         ("galleria_trappeto_porto_vista_monte_cofano.jpg",
-         "https://customer-assets.emergentagent.com/job_aer-preview/artifacts/hdq1s83m_IMG-20260713-WA0018.jpg"),
+         "assets/seed/galleria_trappeto_porto_vista_monte_cofano.jpg"),
         ("galleria_parco_giochi_bambini_trappeto.jpg",
-         "https://customer-assets.emergentagent.com/job_aer-preview/artifacts/itw13hbp_Gemini_Generated_Image_mshlchmshlchmshl~2.jpg"),
+         "assets/seed/galleria_parco_giochi_bambini_trappeto.jpg"),
         ("galleria_murales_madonna_pescatori_trappeto.jpg",
-         "https://customer-assets.emergentagent.com/job_aer-preview/artifacts/pnc3f12w_IMG-20260713-WA0015.jpg"),
+         "assets/seed/galleria_murales_madonna_pescatori_trappeto.jpg"),
         ("galleria_porticciolo_pescatori_barche_trappeto.jpg",
-         "https://customer-assets.emergentagent.com/job_aer-preview/artifacts/lycey2sj_IMG-20260713-WA0012.jpg"),
+         "assets/seed/galleria_porticciolo_pescatori_barche_trappeto.jpg"),
     ]
     # Seed_key "legacy" del repo originale che NON devono più essere seedate né
     # ripristinate (l'host non le ha fornite e non le vuole più).
@@ -617,11 +666,8 @@ async def startup_event():
             async with httpx.AsyncClient(timeout=20.0) as http_seed:
                 for i, (filename, url) in enumerate(missing):
                     try:
-                        r = await http_seed.get(url)
-                        r.raise_for_status()
-                        mime = r.headers.get("content-type", "image/jpeg").split(";")[0]
-                        b64 = base64.b64encode(r.content).decode("ascii")
-                        data_url = f"data:{mime};base64,{b64}"
+                        raw_bytes, mime = _read_seed_image(url)
+                        data_url = await store_photo_bytes(raw_bytes, mime, filename)
                         await db.private_photos.insert_one({
                             "id": str(uuid.uuid4()),
                             "seed_key": filename,
@@ -653,15 +699,15 @@ async def startup_event():
     # dall'interfaccia) il seed le salta.
     PUBLIC_PHOTOS_SEED = [
         ("appartamento_matteo_soggiorno_orologio.jpg",
-         "https://customer-assets.emergentagent.com/job_aer-preview/artifacts/16u6y9hw_527793756_24321829234079342_3082813497404339534_n.jpg"),
+         "assets/seed/appartamento_matteo_soggiorno_orologio.jpg"),
         ("appartamento_matteo_salotto_relax.jpg",
-         "https://customer-assets.emergentagent.com/job_aer-preview/artifacts/mil2osc9_528044386_24321829434079322_9099943916039380541_n.jpg"),
+         "assets/seed/appartamento_matteo_salotto_relax.jpg"),
         ("appartamento_matteo_camera_matrimoniale.jpg",
-         "https://customer-assets.emergentagent.com/job_aer-preview/artifacts/ls66idr3_527404663_24321829620745970_6468062849176385990_n.jpg"),
+         "assets/seed/appartamento_matteo_camera_matrimoniale.jpg"),
         ("appartamento_matteo_cucina_soggiorno.jpg",
-         "https://customer-assets.emergentagent.com/job_aer-preview/artifacts/hiw1h756_527190010_24321829830745949_8790051268822359350_n.jpg"),
+         "assets/seed/appartamento_matteo_cucina_soggiorno.jpg"),
         ("appartamento_matteo_camera_singola.jpg",
-         "https://customer-assets.emergentagent.com/job_aer-preview/artifacts/kqj364rr_527651528_24321830177412581_5290042434970837103_n.jpg"),
+         "assets/seed/appartamento_matteo_camera_singola.jpg"),
     ]
     # Log persistente delle seed_key già utilizzate (una tantum, per sempre).
     seed_log_doc = await db.settings.find_one({"_id": "public_photos_seed_log"}, {"_id": 0}) or {}
@@ -692,11 +738,8 @@ async def startup_event():
             async with httpx.AsyncClient(timeout=20.0) as http_seed_pub:
                 for i, (filename, url) in enumerate(missing_public):
                     try:
-                        r = await http_seed_pub.get(url)
-                        r.raise_for_status()
-                        mime = r.headers.get("content-type", "image/jpeg").split(";")[0]
-                        b64 = base64.b64encode(r.content).decode("ascii")
-                        data_url = f"data:{mime};base64,{b64}"
+                        raw_bytes, mime = _read_seed_image(url)
+                        data_url = await store_photo_bytes(raw_bytes, mime, filename)
                         await db.photos.insert_one({
                             "id": str(uuid.uuid4()),
                             "seed_key": filename,
@@ -721,17 +764,92 @@ async def startup_event():
         except Exception as e:
             logger.warning("Public photos seed error: %s", e)
 
+    # Photos saved before December 2026 kept the whole image (base64) inside the database document,
+    # so every page that listed photos downloaded all of them at once. Move them to file storage.
+    try:
+        moved = await move_inline_photos_to_files()
+        if moved:
+            logger.info("Moved %d photos from the database to file storage", moved)
+    except Exception as e:
+        logger.warning("Photo move to file storage failed (will retry at next start): %s", e)
+
+    # Guest reviews saved before automatic translation: bundled translations first, then Claude for the rest
+    try:
+        n = await apply_bundled_review_translations()
+        if n:
+            logger.info("Applied bundled translations to %d reviews", n)
+    except Exception as e:
+        logger.warning("Bundled review translations failed: %s", e)
+    _spawn_review_translation()
+
+
+# ============================================================
+# Abuse limits (per visitor connection, kept in memory: one server process)
+# ============================================================
+_hits: Dict[str, List[float]] = {}
+
+
+def client_ip(request: Request) -> str:
+    """The visitor's address. Render sits behind Cloudflare, which sets CF-Connecting-IP itself."""
+    h = request.headers
+    ip = h.get("cf-connecting-ip") or h.get("x-forwarded-for", "").split(",")[0].strip()
+    return ip or (request.client.host if request.client else "unknown")
+
+
+def _recent(key: str, window: float) -> List[float]:
+    now = time.monotonic()
+    if len(_hits) > 20000:  # forget idle visitors so memory stays small
+        for k in [k for k, v in _hits.items() if not v or now - v[-1] > 3600]:
+            _hits.pop(k, None)
+    lst = [t for t in _hits.get(key, []) if now - t < window]
+    _hits[key] = lst
+    return lst
+
+
+def too_many(bucket: str) -> HTTPException:
+    return HTTPException(status_code=429, detail={
+        "code": "too_many",
+        "message": "Troppe richieste in poco tempo: riprova tra un'ora o scrivici su WhatsApp.",
+        "bucket": bucket,
+    })
+
+
+def rate_check(request: Request, bucket: str, limit: int, window: float, record: bool = True) -> str:
+    """Refuse when this visitor already used `limit` hits of `bucket` within `window` seconds.
+    With record=False only checks; call rate_record() to count a hit (e.g. only failed attempts)."""
+    key = f"{bucket}:{client_ip(request)}"
+    if len(_recent(key, window)) >= limit:
+        raise too_many(bucket)
+    if record:
+        _hits[key].append(time.monotonic())
+    return key
+
+
+def rate_record(key: str) -> None:
+    _hits.setdefault(key, []).append(time.monotonic())
+
+
+LOGIN_MAX_FAILS, LOGIN_LOCK_S = 5, 15 * 60
+CODE_MAX_FAILS = 30          # wrong guest/discount codes per hour
+BOOKING_MAX_PER_HOUR = 5
+QUESTION_MAX_PER_HOUR = 10
+
 
 # ============================================================
 # Auth
 # ============================================================
 @api.post("/auth/login", response_model=TokenOut)
-async def login(body: LoginIn):
-    if body.username.strip().lower() != ADMIN_USERNAME.lower():
-        raise HTTPException(status_code=401, detail="Credenziali non valide")
+async def login(body: LoginIn, request: Request):
+    key = f"login:{client_ip(request)}"
+    if len(_recent(key, LOGIN_LOCK_S)) >= LOGIN_MAX_FAILS:
+        raise HTTPException(status_code=429, detail="Troppi tentativi sbagliati: riprova tra 15 minuti.")
     admin = await db.admin.find_one({"username": ADMIN_USERNAME})
-    if not admin or not verify_password(body.password, admin["password_hash"]):
+    if (body.username.strip().lower() != ADMIN_USERNAME.lower()
+            or not admin or not verify_password(body.password[:200], admin["password_hash"])):
+        rate_record(key)
+        logger.warning("Failed admin login from %s", client_ip(request))
         raise HTTPException(status_code=401, detail="Credenziali non valide")
+    _hits.pop(key, None)
     token = create_token(ADMIN_USERNAME)
     return TokenOut(token=token, username=ADMIN_USERNAME)
 
@@ -774,7 +892,133 @@ async def update_property(body: PropertyIn, _: str = Depends(get_current_admin))
 
 # ============================================================
 # Photos
+# The image itself lives in file storage (object_storage) and is served by /api/files/... with long
+# caching; the photo document keeps only its address in "data_url" (name kept for compatibility).
 # ============================================================
+PHOTO_MAX_BYTES = 10 * 1024 * 1024
+
+
+async def store_photo_bytes(data: bytes, mime: str, filename: Optional[str] = None) -> str:
+    if not (mime or "").startswith("image/"):
+        raise HTTPException(status_code=400, detail="Carica un'immagine")
+    if len(data) > PHOTO_MAX_BYTES:
+        raise HTTPException(status_code=400, detail="Immagine troppo grande (max 10 MB)")
+    ext = mime.split("/")[-1].replace("jpeg", "jpg")
+    path = f"{object_storage.APP_NAME}/photos/{uuid.uuid4()}.{ext}"
+    res = await asyncio.to_thread(object_storage.put_object, path, data, mime)
+    await db.files.insert_one({
+        "id": str(uuid.uuid4()),
+        "storage_path": res["path"],
+        "original_filename": filename,
+        "content_type": mime,
+        "size": len(data),
+        "is_deleted": False,
+        "created_at": now_utc().isoformat(),
+    })
+    return f"/api/files/{res['path']}"
+
+
+async def store_photo(data_url: str, filename: Optional[str] = None) -> str:
+    """Save an uploaded photo (data URL) to file storage and return its /api/files address."""
+    if data_url.startswith("/api/files/"):
+        return data_url
+    if not data_url.startswith("data:") or "," not in data_url:
+        raise HTTPException(status_code=400, detail="Formato immagine non valido")
+    header, b64 = data_url.split(",", 1)
+    mime = header[5:].split(";")[0] or "image/jpeg"
+    try:
+        data = base64.b64decode(b64, validate=True)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Immagine non valida")
+    return await store_photo_bytes(data, mime, filename)
+
+
+async def photo_bytes(data_url: str) -> tuple:
+    """(bytes, mime) of a photo, whether it is still inline or already in file storage."""
+    if data_url.startswith("/api/files/"):
+        return await asyncio.to_thread(object_storage.get_object, data_url[len("/api/files/"):])
+    header, b64 = data_url.split(",", 1)
+    return base64.b64decode(b64), header[5:].split(";")[0] or "image/jpeg"
+
+
+async def release_photo_file(data_url: Optional[str]) -> None:
+    """Stop serving a deleted photo's file when no other photo uses it."""
+    if not data_url or not data_url.startswith("/api/files/"):
+        return
+    for coll in (db.photos, db.private_photos):
+        if await coll.find_one({"data_url": data_url}, {"_id": 1}):
+            return
+    await db.files.update_one({"storage_path": data_url[len("/api/files/"):]}, {"$set": {"is_deleted": True}})
+
+
+async def move_inline_photos_to_files() -> int:
+    moved = 0
+    for coll in (db.photos, db.private_photos):
+        async for doc in coll.find({"data_url": {"$regex": "^data:"}}, {"_id": 0, "id": 1, "data_url": 1, "filename": 1}):
+            url = await store_photo(doc["data_url"], doc.get("filename"))
+            await coll.update_one({"id": doc["id"]}, {"$set": {"data_url": url}})
+            moved += 1
+    return moved
+
+
+POI_PHOTOS = ROOT_DIR / "assets" / "poi" / "photos"
+
+
+async def apply_poi_photos() -> int:
+    """Attach the attraction photos bundled in assets/poi/photos (photos.json: name -> file, credit).
+    Each photo is attached once, only to an attraction that has no photo yet; if the admin later removes
+    or replaces it, it is not added again."""
+    index = POI_PHOTOS / "photos.json"
+    if not index.exists():
+        return 0
+    done_doc = await db.app_meta.find_one({"_id": "poi_photos_seed"}) or {}
+    done = set(done_doc.get("done", []))
+    added = 0
+    for name, info in json.loads(index.read_text(encoding="utf-8")).items():
+        if name in done:
+            continue
+        doc = await db.pois.find_one({"name": name}, {"_id": 0, "id": 1, "image_url": 1})
+        if doc is None:
+            continue
+        if not doc.get("image_url"):
+            data = (POI_PHOTOS / info["file"]).read_bytes()
+            url = await store_photo_bytes(data, "image/jpeg", info["file"])
+            patch = {"image_url": url}
+            if info.get("credit"):
+                patch["image_credit"] = info["credit"]
+            await db.pois.update_one({"name": name}, {"$set": patch})
+            added += 1
+        done.add(name)
+        await db.app_meta.update_one({"_id": "poi_photos_seed"}, {"$set": {"done": sorted(done)}}, upsert=True)
+    return added
+
+
+async def apply_beach_photos() -> int:
+    """Attach the beach photos bundled in assets/poi/photos (beach_photos.json: beach id -> file, credit).
+    Each is attached once, only to a beach card without its own photo; an admin change is never overwritten."""
+    index = POI_PHOTOS / "beach_photos.json"
+    if not index.exists():
+        return 0
+    done_doc = await db.app_meta.find_one({"_id": "beach_photos_seed"}) or {}
+    done = set(done_doc.get("done", []))
+    added = 0
+    for beach_id, info in json.loads(index.read_text(encoding="utf-8")).items():
+        if beach_id in done:
+            continue
+        o = await db.beach_overrides.find_one({"id": beach_id}, {"_id": 0, "image": 1}) or {}
+        if not o.get("image"):
+            data = (POI_PHOTOS / info["file"]).read_bytes()
+            url = await store_photo_bytes(data, "image/jpeg", info["file"])
+            patch = {"id": beach_id, "image": url}
+            if info.get("credit"):
+                patch["image_credit"] = info["credit"]
+            await db.beach_overrides.update_one({"id": beach_id}, {"$set": patch}, upsert=True)
+            added += 1
+        done.add(beach_id)
+        await db.app_meta.update_one({"_id": "beach_photos_seed"}, {"$set": {"done": sorted(done)}}, upsert=True)
+    return added
+
+
 @api.get("/photos", response_model=List[PhotoOut])
 async def list_photos():
     cur = db.photos.find({}, {"_id": 0}).sort("order", 1)
@@ -787,7 +1031,7 @@ async def upload_photo(body: PhotoIn, _: str = Depends(get_current_admin)):
     count = await db.photos.count_documents({})
     photo = {
         "id": str(uuid.uuid4()),
-        "data_url": body.data_url,
+        "data_url": await store_photo(body.data_url, body.filename),
         "filename": body.filename,
         "order": count,
         "created_at": now_utc().isoformat(),
@@ -799,9 +1043,11 @@ async def upload_photo(body: PhotoIn, _: str = Depends(get_current_admin)):
 
 @api.delete("/photos/{photo_id}")
 async def delete_photo(photo_id: str, _: str = Depends(get_current_admin)):
+    doc = await db.photos.find_one({"id": photo_id}, {"_id": 0, "data_url": 1})
     res = await db.photos.delete_one({"id": photo_id})
     if res.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Foto non trovata")
+    await release_photo_file((doc or {}).get("data_url"))
     return {"ok": True}
 
 
@@ -815,6 +1061,13 @@ async def reorder_photos(body: PhotoOrderIn, _: str = Depends(get_current_admin)
 # ============================================================
 # Private photos (Galleria — non visibili al pubblico)
 # ============================================================
+@api.get("/gallery-photos", response_model=List[PhotoOut])
+async def list_gallery_photos():
+    """Public read of the admin 'Galleria' photos: the guest home shows them after the house photos."""
+    cur = db.private_photos.find({}, {"_id": 0}).sort("order", 1)
+    return await cur.to_list(500)
+
+
 @api.get("/private-photos", response_model=List[PhotoOut])
 async def list_private_photos(_: str = Depends(get_current_admin)):
     cur = db.private_photos.find({}, {"_id": 0}).sort("order", 1)
@@ -826,7 +1079,7 @@ async def upload_private_photo(body: PhotoIn, _: str = Depends(get_current_admin
     count = await db.private_photos.count_documents({})
     photo = {
         "id": str(uuid.uuid4()),
-        "data_url": body.data_url,
+        "data_url": await store_photo(body.data_url, body.filename),
         "filename": body.filename,
         "order": count,
         "created_at": now_utc().isoformat(),
@@ -838,9 +1091,11 @@ async def upload_private_photo(body: PhotoIn, _: str = Depends(get_current_admin
 
 @api.delete("/private-photos/{photo_id}")
 async def delete_private_photo(photo_id: str, _: str = Depends(get_current_admin)):
+    doc = await db.private_photos.find_one({"id": photo_id}, {"_id": 0, "data_url": 1})
     res = await db.private_photos.delete_one({"id": photo_id})
     if res.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Foto non trovata")
+    await release_photo_file((doc or {}).get("data_url"))
     return {"ok": True}
 
 
@@ -1052,7 +1307,9 @@ async def delete_code(code_id: str, _: str = Depends(get_current_admin)):
 
 
 @api.get("/discount-codes/validate/{code}")
-async def validate_code(code: str):
+async def validate_code(code: str, request: Request):
+    rl_key = rate_check(request, "code", CODE_MAX_FAILS, 3600, record=False)
+    code = code[:40]
     today = now_utc().date().isoformat()
     doc = await db.discount_codes.find_one(
         {"code": code.upper(), "active": True, "type": "discount"}, {"_id": 0}
@@ -1063,6 +1320,7 @@ async def validate_code(code: str):
             {"code": code.upper(), "active": True, "type": {"$exists": False}}, {"_id": 0}
         )
     if not doc:
+        rate_record(rl_key)
         raise HTTPException(status_code=404, detail="Codice non valido")
     if doc["valid_from"] > today or doc["valid_to"] < today:
         raise HTTPException(status_code=400, detail="Codice scaduto o non ancora attivo")
@@ -1188,8 +1446,39 @@ async def calculate_quote(check_in: str, check_out: str, guests: int,
     }
 
 
+BOOKING_MAX_NIGHTS = 60
+BOOKING_MAX_DAYS_AHEAD = 730
+BOOKING_TEXT_LIMITS = {"guest_name": 120, "guest_email": 200, "guest_phone": 40, "message": 2000, "discount_code": 40}
+
+
+def _bad(code: str, message: str, **extra) -> HTTPException:
+    return HTTPException(status_code=400, detail={"code": code, "message": message, **extra})
+
+
+async def validate_guest_request(body: "BookingIn") -> None:
+    """Checks on what a guest sends from the site (admin bookings are not limited)."""
+    try:
+        ci, co = date.fromisoformat(body.check_in), date.fromisoformat(body.check_out)
+    except (TypeError, ValueError):
+        raise _bad("dates_range", "Date non valide.")
+    today = now_utc().date()
+    if ci < today - timedelta(days=1) or ci > today + timedelta(days=BOOKING_MAX_DAYS_AHEAD):
+        raise _bad("dates_range", "La data di arrivo deve essere tra oggi e i prossimi 2 anni.")
+    nights = (co - ci).days
+    if nights < 1 or nights > BOOKING_MAX_NIGHTS:
+        raise _bad("nights_range", f"Il soggiorno può durare da 1 a {BOOKING_MAX_NIGHTS} notti.", max=BOOKING_MAX_NIGHTS)
+    prop = await db.settings.find_one({"_id": "property"}, {"_id": 0, "max_guests": 1}) or {}
+    max_guests = int(prop.get("max_guests") or 5)
+    if body.guests < 1 or body.guests > max_guests:
+        raise _bad("guests_range", f"Gli ospiti possono essere da 1 a {max_guests}.", max=max_guests)
+    for field, limit in BOOKING_TEXT_LIMITS.items():
+        if len(getattr(body, field) or "") > limit:
+            raise _bad("too_long", f"Testo troppo lungo (massimo {limit} caratteri).", max=limit)
+
+
 @api.post("/quote")
 async def quote(body: BookingIn):
+    await validate_guest_request(body)
     return await calculate_quote(
         body.check_in, body.check_out, body.guests,
         body.extras or {}, body.discount_code,
@@ -1200,7 +1489,9 @@ async def quote(body: BookingIn):
 # Bookings
 # ============================================================
 @api.post("/bookings")
-async def create_booking(body: BookingIn):
+async def create_booking(body: BookingIn, request: Request):
+    await validate_guest_request(body)
+    rate_check(request, "booking", BOOKING_MAX_PER_HOUR, 3600)
     # Phone number is required to submit a request
     if not body.guest_phone or not body.guest_phone.strip():
         raise HTTPException(status_code=400, detail="Il numero di telefono è obbligatorio")
@@ -1313,8 +1604,9 @@ async def delete_booking(booking_id: str, _: str = Depends(get_current_admin)):
 # AI Itinerary (locked by confirmation_code)
 # ============================================================
 @api.post("/ai/itinerary")
-async def ai_itinerary(body: ItineraryIn):
-    code_clean = body.confirmation_code.strip().upper()
+async def ai_itinerary(body: ItineraryIn, request: Request):
+    rl_key = rate_check(request, "code", CODE_MAX_FAILS, 3600, record=False)
+    code_clean = body.confirmation_code.strip().upper()[:40]
     booking = await db.bookings.find_one(
         {"confirmation_code": code_clean, "status": "approved"},
         {"_id": 0},
@@ -1335,6 +1627,7 @@ async def ai_itinerary(body: ItineraryIn):
             {"code": code_clean, "active": True, "type": "ai_access"}, {"_id": 0}
         )
         if not ai_code or ai_code["valid_from"] > today or ai_code["valid_to"] < today:
+            rate_record(rl_key)
             raise HTTPException(
                 status_code=403,
                 detail="Codice di conferma non valido o scaduto. L'itinerario IA è disponibile solo dopo l'approvazione della prenotazione da parte dell'host oppure con un codice di accesso valido.",
@@ -1364,7 +1657,7 @@ async def ai_itinerary(body: ItineraryIn):
     )
 
     chat = LlmChat(
-        api_key=EMERGENT_LLM_KEY,
+        api_key=LLM_API_KEY,
         session_id=f"itinerary-{code_clean}",
         system_message=system_message,
     ).with_model("anthropic", "claude-sonnet-4-5-20250929")
@@ -1466,7 +1759,7 @@ async def carmelo_chat(body: CarmeloChatIn):
         raise HTTPException(status_code=400, detail="Messaggio vuoto")
 
     system_prompt = carmelo_build_system_prompt(mode="chat")
-    chat = carmelo_get_chat(body.session_id, model_key, EMERGENT_LLM_KEY, system_prompt)
+    chat = carmelo_get_chat(body.session_id, model_key, LLM_API_KEY, system_prompt)
     user_text = body.message.strip()
 
     # Save user message immediately
@@ -1523,7 +1816,7 @@ async def carmelo_itinerary(body: CarmeloItineraryIn):
     )
     # Per gli itinerari usa una sessione "itin-<session>-<model>" così non interferisce con la chat
     itin_session = f"itin-{body.session_id}"
-    chat = carmelo_get_chat(itin_session, model_key, EMERGENT_LLM_KEY, system_prompt)
+    chat = carmelo_get_chat(itin_session, model_key, LLM_API_KEY, system_prompt)
 
     # Limite token più generoso per evitare troncamenti a metà frase
     try:
@@ -1816,7 +2109,7 @@ async def _enrich_structured(data: dict, days: int) -> dict:
 
 def _fresh_chat(session_id: str, model_key: str, system_prompt: str, max_tokens: int = 3000):
     provider, model_name = CARMELO_MODELS[model_key]
-    chat = LlmChat(api_key=EMERGENT_LLM_KEY, session_id=session_id,
+    chat = LlmChat(api_key=LLM_API_KEY, session_id=session_id,
                    system_message=system_prompt).with_model(provider, model_name)
     try:
         chat.with_params(max_tokens=max_tokens)
@@ -2200,7 +2493,7 @@ async def carmelo_adapt_itinerary(body: CarmeloAdaptIn):
     model_key = carmelo_resolve_models(body.model)[0]
     system_prompt = carmelo_build_system_prompt(mode="adapt", extra=body.notes)
     adapt_session = f"adapt-{body.session_id}"
-    chat = carmelo_get_chat(adapt_session, model_key, EMERGENT_LLM_KEY, system_prompt)
+    chat = carmelo_get_chat(adapt_session, model_key, LLM_API_KEY, system_prompt)
 
     user_prompt = (
         "Ecco l'itinerario originale dell'ospite. Adattalo arricchendolo con prezzi indicativi, "
@@ -2258,15 +2551,16 @@ async def carmelo_extract_file(file: UploadFile = File(...)):
 # Verify code (public) — shared validation for map + itinerary
 # ============================================================
 @api.post("/verify-code")
-async def verify_code(body: VerifyCodeIn):
+async def verify_code(body: VerifyCodeIn, request: Request):
     """Validate a confirmation code. Accepts either:
        - a confirmation_code of an approved booking, OR
        - an active 'ai_access' code from discount_codes (valid for today).
        Returns booking info on success, 403 otherwise.
     """
-    code_clean = (body.code or "").strip().upper()
+    code_clean = (body.code or "").strip().upper()[:40]
     if not code_clean:
         raise HTTPException(status_code=400, detail="Codice mancante")
+    rl_key = rate_check(request, "code", CODE_MAX_FAILS, 3600, record=False)
 
     booking = await db.bookings.find_one(
         {"confirmation_code": code_clean, "status": "approved"},
@@ -2289,6 +2583,7 @@ async def verify_code(body: VerifyCodeIn):
     if ai and ai.get("valid_from", "") <= today <= ai.get("valid_to", ""):
         return {"valid": True, "kind": "ai_access"}
 
+    rate_record(rl_key)
     raise HTTPException(status_code=403, detail="Codice non valido o scaduto.")
 
 
@@ -2438,7 +2733,8 @@ async def list_public_faqs(
 # PUBLIC: guest question submit
 # ============================================================
 @api.post("/guest-questions")
-async def submit_guest_question(body: GuestQuestionIn):
+async def submit_guest_question(body: GuestQuestionIn, request: Request):
+    rate_check(request, "question", QUESTION_MAX_PER_HOUR, 3600)
     if not body.name.strip() or not body.message.strip() or not body.contact.strip():
         raise HTTPException(status_code=400, detail="Campi obbligatori mancanti")
     doc = {
@@ -2470,52 +2766,15 @@ async def list_public_itineraries(lang: str = "it"):
     return {"itineraries": [_itin_for_public(d) for d in docs]}
 
 
+@api.get("/og-image.jpg", include_in_schema=False)
+async def og_image():
+    return await seo.og_image(db)
+
+
 @api.get("/sitemap.xml")
-async def sitemap(request: Request):
-    """Dynamic XML sitemap: home, places, itineraries listings + one URL per POI and
-    per published itinerary, each with hreflang alternates for the 5 languages."""
-    proto = request.headers.get("x-forwarded-proto", "https")
-    host = (request.headers.get("x-forwarded-host") or request.headers.get("host") or "").split(",")[0].strip()
-    base = f"{proto}://{host}".rstrip("/")
-    langs = ["it", "en", "es", "fr", "de"]
-
-    def esc(s: str) -> str:
-        return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
-
-    def url_entry(path: str, priority: str = "0.7", changefreq: str = "weekly") -> str:
-        loc = f"{base}{path}"
-        alts = "".join(
-            f'<xhtml:link rel="alternate" hreflang="{l}" href="{esc(loc)}?lang={l}"/>' for l in langs
-        )
-        alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{esc(loc)}"/>'
-        return (
-            f"<url><loc>{esc(loc)}</loc>"
-            f"<changefreq>{changefreq}</changefreq><priority>{priority}</priority>"
-            f"{alts}</url>"
-        )
-
-    parts = [
-        '<?xml version="1.0" encoding="UTF-8"?>',
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-        'xmlns:xhtml="http://www.w3.org/1999/xhtml">',
-        url_entry("/", "1.0", "weekly"),
-        url_entry("/luoghi", "0.9", "weekly"),
-        url_entry("/itinerari", "0.8", "weekly"),
-        url_entry("/mappa", "0.7", "monthly"),
-    ]
-
-    pois = await db.pois.find({}, {"_id": 0, "id": 1, "name": 1}).to_list(1000)
-    for p in pois:
-        slug = f"{content_slugify(p.get('name', 'luogo'))}-{(p.get('id') or '')[:8]}"
-        parts.append(url_entry(f"/luoghi/{slug}", "0.6", "monthly"))
-
-    itins = await db.carmelo_itineraries.find({"published": True}, {"_id": 0, "slug": 1}).to_list(500)
-    for it in itins:
-        if it.get("slug"):
-            parts.append(url_entry(f"/itinerari/{it['slug']}", "0.7", "monthly"))
-
-    parts.append("</urlset>")
-    return Response(content="".join(parts), media_type="application/xml")
+async def sitemap_api(request: Request):
+    """Same sitemap as /sitemap.xml (kept for links to the old address)."""
+    return await seo.sitemap_xml(db, request)
 
 
 @api.get("/itineraries/{slug}")
@@ -2655,7 +2914,7 @@ async def admin_translate_faq(faq_id: str, body: FaqTranslateIn,
         raise HTTPException(400, "Rispondi alla FAQ in italiano prima di tradurla")
     try:
         result = await content_translate_faq(
-            EMERGENT_LLM_KEY,
+            LLM_API_KEY,
             doc["question_it"],
             doc["answer_it"],
             body.target_lang,
@@ -2930,7 +3189,17 @@ DEFAULT_POIS = [
     {"name": "Palazzo dei Normanni e Cappella Palatina", "category": "art", "lat": 38.1110, "lng": 13.3520, "description": "Cappella con mosaici bizantini straordinari.", "town": "Palermo", "province": "PA"},
     {"name": "Teatro Massimo", "category": "art", "lat": 38.1206, "lng": 13.3567, "description": "Il più grande teatro lirico d'Italia.", "town": "Palermo", "province": "PA"},
     {"name": "Teatro Politeama Garibaldi", "category": "art", "lat": 38.1245, "lng": 13.3567, "description": "Teatro ottocentesco affacciato su Piazza Ruggero Settimo, sede dell'Orchestra Sinfonica Siciliana.", "town": "Palermo", "province": "PA"},
-    {"name": "Quattro Canti e Piazza Pretoria", "category": "art", "lat": 38.1153, "lng": 13.3617, "description": "Cuore barocco di Palermo.", "town": "Palermo", "province": "PA"},
+    {"name": "Quattro Canti", "category": "art", "lat": 38.1159, "lng": 13.3614, "description": "Cuore barocco di Palermo.", "town": "Palermo", "province": "PA"},
+    {"name": "Piazza Pretoria e Fontana Pretoria", "category": "art", "lat": 38.1151, "lng": 13.3622, "description": "La fontana cinquecentesca detta della vergogna.", "town": "Palermo", "province": "PA"},
+    # December 2026: monuments listed by the City of Palermo that were missing
+    {"name": "Chiesa di San Cataldo", "category": "art", "lat": 38.1151, "lng": 13.3621, "description": "Piccola chiesa normanna del XII secolo con tre cupolette rosse, accanto alla Martorana", "town": "Palermo", "province": "PA"},
+    {"name": "Ponte dell'Ammiraglio", "category": "art", "lat": 38.1049, "lng": 13.3745, "description": "Ponte in pietra costruito intorno al 1131 dall'ammiraglio Giorgio d'Antiochia sul fiume Or", "town": "Palermo", "province": "PA"},
+    {"name": "Museo delle Marionette Antonio Pasqualino", "category": "art", "lat": 38.1188, "lng": 13.3715, "description": "Il museo dell'Opera dei Pupi, patrimonio immateriale UNESCO", "town": "Palermo", "province": "PA"},
+    {"name": "Chiesa del Gesù (Casa Professa)", "category": "art", "lat": 38.1124, "lng": 13.36, "description": "La chiesa barocca più ricca di Palermo", "town": "Palermo", "province": "PA"},
+    {"name": "Piazza San Domenico", "category": "art", "lat": 38.1203, "lng": 13.3628, "description": "Piazza barocca con la Colonna dell'Immacolata e la Chiesa di San Domenico, pantheon dei siciliani illustri", "town": "Palermo", "province": "PA"},
+    {"name": "Monastero di Santa Caterina e terrazze", "category": "art", "lat": 38.1155, "lng": 13.3618, "description": "Chiesa barocca e monastero di clausura affacciati su Piazza Pretoria", "town": "Palermo", "province": "PA"},
+    {"name": "Galleria d'Arte Moderna (GAM)", "category": "art", "lat": 38.1173, "lng": 13.3651, "description": "Museo dell'arte siciliana e italiana tra Ottocento e Novecento, in un ex convento con un b", "town": "Palermo", "province": "PA"},
+    {"name": "Museo Pepoli (Trapani)", "category": "art", "lat": 38.0186, "lng": 12.5397, "description": "Il museo di Trapani, in un ex convento accanto al Santuario dell'Annunziata", "town": "Trapani", "province": "TP"},
     {"name": "Mercato di Ballarò", "category": "art", "lat": 38.1117, "lng": 13.3589, "description": "Storico mercato popolare di Palermo, profumi e voci.", "town": "Palermo", "province": "PA"},
     {"name": "Mercato della Vucciria", "category": "art", "lat": 38.1198, "lng": 13.3653, "description": "Mercato leggendario reso famoso da Guttuso.", "town": "Palermo", "province": "PA"},
     {"name": "Catacombe dei Cappuccini", "category": "art", "lat": 38.1108, "lng": 13.3406, "description": "Affascinante e inquietante cripta con migliaia di mummie.", "town": "Palermo", "province": "PA"},
@@ -2962,7 +3231,7 @@ DEFAULT_POIS = [
     {"name": "Spiaggia di Trappeto", "category": "beach", "lat": 38.0815, "lng": 13.0431, "description": "Sabbia fine e mare turchese, perfetta a due passi da casa.", "town": "Trappeto", "province": "PA"},
     {"name": "Spiaggia di Balestrate", "category": "beach", "lat": 38.0506, "lng": 13.0024, "description": "Lunga spiaggia di sabbia, ottimi stabilimenti.", "town": "Balestrate", "province": "PA"},
     {"name": "Spiaggia di Aspra", "category": "beach", "lat": 38.0935, "lng": 13.5283, "description": "Borgo marinaro autentico e calette caratteristiche.", "town": "Bagheria", "province": "PA"},
-    {"name": "Capo Gallo - Cala Rossa", "category": "beach", "lat": 38.2163, "lng": 13.2835, "description": "Cale rocciose nella riserva di Capo Gallo.", "town": "Palermo", "province": "PA"},
+    {"name": "Riserva di Capo Gallo e Cala Rossa", "category": "nature", "lat": 38.2200, "lng": 13.2870, "description": "Promontorio tra Mondello e Sferracavallo con sentieri sul mare e calette rocciose come Cala Rossa.", "town": "Palermo", "province": "PA"},
     {"name": "Pollina - Finale", "category": "beach", "lat": 38.0220, "lng": 14.1660, "description": "Lunghe spiagge di sabbia a est di Cefalù.", "town": "Pollina", "province": "PA"},
 
     # ===== SPIAGGE (Provincia Trapani) =====
@@ -2977,7 +3246,6 @@ DEFAULT_POIS = [
     {"name": "Spiaggia delle Saline (Marsala)", "category": "beach", "lat": 37.8780, "lng": 12.4540, "description": "Spiaggia con vista sulle saline e Mozia.", "town": "Marsala", "province": "TP"},
 
     # ===== NATURA & PANORAMI (Provincia Palermo) =====
-    {"name": "Riserva di Capo Gallo", "category": "nature", "lat": 38.2228, "lng": 13.2900, "description": "Sentieri panoramici sul mare a nord di Palermo.", "town": "Palermo", "province": "PA"},
     {"name": "Monte Pellegrino e Santuario di Santa Rosalia", "category": "nature", "lat": 38.1700, "lng": 13.3550, "description": "Panorama spettacolare sul golfo di Palermo.", "town": "Palermo", "province": "PA"},
     {"name": "Madonie - Piano Battaglia", "category": "nature", "lat": 37.8689, "lng": 14.0119, "description": "Parco delle Madonie, sentieri e d'inverno neve.", "town": "Petralia Sottana", "province": "PA"},
     {"name": "La Rocca di Cefalù", "category": "nature", "lat": 38.0444, "lng": 14.0294, "description": "Salita panoramica con rovine medievali in cima.", "town": "Cefalù", "province": "PA"},
@@ -3010,10 +3278,6 @@ DEFAULT_POIS = [
     {"name": "Villa Malfitano Whitaker", "category": "art", "lat": 38.1252, "lng": 13.3405, "description": "Villa neoclassica della famiglia Whitaker con parco esotico, salone estivo e mobili originali di fine '800.", "town": "Palermo", "province": "PA"},
     {"name": "Palazzina Cinese e Museo Pitrè", "category": "art", "lat": 38.1721, "lng": 13.3435, "description": "Residenza reale in stile cinoiserie nel Parco della Favorita, adiacente al museo etnografico Pitrè.", "town": "Palermo", "province": "PA"},
     {"name": "Parco della Favorita", "category": "nature", "lat": 38.1730, "lng": 13.3450, "description": "Grande parco reale borbonico ai piedi di Monte Pellegrino: sentieri, agrumeti e ville storiche.", "town": "Palermo", "province": "PA"},
-    {"name": "Quartiere della Kalsa (Piazza Magione)", "category": "art", "lat": 38.1128, "lng": 13.3708, "description": "Cuore antico di Palermo: la chiesa normanna della Magione, piazza spaziosa, locali e street art.", "town": "Palermo", "province": "PA"},
-    {"name": "Stand Florio all'Arenella", "category": "art", "lat": 38.1655, "lng": 13.3722, "description": "Padiglione neogotico voluto dalla famiglia Florio sul mare dell'Arenella, oggi sede di eventi.", "town": "Palermo", "province": "PA"},
-    {"name": "Cantieri Culturali alla Zisa", "category": "art", "lat": 38.1214, "lng": 13.3418, "description": "Ex fabbrica Ducrot riconvertita a polo culturale: mostre, teatro, cinema d'autore e concerti.", "town": "Palermo", "province": "PA"},
-    {"name": "Antico Mercato del Borgo Vecchio", "category": "art", "lat": 38.1272, "lng": 13.3591, "description": "Mercato notturno tra Via Villafranca e Piazza Ucciardone: brace, panelle e vita popolare fino a tarda notte.", "town": "Palermo", "province": "PA"},
     {"name": "Museo del Mare (Arsenale)", "category": "art", "lat": 38.1278, "lng": 13.3695, "description": "Storia marinara di Palermo nell'Arsenale settecentesco, accanto al Molo Trapezoidale.", "town": "Palermo", "province": "PA"},
     {"name": "Area archeologica di Solunto", "category": "art", "lat": 38.0928, "lng": 13.5406, "description": "Antica città punica-romana con vista mozzafiato sul Golfo di Palermo.", "town": "Santa Flavia", "province": "PA"},
     {"name": "Centro storico di Castelbuono", "category": "art", "lat": 37.9358, "lng": 14.0879, "description": "Borgo delle Madonie con castello dei Ventimiglia e tradizione della manna.", "town": "Castelbuono", "province": "PA"},
@@ -3104,11 +3368,14 @@ async def lookup_poi(q: str = ""):
 async def create_poi(body: PoiIn, _: str = Depends(get_current_admin)):
     if body.category not in ("art", "beach", "nature"):
         raise HTTPException(status_code=400, detail="Categoria non valida")
+    _check_beach_role(body.beach_role)
     doc = {
         "id": str(uuid.uuid4()),
         **body.model_dump(),
+        "info_updated": now_utc().date().isoformat(),
         "created_at": now_utc().isoformat(),
     }
+    doc["beach_id"] = await _ensure_beach_link(doc)
     await db.pois.insert_one(doc)
     doc.pop("_id", None)
     return doc
@@ -3118,10 +3385,55 @@ async def create_poi(body: PoiIn, _: str = Depends(get_current_admin)):
 async def update_poi(poi_id: str, body: PoiIn, _: str = Depends(get_current_admin)):
     if body.category not in ("art", "beach", "nature"):
         raise HTTPException(status_code=400, detail="Categoria non valida")
-    res = await db.pois.update_one({"id": poi_id}, {"$set": body.model_dump()})
-    if res.matched_count == 0:
+    _check_beach_role(body.beach_role)
+    data = body.model_dump()
+    for k in ("i18n", "i18n_src", "image_credit", "beach_role", "beach_id"):  # never cleared by a save without them
+        if data.get(k) is None:
+            data.pop(k, None)
+    data["info_updated"] = now_utc().date().isoformat()  # shown to guests as "information updated on"
+    current = await db.pois.find_one({"id": poi_id}, {"_id": 0})
+    if not current:
         raise HTTPException(status_code=404, detail="POI non trovato")
-    return {"ok": True}
+    if "beach_role" in data or "beach_id" in data:
+        data["beach_id"] = await _ensure_beach_link({**current, **data})
+    await db.pois.update_one({"id": poi_id}, {"$set": data})
+    return {"ok": True, "beach_id": data.get("beach_id", current.get("beach_id"))}
+
+
+BEACH_ROLES = ("attraction", "both", "beach")
+
+
+def _check_beach_role(role: Optional[str]) -> None:
+    if role is not None and role not in BEACH_ROLES:
+        raise HTTPException(status_code=400, detail="Tipo non valido")
+
+
+async def _ensure_beach_link(poi: dict) -> Optional[str]:
+    """For an attraction that is also (or only) a beach, return the linked beach id. When none is chosen
+    (empty or "new"), a beach card is created in the Beaches section from the attraction's data; the admin
+    then completes winds, parking and services there."""
+    role = poi.get("beach_role") or "attraction"
+    beach_id = (poi.get("beach_id") or "").strip() or None
+    if role == "attraction":
+        return None if beach_id == "new" else beach_id
+    if beach_id and beach_id != "new":
+        return beach_id
+    base = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", poi.get("name") or "spiaggia")
+                  .encode("ascii", "ignore").decode().lower()).strip("-") or "spiaggia"
+    taken = set(seo.BEACH_IDS) | {d["id"] async for d in db.beach_overrides.find({}, {"id": 1, "_id": 0})}
+    new_id, n = base, 2
+    while new_id in taken:
+        new_id, n = f"{base}-{n}", n + 1
+    now = now_utc().isoformat()
+    await db.beach_overrides.insert_one({
+        "id": new_id, "custom": True, "name": poi.get("name") or new_id, "location": poi.get("town") or "",
+        "prov": poi.get("province") or "PA", "lat": float(poi.get("lat") or 0), "lng": float(poi.get("lng") or 0),
+        "time": "", "dist": "", "kids": False, "lidi": False, "snorkel": False, "park": False, "parking_type": "free",
+        "wind_good": [], "wind_bad": [], "image": poi.get("image_url") or None,
+        "type": "", "access": "", "desc": poi.get("description") or "", "crowd": "", "food": "", "seabed": "",
+        "parking_info": "", "tips": "", "created_at": now, "updated_at": now,
+    })
+    return new_id
 
 
 @api.delete("/pois/{poi_id}")
@@ -3701,7 +4013,11 @@ class BookingReview(BaseModel):
     name: str
     country: Optional[str] = ""
     flag: Optional[str] = ""
-    rating: int = Field(5, ge=1, le=5)
+    source: str = Field("booking", pattern="^(booking|google)$")
+    rating: int = Field(5, ge=1, le=5)                 # stars (Google, or Booking reviews without a score)
+    score: Optional[float] = Field(None, ge=1, le=10)  # the guest's score as shown on Booking (out of 10)
+    title: Optional[str] = Field("", max_length=200)
+    date: Optional[str] = Field("", max_length=10)    # YYYY-MM-DD, or YYYY-MM when only the month is known
     text: str
     visible: bool = True
 
@@ -3710,6 +4026,9 @@ class BookingReviewsIn(BaseModel):
     booking_url: Optional[str] = ""
     score: Optional[float] = Field(None, ge=0, le=10)
     review_count: Optional[int] = Field(None, ge=0)
+    google_url: Optional[str] = ""
+    google_score: Optional[float] = Field(None, ge=0, le=5)
+    google_count: Optional[int] = Field(None, ge=0)
     reviews: List[BookingReview] = []
 
 
@@ -3717,6 +4036,9 @@ BOOKING_REVIEWS_DEFAULT = {
     "booking_url": "https://www.booking.com/Share-OlPuJb",
     "score": None,
     "review_count": None,
+    "google_url": "",
+    "google_score": None,
+    "google_count": None,
     "reviews": [],
 }
 
@@ -3729,7 +4051,7 @@ async def _get_booking_reviews() -> dict:
 @api.get("/booking-reviews")
 async def public_booking_reviews():
     d = await _get_booking_reviews()
-    d["reviews"] = [{k: v for k, v in r.items() if k != "translations"} for r in d.get("reviews", []) if r.get("visible", True)]
+    d["reviews"] = [{k: v for k, v in r.items() if k not in ("translations", "i18n_src")} for r in d.get("reviews", []) if r.get("visible", True)]
     return d
 
 
@@ -3744,10 +4066,111 @@ async def admin_put_booking_reviews(body: BookingReviewsIn, _: str = Depends(get
     old = {r.get("id"): r for r in (await _get_booking_reviews()).get("reviews", [])}
     for r in data["reviews"]:
         r["id"] = r.get("id") or str(uuid.uuid4())
-        if old.get(r["id"], {}).get("translations"):
-            r["translations"] = old[r["id"]]["translations"]
+        if r["source"] == "google":
+            r["score"] = None
+        elif r.get("score"):
+            r["rating"] = max(1, min(5, round(r["score"] / 2)))
+        prev = old.get(r["id"], {})
+        if prev.get("i18n_src") == _review_src(r):  # text unchanged: keep its translations
+            for k in ("lang", "i18n", "i18n_src"):
+                if k in prev:
+                    r[k] = prev[k]
+    # Fixed order within each source: highest score (or stars) first, then the most recent review
+    data["reviews"].sort(key=lambda r: (r.get("source") == "booking", r.get("score") or r.get("rating", 5) * 2, r.get("date") or ""), reverse=True)
     await db.settings.update_one({"_id": "booking_reviews"}, {"$set": data}, upsert=True)
+    _spawn_review_translation()
     return await _get_booking_reviews()
+
+
+# ---- Reviews shown in the visitor's language: each review is translated once, when it is saved ----
+REVIEW_LANGS = ("it", "en", "es", "fr", "de")
+_review_tr_task: Optional[asyncio.Task] = None
+
+
+def _review_src(r: dict) -> str:
+    return (r.get("title") or "") + "\n\n" + (r.get("text") or "")
+
+
+async def _translate_review(r: dict) -> Optional[dict]:
+    chat = LlmChat(
+        api_key=LLM_API_KEY,
+        session_id=f"review-i18n-{r['id']}",
+        system_message=(
+            "You translate a guest review of a holiday apartment for the host's website. "
+            "Reply ONLY with a JSON object: {\"lang\": \"<ISO 639-1 code of the original language>\", "
+            "\"it\": {\"title\": \"...\", \"text\": \"...\"}, \"en\": {...}, \"es\": {...}, \"fr\": {...}, \"de\": {...}}. "
+            "Keep meaning, tone, line breaks and emoticons; keep people's and places' names; do not correct, shorten or add anything. "
+            "In the original language copy title and text exactly. An empty title stays empty."
+        ),
+    )
+    msg = json.dumps({"title": r.get("title") or "", "text": r.get("text") or ""}, ensure_ascii=False)
+    raw = (await chat.send_message(UserMessage(text=msg)) or "").strip()
+    raw = raw[raw.find("{"): raw.rfind("}") + 1]
+    out = json.loads(raw)
+    lang = str(out.get("lang") or "").lower()[:5]
+    i18n = {k: {"title": str(v.get("title") or ""), "text": str(v.get("text") or "")}
+            for k, v in out.items() if k in REVIEW_LANGS and k != lang and isinstance(v, dict) and v.get("text")}
+    if len(i18n) < len([k for k in REVIEW_LANGS if k != lang]):
+        return None
+    return {"lang": lang, "i18n": i18n}
+
+
+async def translate_pending_reviews() -> int:
+    """Translate every review whose text has no up-to-date translations yet."""
+    d = await _get_booking_reviews()
+    todo = [r for r in d.get("reviews", []) if r.get("i18n_src") != _review_src(r)]
+    sem = asyncio.Semaphore(3)
+    done = 0
+
+    async def one(r: dict):
+        nonlocal done
+        async with sem:
+            try:
+                res = await _translate_review(r)
+            except Exception as e:
+                logger.warning("Review translation failed for %s: %s", r.get("name"), e)
+                return
+            if not res:
+                return
+            await db.settings.update_one(
+                {"_id": "booking_reviews", "reviews.id": r["id"]},
+                {"$set": {"reviews.$.lang": res["lang"], "reviews.$.i18n": res["i18n"], "reviews.$.i18n_src": _review_src(r)}},
+            )
+            done += 1
+
+    await asyncio.gather(*(one(r) for r in todo))
+    return done
+
+
+async def apply_bundled_review_translations() -> int:
+    """Reviews of December 2026 come with ready translations (assets/reviews_i18n.json), keyed by review id:
+    original text and language plus the other site languages. Applied only to reviews not translated yet."""
+    path = ROOT_DIR / "assets" / "reviews_i18n.json"
+    if not path.exists():
+        return 0
+    bundled = json.loads(path.read_text(encoding="utf-8"))
+    d = await _get_booking_reviews()
+    n = 0
+    for r in d.get("reviews", []):
+        b = bundled.get(r.get("id"))
+        if not b or r.get("i18n"):
+            continue
+        orig = {"title": b["title"], "text": b["text"]}
+        await db.settings.update_one(
+            {"_id": "booking_reviews", "reviews.id": r["id"]},
+            {"$set": {"reviews.$.title": orig["title"], "reviews.$.text": orig["text"], "reviews.$.lang": b["lang"],
+                      "reviews.$.i18n": b["i18n"], "reviews.$.i18n_src": _review_src(orig)}},
+        )
+        n += 1
+    return n
+
+
+def _spawn_review_translation() -> None:
+    global _review_tr_task
+    if _review_tr_task and not _review_tr_task.done():
+        _review_tr_task.add_done_callback(lambda _t: _spawn_review_translation())
+        return
+    _review_tr_task = asyncio.create_task(translate_pending_reviews())
 
 
 class ReviewTranslateIn(BaseModel):
@@ -3762,12 +4185,13 @@ async def translate_booking_review(review_id: str, body: ReviewTranslateIn):
     review = next((r for r in d.get("reviews", []) if r.get("id") == review_id and r.get("visible", True)), None)
     if not review:
         raise HTTPException(404, "Recensione non trovata")
+    title = review.get("title") or ""
     cached = (review.get("translations") or {}).get(body.lang)
-    if cached and cached.get("src") == review["text"]:
-        return {"text": cached["text"]}
+    if cached and cached.get("src") == review["text"] and cached.get("title_src", "") == title:
+        return {"text": cached["text"], "title": cached.get("title", "")}
     lang_name = {"it": "Italian", "en": "English", "es": "Spanish", "fr": "French", "de": "German"}[body.lang]
     chat = LlmChat(
-        api_key=EMERGENT_LLM_KEY,
+        api_key=LLM_API_KEY,
         session_id=f"review-tr-{review_id}-{body.lang}",
         system_message=(
             f"Translate the guest review into {lang_name}. Keep tone and meaning, do not translate proper nouns. "
@@ -3776,14 +4200,19 @@ async def translate_booking_review(review_id: str, body: ReviewTranslateIn):
     ).with_model("anthropic", "claude-sonnet-4-5-20250929")
     try:
         text = (await chat.send_message(UserMessage(text=review["text"])) or "").strip().strip('"“”')
+        title_tr = ""
+        if title:
+            chat_t = LlmChat(api_key=LLM_API_KEY, session_id=f"review-tr-title-{review_id}-{body.lang}",
+                             system_message=chat.system_message).with_model("anthropic", "claude-sonnet-4-5-20250929")
+            title_tr = (await chat_t.send_message(UserMessage(text=title)) or "").strip().strip('"“”')
     except Exception as e:
         logger.exception("Review translate error: %s", e)
         raise HTTPException(502, "Traduzione non disponibile, riprova più tardi")
     await db.settings.update_one(
         {"_id": "booking_reviews", "reviews.id": review_id},
-        {"$set": {f"reviews.$.translations.{body.lang}": {"text": text, "src": review["text"]}}},
+        {"$set": {f"reviews.$.translations.{body.lang}": {"text": text, "src": review["text"], "title": title_tr, "title_src": title}}},
     )
-    return {"text": text}
+    return {"text": text, "title": title_tr}
 
 
 # ============================================================
@@ -4164,7 +4593,7 @@ async def marketing_generate(body: MarketingGenerateIn, _: str = Depends(get_cur
         raise HTTPException(status_code=400, detail="Indica un argomento / tema (almeno 3 caratteri)")
 
     chat = LlmChat(
-        api_key=EMERGENT_LLM_KEY,
+        api_key=LLM_API_KEY,
         session_id=f"marketing-{uuid.uuid4().hex[:8]}",
         system_message=CARMELO_SYSTEM_MESSAGE,
     ).with_model("anthropic", "claude-sonnet-4-5-20250929")
@@ -4223,7 +4652,7 @@ async def marketing_generate_stream(body: MarketingGenerateIn, _: str = Depends(
         raise HTTPException(status_code=400, detail="Indica un argomento / tema (almeno 3 caratteri)")
 
     chat = LlmChat(
-        api_key=EMERGENT_LLM_KEY,
+        api_key=LLM_API_KEY,
         session_id=f"marketing-{uuid.uuid4().hex[:8]}",
         system_message=CARMELO_SYSTEM_MESSAGE,
     ).with_model("anthropic", "claude-sonnet-4-5-20250929")
@@ -4295,15 +4724,19 @@ async def marketing_image(body: MarketingImageIn, _: str = Depends(get_current_a
         ref_data_url = photo.get("data_url")
 
     chat = LlmChat(
-        api_key=EMERGENT_LLM_KEY,
+        api_key=LLM_API_KEY,
         session_id=f"mkt-img-{uuid.uuid4().hex[:8]}",
         system_message="You are a professional travel & hospitality photographer.",
     ).with_model("gemini", "gemini-3.1-flash-image-preview").with_params(modalities=["image", "text"])
 
     try:
         if ref_data_url:
-            # Strip the data URL prefix to get raw base64 for ImageContent
-            b64 = ref_data_url.split(",", 1)[1] if "," in ref_data_url else ref_data_url
+            # Raw base64 for ImageContent: from file storage, or from an inline data URL
+            if ref_data_url.startswith("/api/files/"):
+                raw, _mime = await photo_bytes(ref_data_url)
+                b64 = base64.b64encode(raw).decode("ascii")
+            else:
+                b64 = ref_data_url.split(",", 1)[1] if "," in ref_data_url else ref_data_url
             edit_prompt = (
                 "Questa è una foto REALE di 'Appartamento Matteo' a Trappeto, Sicilia nord-occidentale. "
                 "Crea una versione ottimizzata per i social ASSOLUTAMENTE FEDELE al luogo reale mostrato: "
@@ -4437,7 +4870,7 @@ async def marketing_video_script(body: VideoScriptIn, _: str = Depends(get_curre
     )
 
     chat = LlmChat(
-        api_key=EMERGENT_LLM_KEY,
+        api_key=LLM_API_KEY,
         session_id=f"vscript-{uuid.uuid4().hex[:8]}",
         system_message=CARMELO_SYSTEM_MESSAGE,
     ).with_model("anthropic", "claude-sonnet-4-5-20250929").with_params(max_tokens=4000)
@@ -4564,7 +4997,7 @@ async def marketing_strategy(body: MarketingStrategyIn, _: str = Depends(get_cur
     )
 
     chat = LlmChat(
-        api_key=EMERGENT_LLM_KEY,
+        api_key=LLM_API_KEY,
         session_id=f"strategy-{uuid.uuid4().hex[:8]}",
         system_message=CARMELO_SYSTEM_MESSAGE,
     ).with_model("anthropic", "claude-sonnet-4-5-20250929")
@@ -4632,7 +5065,7 @@ async def marketing_strategy_stream(body: MarketingStrategyIn, _: str = Depends(
     )
 
     chat = LlmChat(
-        api_key=EMERGENT_LLM_KEY,
+        api_key=LLM_API_KEY,
         session_id=f"strategy-{uuid.uuid4().hex[:8]}",
         system_message=CARMELO_SYSTEM_MESSAGE,
     ).with_model("anthropic", "claude-sonnet-4-5-20250929").with_params(max_tokens=8000)
@@ -4719,7 +5152,7 @@ async def _run_strategy_job(job_id: str, goal: Optional[str]):
         ctx = _build_property_context(avail)
         prompt = _build_strategy_prompt(goal, ctx)
         chat = LlmChat(
-            api_key=EMERGENT_LLM_KEY,
+            api_key=LLM_API_KEY,
             session_id=f"strategy-{uuid.uuid4().hex[:8]}",
             system_message=CARMELO_SYSTEM_MESSAGE,
         ).with_model("gemini", "gemini-2.5-flash").with_params(max_tokens=8000)
@@ -4803,7 +5236,7 @@ async def _get_gb_settings() -> dict:
 
 def _carmelo_chat(tag: str) -> LlmChat:
     return LlmChat(
-        api_key=EMERGENT_LLM_KEY,
+        api_key=LLM_API_KEY,
         session_id=f"{tag}-{uuid.uuid4().hex[:8]}",
         system_message=CARMELO_SYSTEM_MESSAGE,
     ).with_model("anthropic", "claude-sonnet-4-5-20250929")
@@ -5262,7 +5695,7 @@ async def mkt_chat(body: MktChatIn, _: str = Depends(get_current_admin)):
 
     async def _call_one(mk: str):
         try:
-            chat = mkt_get_chat(session_id, mk, EMERGENT_LLM_KEY, system_prompt, mode="chat")
+            chat = mkt_get_chat(session_id, mk, LLM_API_KEY, system_prompt, mode="chat")
             answer = await mkt_send_message(chat, body.message, images=body.images)
             return {"model": mk, "label": MKT_MODEL_LABELS[mk], "answer": answer, "error": None}
         except Exception as e:
@@ -5318,7 +5751,7 @@ async def mkt_generate_post(body: MktGeneratePostIn, _: str = Depends(get_curren
     async def _call_one(mk: str):
         try:
             session_id = f"post-{uuid.uuid4().hex[:8]}"
-            chat = mkt_get_chat(session_id, mk, EMERGENT_LLM_KEY, system_prompt, mode="post")
+            chat = mkt_get_chat(session_id, mk, LLM_API_KEY, system_prompt, mode="post")
             raw = await mkt_send_message(chat, user_msg)
             parsed = mkt_extract_json(raw)
             return {
@@ -5362,7 +5795,7 @@ async def mkt_audit(body: MktAuditIn, _: str = Depends(get_current_admin)):
     async def _call_one(mk: str):
         try:
             session_id = f"audit-{uuid.uuid4().hex[:8]}"
-            chat = mkt_get_chat(session_id, mk, EMERGENT_LLM_KEY, system_prompt, mode="audit")
+            chat = mkt_get_chat(session_id, mk, LLM_API_KEY, system_prompt, mode="audit")
             raw = await mkt_send_message(chat, user_msg)
             parsed = mkt_extract_json(raw)
             return {
@@ -5393,7 +5826,7 @@ async def mkt_calendar(body: MktCalendarIn, _: str = Depends(get_current_admin))
     async def _call_one(mk: str):
         try:
             session_id = f"cal-{uuid.uuid4().hex[:8]}"
-            chat = mkt_get_chat(session_id, mk, EMERGENT_LLM_KEY, system_prompt, mode="calendar")
+            chat = mkt_get_chat(session_id, mk, LLM_API_KEY, system_prompt, mode="calendar")
             raw = await mkt_send_message(chat, user_msg)
             parsed = mkt_extract_json(raw)
             return {
@@ -5465,6 +5898,96 @@ async def reset_dish(dish_id: str, _: str = Depends(get_current_admin)):
 
 
 # ============================================================
+# Beaches: the guide list is built into the app; the admin saves changes as overrides
+# ============================================================
+class BeachIn(BaseModel):
+    name: Optional[str] = None
+    lat: Optional[float] = None  # only used by beaches created from the admin
+    lng: Optional[float] = None
+    location: Optional[str] = None
+    prov: Optional[str] = None
+    time: Optional[str] = None
+    dist: Optional[str] = None
+    kids: Optional[bool] = None
+    lidi: Optional[bool] = None
+    snorkel: Optional[bool] = None
+    park: Optional[bool] = None
+    parking_type: Optional[str] = None  # free | paid | mixed
+    wind_good: Optional[List[str]] = None
+    wind_bad: Optional[List[str]] = None
+    image: Optional[str] = None
+    # Italian texts
+    type: Optional[str] = None
+    access: Optional[str] = None
+    desc: Optional[str] = None
+    crowd: Optional[str] = None
+    food: Optional[str] = None
+    seabed: Optional[str] = None
+    parking_info: Optional[str] = None
+    tips: Optional[str] = None
+    hidden: Optional[bool] = None
+
+
+@api.get("/beaches/overrides")
+async def list_beach_overrides():
+    return await db.beach_overrides.find({}, {"_id": 0}).to_list(1000)
+
+
+@api.put("/beaches/{beach_id}")
+async def upsert_beach(beach_id: str, body: BeachIn, _: str = Depends(get_current_admin)):
+    payload = {k: v for k, v in body.model_dump().items() if v is not None}
+    payload["id"] = beach_id
+    payload["updated_at"] = datetime.now(timezone.utc).isoformat()
+    await db.beach_overrides.update_one({"id": beach_id}, {"$set": payload}, upsert=True)
+    return await db.beach_overrides.find_one({"id": beach_id}, {"_id": 0})
+
+
+class BeachAttractionIn(BaseModel):
+    mode: str  # "beach" = only in the Beaches section, "both" = also in the attractions list
+    # Beach data used to create the attraction when none is linked yet
+    name: Optional[str] = None
+    location: Optional[str] = None
+    prov: Optional[str] = None
+    lat: Optional[float] = None
+    lng: Optional[float] = None
+    desc: Optional[str] = None
+    image: Optional[str] = None
+
+
+@api.put("/beaches/{beach_id}/attraction")
+async def set_beach_attraction(beach_id: str, body: BeachAttractionIn, _: str = Depends(get_current_admin)):
+    """From the beach editor: show this beach also among the attractions, or only in the Beaches section."""
+    if body.mode not in ("beach", "both"):
+        raise HTTPException(status_code=400, detail="Tipo non valido")
+    linked = await db.pois.find({"beach_id": beach_id, "beach_role": {"$in": ["both", "beach"]}}, {"_id": 0}).to_list(50)
+    if linked:
+        main = next((p for p in linked if p.get("beach_role") == "both"), linked[0])
+        if body.mode == "both":
+            await db.pois.update_one({"id": main["id"]}, {"$set": {"beach_role": "both"}})
+        else:
+            await db.pois.update_many({"beach_id": beach_id, "beach_role": "both"}, {"$set": {"beach_role": "beach"}})
+        return {"ok": True, "poi_id": main["id"]}
+    if body.mode == "beach":
+        return {"ok": True, "poi_id": None}
+    if not body.name or body.lat is None or body.lng is None:
+        raise HTTPException(status_code=400, detail="Dati spiaggia mancanti")
+    doc = {
+        "id": str(uuid.uuid4()), "name": body.name, "category": "beach", "lat": body.lat, "lng": body.lng,
+        "town": body.location, "province": body.prov, "description": body.desc, "image_url": body.image,
+        "beach_role": "both", "beach_id": beach_id,
+        "info_updated": now_utc().date().isoformat(), "created_at": now_utc().isoformat(),
+    }
+    await db.pois.insert_one(doc)
+    return {"ok": True, "poi_id": doc["id"]}
+
+
+@api.delete("/beaches/{beach_id}")
+async def reset_beach(beach_id: str, _: str = Depends(get_current_admin)):
+    await db.beach_overrides.delete_one({"id": beach_id})
+    return {"ok": True}
+
+
+# ============================================================
 # Object storage: image uploads (admin) + public file serving
 # ============================================================
 UPLOAD_MAX_BYTES = 10 * 1024 * 1024
@@ -5503,18 +6026,55 @@ async def admin_upload_image(body: PhotoIn, _: str = Depends(get_current_admin))
     return {"url": f"/api/files/{res['path']}", "path": res["path"]}
 
 
+# Widths a photo can be asked for with ?w=..., so the phone downloads a small copy and not the original.
+IMAGE_WIDTHS = (320, 480, 640, 800, 1080, 1600)
+_resized_cache: "collections.OrderedDict[tuple, bytes]" = collections.OrderedDict()
+
+
+def _resize_webp(data: bytes, width: int) -> Optional[bytes]:
+    from PIL import Image, ImageOps
+    try:
+        im = Image.open(io.BytesIO(data))
+        im = ImageOps.exif_transpose(im)
+        if im.width > width:
+            im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+        if im.mode not in ("RGB", "RGBA"):
+            im = im.convert("RGBA" if "A" in im.getbands() else "RGB")
+        out = io.BytesIO()
+        im.save(out, "WEBP", quality=78, method=4)
+        return out.getvalue()
+    except Exception as e:  # not an image Pillow can read: serve the original
+        logger.warning("Resize failed: %s", e)
+        return None
+
+
 @api.get("/files/{path:path}")
-async def serve_file(path: str):
+async def serve_file(path: str, w: Optional[int] = None):
     rec = await db.files.find_one({"storage_path": path, "is_deleted": False}, {"_id": 0})
     if not rec:
         raise HTTPException(status_code=404, detail="File non trovato")
+    ctype = rec.get("content_type") or ""
+    headers = {"Cache-Control": "public, max-age=31536000"}
+    if w and ctype.startswith("image/") and "svg" not in ctype and "gif" not in ctype:
+        width = next((x for x in IMAGE_WIDTHS if x >= w), IMAGE_WIDTHS[-1])
+        key = (path, width)
+        cached = _resized_cache.get(key)
+        if cached is not None:
+            _resized_cache.move_to_end(key)
+            return Response(content=cached, media_type="image/webp", headers=headers)
     try:
         data, ct = await asyncio.to_thread(object_storage.get_object, path)
     except Exception as e:
         logger.exception("File fetch failed: %s", e)
         raise HTTPException(status_code=502, detail="File temporaneamente non disponibile")
-    return Response(content=data, media_type=rec.get("content_type") or ct,
-                    headers={"Cache-Control": "public, max-age=31536000"})
+    if w and ctype.startswith("image/") and "svg" not in ctype and "gif" not in ctype:
+        small = await asyncio.to_thread(_resize_webp, data, width)
+        if small is not None:
+            _resized_cache[key] = small
+            while sum(len(v) for v in _resized_cache.values()) > 40 * 1024 * 1024:
+                _resized_cache.popitem(last=False)
+            return Response(content=small, media_type="image/webp", headers=headers)
+    return Response(content=data, media_type=ctype or ct, headers=headers)
 
 
 # ============================================================
@@ -5559,7 +6119,8 @@ async def _append_reply(qid: str, who: str, text: str) -> dict:
 
 
 @api.post("/guest-questions/{qid}/reply")
-async def guest_reply(qid: str, body: ThreadReplyIn):
+async def guest_reply(qid: str, body: ThreadReplyIn, request: Request):
+    rate_check(request, "question", QUESTION_MAX_PER_HOUR, 3600)
     view = await _append_reply(qid, "guest", body.text)
     asyncio.create_task(send_whatsapp_notification("new_request", f"Nuovo messaggio da {view.get('name')}: {body.text[:200]}"))
     return view
@@ -5575,15 +6136,41 @@ async def admin_reply(qid: str, body: ThreadReplyIn, _: str = Depends(get_curren
 # ============================================================
 app.include_router(api)
 
+_cors_origins = [o.strip() for o in os.environ.get('CORS_ORIGINS', '*').split(',') if o.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_credentials=True,
-    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
+    # The site calls the API from its own address, so no browser credentials are ever needed cross-site.
+    # With "*" and credentials, Starlette echoed back any site's address: never combine the two.
+    allow_credentials="*" not in _cors_origins,
+    allow_origins=_cors_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 
+SECURITY_HEADERS = {
+    "Strict-Transport-Security": "max-age=31536000",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), payment=()",
+}
+
+
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    response = await call_next(request)
+    for k, v in SECURITY_HEADERS.items():
+        response.headers.setdefault(k, v)
+    return response
+
+
 @app.on_event("shutdown")
 async def shutdown_db_client():
     client.close()
+
+
+# Password gate + exported web app on the same origin (used when hosting on Render).
+import site_hosting  # noqa: E402
+
+site_hosting.setup(app, db)
