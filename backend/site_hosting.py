@@ -18,6 +18,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Redirect
 import seo
 
 COOKIE = "am_site"
+IMMUTABLE = "public, max-age=31536000, immutable"
 LOGIN_PATH = "/__accesso"
 
 LOGIN_PAGE = """<!doctype html><html lang="it"><head><meta charset="utf-8">
@@ -107,6 +108,9 @@ def setup(app: FastAPI, db=None) -> None:
         index = dist / "index.html"
 
         index_html = index.read_text(encoding="utf-8")
+        hero = sorted(dist.glob("assets/**/hero-trappeto.*.jpg"))
+        if hero:
+            seo.HERO_URL = "/" + hero[0].relative_to(dist).as_posix()
 
         @app.api_route("/sitemap.xml", methods=["GET", "HEAD"], include_in_schema=False)
         async def sitemap(request: Request):
@@ -126,7 +130,10 @@ def setup(app: FastAPI, db=None) -> None:
                 raise HTTPException(status_code=404, detail="Not Found")
             f = (dist / path).resolve()
             if path and f.is_file() and dist in f.parents:
-                return FileResponse(f)
+                # Bundles and assets have a content hash in their name: a new build gets new names,
+                # so browsers can keep them for a year without asking again.
+                hashed = path.startswith(("_expo/static/", "assets/"))
+                return FileResponse(f, headers={"Cache-Control": IMMUTABLE if hashed else "public, max-age=3600"})
             if db is None:
                 return FileResponse(index, headers={"Cache-Control": "no-cache"})
             # Each page gets its own title, description, language links and readable content (see seo.py).

@@ -88,7 +88,9 @@
     "festivals_that_day": "Feste an diesem Tag",
     "clear": "Löschen",
     "night_one": "{{n}} Nacht",
-    "night_other": "{{n}} Nächte"
+    "night_other": "{{n}} Nächte",
+    "prev_month": "Vorheriger Monat",
+    "next_month": "Nächster Monat"
   },
   "property": {
     "kicker": "Die Wohnung",

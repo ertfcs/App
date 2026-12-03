@@ -50,7 +50,7 @@ const light = {
   brand: "#C67D63", // terracotta-500 identity
   brandText: "#9A5238", // terracotta for small text on light backgrounds (5.4:1)
   onBrand: "#FFFFFF",
-  brandPrimary: "#A6634A", // terracotta-600 primary CTA / active
+  brandPrimary: "#9E5D45", // terracotta-600 primary CTA / active (dark enough for small light text: 4.6:1)
   onBrandPrimary: "#FFFFFF",
   brandSecondary: "#E6E2DB", // sand-200 secondary CTA
   onBrandSecondary: "#2C2A28",

@@ -62,7 +62,8 @@ function LangButton({ onPress }: { onPress: () => void }) {
       style={s.langBtn}
       hitSlop={8}
       accessibilityRole="button"
-      accessibilityLabel={i18n.t("ui.lang.change")}
+      // Starts with the visible code (e.g. "EN") so voice control users can say what they see.
+      accessibilityLabel={`${(i18n.language || "it").slice(0, 2).toUpperCase()} · ${i18n.t("ui.lang.change")}`}
     >
       <Text style={s.flagSmall}>{SUPPORTED_LANGUAGES.find((l) => l.code === i18n.language)?.flag ?? "🌐"}</Text>
       <Text style={s.langCode}>{(i18n.language || "it").slice(0, 2).toUpperCase()}</Text>

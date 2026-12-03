@@ -122,6 +122,7 @@ export function DateRangeCalendar({
         onDayPress={onDayPress}
         minDate={toISODate(new Date())}
         firstDay={1}
+        customHeader={MonthHeader}
         theme={{
           calendarBackground: colors.surfaceSecondary,
           monthTextColor: colors.onSurface,
@@ -151,6 +152,36 @@ export function DateRangeCalendar({
           ))}
         </Pressable>
       ) : null}
+    </View>
+  );
+}
+
+// Month title with arrows and weekday names. Replaces the library header, which on the web is marked as a
+// slider without a value and gives the title a heading level that is not allowed there.
+function MonthHeader({ month, addMonth, testID }: { month: { getMonth: () => number; getFullYear: () => number }; addMonth: (n: number) => void; testID?: string }) {
+  const { t, i18n } = useTranslation();
+  const s = useStyles();
+  const { colors } = useTheme();
+  const loc = LocaleConfig.locales[(i18n.language || "it").slice(0, 2)] ?? LocaleConfig.locales[""];
+  const days: string[] = loc.dayNamesShort;
+  return (
+    <View testID={testID}>
+      <View style={s.mhRow}>
+        <Pressable onPress={() => addMonth(-1)} accessibilityRole="button" accessibilityLabel={t("calendar.prev_month")} hitSlop={12} style={s.mhArrow} testID={`${testID}.leftArrow`}>
+          <Icon name="chevron-left" size={26} color={colors.brandPrimary} />
+        </Pressable>
+        <Text style={s.mhTitle} accessibilityRole="header" testID={`${testID}.title`}>
+          {loc.monthNames[month.getMonth()]} {month.getFullYear()}
+        </Text>
+        <Pressable onPress={() => addMonth(1)} accessibilityRole="button" accessibilityLabel={t("calendar.next_month")} hitSlop={12} style={s.mhArrow} testID={`${testID}.rightArrow`}>
+          <Icon name="chevron-right" size={26} color={colors.brandPrimary} />
+        </Pressable>
+      </View>
+      <View style={s.mhDays}>
+        {[1, 2, 3, 4, 5, 6, 0].map((d) => (
+          <Text key={d} style={s.mhDay}>{days[d]}</Text>
+        ))}
+      </View>
     </View>
   );
 }
@@ -193,6 +224,11 @@ export function RangeHint({ value, onClear }: { value: DateRange; onClear: () =>
 }
 
 const useStyles = makeStyles((c) => ({
+  mhRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: spacing.sm, marginTop: 6, marginBottom: 6 },
+  mhArrow: { padding: 6 },
+  mhTitle: { color: c.onSurface, fontFamily: fonts.heading, fontSize: 18 },
+  mhDays: { flexDirection: "row", justifyContent: "space-around", marginBottom: 7 },
+  mhDay: { width: 32, textAlign: "center", fontSize: 13, color: c.muted, fontFamily: fonts.body },
   legend: { flexDirection: "row", flexWrap: "wrap", gap: spacing.md, paddingHorizontal: spacing.sm, paddingTop: spacing.sm },
   legendItem: { flexDirection: "row", alignItems: "center", gap: 6 },
   legendDot: { width: 10, height: 10, borderRadius: 5 },

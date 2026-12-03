@@ -17,6 +17,7 @@ import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
 import { useProperty, useAllPhotos, useAvailability } from "@/src/lib/queries";
 import { euro } from "@/src/lib/format";
+import { sizedUri } from "@/src/lib/api";
 import { useGuestAccess } from "@/src/lib/guestAccess";
 import { DateRangeCalendar, DateRange, RangeHint } from "@/src/components/DateRangeCalendar";
 
@@ -178,7 +179,8 @@ export default function HomeScreen() {
         {/* Hero */}
         <View style={wide ? [content, { marginTop: spacing.lg }] : null}>
         <View style={[s.hero, wide && { height: isDesktop ? 460 : 380, borderRadius: radius.lg, overflow: "hidden" }]}>
-          <Image source={HERO_IMG} accessibilityLabel={t("ui.hero_alt")} style={s.heroImg} contentFit="cover" transition={300} />
+          {/* First thing on screen: load it at once, with no fade, so it shows as early as possible. */}
+          <Image source={HERO_IMG} accessibilityLabel={t("ui.hero_alt")} style={s.heroImg} contentFit="cover" priority="high" loading="eager" />
           <LinearGradient colors={["rgba(44,42,40,0.1)", "rgba(44,42,40,0.75)"]} style={s.heroOverlay} />
           <View style={[s.heroContent, wide && s.heroContentWide]}>
             <View style={wide ? { paddingHorizontal: isDesktop ? 40 : 28, paddingRight: isDesktop ? 460 : 400 } : null}>
@@ -211,7 +213,7 @@ export default function HomeScreen() {
               <SectionTitle title={t("home_new.gallery_title")} />
               <View style={wide ? s.mosaic : null}>
               <Pressable onPress={() => setViewerIndex(0)} testID="gallery-photo-0" accessibilityRole="imagebutton" style={wide ? { flex: 1 } : null}>
-                <Image source={{ uri: allPhotos.data[0].data_url }} accessibilityLabel={t("ui.photo_alt", { n: 1 })} style={[s.photoMain, wide && s.photoMainWide]} contentFit="cover" transition={200} />
+                <Image source={{ uri: sizedUri(allPhotos.data[0].data_url, 1080) }} accessibilityLabel={t("ui.photo_alt", { n: 1 })} style={[s.photoMain, wide && s.photoMainWide]} contentFit="cover" transition={200} />
               </Pressable>
               <View style={[s.photoGrid, wide && s.photoGridWide]}>
                 {allPhotos.data.slice(1, 5).map((p, k) => {
@@ -226,7 +228,7 @@ export default function HomeScreen() {
                       testID={`gallery-photo-${i}`}
                       accessibilityRole="imagebutton"
                     >
-                      <Image source={{ uri: p.data_url }} accessibilityLabel={t("ui.photo_alt", { n: k + 2 })} style={s.photoThumb} contentFit="cover" transition={200} />
+                      <Image source={{ uri: sizedUri(p.data_url, 480) }} accessibilityLabel={t("ui.photo_alt", { n: k + 2 })} style={s.photoThumb} contentFit="cover" transition={200} />
                       {last ? (
                         <View style={s.moreOverlay}>
                           <Text style={s.moreTxt}>+{rest}</Text>

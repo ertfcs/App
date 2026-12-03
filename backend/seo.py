@@ -323,11 +323,95 @@ def updated_label(iso: Optional[str], lang: str) -> Optional[str]:
     if not m or not 1 <= int(m.group(2)) <= 12:
         return None
     return f"{MONTH_NAMES[lang][int(m.group(2)) - 1]} {m.group(1)}"
-CSS = ("#root>.seo{box-sizing:border-box;max-width:720px;margin:0 auto;padding:24px 16px;overflow:auto;height:100%;"
+CSS = ("#root>.seo{box-sizing:border-box;overflow:auto;height:100%;"
        "font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#2C2A28;background:#FAF8F5}"
-       "#root>.seo h1{font:600 26px/1.2 Georgia,serif;margin:0 0 12px}#root>.seo a{color:#B4613F}"
+       "#root>.seo main{box-sizing:border-box;max-width:720px;margin:0 auto;padding:24px 16px}"
+       "#root>.seo h1{font:600 26px/1.2 Georgia,serif;margin:0 0 12px}#root>.seo h2{font:600 20px/1.25 Georgia,serif;margin:24px 0 8px}"
+       "#root>.seo a{color:#9A4F31}"
        "#root>.seo ul{padding-left:20px}#root>.seo nav{margin-top:24px;font-size:14px}"
+       # Home: the same photo the app opens with, so the page shows it from the first moment.
+       "#root>.seo .hero{position:relative;height:380px;margin-top:61px;background:#2C2A28;color:#fff}"
+       "#root>.seo .hero img{display:block;width:100%;height:100%;object-fit:cover}"
+       "#root>.seo .hero div{position:absolute;left:0;right:0;bottom:0;padding:24px 16px 40px;"
+       "background:linear-gradient(rgba(44,42,40,.1),rgba(44,42,40,.75))}"
+       "#root>.seo .hero h1{font-size:42px;line-height:1.05;color:#fff;margin:0 0 8px}#root>.seo .hero p{margin:0}"
+       "@media (min-width:768px){#root>.seo .hero{height:500px}}"
        "@media (prefers-color-scheme:dark){#root>.seo{color:#F3EEE7;background:#1E1C1A}#root>.seo a{color:#D98A63}}")
+
+# Set by site_hosting from the exported app: address of the bundled home photo (it has a content hash in its name).
+HERO_URL: Optional[str] = None
+
+# Straight-line distances from the apartment (computed from map coordinates).
+DISTANCES = [("Aeroporto di Palermo", "Palermo airport", 13), ("Castellammare del Golfo", None, 14), ("Scopello", None, 19),
+             ("Monreale", None, 22), ("Segesta", None, 23), ("Palermo", None, 29), ("San Vito Lo Capo", None, 29),
+             ("Trapani", None, 44)]
+
+HOME = {
+    "it": {"sub": "La tua casa fra il mare e la collina. Un soggiorno autentico nel cuore della costa nord-occidentale siciliana.",
+           "apt": "L'appartamento", "apt_txt": "{rooms} camere da letto, {baths} bagno, cucina e soggiorno, per un massimo di {guests} ospiti.",
+           "amen": "Servizi", "where": "Dove si trova",
+           "where_txt": "Nel borgo marinaro di Trappeto, in provincia di Palermo, sul Golfo di Castellammare: a metà strada tra Palermo e Trapani, vicino alle spiagge e alle riserve della costa.",
+           "dist": "Distanze in linea d'aria", "direct": "Prenota direttamente",
+           "direct_txt": "Prenotando dal sito ricevi la guida dell'ospite: luoghi da visitare con orari e biglietti, spiagge consigliate in base al vento, sagre e feste, piatti tipici.",
+           "airport": "Aeroporto di Palermo"},
+    "en": {"sub": "Your home between the sea and the hills. An authentic stay in the heart of north-western Sicily.",
+           "apt": "The apartment", "apt_txt": "{rooms} bedrooms, {baths} bathroom, kitchen and living room, for up to {guests} guests.",
+           "amen": "Amenities", "where": "Location",
+           "where_txt": "In the fishing village of Trappeto, province of Palermo, on the Gulf of Castellammare: halfway between Palermo and Trapani, close to the beaches and nature reserves of the coast.",
+           "dist": "Straight-line distances", "direct": "Book direct",
+           "direct_txt": "Book on this site and get the guest guide: places to visit with opening hours and tickets, beaches picked by the wind, festivals and typical dishes.",
+           "airport": "Palermo airport"},
+    "es": {"sub": "Tu hogar entre el mar y las colinas. Una estancia auténtica en el corazón de la costa noroccidental siciliana.",
+           "apt": "El apartamento", "apt_txt": "{rooms} dormitorios, {baths} baño, cocina y salón, para un máximo de {guests} huéspedes.",
+           "amen": "Servicios", "where": "Ubicación",
+           "where_txt": "En el pueblo marinero de Trappeto, provincia de Palermo, en el golfo de Castellammare: a medio camino entre Palermo y Trapani, cerca de las playas y reservas de la costa.",
+           "dist": "Distancias en línea recta", "direct": "Reserva directa",
+           "direct_txt": "Reservando en este sitio recibes la guía del huésped: lugares con horarios y entradas, playas según el viento, fiestas y platos típicos.",
+           "airport": "Aeropuerto de Palermo"},
+    "fr": {"sub": "Votre maison entre la mer et les collines. Un séjour authentique au cœur de la côte nord-ouest sicilienne.",
+           "apt": "L'appartement", "apt_txt": "{rooms} chambres, {baths} salle de bain, cuisine et séjour, jusqu'à {guests} personnes.",
+           "amen": "Équipements", "where": "Emplacement",
+           "where_txt": "Dans le village de pêcheurs de Trappeto, province de Palerme, sur le golfe de Castellammare : à mi-chemin entre Palerme et Trapani, près des plages et des réserves de la côte.",
+           "dist": "Distances à vol d'oiseau", "direct": "Réservez en direct",
+           "direct_txt": "En réservant sur ce site, vous recevez le guide de l'hôte : lieux à visiter avec horaires et billets, plages selon le vent, fêtes et plats typiques.",
+           "airport": "Aéroport de Palerme"},
+    "de": {"sub": "Ihr Zuhause zwischen Meer und Hügeln. Ein authentischer Aufenthalt im Herzen der nordwestsizilianischen Küste.",
+           "apt": "Die Wohnung", "apt_txt": "{rooms} Schlafzimmer, {baths} Bad, Küche und Wohnzimmer, für bis zu {guests} Gäste.",
+           "amen": "Ausstattung", "where": "Lage",
+           "where_txt": "Im Fischerdorf Trappeto, Provinz Palermo, am Golf von Castellammare: auf halbem Weg zwischen Palermo und Trapani, nahe den Stränden und Naturreservaten der Küste.",
+           "dist": "Entfernungen (Luftlinie)", "direct": "Direkt buchen",
+           "direct_txt": "Bei einer Buchung über diese Seite erhältst du den Gäste-Guide: Sehenswürdigkeiten mit Öffnungszeiten und Tickets, Strände je nach Wind, Feste und typische Gerichte.",
+           "airport": "Flughafen Palermo"},
+}
+
+
+async def home_html(db, lang: str, link) -> tuple[str, str]:
+    """(hero, content) of the home page."""
+    H = HOME[lang]
+    prop = await db.settings.find_one({"_id": "property"}, {"_id": 0}) or {}
+    hero = ""
+    if HERO_URL:
+        alt = {"it": "Il porto e la costa di Trappeto al tramonto", "en": "Trappeto harbour and coastline at sunset",
+               "es": "El puerto y la costa de Trappeto al atardecer", "fr": "Le port et la côte de Trappeto au coucher du soleil",
+               "de": "Hafen und Küste von Trappeto bei Sonnenuntergang"}[lang]
+        hero = (f'<section class="hero"><img src="{e(HERO_URL)}" alt="{e(alt)}" width="968" height="648" fetchpriority="high">'
+                f"<div><h1>Appartamento Matteo</h1><p>{e(H['sub'])}</p></div></section>")
+    parts = [] if hero else ["<h1>Appartamento Matteo · Trappeto</h1>"]
+    parts.append(f"<h2>{e(H['apt'])}</h2>")
+    parts.append("<p>" + e(H["apt_txt"].format(rooms=prop.get("rooms") or 2, baths=prop.get("bathrooms") or 1,
+                                                guests=prop.get("max_guests") or 5)) + "</p>")
+    if lang == "it" and prop.get("description"):
+        parts.append(f"<p>{e(prop['description'])}</p>")
+    amen = [AMENITIES.get(a, {}).get(lang, a) if lang != "it" else a for a in (prop.get("amenities") or [])]
+    if amen:
+        parts.append(f"<h2>{e(H['amen'])}</h2><ul>" + "".join(f"<li>{e(a)}</li>" for a in amen) + "</ul>")
+    parts.append(f"<h2>{e(H['where'])}</h2><p>{e(H['where_txt'])}</p>")
+    parts.append(f"<p>{e(H['dist'])}:</p><ul>" + "".join(
+        f"<li>{e(H['airport'] if en else name)}: {km} km</li>" for name, en, km in DISTANCES) + "</ul>")
+    parts.append(f"<address>{e(BUSINESS['streetAddress'])}, {e(BUSINESS['postalCode'])} Trappeto (PA), Italia · "
+                 f'<a href="tel:{e(BUSINESS["telephone"].replace(" ", ""))}">{e(BUSINESS["telephone"])}</a></address>')
+    parts.append(f"<h2>{e(H['direct'])}</h2><p>{e(H['direct_txt'])}</p><p>{link('booking', NAV['booking'][lang])}</p>")
+    return hero, "".join(parts)
 
 
 def e(s) -> str:
@@ -430,6 +514,7 @@ async def resolve(db, path: str, lang: str):
 
 async def body_html(db, page: dict, lang: str, base: str, explicit: bool) -> str:
     L = lang if explicit else None
+    hero = ""
     link = lambda p, text: f'<a href="{e(page_url("", p, L) or "/")}">{e(text)}</a>'  # noqa: E731
     parts = []
     kind = page["kind"]
@@ -468,12 +553,11 @@ async def body_html(db, page: dict, lang: str, base: str, explicit: bool) -> str
         parts.append(f"<p>{link('food', NAV['food'][lang])}</p>")
     elif kind == "404":
         parts.append(f"<h1>{e(page['title'])}</h1><p>{e(LABELS['notfound'][lang])}</p>")
+    elif kind == "home":
+        hero, content = await home_html(db, lang, link)
+        parts.append(content)
     else:
-        h1 = NAV[page.get("path", "")][lang] if kind != "home" else "Appartamento Matteo · Trappeto"
-        parts.append(f"<h1>{e(h1)}</h1><p>{e(page['desc'])}</p>")
-        if kind == "home":
-            parts.append(f"<address>{e(BUSINESS['streetAddress'])}, {e(BUSINESS['postalCode'])} Trappeto (PA), Italia · "
-                         f'<a href="tel:{e(BUSINESS["telephone"].replace(" ", ""))}">{e(BUSINESS["telephone"])}</a></address>')
+        parts.append(f"<h1>{e(NAV[page.get('path', '')][lang])}</h1><p>{e(page['desc'])}</p>")
         if kind == "places":
             pois = await db.pois.find({"beach_role": {"$ne": "beach"}}, {"_id": 0, "id": 1, "name": 1, "town": 1}).sort("name", 1).to_list(1000)
             parts.append("<ul>" + "".join(f"<li>{link('place/' + p['id'], p['name'])} · {e(p.get('town'))}</li>" for p in pois) + "</ul>")
@@ -483,7 +567,7 @@ async def body_html(db, page: dict, lang: str, base: str, explicit: bool) -> str
             beaches = [b for b in (await beach_list(db)) if b]
             parts.append("<ul>" + "".join(f"<li>{link('beach/' + b['id'], b['name'])} · {e(b['location'])}</li>" for b in beaches) + "</ul>")
     nav = " · ".join(link(k, NAV[k][lang]) for k in ("", "services", "places", "beaches", "food", "festivals", "map", "photos", "info", "booking"))
-    return f'<main class="seo">{"".join(parts)}<nav>{nav}</nav></main>'
+    return f'<div class="seo">{hero}<main>{"".join(parts)}<nav>{nav}</nav></main></div>'
 
 
 async def head_html(db, page: dict, path: str, lang: str, explicit: bool, base: str) -> str:
@@ -515,6 +599,8 @@ async def head_html(db, page: dict, path: str, lang: str, explicit: bool, base: 
     ld = await json_ld(db, page, lang, base, canonical, image)
     if ld:
         tags.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>")
+    if page["kind"] == "home" and HERO_URL:
+        tags.append(f'<link rel="preload" as="image" href="{e(HERO_URL)}" fetchpriority="high">')
     tags.append(f"<style>{CSS}</style>")
     return "".join(tags)
 

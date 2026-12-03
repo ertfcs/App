@@ -13,7 +13,9 @@ import random
 import asyncio
 import json
 import base64
+import collections
 import csv
+import io
 import re
 import time
 import unicodedata
@@ -5998,18 +6000,55 @@ async def admin_upload_image(body: PhotoIn, _: str = Depends(get_current_admin))
     return {"url": f"/api/files/{res['path']}", "path": res["path"]}
 
 
+# Widths a photo can be asked for with ?w=..., so the phone downloads a small copy and not the original.
+IMAGE_WIDTHS = (320, 480, 640, 800, 1080, 1600)
+_resized_cache: "collections.OrderedDict[tuple, bytes]" = collections.OrderedDict()
+
+
+def _resize_webp(data: bytes, width: int) -> Optional[bytes]:
+    from PIL import Image, ImageOps
+    try:
+        im = Image.open(io.BytesIO(data))
+        im = ImageOps.exif_transpose(im)
+        if im.width > width:
+            im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+        if im.mode not in ("RGB", "RGBA"):
+            im = im.convert("RGBA" if "A" in im.getbands() else "RGB")
+        out = io.BytesIO()
+        im.save(out, "WEBP", quality=78, method=4)
+        return out.getvalue()
+    except Exception as e:  # not an image Pillow can read: serve the original
+        logger.warning("Resize failed: %s", e)
+        return None
+
+
 @api.get("/files/{path:path}")
-async def serve_file(path: str):
+async def serve_file(path: str, w: Optional[int] = None):
     rec = await db.files.find_one({"storage_path": path, "is_deleted": False}, {"_id": 0})
     if not rec:
         raise HTTPException(status_code=404, detail="File non trovato")
+    ctype = rec.get("content_type") or ""
+    headers = {"Cache-Control": "public, max-age=31536000"}
+    if w and ctype.startswith("image/") and "svg" not in ctype and "gif" not in ctype:
+        width = next((x for x in IMAGE_WIDTHS if x >= w), IMAGE_WIDTHS[-1])
+        key = (path, width)
+        cached = _resized_cache.get(key)
+        if cached is not None:
+            _resized_cache.move_to_end(key)
+            return Response(content=cached, media_type="image/webp", headers=headers)
     try:
         data, ct = await asyncio.to_thread(object_storage.get_object, path)
     except Exception as e:
         logger.exception("File fetch failed: %s", e)
         raise HTTPException(status_code=502, detail="File temporaneamente non disponibile")
-    return Response(content=data, media_type=rec.get("content_type") or ct,
-                    headers={"Cache-Control": "public, max-age=31536000"})
+    if w and ctype.startswith("image/") and "svg" not in ctype and "gif" not in ctype:
+        small = await asyncio.to_thread(_resize_webp, data, width)
+        if small is not None:
+            _resized_cache[key] = small
+            while sum(len(v) for v in _resized_cache.values()) > 40 * 1024 * 1024:
+                _resized_cache.popitem(last=False)
+            return Response(content=small, media_type="image/webp", headers=headers)
+    return Response(content=data, media_type=ctype or ct, headers=headers)
 
 
 # ============================================================
