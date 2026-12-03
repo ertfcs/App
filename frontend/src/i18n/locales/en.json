@@ -6,7 +6,8 @@
     "itinerary": "AI Itinerary",
     "login": "Login",
     "logout": "Logout",
-    "dashboard": "Dashboard"
+    "dashboard": "Dashboard",
+    "book": "Book now"
   },
   "language": {
     "select": "Language"
@@ -426,7 +427,10 @@
       "add": "Add to itinerary",
       "open_map": "Open in Google Maps",
       "updated": "Information updated {{date}}"
-    }
+    },
+    "photo_alt": "Appartamento Matteo in Trappeto: photo {{n}}",
+    "hero_alt": "Trappeto harbour and coastline at sunset",
+    "keyring_alt": "The Appartamento Matteo souvenir keyring"
   },
   "home_new": {
     "no_fees_badge": "No fees",

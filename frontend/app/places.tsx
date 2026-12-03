@@ -13,11 +13,13 @@ import { useGuestAccess } from "@/src/lib/guestAccess";
 import { LockedSection, UnlockedNote } from "@/src/components/LockedSection";
 import { ExamplePlaceCard, FreeLabel, placeOverride } from "@/src/components/GuestExamples";
 import { PlaceCard } from "@/src/components/PlaceCard";
+import { useLayout } from "@/src/lib/layout";
 
 
 const FREE_PLACES = ["Cattedrale di Palermo", "Tempio di Segesta"];
 
 export default function PlacesScreen() {
+  const layout = useLayout();
   const { t } = useTranslation();
   const s = useStyles();
   const pois = usePois();
@@ -64,12 +66,12 @@ export default function PlacesScreen() {
     <View style={s.screen}>
       <Header title={t("services.places_title")} kicker={t("services.kicker")} showBack />
       {unlocked ? (
-        <>
+        <View style={layout.content}>
           <View style={s.searchWrap}>
             <Field value={q} onChangeText={setQ} placeholder={t("map_page.search_placeholder")} icon="magnify" testID="poi-search" />
           </View>
           <ChipRow items={chips} selected={cat} onSelect={setCat} />
-        </>
+        </View>
       ) : null}
       {pois.isLoading ? (
         <Loading />
@@ -82,7 +84,7 @@ export default function PlacesScreen() {
           renderItem={renderItem}
           numColumns={cols}
           columnWrapperStyle={cols > 1 ? { gap: spacing.md } : undefined}
-          contentContainerStyle={{ padding: spacing.md, paddingBottom: spacing.xxl, gap: spacing.md }}
+          contentContainerStyle={[{ padding: spacing.md, paddingBottom: spacing.xxl, gap: spacing.md }, layout.content]}
           ListHeaderComponent={
             unlocked ? (
               <View>
@@ -123,7 +125,7 @@ export default function PlacesScreen() {
 
 const useStyles = makeStyles((c) => ({
   addBtn: { alignItems: "center", justifyContent: "center", gap: 2, minWidth: 64, paddingHorizontal: 8, paddingVertical: 6, borderRadius: radius.md, borderWidth: 1, borderColor: c.brandPrimary },
-  addTxt: { color: c.brandPrimary, fontSize: 10, fontWeight: "700", fontFamily: fonts.body },
+  addTxt: { color: c.brandText, fontSize: 12, fontWeight: "700", fontFamily: fonts.body },
   screen: { flex: 1, backgroundColor: c.surface },
   searchWrap: { paddingHorizontal: spacing.md, paddingTop: spacing.sm },
   count: { color: c.muted, fontSize: 12, fontFamily: fonts.body, marginBottom: spacing.sm, textTransform: "uppercase", letterSpacing: 1 },

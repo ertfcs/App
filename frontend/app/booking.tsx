@@ -15,8 +15,10 @@ import { api } from "@/src/lib/api";
 import { euro, nightsBetween } from "@/src/lib/format";
 import { useAvailability } from "@/src/lib/queries";
 import { DateRangeCalendar, DateRange, RangeHint } from "@/src/components/DateRangeCalendar";
+import { useLayout } from "@/src/lib/layout";
 
 export default function BookingScreen() {
+  const layout = useLayout();
   const params = useLocalSearchParams<{ start?: string; end?: string }>();
   const { t } = useTranslation();
   const s = useStyles();
@@ -111,10 +113,13 @@ export default function BookingScreen() {
       <Header title={t("booking.title")} showBack showLang={false} />
       <KeyboardAwareScrollView
         testID="booking-scroll"
-        contentContainerStyle={{ padding: spacing.md, paddingBottom: spacing.xxl }}
+        contentContainerStyle={[{ padding: spacing.md, paddingBottom: spacing.xxl }, layout.content]}
         bottomOffset={20}
         showsVerticalScrollIndicator={false}
       >
+        {/* Tablet and computer: dates on the left, guests and details on the right */}
+        <View style={layout.wide ? { flexDirection: "row", alignItems: "flex-start", gap: 32 } : null}>
+        <View style={layout.wide ? { flex: 1, minWidth: 0 } : null}>
         {/* Dates: chosen on the home page (summary + "Cambia date"), or picked here */}
         {showCalendar ? (
           <Card style={{ padding: spacing.sm }}>
@@ -140,9 +145,11 @@ export default function BookingScreen() {
             </Pressable>
           </Card>
         )}
+        </View>
+        <View style={layout.wide ? { width: layout.isDesktop ? 440 : 340 } : null}>
 
         {/* Guests + AC */}
-        <Card style={{ marginTop: spacing.md, gap: spacing.md }}>
+        <Card style={{ marginTop: layout.wide ? 0 : spacing.md, gap: spacing.md }}>
           <View style={s.stepperRow}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.sm }}>
               <Icon name="account-group-outline" size={20} color={colors.olive} />
@@ -166,6 +173,7 @@ export default function BookingScreen() {
             </View>
             <Switch
               testID="ac-switch"
+              accessibilityLabel={t("booking.ac")}
               value={ac}
               onValueChange={setAc}
               trackColor={{ true: colors.olive, false: colors.border }}
@@ -224,6 +232,8 @@ export default function BookingScreen() {
           <Field value={phone} onChangeText={setPhone} placeholder={t("booking.phone_placeholder")} icon="phone-outline" keyboardType="phone-pad" testID="guest-phone" />
           <Field value={message} onChangeText={setMessage} placeholder={t("booking.message_placeholder")} icon="message-text-outline" multiline testID="guest-message" />
         </View>
+        </View>
+        </View>
 
       </KeyboardAwareScrollView>
 
@@ -264,9 +274,9 @@ function QuoteRow({ label, value, highlight }: { label: string; value: string; h
 
 const useStyles = makeStyles((c) => ({
   datesCard: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
-  datesLabel: { color: c.muted, fontSize: 11, fontWeight: "700", letterSpacing: 0.6, textTransform: "uppercase", fontFamily: fonts.body },
+  datesLabel: { color: c.muted, fontSize: 12, fontWeight: "700", letterSpacing: 0.6, textTransform: "uppercase", fontFamily: fonts.body },
   datesValue: { color: c.onSurface, fontSize: 16, fontFamily: fonts.heading, marginTop: 2 },
-  datesChange: { color: c.brandPrimary, fontSize: 14, fontWeight: "700", fontFamily: fonts.body },
+  datesChange: { color: c.brandText, fontSize: 14, fontWeight: "700", fontFamily: fonts.body },
   footer: {
     flexDirection: "row",
     alignItems: "center",
@@ -278,15 +288,15 @@ const useStyles = makeStyles((c) => ({
     borderTopColor: c.divider,
   },
   footerLabel: { color: c.onSurfaceSecondary, fontSize: 13, fontFamily: fonts.body },
-  footerTotal: { color: c.brandPrimary, fontSize: 22, fontFamily: fonts.heading },
+  footerTotal: { color: c.brandText, fontSize: 22, fontFamily: fonts.heading },
   discountStatus: { fontSize: 13, fontFamily: fonts.body, fontWeight: "600", marginTop: 6, marginLeft: 4 },
   screen: { flex: 1, backgroundColor: c.surface },
   datesRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing.sm },
   dateBox: { flex: 1 },
-  dateLabel: { color: c.muted, fontSize: 11, letterSpacing: 1, fontFamily: fonts.body, textTransform: "uppercase" },
+  dateLabel: { color: c.muted, fontSize: 12, letterSpacing: 1, fontFamily: fonts.body, textTransform: "uppercase" },
   dateVal: { color: c.onSurface, fontSize: 17, fontFamily: fonts.heading, marginTop: 2 },
   changeDates: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: spacing.md, alignSelf: "flex-start" },
-  changeDatesTxt: { color: c.brandPrimary, fontSize: 13, fontWeight: "600", fontFamily: fonts.body },
+  changeDatesTxt: { color: c.brandText, fontSize: 13, fontWeight: "600", fontFamily: fonts.body },
   stepperRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   rowLabel: { color: c.onSurface, fontSize: 15, fontFamily: fonts.body, fontWeight: "500" },
   stepper: { flexDirection: "row", alignItems: "center", gap: spacing.md, backgroundColor: c.surfaceTertiary, borderRadius: radius.pill, paddingHorizontal: 6, paddingVertical: 4 },
@@ -298,13 +308,13 @@ const useStyles = makeStyles((c) => ({
   quoteVal: { color: c.onSurface, fontSize: 14, fontFamily: fonts.body, fontWeight: "500" },
   totalRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   totalLabel: { color: c.onSurface, fontSize: 18, fontFamily: fonts.heading },
-  totalVal: { color: c.brandPrimary, fontSize: 24, fontFamily: fonts.heading },
+  totalVal: { color: c.brandText, fontSize: 24, fontFamily: fonts.heading },
   savings: { flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: c.surfaceTertiary, padding: spacing.sm, borderRadius: radius.md },
   savingsTxt: { color: c.success, fontSize: 13, fontWeight: "600", fontFamily: fonts.body },
   giftCard: { marginTop: spacing.md, backgroundColor: c.surfaceTertiary, borderColor: c.olive, borderWidth: 1, gap: spacing.sm },
   giftHead: { gap: 6 },
   giftBadge: { flexDirection: "row", alignItems: "center", gap: 6, alignSelf: "flex-start", backgroundColor: c.olive, borderRadius: radius.pill, paddingHorizontal: 10, paddingVertical: 4 },
-  giftBadgeTxt: { color: c.onOlive, fontSize: 11, fontWeight: "700", letterSpacing: 1.2, fontFamily: fonts.body },
+  giftBadgeTxt: { color: c.onOlive, fontSize: 12, fontWeight: "700", letterSpacing: 1.2, fontFamily: fonts.body },
   giftTitle: { color: c.onSurface, fontSize: 17, fontFamily: fonts.heading },
   giftRow: { flexDirection: "row", alignItems: "flex-start", gap: spacing.sm },
   giftItemTitle: { color: c.onSurface, fontSize: 14, fontFamily: fonts.body, fontWeight: "600" },

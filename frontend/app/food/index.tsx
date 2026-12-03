@@ -15,8 +15,10 @@ import { fonts, radius, spacing } from "@/src/lib/typography";
 import { culinaryData } from "@/src/lib/culinary";
 import { useDishes, foodCategories, MergedDish } from "@/src/lib/dishes";
 import { useFavorites } from "@/src/lib/favorites";
+import { useLayout } from "@/src/lib/layout";
 
 export default function FoodList() {
+  const layout = useLayout();
   const { t } = useTranslation();
   const s = useStyles();
   const { colors } = useTheme();
@@ -68,7 +70,7 @@ export default function FoodList() {
         key={cols}
         numColumns={cols}
         columnWrapperStyle={cols > 1 ? { gap: spacing.md, paddingHorizontal: spacing.md } : undefined}
-        contentContainerStyle={{ paddingBottom: spacing.xxl, gap: spacing.md }}
+        contentContainerStyle={[{ paddingBottom: spacing.xxl, gap: spacing.md }, layout.content]}
         showsVerticalScrollIndicator={false}
         ListHeaderComponent={
           <View>
@@ -137,5 +139,5 @@ const useStyles = makeStyles((c) => ({
   heart: { position: "absolute", top: 6, right: 6, width: 30, height: 30, borderRadius: radius.pill, backgroundColor: c.surfaceSecondary, alignItems: "center", justifyContent: "center" },
   name: { color: c.onSurface, fontSize: 15, fontFamily: fonts.heading, lineHeight: 18, marginTop: 2 },
   regionRow: { flexDirection: "row", alignItems: "center", gap: 3 },
-  region: { color: c.muted, fontSize: 11, fontFamily: fonts.body, flexShrink: 1 },
+  region: { color: c.muted, fontSize: 12, fontFamily: fonts.body, flexShrink: 1 },
 }));

@@ -129,7 +129,8 @@ export function DateRangeCalendar({
           textMonthFontSize: 18,
           dayTextColor: colors.onSurface,
           textDisabledColor: colors.border,
-          todayTextColor: colors.brandPrimary,
+          todayTextColor: colors.brandText,
+          textSectionTitleColor: colors.muted,
           arrowColor: colors.brandPrimary,
           textDayFontFamily: fonts.body,
           textDayHeaderFontFamily: fonts.body,
@@ -201,5 +202,5 @@ const useStyles = makeStyles((c) => ({
   festItem: { color: c.onSurface, fontSize: 14, fontFamily: fonts.body },
   hint: { flexDirection: "row", alignItems: "center", gap: spacing.sm, paddingVertical: spacing.sm },
   hintTxt: { flex: 1, color: c.onSurface, fontSize: 15, fontFamily: fonts.body, fontWeight: "600" },
-  clear: { color: c.brandPrimary, fontSize: 13, fontFamily: fonts.body, fontWeight: "600", textDecorationLine: "underline" },
+  clear: { color: c.brandText, fontSize: 13, fontFamily: fonts.body, fontWeight: "600", textDecorationLine: "underline" },
 }));

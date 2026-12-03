@@ -8,13 +8,14 @@ import { Field, Button, useToast } from "@/src/components/ui";
 import { Icon, IconName } from "@/src/components/Icon";
 import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
-import { usePois, Poi , poiText } from "@/src/lib/queries";
+import { usePois, Poi , poiText, useItineraries } from "@/src/lib/queries";
 import { useItinerary } from "@/src/lib/itinerary";
 import { downloadItineraryPdf } from "@/src/lib/pdf";
 import { SuggestedItineraries } from "@/src/components/SuggestedItineraries";
 import { LockedSection } from "@/src/components/LockedSection";
 import { router } from "expo-router";
 import { useGuestAccess } from "@/src/lib/guestAccess";
+import { useLayout } from "@/src/lib/layout";
 
 const CAT_TINT: Record<string, (c: any) => string> = {
   art: (c) => c.brandPrimary,
@@ -23,7 +24,9 @@ const CAT_TINT: Record<string, (c: any) => string> = {
 };
 
 export default function MapScreen() {
+  const layout = useLayout();
   const { t, i18n } = useTranslation();
+  const suggested = useItineraries(i18n.language);
   const s = useStyles();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
@@ -64,13 +67,17 @@ export default function MapScreen() {
   return (
     <View style={s.screen}>
       <Header title={t("guest.map_title")} kicker={t("guest.map_kicker")} />
-      <ScrollView contentContainerStyle={{ padding: spacing.md, paddingBottom: insets.bottom + 24, gap: spacing.md }} showsVerticalScrollIndicator={false}>
-        {/* 1. Itinerari consigliati */}
-        <View style={{ gap: 4 }}>
-          <Text style={s.kicker}>{t("itin.suggested_kicker")}</Text>
-          <Text style={s.h2}>{t("itin.suggested_title")}</Text>
-        </View>
-        <SuggestedItineraries code={access.code} hideTitle />
+      <ScrollView contentContainerStyle={[{ padding: spacing.md, paddingBottom: insets.bottom + 24, gap: spacing.md }, layout.content]} showsVerticalScrollIndicator={false}>
+        {/* 1. Itinerari consigliati (shown only once Matteo has published some) */}
+        {(suggested.data ?? []).length > 0 ? (
+          <>
+            <View style={{ gap: 4 }}>
+              <Text style={s.kicker}>{t("itin.suggested_kicker")}</Text>
+              <Text style={s.h2}>{t("itin.suggested_title")}</Text>
+            </View>
+            <SuggestedItineraries code={access.code} hideTitle />
+          </>
+        ) : null}
 
         {/* 2. Crea il tuo itinerario */}
         <View style={[s.createCard]} testID="create-itinerary">
@@ -190,7 +197,7 @@ function InfoChip({ icon, label, c }: { icon: IconName; label: string; c: any })
 }
 
 const useStyles = makeStyles((c) => ({
-  kicker: { color: c.brandPrimary, fontSize: 11, fontWeight: "700", letterSpacing: 1.2, textTransform: "uppercase", fontFamily: fonts.body },
+  kicker: { color: c.brandText, fontSize: 12, fontWeight: "700", letterSpacing: 1.2, textTransform: "uppercase", fontFamily: fonts.body },
   h2: { color: c.onSurface, fontSize: 24, lineHeight: 28, fontFamily: fonts.heading },
   createCard: { gap: spacing.sm, marginTop: spacing.md, padding: spacing.md, borderRadius: radius.lg, borderWidth: 1, borderColor: c.border, backgroundColor: c.surfaceSecondary },
   screen: { flex: 1, backgroundColor: c.surface },
@@ -221,5 +228,5 @@ const useStyles = makeStyles((c) => ({
   coords: { color: c.muted, fontSize: 12, fontFamily: fonts.body, marginBottom: spacing.md },
   sheetBtns: { flexDirection: "row", gap: spacing.sm },
   ticketLink: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, marginTop: spacing.sm, paddingVertical: 8 },
-  ticketTxt: { color: c.brandPrimary, fontSize: 14, fontFamily: fonts.body, fontWeight: "600" },
+  ticketTxt: { color: c.brandText, fontSize: 14, fontFamily: fonts.body, fontWeight: "600" },
 }));

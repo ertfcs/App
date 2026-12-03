@@ -45,9 +45,10 @@ const light = {
   onSurfaceTertiary: "#6B6661", // ink-500
   surfaceInverse: "#2C2A28", // ink-900 popovers, snackbars
   onSurfaceInverse: "#FAF8F5",
-  muted: "#8A857E", // subdued captions, placeholders
+  muted: "#6E6862", // subdued captions, placeholders (5:1 on the sand canvas)
 
   brand: "#C67D63", // terracotta-500 identity
+  brandText: "#9A5238", // terracotta for small text on light backgrounds (5.4:1)
   onBrand: "#FFFFFF",
   brandPrimary: "#A6634A", // terracotta-600 primary CTA / active
   onBrandPrimary: "#FFFFFF",
@@ -57,7 +58,7 @@ const light = {
   onBrandTertiary: "#4A463F",
 
   // Olive accent (secondary brand hue from the original)
-  olive: "#6E7E6A", // olive-600
+  olive: "#627260", // olive-600 (darkened for 4.5:1 with white text)
   onOlive: "#FFFFFF",
   oliveSoft: "#8A9A86", // olive-500
   terracottaSoft: "#FBF1ED", // terracotta-50 tint

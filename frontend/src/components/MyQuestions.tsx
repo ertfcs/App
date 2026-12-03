@@ -87,11 +87,11 @@ export function MyQuestions({ ids }: { ids: string[] }) {
 
 const useStyles = makeStyles((c) => ({
   title: { color: c.onSurface, fontSize: 22, fontFamily: fonts.heading, marginTop: spacing.xl },
-  status: { fontSize: 11, fontWeight: "700", letterSpacing: 1, fontFamily: fonts.body, textTransform: "uppercase" },
+  status: { fontSize: 12, fontWeight: "700", letterSpacing: 1, fontFamily: fonts.body, textTransform: "uppercase" },
   bubble: { borderRadius: radius.md, padding: spacing.sm, maxWidth: "88%" },
   mine: { alignSelf: "flex-end", backgroundColor: c.surfaceTertiary },
   host: { alignSelf: "flex-start", backgroundColor: c.terracottaSoft },
-  who: { color: c.muted, fontSize: 11, fontFamily: fonts.body, fontWeight: "700", marginBottom: 2 },
+  who: { color: c.muted, fontSize: 12, fontFamily: fonts.body, fontWeight: "700", marginBottom: 2 },
   msg: { color: c.onSurface, fontSize: 14, fontFamily: fonts.body, lineHeight: 20 },
   inputRow: { flexDirection: "row", alignItems: "flex-end", gap: spacing.sm },
   input: { flex: 1, minHeight: 40, maxHeight: 100, backgroundColor: c.surfaceTertiary, borderRadius: radius.md, paddingHorizontal: spacing.sm, paddingVertical: 8, color: c.onSurface, fontFamily: fonts.body, fontSize: 14 },

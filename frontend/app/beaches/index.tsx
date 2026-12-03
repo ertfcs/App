@@ -15,6 +15,7 @@ import { LockedSection, UnlockedNote } from "@/src/components/LockedSection";
 import { ExampleBeachCard, FreeLabel, EXAMPLE_BEACH, beachExtras } from "@/src/components/GuestExamples";
 import { BeachCard } from "@/src/components/GuideCards";
 import { useTranslation } from "react-i18next";
+import { useLayout } from "@/src/lib/layout";
 
 type Weather = { temp: number; windSpeed: number; windName: string; windLabel: string; uv: number; sunset: string };
 
@@ -38,6 +39,7 @@ const NORTH = ["Tramontana", "Grecale", "Maestrale"];
 const SOUTH = ["Scirocco", "Ostro", "Libeccio"];
 
 export default function BeachesScreen() {
+  const layout = useLayout();
   const s = useStyles();
   const { colors } = useTheme();
   const { t } = useTranslation();
@@ -118,7 +120,7 @@ export default function BeachesScreen() {
         numColumns={cols}
         columnWrapperStyle={cols > 1 ? { gap: spacing.md, paddingHorizontal: spacing.md } : undefined}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ paddingBottom: spacing.xxl, gap: spacing.md }}
+        contentContainerStyle={[{ paddingBottom: spacing.xxl, gap: spacing.md }, layout.content]}
         showsVerticalScrollIndicator={false}
         ListFooterComponent={
           unlocked ? null : (
@@ -207,9 +209,9 @@ const useStyles = makeStyles((c) => ({
   weatherBg: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 },
   weatherRow: { flexDirection: "row", padding: spacing.md, gap: spacing.sm },
   wCell: { flex: 1, alignItems: "center" },
-  wLabel: { color: "rgba(255,255,255,0.8)", fontSize: 9, letterSpacing: 1, fontFamily: fonts.body, fontWeight: "700" },
+  wLabel: { color: "rgba(255,255,255,0.8)", fontSize: 12, letterSpacing: 1, fontFamily: fonts.body, fontWeight: "700" },
   wValue: { color: "#fff", fontSize: 15, fontFamily: fonts.heading, marginTop: 4, textAlign: "center" },
-  wSub: { color: "rgba(255,255,255,0.85)", fontSize: 11, fontFamily: fonts.body },
+  wSub: { color: "rgba(255,255,255,0.85)", fontSize: 12, fontFamily: fonts.body },
   adviceWrap: { paddingHorizontal: spacing.md, gap: spacing.sm },
   advice: { borderRadius: radius.md, borderWidth: 1, borderLeftWidth: 4, padding: spacing.md },
   adviceTitle: { fontSize: 13, fontWeight: "800", fontFamily: fonts.body, marginBottom: 4 },
@@ -219,15 +221,15 @@ const useStyles = makeStyles((c) => ({
   cardHead: { flexDirection: "row", alignItems: "flex-start", gap: spacing.sm },
   name: { color: c.onSurface, fontSize: 18, fontFamily: fonts.heading },
   metaRow: { flexDirection: "row", alignItems: "center", gap: 4, marginTop: 2 },
-  metaTxt: { color: c.muted, fontSize: 11, fontFamily: fonts.body, flexShrink: 1 },
+  metaTxt: { color: c.muted, fontSize: 12, fontFamily: fonts.body, flexShrink: 1 },
   statusPill: { paddingHorizontal: 8, paddingVertical: 5, borderRadius: radius.pill },
-  statusTxt: { fontSize: 10, fontWeight: "800", fontFamily: fonts.body },
+  statusTxt: { fontSize: 12, fontWeight: "800", fontFamily: fonts.body },
   desc: { color: c.onSurfaceSecondary, fontSize: 14, lineHeight: 20, fontFamily: fonts.body },
   infoBox: { backgroundColor: c.surfaceTertiary, borderRadius: radius.md, padding: spacing.sm, gap: 4 },
   infoLine: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   infoKey: { color: c.onSurface, fontSize: 12, fontWeight: "700", fontFamily: fonts.body },
   pkBadge: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: radius.sm },
-  pkTxt: { fontSize: 11, fontWeight: "700", fontFamily: fonts.body },
+  pkTxt: { fontSize: 12, fontWeight: "700", fontFamily: fonts.body },
   infoVal: { color: c.onSurfaceSecondary, fontSize: 12, lineHeight: 17, fontFamily: fonts.body },
   infoGrid: { gap: 2, marginTop: 2 },
   infoSmall: { color: c.onSurfaceTertiary, fontSize: 12, fontFamily: fonts.body },

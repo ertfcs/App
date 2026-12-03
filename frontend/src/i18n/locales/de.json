@@ -6,7 +6,8 @@
     "itinerary": "KI-Reiseplan",
     "login": "Anmelden",
     "logout": "Abmelden",
-    "dashboard": "Dashboard"
+    "dashboard": "Dashboard",
+    "book": "Buchen"
   },
   "language": {
     "select": "Sprache"
@@ -426,7 +427,10 @@
       "add": "Zur Route hinzufügen",
       "open_map": "In Google Maps öffnen",
       "updated": "Informationen aktualisiert im {{date}}"
-    }
+    },
+    "photo_alt": "Appartamento Matteo in Trappeto: Foto {{n}}",
+    "hero_alt": "Der Hafen von Trappeto und die Küste bei Sonnenuntergang",
+    "keyring_alt": "Der Souvenir-Schlüsselanhänger des Appartamento Matteo"
   },
   "home_new": {
     "no_fees_badge": "Ohne Gebühren",

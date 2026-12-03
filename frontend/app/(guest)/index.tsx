@@ -3,6 +3,7 @@ import { ScrollView, View, Text, Pressable, RefreshControl, Modal } from "react-
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { useTranslation } from "react-i18next";
+import { useLayout } from "@/src/lib/layout";
 import { router, type Href } from "expo-router";
 import { useQueryClient } from "@tanstack/react-query";
 import Animated, { FadeInDown } from "react-native-reanimated";
@@ -77,6 +78,7 @@ export default function HomeScreen() {
   const [keyringOpen, setKeyringOpen] = useState(false);
   const [range, setRange] = useState<DateRange>({ start: null, end: null });
   const { unlocked, lock } = useGuestAccess();
+  const { wide, isDesktop, content } = useLayout();
 
   const av = availability.data;
   const blocked = useMemo(() => new Set(av?.blocked_dates ?? []), [av]);
@@ -104,31 +106,8 @@ export default function HomeScreen() {
       ]
     : [];
 
-  return (
-    <View style={s.screen}>
-      <Header title={property.data?.name ?? "Appartamento Matteo"} kicker={t("hero.kicker")} />
-      <ScrollView
-        testID="home-scroll"
-        contentContainerStyle={{ paddingBottom: spacing.xxl }}
-        showsVerticalScrollIndicator={false}
-        refreshControl={<RefreshControl refreshing={false} onRefresh={onRefresh} tintColor={colors.brandPrimary} />}
-      >
-        {/* Hero */}
-        <View style={s.hero}>
-          <Image source={HERO_IMG} style={s.heroImg} contentFit="cover" transition={300} />
-          <LinearGradient colors={["rgba(44,42,40,0.1)", "rgba(44,42,40,0.75)"]} style={s.heroOverlay} />
-          <View style={s.heroContent}>
-            <Text style={s.heroTitle}>
-              {t("hero.title_line1")} {t("hero.title_line2")}
-            </Text>
-            <Text style={s.heroSub}>{t("hero.subtitle")}</Text>
-          </View>
-        </View>
-
-        <View style={s.body}>
-          {/* 1. Prezzo + prenota */}
-          <Animated.View entering={FadeInDown.delay(80)}>
-            <Card style={{ marginTop: -spacing.xl }}>
+  const priceBlock = (
+    <>
               <View style={s.priceRow}>
                 <View>
                   <Text style={s.priceKicker}>{t("booking.from")}</Text>
@@ -142,6 +121,10 @@ export default function HomeScreen() {
                   <Text style={s.badgeTxt}>{t("home_new.no_fees_badge")}</Text>
                 </View>
               </View>
+    </>
+  );
+  const perksBlock = (
+    <>
               <Text style={s.perksTitle}>{t("home_new.perks_title")}</Text>
               <View style={[s.codeHero, unlocked && { backgroundColor: colors.success }]} testID="home-code-note">
                 <View style={s.codeHeroIcon}>
@@ -170,23 +153,67 @@ export default function HomeScreen() {
                 </View>
                 <PerkRow perk={ITINERARY} label={t("home_new.perk_itinerary")} />
               </View>
+    </>
+  );
+  const calendarBlock = (
+    <>
               <View style={s.calWrap}>
                 <Text style={s.perksTitle}>{t("home_new.pick_dates")}</Text>
                 <DateRangeCalendar blocked={blocked} value={range} onChange={setRange} testID="home-calendar" />
                 <RangeHint value={range} onClear={() => setRange({ start: null, end: null })} />
               </View>
               <Button testID="home-book-cta" label={t("home_new.see_availability")} icon="calendar-check" onPress={seeAvailability} />
+    </>
+  );
+
+  return (
+    <View style={s.screen}>
+      <Header hideTitleOnWide title={property.data?.name ?? "Appartamento Matteo"} kicker={t("hero.kicker")} />
+      <ScrollView
+        testID="home-scroll"
+        contentContainerStyle={{ paddingBottom: spacing.xxl }}
+        showsVerticalScrollIndicator={false}
+        refreshControl={<RefreshControl refreshing={false} onRefresh={onRefresh} tintColor={colors.brandPrimary} />}
+      >
+        {/* Hero */}
+        <View style={wide ? [content, { marginTop: spacing.lg }] : null}>
+        <View style={[s.hero, wide && { height: isDesktop ? 460 : 380, borderRadius: radius.lg, overflow: "hidden" }]}>
+          <Image source={HERO_IMG} accessibilityLabel={t("ui.hero_alt")} style={s.heroImg} contentFit="cover" transition={300} />
+          <LinearGradient colors={["rgba(44,42,40,0.1)", "rgba(44,42,40,0.75)"]} style={s.heroOverlay} />
+          <View style={[s.heroContent, wide && s.heroContentWide]}>
+            <View style={wide ? { paddingHorizontal: isDesktop ? 40 : 28, paddingRight: isDesktop ? 460 : 400 } : null}>
+              <Text style={[s.heroTitle, wide && s.heroTitleWide]}>
+                {t("hero.title_line1")} {t("hero.title_line2")}
+              </Text>
+              <Text style={[s.heroSub, wide && s.heroSubWide]}>{t("hero.subtitle")}</Text>
+            </View>
+          </View>
+        </View>
+
+        </View>
+        <View style={wide ? [content, s.wideRow] : s.body}>
+        <View style={wide ? s.mainCol : null}>
+          {/* 1. Prezzo + prenota (telefono: una scheda unica; tablet e computer: vedi colonna destra) */}
+          {wide ? null : (
+          <Animated.View entering={FadeInDown.delay(80)}>
+            <Card style={{ marginTop: -spacing.xl }}>
+              {priceBlock}
+              {perksBlock}
+              {calendarBlock}
             </Card>
           </Animated.View>
+          )}
+          {wide ? <Card style={{ marginTop: spacing.lg }}>{perksBlock}</Card> : null}
 
           {/* 2. Foto: la casa prima, poi la galleria */}
           {allPhotos.data.length > 0 ? (
             <View style={s.section} testID="home-photos">
               <SectionTitle title={t("home_new.gallery_title")} />
-              <Pressable onPress={() => setViewerIndex(0)} testID="gallery-photo-0" accessibilityRole="imagebutton">
-                <Image source={{ uri: allPhotos.data[0].data_url }} style={s.photoMain} contentFit="cover" transition={200} />
+              <View style={wide ? s.mosaic : null}>
+              <Pressable onPress={() => setViewerIndex(0)} testID="gallery-photo-0" accessibilityRole="imagebutton" style={wide ? { flex: 1 } : null}>
+                <Image source={{ uri: allPhotos.data[0].data_url }} accessibilityLabel={t("ui.photo_alt", { n: 1 })} style={[s.photoMain, wide && s.photoMainWide]} contentFit="cover" transition={200} />
               </Pressable>
-              <View style={s.photoGrid}>
+              <View style={[s.photoGrid, wide && s.photoGridWide]}>
                 {allPhotos.data.slice(1, 5).map((p, k) => {
                   const i = k + 1;
                   const rest = allPhotos.data.length - 5;
@@ -194,12 +221,12 @@ export default function HomeScreen() {
                   return (
                     <Pressable
                       key={p.id}
-                      style={s.photoCell}
+                      style={[s.photoCell, wide && s.photoCellWide]}
                       onPress={() => (last ? router.push("/photos") : setViewerIndex(i))}
                       testID={`gallery-photo-${i}`}
                       accessibilityRole="imagebutton"
                     >
-                      <Image source={{ uri: p.data_url }} style={s.photoThumb} contentFit="cover" transition={200} />
+                      <Image source={{ uri: p.data_url }} accessibilityLabel={t("ui.photo_alt", { n: k + 2 })} style={s.photoThumb} contentFit="cover" transition={200} />
                       {last ? (
                         <View style={s.moreOverlay}>
                           <Text style={s.moreTxt}>+{rest}</Text>
@@ -208,6 +235,7 @@ export default function HomeScreen() {
                     </Pressable>
                   );
                 })}
+              </View>
               </View>
               <Pressable testID="home-all-photos" onPress={() => router.push("/photos")} style={s.allPhotosBtn} accessibilityRole="button">
                 <Icon name="image-multiple-outline" size={18} color={colors.onSurface} />
@@ -257,6 +285,15 @@ export default function HomeScreen() {
           <BookingReviews />
 
         </View>
+        {wide ? (
+          <View style={[s.sideCol, { width: isDesktop ? 400 : 340 }]}>
+            <Card style={s.sideCard}>
+              {priceBlock}
+              {calendarBlock}
+            </Card>
+          </View>
+        ) : null}
+        </View>
       </ScrollView>
 
       {/* Festival popup */}
@@ -264,7 +301,7 @@ export default function HomeScreen() {
         <Pressable style={s.kBackdrop} onPress={() => setKeyringOpen(false)} testID="keyring-backdrop">
           <Pressable style={s.kSheet} onPress={() => {}}>
             {KEYRING_PHOTO ? (
-              <Image source={KEYRING_PHOTO} style={s.kPhoto} contentFit="cover" />
+              <Image source={KEYRING_PHOTO} accessibilityLabel={t("ui.keyring_alt")} style={s.kPhoto} contentFit="cover" />
             ) : (
               <View style={[s.kPhoto, s.kPlaceholder]}>
                 <Icon name="key-chain-variant" size={48} color={colors.brandPrimary} />
@@ -300,12 +337,23 @@ const useStyles = makeStyles((c) => ({
   festMetaRow: { flexDirection: "row", alignItems: "center", gap: 4, marginTop: 2 },
   festPlace: { color: c.muted, fontSize: 12, fontFamily: fonts.body },
   festDateBox: { flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: c.terracottaSoft, paddingHorizontal: spacing.sm, paddingVertical: 7, borderRadius: radius.md, alignSelf: "flex-start" },
-  festDateTxt: { color: c.brandPrimary, fontSize: 13, fontWeight: "700", fontFamily: fonts.body },
+  festDateTxt: { color: c.brandText, fontSize: 13, fontWeight: "700", fontFamily: fonts.body },
   festDesc: { color: c.onSurfaceSecondary, fontSize: 14, lineHeight: 20, fontFamily: fonts.body },
   festCuriosity: { flexDirection: "row", gap: 6, backgroundColor: c.surfaceTertiary, padding: spacing.sm, borderRadius: radius.md },
   festNote: { color: c.warning, fontSize: 12, lineHeight: 17, fontFamily: fonts.body },
   festCuriosityTxt: { color: c.onSurfaceSecondary, fontSize: 13, lineHeight: 18, flex: 1, fontStyle: "italic", fontFamily: fonts.body },
   hero: { height: 340, backgroundColor: c.surfaceInverse },
+  heroContentWide: { left: 0, right: 0, bottom: 48 },
+  heroTitleWide: { fontSize: 64, lineHeight: 68 },
+  heroSubWide: { fontSize: 18, lineHeight: 26, maxWidth: 620 },
+  wideRow: { flexDirection: "row", alignItems: "flex-start", gap: 32 },
+  mainCol: { flex: 1, minWidth: 0 },
+  sideCol: { marginTop: -140, position: "sticky" as "relative", top: 16 },
+  sideCard: { boxShadow: "0 12px 40px rgba(44, 42, 40, 0.14)" },
+  mosaic: { flexDirection: "row", gap: spacing.sm, height: 420 },
+  photoMainWide: { aspectRatio: undefined, height: "100%" },
+  photoGridWide: { flex: 1, marginTop: 0 },
+  photoCellWide: { aspectRatio: undefined, height: 206 },
   heroImg: { width: "100%", height: "100%" },
   heroOverlay: { position: "absolute", left: 0, right: 0, bottom: 0, top: 0 },
   heroContent: { position: "absolute", left: spacing.md, right: spacing.md, bottom: spacing.xl },
@@ -313,7 +361,7 @@ const useStyles = makeStyles((c) => ({
   heroSub: { color: "rgba(255,255,255,0.9)", fontSize: 14, marginTop: spacing.sm, fontFamily: fonts.body },
   body: { paddingHorizontal: spacing.md },
   priceRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: spacing.md },
-  priceKicker: { color: c.muted, fontSize: 11, letterSpacing: 1, fontFamily: fonts.body, textTransform: "uppercase" },
+  priceKicker: { color: c.muted, fontSize: 12, letterSpacing: 1, fontFamily: fonts.body, textTransform: "uppercase" },
   price: { color: c.onSurface, fontSize: 30, fontFamily: fonts.heading },
   perNight: { fontSize: 14, color: c.muted, fontFamily: fonts.body },
   badge: { flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: c.olive, paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.pill },
@@ -333,7 +381,7 @@ const useStyles = makeStyles((c) => ({
     gap: 2,
   },
   featureVal: { color: c.onSurface, fontSize: 20, fontFamily: fonts.heading, marginTop: 4 },
-  featureLabel: { color: c.muted, fontSize: 11, fontFamily: fonts.body, textAlign: "center" },
+  featureLabel: { color: c.muted, fontSize: 12, fontFamily: fonts.body, textAlign: "center" },
   amenities: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm, marginTop: spacing.md },
   amenityChip: { flexDirection: "row", alignItems: "center", gap: 5, backgroundColor: c.surfaceTertiary, paddingHorizontal: 12, paddingVertical: 8, borderRadius: radius.pill },
   amenityTxt: { color: c.onSurfaceTertiary, fontSize: 13, fontFamily: fonts.body },
@@ -356,7 +404,7 @@ const useStyles = makeStyles((c) => ({
   foodCta: { flexDirection: "row", alignItems: "center", gap: spacing.md, backgroundColor: c.brandPrimary, borderRadius: radius.lg, padding: spacing.md },
   foodGlyphs: { width: 56, height: 56, borderRadius: radius.md, backgroundColor: "rgba(255,255,255,0.18)", alignItems: "center", justifyContent: "center", flexDirection: "row", flexWrap: "wrap" },
   foodGlyph: { fontSize: 18 },
-  foodKicker: { color: "rgba(255,255,255,0.85)", fontSize: 10, letterSpacing: 2, fontFamily: fonts.body },
+  foodKicker: { color: "rgba(255,255,255,0.85)", fontSize: 12, letterSpacing: 2, fontFamily: fonts.body },
   foodTitle: { color: "#fff", fontSize: 19, fontFamily: fonts.heading, marginTop: 2 },
   foodSub: { color: "rgba(255,255,255,0.85)", fontSize: 12, fontFamily: fonts.body, marginTop: 2 },
   festRow: { flexDirection: "row", alignItems: "center", gap: spacing.sm, backgroundColor: c.surfaceSecondary, borderRadius: radius.md, borderWidth: 1, borderColor: c.border, padding: spacing.sm },
@@ -368,14 +416,14 @@ const useStyles = makeStyles((c) => ({
   miniCtaSub: { color: c.muted, fontSize: 12, fontFamily: fonts.body },
   mapCtaOverlay: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 },
   mapCtaContent: { position: "absolute", left: spacing.md, right: spacing.md, bottom: spacing.md, gap: spacing.sm },
-  mapCtaKicker: { color: "rgba(255,255,255,0.85)", fontSize: 10, letterSpacing: 2, fontFamily: fonts.body },
+  mapCtaKicker: { color: "rgba(255,255,255,0.85)", fontSize: 12, letterSpacing: 2, fontFamily: fonts.body },
   mapCtaTitle: { color: "#FFFFFF", fontSize: 24, fontFamily: fonts.heading, lineHeight: 27 },
   mapCtaBtn: { alignSelf: "flex-start", backgroundColor: "#FFFFFF", paddingHorizontal: spacing.md, paddingVertical: 10, borderRadius: radius.pill },
   mapCtaBtnTxt: { color: c.onSurface, fontWeight: "600", fontFamily: fonts.body },
   previewPill: { flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: c.success, paddingHorizontal: 9, paddingVertical: 5, borderRadius: radius.pill },
-  previewTxt: { color: "#FFFFFF", fontSize: 11, fontWeight: "700", fontFamily: fonts.body },
+  previewTxt: { color: "#FFFFFF", fontSize: 12, fontWeight: "700", fontFamily: fonts.body },
   pastelPill: { backgroundColor: "#DCE6D2", paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill },
-  pastelTxt: { color: "#4E5E40", fontSize: 11, fontWeight: "700", fontFamily: fonts.body, letterSpacing: 0.2 },
+  pastelTxt: { color: "#4E5E40", fontSize: 12, fontWeight: "700", fontFamily: fonts.body, letterSpacing: 0.2 },
   calWrap: { borderTopWidth: 1, borderTopColor: c.border, paddingTop: spacing.md, marginBottom: spacing.md },
   codeHero: { flexDirection: "row", gap: spacing.sm, alignItems: "center", backgroundColor: c.brandPrimary, borderRadius: radius.lg, padding: spacing.md, marginBottom: spacing.md },
   codeLogout: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(255,255,255,0.7)" },
@@ -390,7 +438,7 @@ const useStyles = makeStyles((c) => ({
   kSoon: { color: c.onSurfaceSecondary, fontSize: 13, fontFamily: fonts.body },
   kTitle: { color: c.onSurface, fontSize: 20, fontFamily: fonts.heading },
   kTxt: { color: c.onSurfaceSecondary, fontSize: 14, lineHeight: 20, fontFamily: fonts.body },
-  kNote: { color: c.brandPrimary, fontSize: 13, fontWeight: "600", fontFamily: fonts.body },
+  kNote: { color: c.brandText, fontSize: 13, fontWeight: "600", fontFamily: fonts.body },
   codeNote: { flexDirection: "row", gap: spacing.sm, alignItems: "flex-start", backgroundColor: c.terracottaSoft, borderRadius: radius.md, padding: spacing.sm, marginBottom: spacing.md },
   codeNoteTxt: { flex: 1, color: c.onSurface, fontSize: 13, lineHeight: 19, fontFamily: fonts.body },
   perksTitle: { color: c.onSurface, fontSize: 15, fontWeight: "700", fontFamily: fonts.body, marginBottom: spacing.sm },
@@ -407,7 +455,7 @@ const useStyles = makeStyles((c) => ({
   serviceTitle: { color: c.onSurface, fontSize: 16, fontFamily: fonts.heading },
   serviceSub: { color: c.onSurfaceSecondary, fontSize: 13, lineHeight: 18, fontFamily: fonts.body, marginTop: 2 },
   linkBtn: { flexDirection: "row", alignItems: "center", gap: 4, alignSelf: "flex-start", marginTop: spacing.sm, paddingVertical: 6 },
-  linkTxt: { color: c.brandPrimary, fontSize: 14, fontWeight: "600", fontFamily: fonts.body },
+  linkTxt: { color: c.brandText, fontSize: 14, fontWeight: "600", fontFamily: fonts.body },
   tiles: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   tile: { flexBasis: "47%", flexGrow: 1, backgroundColor: c.surfaceSecondary, borderRadius: radius.lg, borderWidth: 1, borderColor: c.border, padding: spacing.md, gap: 4, minHeight: 120 },
   tileGlyph: { fontSize: 28 },

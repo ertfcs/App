@@ -6,7 +6,8 @@
     "itinerary": "Itinéraire IA",
     "login": "Connexion",
     "logout": "Déconnexion",
-    "dashboard": "Tableau de bord"
+    "dashboard": "Tableau de bord",
+    "book": "Réserver"
   },
   "language": {
     "select": "Langue"
@@ -426,7 +427,10 @@
       "add": "Ajouter à l'itinéraire",
       "open_map": "Ouvrir dans Google Maps",
       "updated": "Informations mises à jour en {{date}}"
-    }
+    },
+    "photo_alt": "Appartamento Matteo à Trappeto : photo {{n}}",
+    "hero_alt": "Le port de Trappeto et la côte au coucher du soleil",
+    "keyring_alt": "Le porte-clés souvenir de l'Appartamento Matteo"
   },
   "home_new": {
     "no_fees_badge": "Sans frais",

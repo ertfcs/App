@@ -10,6 +10,7 @@ import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
 import { upcomingFestivals, Festival, FESTIVAL_COUNT } from "@/src/lib/festivals";
 import { localizeFestival } from "@/src/lib/festivalsI18n";
+import { useLayout } from "@/src/lib/layout";
 
 const CAT_META: Record<Festival["category"], { icon: IconName; label: string }> = {
   religiosa: { icon: "church", label: "Festa religiosa" },
@@ -27,6 +28,7 @@ const FILTERS: { key: string; label: string; icon: IconName }[] = [
 ];
 
 export default function FestivalsScreen() {
+  const layout = useLayout();
   const { t, i18n } = useTranslation();
   const s = useStyles();
   const { colors } = useTheme();
@@ -90,7 +92,7 @@ export default function FestivalsScreen() {
         data={sorted}
         keyExtractor={(f) => f.id}
         renderItem={renderItem}
-        contentContainerStyle={{ padding: spacing.md, gap: spacing.md, paddingBottom: spacing.xxl }}
+        contentContainerStyle={[{ padding: spacing.md, gap: spacing.md, paddingBottom: spacing.xxl }, layout.content]}
         showsVerticalScrollIndicator={false}
         ListHeaderComponent={
           <View style={s.intro}>
@@ -116,12 +118,12 @@ const useStyles = makeStyles((c) => ({
   glyphWrap: { width: 52, height: 52, borderRadius: radius.md, backgroundColor: c.surfaceTertiary, alignItems: "center", justifyContent: "center" },
   glyph: { fontSize: 26 },
   catRow: { flexDirection: "row", alignItems: "center", gap: 4 },
-  catTxt: { color: c.brand, fontSize: 10, fontWeight: "700", letterSpacing: 1, fontFamily: fonts.body },
+  catTxt: { color: c.brandText, fontSize: 12, fontWeight: "700", letterSpacing: 1, fontFamily: fonts.body },
   name: { color: c.onSurface, fontSize: 18, fontFamily: fonts.heading, marginTop: 2, lineHeight: 21 },
   metaRow: { flexDirection: "row", alignItems: "center", gap: 4, marginTop: 2 },
   place: { color: c.muted, fontSize: 12, fontFamily: fonts.body },
   dateBox: { flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: c.terracottaSoft, paddingHorizontal: spacing.sm, paddingVertical: 8, borderRadius: radius.md, alignSelf: "flex-start" },
-  dateTxt: { color: c.brandPrimary, fontSize: 13, fontWeight: "700", fontFamily: fonts.body },
+  dateTxt: { color: c.brandText, fontSize: 13, fontWeight: "700", fontFamily: fonts.body },
   desc: { color: c.onSurfaceSecondary, fontSize: 14, lineHeight: 20, fontFamily: fonts.body },
   curiosity: { flexDirection: "row", gap: 6, backgroundColor: c.surfaceTertiary, padding: spacing.sm, borderRadius: radius.md },
   curiosityTxt: { color: c.onSurfaceSecondary, fontSize: 13, lineHeight: 18, flex: 1, fontStyle: "italic", fontFamily: fonts.body },

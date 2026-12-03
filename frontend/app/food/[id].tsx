@@ -14,8 +14,10 @@ import { fonts, radius, spacing } from "@/src/lib/typography";
 import { culinaryData } from "@/src/lib/culinary";
 import { localizeDish, useDishes } from "@/src/lib/dishes";
 import { useFavorites } from "@/src/lib/favorites";
+import { useLayout } from "@/src/lib/layout";
 
 export default function FoodDetail() {
+  const layout = useLayout();
   const { t, i18n } = useTranslation();
   const { id } = useLocalSearchParams<{ id: string }>();
   const s = useStyles();
@@ -53,11 +55,11 @@ export default function FoodDetail() {
           </Pressable>
         }
       />
-      <ScrollView contentContainerStyle={{ paddingBottom: spacing.xxl }} showsVerticalScrollIndicator={false}>
-        <View style={s.hero}>
+      <ScrollView contentContainerStyle={[{ paddingBottom: spacing.xxl }, layout.content, layout.wide && { maxWidth: 820 }]} showsVerticalScrollIndicator={false}>
+        <View style={[s.hero, layout.wide && { height: undefined, aspectRatio: 16 / 9, borderRadius: radius.lg, overflow: "hidden", marginTop: spacing.lg }]}>
           {dishImageSource(dish.id, (dish as { image?: string }).image) ? (
             <>
-              <Image source={dishImageSource(dish.id, (dish as { image?: string }).image)} style={s.heroBg} contentFit="cover" transition={250} />
+              <Image source={dishImageSource(dish.id, (dish as { image?: string }).image)} accessibilityLabel={dish.name} style={s.heroBg} contentFit="cover" transition={250} />
               <LinearGradient colors={["rgba(44,42,40,0.15)", "rgba(44,42,40,0.55)"]} style={s.heroBg} />
             </>
           ) : (
@@ -66,12 +68,12 @@ export default function FoodDetail() {
           <Text style={s.glyph}>{dish.icon}</Text>
         </View>
 
-        <View style={s.body}>
+        <View style={[s.body, layout.wide && { paddingHorizontal: 0, paddingTop: spacing.md }]}>
           <View style={s.regionBadge}>
             <Icon name="map-marker" size={14} color={colors.onBrandPrimary} />
             <Text style={s.regionTxt}>{dish.region}</Text>
           </View>
-          <Text style={s.title}>{dish.name}</Text>
+          {layout.wide ? null : <Text style={s.title}>{dish.name}</Text>}
 
           <Card style={{ marginTop: spacing.md }}>
             <View style={s.sectionHead}>

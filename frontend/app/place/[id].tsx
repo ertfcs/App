@@ -13,6 +13,7 @@ import { fonts, radius, spacing } from "@/src/lib/typography";
 import { usePois, poiText, infoUpdatedLabel } from "@/src/lib/queries";
 import { useItinerary } from "@/src/lib/itinerary";
 import { mediaUri } from "@/src/lib/api";
+import { useLayout } from "@/src/lib/layout";
 
 export default function PlaceDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -23,6 +24,7 @@ export default function PlaceDetail() {
   const { has, toggle } = useItinerary();
   const toast = useToast();
   const poi = pois.data?.find((p) => p.id === id);
+  const { wide, isDesktop, content } = useLayout();
 
   if (!poi) {
     return (
@@ -45,13 +47,10 @@ export default function PlaceDetail() {
     { icon: "tag-outline", label: t("map_page.discount"), value: poiText(poi, "discount", i18n.language) },
   ].filter((r) => r.value);
 
-  return (
-    <View style={s.screen}>
-      <Header title={poi.name} showBack showLang={false} />
-      <ScrollView contentContainerStyle={{ paddingBottom: spacing.xxl }} showsVerticalScrollIndicator={false}>
-        <View style={s.hero}>
+  const heroEl = (
+        <View style={[s.hero, wide && s.heroWide]}>
           {poi.image_url ? (
-            <Image source={{ uri: mediaUri(poi.image_url) }} style={s.heroImg} contentFit="cover" />
+            <Image source={{ uri: mediaUri(poi.image_url) }} accessibilityLabel={poi.town ? `${poi.name}, ${poi.town}` : poi.name} style={s.heroImg} contentFit="cover" />
           ) : (
             <View style={[s.heroImg, { backgroundColor: colors.olive, alignItems: "center", justifyContent: "center" }]}>
               <Icon name="image-off-outline" size={40} color={colors.onOlive} />
@@ -63,33 +62,45 @@ export default function PlaceDetail() {
             </Text>
           ) : null}
           <LinearGradient colors={["transparent", "rgba(44,42,40,0.7)"]} style={s.heroOverlay} />
-          <View style={s.heroContent}>
+          <View style={[s.heroContent, wide && { left: 24, right: 24, bottom: 24 }]}>
+            <View style={{ gap: wide ? 8 : 6 }}>
             <View style={s.catBadge}>
               <Text style={s.catTxt}>{t(`map_page.categories.${poi.category}`)}</Text>
             </View>
-            <Text style={s.heroTitle}>{poi.name}</Text>
+            {wide ? null : <Text style={s.heroTitle}>{poi.name}</Text>}
             <View style={s.metaRow}>
               <Icon name="map-marker" size={14} color="#fff" />
-              <Text style={s.metaTxt}>{poi.town ?? poi.province ?? "Sicilia"}</Text>
+              <Text style={[s.metaTxt, wide && { fontSize: 16 }]}>{poi.town ?? poi.province ?? "Sicilia"}</Text>
+            </View>
             </View>
           </View>
         </View>
+  );
 
-        <View style={s.body}>
-          {poiText(poi, "description", i18n.language) ? <Text style={s.desc}>{poiText(poi, "description", i18n.language)}</Text> : null}
+  return (
+    <View style={s.screen}>
+      <Header title={poi.name} showBack showLang={false} />
+      <ScrollView contentContainerStyle={{ paddingBottom: spacing.xxl }} showsVerticalScrollIndicator={false}>
+        {wide ? null : heroEl}
+        <View style={wide ? [content, s.wideRow] : s.body}>
+        <View style={wide ? s.mainCol : null}>
+          {wide ? heroEl : null}
+          {poiText(poi, "description", i18n.language) ? <Text style={[s.desc, wide && s.descWide]}>{poiText(poi, "description", i18n.language)}</Text> : null}
           {poiText(poi, "notes", i18n.language) ? (
             <Card style={{ marginTop: spacing.md, backgroundColor: colors.terracottaSoft, borderColor: colors.brandSecondary }}>
               <View style={{ flexDirection: "row", gap: spacing.sm }}>
                 <Icon name="lightbulb-on-outline" size={18} color={colors.brandPrimary} />
-                <Text style={[s.desc, { flex: 1 }]}>{poiText(poi, "notes", i18n.language)}</Text>
+                <Text style={[s.desc, wide && s.descWide, { flex: 1 }]}>{poiText(poi, "notes", i18n.language)}</Text>
               </View>
             </Card>
           ) : null}
+        </View>
+        <View style={wide ? [s.sideCol, { width: isDesktop ? 400 : 330 }] : null}>
 
           {rows.length > 0 ? (
-            <Card style={{ marginTop: spacing.md, gap: spacing.sm }}>
+            <Card style={{ marginTop: wide ? 0 : spacing.md, gap: spacing.sm }}>
               {rows.map((r) => (
-                <View key={r.label} style={s.infoRow}>
+                <View key={r.label} style={[s.infoRow, wide && s.infoRowWide]}>
                   <Icon name={r.icon} size={18} color={colors.olive} />
                   <Text style={s.infoLabel}>{r.label}</Text>
                   <Text style={s.infoVal}>{r.value}</Text>
@@ -98,7 +109,7 @@ export default function PlaceDetail() {
             </Card>
           ) : null}
 
-          <View style={{ marginTop: spacing.lg, gap: spacing.sm }}>
+          <View style={{ marginTop: wide ? spacing.md : spacing.lg, gap: spacing.sm }}>
             <Button
               testID="place-add-itinerary"
               label={has(poi.id) ? t("map_page.in_itinerary") : t("map_page.add_to_itinerary")}
@@ -126,6 +137,7 @@ export default function PlaceDetail() {
             ) : null}
           </View>
         </View>
+        </View>
       </ScrollView>
     </View>
   );
@@ -136,15 +148,21 @@ const useStyles = makeStyles((c) => ({
   updated: { color: c.muted, fontSize: 12, fontFamily: fonts.body, textAlign: "center" },
   hero: { height: 260 },
   heroImg: { width: "100%", height: "100%" },
-  credit: { position: "absolute", right: 6, top: 6, maxWidth: "80%", fontSize: 10, color: "#FFFFFF", backgroundColor: "rgba(0,0,0,0.55)", paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4, overflow: "hidden" },
+  credit: { position: "absolute", right: 6, top: 6, maxWidth: "80%", fontSize: 11, color: "#FFFFFF", backgroundColor: "rgba(0,0,0,0.55)", paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4, overflow: "hidden" },
   heroOverlay: { position: "absolute", left: 0, right: 0, bottom: 0, top: 0 },
   heroContent: { position: "absolute", left: spacing.md, right: spacing.md, bottom: spacing.md, gap: 6 },
   catBadge: { alignSelf: "flex-start", backgroundColor: c.brandPrimary, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill },
-  catTxt: { color: c.onBrandPrimary, fontSize: 11, fontWeight: "700", fontFamily: fonts.body },
+  catTxt: { color: c.onBrandPrimary, fontSize: 12, fontWeight: "700", fontFamily: fonts.body },
   heroTitle: { color: "#fff", fontSize: 30, fontFamily: fonts.heading, lineHeight: 33 },
   metaRow: { flexDirection: "row", alignItems: "center", gap: 4 },
   metaTxt: { color: "rgba(255,255,255,0.9)", fontSize: 13, fontFamily: fonts.body },
   body: { padding: spacing.md },
+  wideRow: { flexDirection: "row", alignItems: "flex-start", gap: 40, paddingTop: spacing.xl },
+  mainCol: { flex: 1, minWidth: 0 },
+  sideCol: { position: "sticky" as "relative", top: 16 },
+  descWide: { fontSize: 17, lineHeight: 28 },
+  heroWide: { height: undefined, aspectRatio: 16 / 9, borderRadius: radius.lg, overflow: "hidden", marginBottom: spacing.lg },
+  infoRowWide: { alignItems: "flex-start" },
   desc: { color: c.onSurfaceSecondary, fontSize: 15, lineHeight: 23, fontFamily: fonts.body },
   infoRow: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
   infoLabel: { color: c.muted, fontSize: 13, fontFamily: fonts.body, width: 70 },

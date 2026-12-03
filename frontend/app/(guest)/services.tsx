@@ -11,6 +11,7 @@ import { upcomingFestivals } from "@/src/lib/festivals";
 import { localizeFestival } from "@/src/lib/festivalsI18n";
 import { useGuestAccess } from "@/src/lib/guestAccess";
 import { LockedSection, UnlockedNote } from "@/src/components/LockedSection";
+import { useLayout } from "@/src/lib/layout";
 
 // The four territory guides as colour tiles (soft bohemian palette, readable in both themes).
 type Tile = { key: string; icon: IconName; href: Href; bg: string; ink: string; locked: boolean };
@@ -22,6 +23,7 @@ const TILES: Tile[] = [
 ];
 
 export default function ServicesScreen() {
+  const layout = useLayout();
   const { t, i18n } = useTranslation();
   const s = useStyles();
   const { width } = useWindowDimensions();
@@ -32,7 +34,7 @@ export default function ServicesScreen() {
   return (
     <View style={s.screen}>
       <Header title={t("services.title")} kicker={t("services.kicker")} />
-      <ScrollView contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={[s.content, layout.content]} showsVerticalScrollIndicator={false}>
         <Text style={s.intro}>{t("services.intro")}</Text>
         {unlocked ? <UnlockedNote /> : <LockedSection compact title={t("lock.services_title")} text={t("lock.services_text")} />}
         <Text style={s.group}>{t("services.guide_title")}</Text>
@@ -80,5 +82,5 @@ const useStyles = makeStyles((c) => ({
   tileTitle: { fontSize: 20, lineHeight: 24, fontFamily: fonts.heading },
   tileSub: { color: "#3B3631", fontSize: 13, lineHeight: 18, fontFamily: fonts.body, flexGrow: 1 },
   pastelPill: { alignSelf: "flex-start", backgroundColor: "#DCE6D2", paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill },
-  pastelTxt: { color: "#4E5E40", fontSize: 11, fontWeight: "700", fontFamily: fonts.body, letterSpacing: 0.2 },
+  pastelTxt: { color: "#4E5E40", fontSize: 12, fontWeight: "700", fontFamily: fonts.body, letterSpacing: 0.2 },
 }));

@@ -117,7 +117,7 @@ const useStyles = makeStyles((c) => ({
   title: { color: c.onSurface, fontSize: 18, fontFamily: fonts.heading },
   text: { color: c.onSurfaceSecondary, fontSize: 13, lineHeight: 19, fontFamily: fonts.body, marginTop: 2 },
   bookLink: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 2, paddingVertical: 6 },
-  bookTxt: { color: c.brandPrimary, fontSize: 14, fontWeight: "600", fontFamily: fonts.body },
+  bookTxt: { color: c.brandText, fontSize: 14, fontWeight: "600", fontFamily: fonts.body },
   okRow: { flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: spacing.md, paddingVertical: spacing.xs },
   logoutBtn: { flexDirection: "row", alignItems: "center", gap: 4, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, borderWidth: 1, borderColor: c.border },
   logoutTxt: { color: c.muted, fontSize: 12, fontWeight: "600", fontFamily: fonts.body },

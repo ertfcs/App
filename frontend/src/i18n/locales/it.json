@@ -6,7 +6,8 @@
     "itinerary": "Itinerario IA",
     "login": "Accedi",
     "logout": "Esci",
-    "dashboard": "Dashboard"
+    "dashboard": "Dashboard",
+    "book": "Prenota"
   },
   "language": {
     "select": "Lingua"
@@ -482,7 +483,10 @@
       "add": "Aggiungi all'itinerario",
       "open_map": "Apri in Google Maps",
       "updated": "Informazioni aggiornate a {{date}}"
-    }
+    },
+    "photo_alt": "Appartamento Matteo a Trappeto: foto {{n}}",
+    "hero_alt": "Il porto di Trappeto e la costa al tramonto",
+    "keyring_alt": "Il portachiavi souvenir dell'Appartamento Matteo"
   },
   "not_found": {
     "title": "Pagina non trovata",

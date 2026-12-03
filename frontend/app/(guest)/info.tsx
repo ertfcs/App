@@ -15,12 +15,14 @@ import { useMyQuestions } from "@/src/lib/myQuestions";
 import { MyQuestions } from "@/src/components/MyQuestions";
 import { useQuery } from "@tanstack/react-query";
 import i18n from "@/src/i18n";
+import { useLayout } from "@/src/lib/layout";
 
 if (Platform.OS === "android" && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
 }
 
 export default function InfoScreen() {
+  const layout = useLayout();
   const { t } = useTranslation();
   const s = useStyles();
   const { colors } = useTheme();
@@ -88,7 +90,7 @@ export default function InfoScreen() {
           </Pressable>
         }
       />
-      <ScrollView contentContainerStyle={{ padding: spacing.md, paddingBottom: spacing.xxl }} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={[{ padding: spacing.md, paddingBottom: spacing.xxl }, layout.content]} showsVerticalScrollIndicator={false}>
         {/* Guest question CTA */}
         <Card style={{ backgroundColor: colors.brandPrimary, borderColor: colors.brandPrimary }}>
           <Text style={s.ctaTitle}>{t("map_tutorial.badge")}</Text>
@@ -108,7 +110,8 @@ export default function InfoScreen() {
 
         <MyQuestions ids={myQ.ids} />
 
-        {/* FAQ */}
+        {/* FAQ: hidden until the host has published at least one question */}
+        {faqs.isLoading || (faqs.data ?? []).length > 0 ? (<>
         <Text style={s.sectionTitle}>FAQ</Text>
         {catChips.length > 2 ? (
           <View style={{ marginHorizontal: -spacing.md, marginBottom: spacing.sm }}>
@@ -137,6 +140,7 @@ export default function InfoScreen() {
             })}
           </View>
         )}
+        </>) : null}
 
         {/* Contacts */}
         <Text style={s.sectionTitle}>{t("footer.contacts")}</Text>
@@ -201,7 +205,7 @@ const useStyles = makeStyles((c) => ({
   contactRow: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
   contactTxt: { color: c.onSurface, fontSize: 15, fontFamily: fonts.body },
   codeRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing.sm },
-  codeLabel: { color: c.muted, fontSize: 11, fontFamily: fonts.body, letterSpacing: 0.5 },
+  codeLabel: { color: c.muted, fontSize: 12, fontFamily: fonts.body, letterSpacing: 0.5 },
   codeVal: { color: c.onSurface, fontSize: 16, fontFamily: fonts.heading, marginTop: 2, letterSpacing: 0.5 },
   divider: { height: 1, backgroundColor: c.divider },
   copyright: { color: c.muted, fontSize: 12, fontFamily: fonts.body, marginTop: spacing.sm },

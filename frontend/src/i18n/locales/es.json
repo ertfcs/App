@@ -6,7 +6,8 @@
     "itinerary": "Itinerario IA",
     "login": "Acceder",
     "logout": "Salir",
-    "dashboard": "Panel"
+    "dashboard": "Panel",
+    "book": "Reservar"
   },
   "language": {
     "select": "Idioma"
@@ -426,7 +427,10 @@
       "add": "Añadir al itinerario",
       "open_map": "Abrir en Google Maps",
       "updated": "Información actualizada en {{date}}"
-    }
+    },
+    "photo_alt": "Appartamento Matteo en Trappeto: foto {{n}}",
+    "hero_alt": "El puerto de Trappeto y la costa al atardecer",
+    "keyring_alt": "El llavero de recuerdo del Appartamento Matteo"
   },
   "home_new": {
     "no_fees_badge": "Sin comisiones",

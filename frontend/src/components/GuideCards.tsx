@@ -39,7 +39,7 @@ function GuideCard(props: {
     <View style={s.card} testID={props.testID}>
       <View style={s.photo}>
         {props.image ? (
-          <Image source={props.image} style={s.photoImg} contentFit="cover" transition={200} />
+          <Image source={props.image} accessibilityLabel={props.title} style={s.photoImg} contentFit="cover" transition={200} />
         ) : (
           <View style={[s.photoImg, s.noPhoto]}>
             {props.placeholderEmoji ? (
@@ -219,22 +219,22 @@ const useStyles = makeStyles((c) => ({
   photoImg: { width: "100%", height: "100%" },
   noPhoto: { alignItems: "center", justifyContent: "center", backgroundColor: c.surfaceTertiary },
   badges: { position: "absolute", top: 10, left: 10, right: 10, flexDirection: "row", flexWrap: "wrap", gap: 6 },
-  badge: { overflow: "hidden", fontSize: 11, fontWeight: "700", fontFamily: fonts.body, color: "#FFFFFF", backgroundColor: "rgba(28,26,24,0.82)", paddingHorizontal: 9, paddingVertical: 3, borderRadius: radius.pill },
+  badge: { overflow: "hidden", fontSize: 12, fontWeight: "700", fontFamily: fonts.body, color: "#FFFFFF", backgroundColor: "rgba(28,26,24,0.82)", paddingHorizontal: 9, paddingVertical: 3, borderRadius: radius.pill },
   badgeLight: { backgroundColor: "rgba(255,255,255,0.93)", color: "#2C2A28" },
-  badgeStar: { backgroundColor: "#B4613F", marginLeft: "auto" },
-  credit: { position: "absolute", right: 6, bottom: 6, maxWidth: "92%", fontSize: 10, color: "#FFFFFF", backgroundColor: "rgba(0,0,0,0.55)", paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4, overflow: "hidden" },
+  badgeStar: { backgroundColor: "#9A5238", marginLeft: "auto" },
+  credit: { position: "absolute", right: 6, bottom: 6, maxWidth: "92%", fontSize: 11, color: "#FFFFFF", backgroundColor: "rgba(0,0,0,0.55)", paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4, overflow: "hidden" },
   body: { padding: 14, gap: 8, flexGrow: 1 },
   status: { alignSelf: "flex-start", overflow: "hidden", fontSize: 12, fontWeight: "700", fontFamily: fonts.body, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill },
   title: { color: c.onSurface, fontSize: 18, lineHeight: 22, fontFamily: fonts.heading },
-  sub: { color: c.muted, fontSize: 11, fontFamily: fonts.body, marginTop: -5 },
+  sub: { color: c.muted, fontSize: 12, fontFamily: fonts.body, marginTop: -5 },
   desc: { color: c.onSurfaceSecondary, fontSize: 14, lineHeight: 20, fontFamily: fonts.body },
   box: { gap: 5, padding: 10, borderRadius: radius.md, borderWidth: 1, borderColor: c.border, backgroundColor: c.surfaceTertiary },
   row: { color: c.onSurfaceSecondary, fontSize: 13, lineHeight: 18, fontFamily: fonts.body },
   rowLabel: { color: c.onSurface, fontWeight: "700", fontSize: 13, fontFamily: fonts.body },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
-  chip: { overflow: "hidden", color: c.olive, backgroundColor: c.olive + "1F", fontSize: 12, fontWeight: "600", fontFamily: fonts.body, paddingHorizontal: 9, paddingVertical: 4, borderRadius: radius.pill },
+  chip: { overflow: "hidden", color: "#4E5E40", backgroundColor: c.olive + "1F", fontSize: 12, fontWeight: "600", fontFamily: fonts.body, paddingHorizontal: 9, paddingVertical: 4, borderRadius: radius.pill },
   tip: { color: c.onSurface, fontSize: 13, lineHeight: 18, fontFamily: fonts.body, backgroundColor: c.terracottaSoft, padding: 10, borderRadius: radius.md, overflow: "hidden" },
-  tipTitle: { color: c.brandPrimary, fontWeight: "700" },
+  tipTitle: { color: c.brandText, fontWeight: "700" },
   actions: { flexDirection: "row", gap: spacing.sm, marginTop: "auto", paddingTop: 4 },
   mainBtn: { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingVertical: 10, borderRadius: radius.md, backgroundColor: c.brandPrimary, borderWidth: 1, borderColor: c.brandPrimary },
   mainBtnOn: { backgroundColor: c.surfaceSecondary },

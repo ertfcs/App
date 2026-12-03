@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { FlatList, Modal, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { Image } from "expo-image";
+import { useTranslation } from "react-i18next";
 
 import { Icon } from "@/src/components/Icon";
 import { fonts, spacing } from "@/src/lib/typography";
@@ -15,6 +16,7 @@ export function PhotoViewer({ photos, index, onClose }: { photos: Photo[]; index
 
 function ViewerBody({ photos, index, onClose }: { photos: Photo[]; index: number; onClose: () => void }) {
   const { width, height } = useWindowDimensions();
+  const { t } = useTranslation();
   const list = useRef<FlatList<Photo>>(null);
   const [current, setCurrent] = useState(index);
 
@@ -54,9 +56,9 @@ function ViewerBody({ photos, index, onClose }: { photos: Photo[]; index: number
               : undefined
           }
           scrollEventThrottle={64}
-          renderItem={({ item }) => (
+          renderItem={({ item, index: i }) => (
             <Pressable style={{ width, height, justifyContent: "center" }} onPress={onClose} accessibilityLabel="Chiudi">
-              <Image source={{ uri: item.uri }} style={{ width, height: height * 0.86 }} contentFit="contain" transition={150} />
+              <Image source={{ uri: item.uri }} accessibilityLabel={t("ui.photo_alt", { n: i + 1 })} style={{ width, height: height * 0.86 }} contentFit="contain" transition={150} />
             </Pressable>
           )}
         />

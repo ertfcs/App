@@ -9,9 +9,11 @@ import { PhotoViewer } from "@/src/components/PhotoViewer";
 import { makeStyles } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
 import { useAllPhotos } from "@/src/lib/queries";
+import { useLayout } from "@/src/lib/layout";
 
 // Every photo: the house first, then the gallery. Tap one to open it full screen.
 export default function PhotosScreen() {
+  const layout = useLayout();
   const { t } = useTranslation();
   const s = useStyles();
   const { width } = useWindowDimensions();
@@ -25,7 +27,7 @@ export default function PhotosScreen() {
       {photos.isLoading ? (
         <Loading />
       ) : (
-        <ScrollView contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
+        <ScrollView contentContainerStyle={[s.content, layout.content]} showsVerticalScrollIndicator={false}>
           <View style={s.grid}>
             {photos.data.map((p, i) => (
               <Pressable
@@ -35,7 +37,7 @@ export default function PhotosScreen() {
                 accessibilityRole="imagebutton"
                 style={[s.cell, { flexBasis: cols === 3 ? "31%" : "47%" }, i === 0 && s.first]}
               >
-                <Image source={{ uri: p.data_url }} style={s.img} contentFit="cover" transition={200} />
+                <Image source={{ uri: p.data_url }} accessibilityLabel={t("ui.photo_alt", { n: i + 1 })} style={s.img} contentFit="cover" transition={200} />
               </Pressable>
             ))}
           </View>
