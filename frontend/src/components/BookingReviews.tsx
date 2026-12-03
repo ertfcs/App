@@ -25,7 +25,7 @@ const BOOKING_BLUE = "#003580";
 const STAR = "#FEBB02";
 
 type Source = "booking" | "google";
-type Review = { id: string; source?: Source; name: string; country?: string; flag?: string; rating: number; score?: number | null; title?: string; date?: string; text: string };
+type Review = { id: string; source?: Source; lang?: string; i18n?: Record<string, { title?: string; text: string }>; name: string; country?: string; flag?: string; rating: number; score?: number | null; title?: string; date?: string; text: string };
 
 /** "26 gennaio 2026" (or "settembre 2026" when only the month is known) in the app language. */
 function reviewDate(iso: string | undefined, lang: string) {
@@ -56,7 +56,8 @@ const Stars = ({ n, size = 16 }: { n: number; size?: number }) => (
 export function BookingReviews() {
   const { t, i18n } = useTranslation();
   const lang = (i18n.language || "it").slice(0, 2);
-  const [tr, setTr] = useState<Record<string, { text?: string; title?: string; loading?: boolean; show?: boolean; error?: boolean }>>({});
+  // Reviews whose original text the visitor asked to see instead of the translation
+  const [orig, setOrig] = useState<Record<string, boolean>>({});
   const s = useStyles();
   const { width } = useWindowDimensions();
   const ref = useRef<ScrollView>(null);
@@ -86,19 +87,6 @@ export function BookingReviews() {
     setIdx(n);
   };
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => setIdx(Math.round(e.nativeEvent.contentOffset.x / step));
-  const toggleTr = async (id: string) => {
-    const key = `${id}:${lang}`;
-    const cur = tr[key];
-    if (cur?.text) return setTr((m) => ({ ...m, [key]: { ...cur, show: !cur.show } }));
-    if (cur?.loading) return;
-    setTr((m) => ({ ...m, [key]: { loading: true } }));
-    try {
-      const { data: res } = await api.post(`/booking-reviews/${id}/translate`, { lang });
-      setTr((m) => ({ ...m, [key]: { text: res.text, title: res.title, show: true } }));
-    } catch {
-      setTr((m) => ({ ...m, [key]: { error: true } }));
-    }
-  };
   const open = () => link && Linking.openURL(link).catch(() => {});
   const pickTab = (t: Source) => {
     setTab(t);
@@ -161,21 +149,21 @@ export function BookingReviews() {
                   )}
                 </View>
                 {(() => {
-                  const st = tr[`${r.id}:${lang}`];
-                  const shown = !!(st?.show && st.text);
-                  const title = shown && st?.title ? st.title : r.title;
+                  const tr = r.lang && r.lang !== lang ? r.i18n?.[lang] : undefined;
+                  const showTr = !!tr && !orig[r.id];
+                  const title = showTr ? tr!.title || r.title : r.title;
                   const when = reviewDate(r.date, lang);
                   return (
                     <>
                       {title ? <Text style={s.revTitle}>{title}</Text> : null}
                       {when ? <Text style={s.revDate}>{t(r.date && r.date.length === 7 ? "reviews.reviewed_month" : "reviews.reviewed", { date: when })}</Text> : null}
-                      <Text style={s.text} testID={`booking-review-text-${r.id}`}>“{shown ? st!.text : r.text}”</Text>
-                      <Pressable testID={`booking-review-translate-${r.id}`} onPress={() => toggleTr(r.id)} style={s.trBtn} hitSlop={6}>
-                        <Icon name="translate" size={15} color={accent} />
-                        <Text style={[s.trTxt, { color: accent }]}>
-                          {st?.loading ? t("reviews.translating") : st?.error ? t("reviews.translate_error") : st?.show ? t("reviews.original") : t("reviews.translate")}
-                        </Text>
-                      </Pressable>
+                      <Text style={s.text} testID={`booking-review-text-${r.id}`}>“{showTr ? tr!.text : r.text}”</Text>
+                      {tr ? (
+                        <Pressable testID={`booking-review-original-${r.id}`} onPress={() => setOrig((m) => ({ ...m, [r.id]: !m[r.id] }))} style={s.trBtn} hitSlop={6}>
+                          <Text style={s.trNote}>{showTr ? t("reviews.auto_translated") + " · " : ""}</Text>
+                          <Text style={[s.trTxt, { color: accent }]}>{showTr ? t("reviews.original") : t("reviews.show_translation")}</Text>
+                        </Pressable>
+                      ) : null}
                     </>
                   );
                 })()}
@@ -235,7 +223,8 @@ const useStyles = makeStyles((c) => ({
   revDate: { color: c.muted, fontSize: 13, fontFamily: fonts.body, marginTop: -4 },
   country: { color: c.muted, fontSize: 13, fontFamily: fonts.body },
   text: { color: c.onSurface, fontSize: 15, lineHeight: 23, fontFamily: fonts.body },
-  trBtn: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, alignSelf: "center", paddingVertical: 4 },
+  trBtn: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "center", alignSelf: "stretch", paddingVertical: 4 },
+  trNote: { color: c.muted, fontSize: 13, fontFamily: fonts.body },
   trTxt: { color: BOOKING_BLUE, fontSize: 13, fontWeight: "600", fontFamily: fonts.body },
   divider: { height: 1, backgroundColor: c.border },
   source: { color: c.muted, fontSize: 12, fontFamily: fonts.body, textAlign: "center" },

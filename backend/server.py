@@ -768,6 +768,9 @@ async def startup_event():
     except Exception as e:
         logger.warning("Photo move to file storage failed (will retry at next start): %s", e)
 
+    # Guest reviews saved before automatic translation (or whose translation failed): translate them now
+    _spawn_review_translation()
+
 
 # ============================================================
 # Abuse limits (per visitor connection, kept in memory: one server process)
@@ -4014,7 +4017,7 @@ async def _get_booking_reviews() -> dict:
 @api.get("/booking-reviews")
 async def public_booking_reviews():
     d = await _get_booking_reviews()
-    d["reviews"] = [{k: v for k, v in r.items() if k != "translations"} for r in d.get("reviews", []) if r.get("visible", True)]
+    d["reviews"] = [{k: v for k, v in r.items() if k not in ("translations", "i18n_src")} for r in d.get("reviews", []) if r.get("visible", True)]
     return d
 
 
@@ -4033,12 +4036,84 @@ async def admin_put_booking_reviews(body: BookingReviewsIn, _: str = Depends(get
             r["score"] = None
         elif r.get("score"):
             r["rating"] = max(1, min(5, round(r["score"] / 2)))
-        if old.get(r["id"], {}).get("translations"):
-            r["translations"] = old[r["id"]]["translations"]
+        prev = old.get(r["id"], {})
+        if prev.get("i18n_src") == _review_src(r):  # text unchanged: keep its translations
+            for k in ("lang", "i18n", "i18n_src"):
+                if k in prev:
+                    r[k] = prev[k]
     # Fixed order within each source: highest score (or stars) first, then the most recent review
     data["reviews"].sort(key=lambda r: (r.get("source") == "booking", r.get("score") or r.get("rating", 5) * 2, r.get("date") or ""), reverse=True)
     await db.settings.update_one({"_id": "booking_reviews"}, {"$set": data}, upsert=True)
+    _spawn_review_translation()
     return await _get_booking_reviews()
+
+
+# ---- Reviews shown in the visitor's language: each review is translated once, when it is saved ----
+REVIEW_LANGS = ("it", "en", "es", "fr", "de")
+_review_tr_task: Optional[asyncio.Task] = None
+
+
+def _review_src(r: dict) -> str:
+    return (r.get("title") or "") + "\n\n" + (r.get("text") or "")
+
+
+async def _translate_review(r: dict) -> Optional[dict]:
+    chat = LlmChat(
+        api_key=LLM_API_KEY,
+        session_id=f"review-i18n-{r['id']}",
+        system_message=(
+            "You translate a guest review of a holiday apartment for the host's website. "
+            "Reply ONLY with a JSON object: {\"lang\": \"<ISO 639-1 code of the original language>\", "
+            "\"it\": {\"title\": \"...\", \"text\": \"...\"}, \"en\": {...}, \"es\": {...}, \"fr\": {...}, \"de\": {...}}. "
+            "Keep meaning, tone, line breaks and emoticons; keep people's and places' names; do not correct, shorten or add anything. "
+            "In the original language copy title and text exactly. An empty title stays empty."
+        ),
+    )
+    msg = json.dumps({"title": r.get("title") or "", "text": r.get("text") or ""}, ensure_ascii=False)
+    raw = (await chat.send_message(UserMessage(text=msg)) or "").strip()
+    raw = raw[raw.find("{"): raw.rfind("}") + 1]
+    out = json.loads(raw)
+    lang = str(out.get("lang") or "").lower()[:5]
+    i18n = {k: {"title": str(v.get("title") or ""), "text": str(v.get("text") or "")}
+            for k, v in out.items() if k in REVIEW_LANGS and k != lang and isinstance(v, dict) and v.get("text")}
+    if len(i18n) < len([k for k in REVIEW_LANGS if k != lang]):
+        return None
+    return {"lang": lang, "i18n": i18n}
+
+
+async def translate_pending_reviews() -> int:
+    """Translate every review whose text has no up-to-date translations yet."""
+    d = await _get_booking_reviews()
+    todo = [r for r in d.get("reviews", []) if r.get("i18n_src") != _review_src(r)]
+    sem = asyncio.Semaphore(3)
+    done = 0
+
+    async def one(r: dict):
+        nonlocal done
+        async with sem:
+            try:
+                res = await _translate_review(r)
+            except Exception as e:
+                logger.warning("Review translation failed for %s: %s", r.get("name"), e)
+                return
+            if not res:
+                return
+            await db.settings.update_one(
+                {"_id": "booking_reviews", "reviews.id": r["id"]},
+                {"$set": {"reviews.$.lang": res["lang"], "reviews.$.i18n": res["i18n"], "reviews.$.i18n_src": _review_src(r)}},
+            )
+            done += 1
+
+    await asyncio.gather(*(one(r) for r in todo))
+    return done
+
+
+def _spawn_review_translation() -> None:
+    global _review_tr_task
+    if _review_tr_task and not _review_tr_task.done():
+        _review_tr_task.add_done_callback(lambda _t: _spawn_review_translation())
+        return
+    _review_tr_task = asyncio.create_task(translate_pending_reviews())
 
 
 class ReviewTranslateIn(BaseModel):

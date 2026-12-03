@@ -272,7 +272,9 @@
     "count_google": "{{count}} recensioni su Google",
     "published_google": "Recensione pubblicata su Google",
     "cta_google": "Vedi tutte le recensioni su Google",
-    "reviewed_month": "Recensione di {{date}}"
+    "reviewed_month": "Recensione di {{date}}",
+    "auto_translated": "Tradotta automaticamente",
+    "show_translation": "Mostra traduzione"
   },
   "home_festivals": {
     "kicker": "Il territorio",

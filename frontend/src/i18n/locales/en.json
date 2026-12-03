@@ -272,7 +272,9 @@
     "count_google": "{{count}} reviews on Google",
     "published_google": "Review published on Google",
     "cta_google": "See all reviews on Google",
-    "reviewed_month": "Reviewed in {{date}}"
+    "reviewed_month": "Reviewed in {{date}}",
+    "auto_translated": "Automatically translated",
+    "show_translation": "Show translation"
   },
   "home_festivals": {
     "kicker": "Around here",

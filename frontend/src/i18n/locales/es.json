@@ -272,7 +272,9 @@
     "count_google": "{{count}} reseñas en Google",
     "published_google": "Reseña publicada en Google",
     "cta_google": "Ver todas las reseñas en Google",
-    "reviewed_month": "Reseña de {{date}}"
+    "reviewed_month": "Reseña de {{date}}",
+    "auto_translated": "Traducida automáticamente",
+    "show_translation": "Mostrar traducción"
   },
   "home_festivals": {
     "kicker": "La zona",

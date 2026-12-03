@@ -272,7 +272,9 @@
     "count_google": "{{count}} avis sur Google",
     "published_google": "Avis publié sur Google",
     "cta_google": "Voir tous les avis sur Google",
-    "reviewed_month": "Avis de {{date}}"
+    "reviewed_month": "Avis de {{date}}",
+    "auto_translated": "Traduit automatiquement",
+    "show_translation": "Afficher la traduction"
   },
   "home_festivals": {
     "kicker": "Les environs",

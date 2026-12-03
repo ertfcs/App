@@ -272,7 +272,9 @@
     "count_google": "{{count}} Bewertungen auf Google",
     "published_google": "Bewertung veröffentlicht auf Google",
     "cta_google": "Alle Bewertungen auf Google ansehen",
-    "reviewed_month": "Bewertung aus {{date}}"
+    "reviewed_month": "Bewertung aus {{date}}",
+    "auto_translated": "Automatisch übersetzt",
+    "show_translation": "Übersetzung anzeigen"
   },
   "home_festivals": {
     "kicker": "Die Gegend",
