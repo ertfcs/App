@@ -496,5 +496,12 @@
     "title": "Seite nicht gefunden",
     "text": "Die gesuchte Seite gibt es nicht oder sie wurde verschoben.",
     "home": "Zur Startseite"
+  },
+  "errors": {
+    "too_many": "Zu viele Anfragen in kurzer Zeit: Versuchen Sie es in einer Stunde erneut oder schreiben Sie uns auf WhatsApp.",
+    "guests_range": "Es sind 1 bis {{max}} Gäste möglich.",
+    "nights_range": "Ein Aufenthalt kann 1 bis {{max}} Nächte dauern.",
+    "dates_range": "Das Anreisedatum muss zwischen heute und den nächsten 2 Jahren liegen.",
+    "too_long": "Text zu lang (maximal {{max}} Zeichen)."
   }
 }

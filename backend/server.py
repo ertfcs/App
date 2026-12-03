@@ -15,10 +15,11 @@ import json
 import base64
 import csv
 import re
+import time
 import unicodedata
 from io import BytesIO, StringIO
 from datetime import datetime, timezone, timedelta, date
-from typing import List, Optional
+from typing import Dict, List, Optional
 
 import jwt
 import bcrypt
@@ -91,7 +92,8 @@ ADMIN_USERNAME = os.environ['ADMIN_USERNAME']
 ADMIN_PASSWORD = os.environ['ADMIN_PASSWORD']
 LLM_API_KEY = ""  # non usata: la chiave è ANTHROPIC_API_KEY (vedi llm_client.py)
 
-app = FastAPI(title="Appartamento Matteo API")
+# The interactive API docs (/docs, /openapi.json) listed every endpoint to anyone: off in production.
+app = FastAPI(title="Appartamento Matteo API", docs_url=None, redoc_url=None, openapi_url=None)
 api = APIRouter(prefix="/api")
 
 logging.basicConfig(level=logging.INFO)
@@ -130,8 +132,6 @@ async def get_current_admin(request: Request) -> str:
     token = None
     if auth.startswith("Bearer "):
         token = auth[7:]
-    if not token:
-        token = request.cookies.get("access_token")
     if not token:
         # fallback per download diretti (es. apertura PDF in nuova scheda su iPad)
         token = request.query_params.get("token")
@@ -770,15 +770,72 @@ async def startup_event():
 
 
 # ============================================================
+# Abuse limits (per visitor connection, kept in memory: one server process)
+# ============================================================
+_hits: Dict[str, List[float]] = {}
+
+
+def client_ip(request: Request) -> str:
+    """The visitor's address. Render sits behind Cloudflare, which sets CF-Connecting-IP itself."""
+    h = request.headers
+    ip = h.get("cf-connecting-ip") or h.get("x-forwarded-for", "").split(",")[0].strip()
+    return ip or (request.client.host if request.client else "unknown")
+
+
+def _recent(key: str, window: float) -> List[float]:
+    now = time.monotonic()
+    if len(_hits) > 20000:  # forget idle visitors so memory stays small
+        for k in [k for k, v in _hits.items() if not v or now - v[-1] > 3600]:
+            _hits.pop(k, None)
+    lst = [t for t in _hits.get(key, []) if now - t < window]
+    _hits[key] = lst
+    return lst
+
+
+def too_many(bucket: str) -> HTTPException:
+    return HTTPException(status_code=429, detail={
+        "code": "too_many",
+        "message": "Troppe richieste in poco tempo: riprova tra un'ora o scrivici su WhatsApp.",
+        "bucket": bucket,
+    })
+
+
+def rate_check(request: Request, bucket: str, limit: int, window: float, record: bool = True) -> str:
+    """Refuse when this visitor already used `limit` hits of `bucket` within `window` seconds.
+    With record=False only checks; call rate_record() to count a hit (e.g. only failed attempts)."""
+    key = f"{bucket}:{client_ip(request)}"
+    if len(_recent(key, window)) >= limit:
+        raise too_many(bucket)
+    if record:
+        _hits[key].append(time.monotonic())
+    return key
+
+
+def rate_record(key: str) -> None:
+    _hits.setdefault(key, []).append(time.monotonic())
+
+
+LOGIN_MAX_FAILS, LOGIN_LOCK_S = 5, 15 * 60
+CODE_MAX_FAILS = 30          # wrong guest/discount codes per hour
+BOOKING_MAX_PER_HOUR = 5
+QUESTION_MAX_PER_HOUR = 10
+
+
+# ============================================================
 # Auth
 # ============================================================
 @api.post("/auth/login", response_model=TokenOut)
-async def login(body: LoginIn):
-    if body.username.strip().lower() != ADMIN_USERNAME.lower():
-        raise HTTPException(status_code=401, detail="Credenziali non valide")
+async def login(body: LoginIn, request: Request):
+    key = f"login:{client_ip(request)}"
+    if len(_recent(key, LOGIN_LOCK_S)) >= LOGIN_MAX_FAILS:
+        raise HTTPException(status_code=429, detail="Troppi tentativi sbagliati: riprova tra 15 minuti.")
     admin = await db.admin.find_one({"username": ADMIN_USERNAME})
-    if not admin or not verify_password(body.password, admin["password_hash"]):
+    if (body.username.strip().lower() != ADMIN_USERNAME.lower()
+            or not admin or not verify_password(body.password[:200], admin["password_hash"])):
+        rate_record(key)
+        logger.warning("Failed admin login from %s", client_ip(request))
         raise HTTPException(status_code=401, detail="Credenziali non valide")
+    _hits.pop(key, None)
     token = create_token(ADMIN_USERNAME)
     return TokenOut(token=token, username=ADMIN_USERNAME)
 
@@ -1210,7 +1267,9 @@ async def delete_code(code_id: str, _: str = Depends(get_current_admin)):
 
 
 @api.get("/discount-codes/validate/{code}")
-async def validate_code(code: str):
+async def validate_code(code: str, request: Request):
+    rl_key = rate_check(request, "code", CODE_MAX_FAILS, 3600, record=False)
+    code = code[:40]
     today = now_utc().date().isoformat()
     doc = await db.discount_codes.find_one(
         {"code": code.upper(), "active": True, "type": "discount"}, {"_id": 0}
@@ -1221,6 +1280,7 @@ async def validate_code(code: str):
             {"code": code.upper(), "active": True, "type": {"$exists": False}}, {"_id": 0}
         )
     if not doc:
+        rate_record(rl_key)
         raise HTTPException(status_code=404, detail="Codice non valido")
     if doc["valid_from"] > today or doc["valid_to"] < today:
         raise HTTPException(status_code=400, detail="Codice scaduto o non ancora attivo")
@@ -1346,8 +1406,39 @@ async def calculate_quote(check_in: str, check_out: str, guests: int,
     }
 
 
+BOOKING_MAX_NIGHTS = 60
+BOOKING_MAX_DAYS_AHEAD = 730
+BOOKING_TEXT_LIMITS = {"guest_name": 120, "guest_email": 200, "guest_phone": 40, "message": 2000, "discount_code": 40}
+
+
+def _bad(code: str, message: str, **extra) -> HTTPException:
+    return HTTPException(status_code=400, detail={"code": code, "message": message, **extra})
+
+
+async def validate_guest_request(body: "BookingIn") -> None:
+    """Checks on what a guest sends from the site (admin bookings are not limited)."""
+    try:
+        ci, co = date.fromisoformat(body.check_in), date.fromisoformat(body.check_out)
+    except (TypeError, ValueError):
+        raise _bad("dates_range", "Date non valide.")
+    today = now_utc().date()
+    if ci < today - timedelta(days=1) or ci > today + timedelta(days=BOOKING_MAX_DAYS_AHEAD):
+        raise _bad("dates_range", "La data di arrivo deve essere tra oggi e i prossimi 2 anni.")
+    nights = (co - ci).days
+    if nights < 1 or nights > BOOKING_MAX_NIGHTS:
+        raise _bad("nights_range", f"Il soggiorno può durare da 1 a {BOOKING_MAX_NIGHTS} notti.", max=BOOKING_MAX_NIGHTS)
+    prop = await db.settings.find_one({"_id": "property"}, {"_id": 0, "max_guests": 1}) or {}
+    max_guests = int(prop.get("max_guests") or 5)
+    if body.guests < 1 or body.guests > max_guests:
+        raise _bad("guests_range", f"Gli ospiti possono essere da 1 a {max_guests}.", max=max_guests)
+    for field, limit in BOOKING_TEXT_LIMITS.items():
+        if len(getattr(body, field) or "") > limit:
+            raise _bad("too_long", f"Testo troppo lungo (massimo {limit} caratteri).", max=limit)
+
+
 @api.post("/quote")
 async def quote(body: BookingIn):
+    await validate_guest_request(body)
     return await calculate_quote(
         body.check_in, body.check_out, body.guests,
         body.extras or {}, body.discount_code,
@@ -1358,7 +1449,9 @@ async def quote(body: BookingIn):
 # Bookings
 # ============================================================
 @api.post("/bookings")
-async def create_booking(body: BookingIn):
+async def create_booking(body: BookingIn, request: Request):
+    await validate_guest_request(body)
+    rate_check(request, "booking", BOOKING_MAX_PER_HOUR, 3600)
     # Phone number is required to submit a request
     if not body.guest_phone or not body.guest_phone.strip():
         raise HTTPException(status_code=400, detail="Il numero di telefono è obbligatorio")
@@ -1471,8 +1564,9 @@ async def delete_booking(booking_id: str, _: str = Depends(get_current_admin)):
 # AI Itinerary (locked by confirmation_code)
 # ============================================================
 @api.post("/ai/itinerary")
-async def ai_itinerary(body: ItineraryIn):
-    code_clean = body.confirmation_code.strip().upper()
+async def ai_itinerary(body: ItineraryIn, request: Request):
+    rl_key = rate_check(request, "code", CODE_MAX_FAILS, 3600, record=False)
+    code_clean = body.confirmation_code.strip().upper()[:40]
     booking = await db.bookings.find_one(
         {"confirmation_code": code_clean, "status": "approved"},
         {"_id": 0},
@@ -1493,6 +1587,7 @@ async def ai_itinerary(body: ItineraryIn):
             {"code": code_clean, "active": True, "type": "ai_access"}, {"_id": 0}
         )
         if not ai_code or ai_code["valid_from"] > today or ai_code["valid_to"] < today:
+            rate_record(rl_key)
             raise HTTPException(
                 status_code=403,
                 detail="Codice di conferma non valido o scaduto. L'itinerario IA è disponibile solo dopo l'approvazione della prenotazione da parte dell'host oppure con un codice di accesso valido.",
@@ -2416,15 +2511,16 @@ async def carmelo_extract_file(file: UploadFile = File(...)):
 # Verify code (public) — shared validation for map + itinerary
 # ============================================================
 @api.post("/verify-code")
-async def verify_code(body: VerifyCodeIn):
+async def verify_code(body: VerifyCodeIn, request: Request):
     """Validate a confirmation code. Accepts either:
        - a confirmation_code of an approved booking, OR
        - an active 'ai_access' code from discount_codes (valid for today).
        Returns booking info on success, 403 otherwise.
     """
-    code_clean = (body.code or "").strip().upper()
+    code_clean = (body.code or "").strip().upper()[:40]
     if not code_clean:
         raise HTTPException(status_code=400, detail="Codice mancante")
+    rl_key = rate_check(request, "code", CODE_MAX_FAILS, 3600, record=False)
 
     booking = await db.bookings.find_one(
         {"confirmation_code": code_clean, "status": "approved"},
@@ -2447,6 +2543,7 @@ async def verify_code(body: VerifyCodeIn):
     if ai and ai.get("valid_from", "") <= today <= ai.get("valid_to", ""):
         return {"valid": True, "kind": "ai_access"}
 
+    rate_record(rl_key)
     raise HTTPException(status_code=403, detail="Codice non valido o scaduto.")
 
 
@@ -2596,7 +2693,8 @@ async def list_public_faqs(
 # PUBLIC: guest question submit
 # ============================================================
 @api.post("/guest-questions")
-async def submit_guest_question(body: GuestQuestionIn):
+async def submit_guest_question(body: GuestQuestionIn, request: Request):
+    rate_check(request, "question", QUESTION_MAX_PER_HOUR, 3600)
     if not body.name.strip() or not body.message.strip() or not body.contact.strip():
         raise HTTPException(status_code=400, detail="Campi obbligatori mancanti")
     doc = {
@@ -5830,7 +5928,8 @@ async def _append_reply(qid: str, who: str, text: str) -> dict:
 
 
 @api.post("/guest-questions/{qid}/reply")
-async def guest_reply(qid: str, body: ThreadReplyIn):
+async def guest_reply(qid: str, body: ThreadReplyIn, request: Request):
+    rate_check(request, "question", QUESTION_MAX_PER_HOUR, 3600)
     view = await _append_reply(qid, "guest", body.text)
     asyncio.create_task(send_whatsapp_notification("new_request", f"Nuovo messaggio da {view.get('name')}: {body.text[:200]}"))
     return view
@@ -5846,13 +5945,33 @@ async def admin_reply(qid: str, body: ThreadReplyIn, _: str = Depends(get_curren
 # ============================================================
 app.include_router(api)
 
+_cors_origins = [o.strip() for o in os.environ.get('CORS_ORIGINS', '*').split(',') if o.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_credentials=True,
-    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
+    # The site calls the API from its own address, so no browser credentials are ever needed cross-site.
+    # With "*" and credentials, Starlette echoed back any site's address: never combine the two.
+    allow_credentials="*" not in _cors_origins,
+    allow_origins=_cors_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+SECURITY_HEADERS = {
+    "Strict-Transport-Security": "max-age=31536000",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), payment=()",
+}
+
+
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    response = await call_next(request)
+    for k, v in SECURITY_HEADERS.items():
+        response.headers.setdefault(k, v)
+    return response
 
 
 @app.on_event("shutdown")

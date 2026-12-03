@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { View, Text, TextInput, Pressable } from "react-native";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import { apiErrorText } from "@/src/lib/apiError";
 
 import { Card, useToast } from "./ui";
 import { Icon } from "./Icon";
@@ -35,8 +36,8 @@ function ThreadCard({ id }: { id: string }) {
       const res = await api.post(`/guest-questions/${id}/reply`, { text: text.trim() });
       qc.setQueryData(["gq-thread", id], res.data);
       setText("");
-    } catch {
-      toast.show(t("booking.toast_error"), "error");
+    } catch (e: any) {
+      toast.show(apiErrorText(e, t, t("booking.toast_error")), "error");
     } finally {
       setBusy(false);
     }

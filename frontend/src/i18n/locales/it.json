@@ -496,5 +496,12 @@
     "title": "Pagina non trovata",
     "text": "La pagina che cerchi non esiste o è stata spostata.",
     "home": "Torna alla home"
+  },
+  "errors": {
+    "too_many": "Troppe richieste in poco tempo: riprova tra un'ora o scrivici su WhatsApp.",
+    "guests_range": "Gli ospiti possono essere da 1 a {{max}}.",
+    "nights_range": "Il soggiorno può durare da 1 a {{max}} notti.",
+    "dates_range": "La data di arrivo deve essere tra oggi e i prossimi 2 anni.",
+    "too_long": "Testo troppo lungo (massimo {{max}} caratteri)."
   }
 }

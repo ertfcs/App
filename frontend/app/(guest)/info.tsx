@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { View, Text, Pressable, ScrollView, LayoutAnimation, Platform, UIManager, Linking } from "react-native";
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
+import { apiErrorText } from "@/src/lib/apiError";
 import Animated, { FadeIn } from "react-native-reanimated";
 
 import { Header } from "@/src/components/Header";
@@ -72,8 +73,8 @@ export default function InfoScreen() {
       setQContact("");
       setQMessage("");
       setAskOpen(false);
-    } catch {
-      toast.show(t("booking.toast_error"), "error");
+    } catch (e: any) {
+      toast.show(apiErrorText(e, t, t("booking.toast_error")), "error");
     } finally {
       setSending(false);
     }

@@ -496,5 +496,12 @@
     "title": "Page not found",
     "text": "The page you are looking for does not exist or has moved.",
     "home": "Back to home"
+  },
+  "errors": {
+    "too_many": "Too many requests in a short time: try again in an hour or message us on WhatsApp.",
+    "guests_range": "Guests must be between 1 and {{max}}.",
+    "nights_range": "A stay can last from 1 to {{max}} nights.",
+    "dates_range": "The arrival date must be between today and the next 2 years.",
+    "too_long": "Text too long (maximum {{max}} characters)."
   }
 }

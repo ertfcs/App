@@ -24,8 +24,10 @@ export function GuestAccessProvider({ children }: { children: React.ReactNode })
       try {
         await api.post("/verify-code", { code: saved });
         setCode(saved);
-      } catch {
-        storage.setItem(KEY, "");
+      } catch (e: any) {
+        const status = e?.response?.status;
+        if (status === 403 || status === 400) storage.setItem(KEY, "");
+        else setCode(saved); // offline or too many requests: keep the guest's code
       }
     })();
   }, []);

@@ -8,6 +8,7 @@ import { Icon } from "@/src/components/Icon";
 import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
 import { useGuestAccess } from "@/src/lib/guestAccess";
+import { apiErrorText } from "@/src/lib/apiError";
 
 /** Code box shown under the free examples of a guest section (or on its own with `compact`). */
 export function LockedSection({ title, text, compact, names }: { title: string; text: string; compact?: boolean; names?: string[] }) {
@@ -26,7 +27,7 @@ export function LockedSection({ title, text, compact, names }: { title: string; 
       await unlock(code);
       toast.show(t("lock.unlocked_all"), "success");
     } catch (e: any) {
-      toast.show(e?.response?.data?.detail || t("guest.invalid_code"), "error");
+      toast.show(apiErrorText(e, t, t("guest.invalid_code")), "error");
     } finally {
       setBusy(false);
     }

@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useLocalSearchParams, router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
+import { apiErrorText } from "@/src/lib/apiError";
 
 import { Header } from "@/src/components/Header";
 import { Button, Card, Field, SectionTitle, useToast } from "@/src/components/ui";
@@ -74,7 +75,7 @@ export default function BookingScreen() {
         const d = (await api.get(`/discount-codes/validate/${encodeURIComponent(code)}`)).data;
         return { ok: true, code: d.code, percent: d.percent, error: "" };
       } catch (e: any) {
-        return { ok: false, code, percent: 0, error: e?.response?.data?.detail || "Codice non valido" };
+        return { ok: false, code, percent: 0, error: apiErrorText(e, t, "Codice non valido") };
       }
     },
   });
@@ -100,7 +101,7 @@ export default function BookingScreen() {
       if (router.canGoBack()) router.back();
       else router.replace("/");
     } catch (e: any) {
-      toast.show(e?.response?.data?.detail || t("booking.toast_error"), "error");
+      toast.show(apiErrorText(e, t, t("booking.toast_error")), "error");
     } finally {
       setSubmitting(false);
     }
