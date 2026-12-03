@@ -7,7 +7,7 @@ import { ChipRow, EmptyState, Loading, Field } from "@/src/components/ui";
 import { IconName } from "@/src/components/Icon";
 import { makeStyles } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
-import { usePois, Poi } from "@/src/lib/queries";
+import { usePois, Poi, isAttraction } from "@/src/lib/queries";
 import { ItineraryFab } from "@/src/components/ItineraryFab";
 import { useGuestAccess } from "@/src/lib/guestAccess";
 import { LockedSection, UnlockedNote } from "@/src/components/LockedSection";
@@ -23,6 +23,8 @@ export default function PlacesScreen() {
   const { t } = useTranslation();
   const s = useStyles();
   const pois = usePois();
+  // attractions the host chose to show only among the beaches are not listed here
+  const all = useMemo(() => (pois.data ?? []).filter(isAttraction), [pois.data]);
   const [cat, setCat] = useState("all");
   const [q, setQ] = useState("");
   const { unlocked } = useGuestAccess();
@@ -35,7 +37,7 @@ export default function PlacesScreen() {
   ];
 
   const filtered = useMemo(() => {
-    let list = pois.data ?? [];
+    let list = all;
     if (cat !== "all") list = list.filter((p) => p.category === cat);
     if (q.trim()) {
       const needle = q.toLowerCase();
@@ -44,7 +46,7 @@ export default function PlacesScreen() {
       );
     }
     return list;
-  }, [pois.data, cat, q]);
+  }, [all, cat, q]);
   const { width } = useWindowDimensions();
   const cols = width >= 1100 ? 3 : width >= 600 ? 2 : 1;
   // must-see first, then with a photo, then by name
@@ -52,8 +54,8 @@ export default function PlacesScreen() {
     () => [...filtered].sort((a, b) => Number(!!b.must_see) - Number(!!a.must_see) || Number(!!b.image_url) - Number(!!a.image_url) || a.name.localeCompare(b.name)),
     [filtered],
   );
-  const examples = (pois.data ?? []).filter((p) => FREE_PLACES.includes(p.name));
-  const lockedNames = (pois.data ?? []).filter((p) => !FREE_PLACES.includes(p.name)).slice(0, 6).map((p) => p.name);
+  const examples = all.filter((p) => FREE_PLACES.includes(p.name));
+  const lockedNames = all.filter((p) => !FREE_PLACES.includes(p.name)).slice(0, 6).map((p) => p.name);
 
 
   const renderItem = ({ item }: { item: Poi }) => (
@@ -109,7 +111,7 @@ export default function PlacesScreen() {
               <LockedSection
                 compact
                 names={lockedNames}
-                title={t("lock.places_title", { count: Math.max(0, (pois.data?.length ?? 0) - examples.length) })}
+                title={t("lock.places_title", { count: Math.max(0, all.length - examples.length) })}
                 text={t("lock.places_text")}
               />
             )

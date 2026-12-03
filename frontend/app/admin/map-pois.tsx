@@ -15,6 +15,7 @@ import { api, mediaUri } from "@/src/lib/api";
 import { pickAndUploadImage } from "@/src/lib/upload";
 import { Image } from "expo-image";
 import { Poi } from "@/src/lib/queries";
+import { useBeaches } from "@/src/lib/beachData";
 import { downloadAuthedFile, uploadAuthedFile } from "@/src/lib/adminFiles";
 
 const WORD = ["application/vnd.openxmlformats-officedocument.wordprocessingml.document"];
@@ -33,6 +34,8 @@ export default function AdminMapPois() {
   const [busy, setBusy] = useState(false);
   const [io, setIo] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const beaches = useBeaches(true);
+  const [beachQ, setBeachQ] = useState("");
 
   const uploadPhoto = async () => {
     setUploading(true);
@@ -105,12 +108,15 @@ export default function AdminMapPois() {
       maps_query: editing.maps_query || null,
       must_see: !!editing.must_see,
       to_verify: editing.to_verify ?? [],
+      beach_role: editing.beach_role || "attraction",
+      beach_id: editing.beach_role && editing.beach_role !== "attraction" ? editing.beach_id || "new" : editing.beach_id || null,
     };
     try {
       if (editing.id) await api.put(`/pois/${editing.id}`, payload);
       else await api.post("/pois", payload);
       toast.show("Attrazione salvata", "success");
       qc.invalidateQueries({ queryKey: ["pois"] });
+      qc.invalidateQueries({ queryKey: ["beaches"] });
       setEditing(null);
     } catch (e: any) {
       toast.show(e?.response?.data?.detail || "Errore", "error");
@@ -236,6 +242,9 @@ export default function AdminMapPois() {
                 <View style={{ flex: 1 }}>
                   <Text style={s.itemName}>{p.name}</Text>
                   <Text style={s.itemMeta}>{p.town ?? "—"} · {p.province ?? "—"} · {p.lat.toFixed(4)},{p.lng.toFixed(4)}</Text>
+                  {p.beach_role === "both" || p.beach_role === "beach" ? (
+                    <Text style={s.roleTag}>{p.beach_role === "both" ? "🏛️ + 🏖️ Attrazione e spiaggia" : "🏖️ Solo nella sezione Spiagge"}</Text>
+                  ) : null}
                   {!p.description ? <Text style={s.incomplete}>scheda da completare</Text> : null}
                   {(p.to_verify ?? []).length ? (
                     <Text style={s.verifyPill}>⚠️ {(p.to_verify ?? []).length} da verificare</Text>
@@ -294,6 +303,60 @@ export default function AdminMapPois() {
                 <Text style={s.mustTxt}>⭐ Contrassegna come «Imperdibile»</Text>
               </Pressable>
 
+              {label("Dove compare")}
+              <ChipRow
+                items={[
+                  { key: "attraction", label: "🏛️ Solo attrazione" },
+                  { key: "both", label: "🏛️ + 🏖️ Attrazione e spiaggia" },
+                  { key: "beach", label: "🏖️ Solo spiaggia" },
+                ]}
+                selected={editing?.beach_role || "attraction"}
+                onSelect={(k) =>
+                  setEditing((e) => ({
+                    ...e,
+                    beach_role: k as Poi["beach_role"],
+                    // first time it becomes a beach: suggest the beach with the same name, if there is one
+                    beach_id: e?.beach_id || (k !== "attraction" ? suggestBeach(e?.name ?? "", beaches.data ?? []) : undefined),
+                  }))
+                }
+              />
+              <Text style={s.tip}>
+                {(editing?.beach_role || "attraction") === "attraction"
+                  ? "Compare solo tra i luoghi e le attrazioni."
+                  : editing?.beach_role === "both"
+                    ? "Compare tra le attrazioni e anche nella sezione Spiagge, con i pulsanti che collegano le due schede."
+                    : "Sparisce dall'elenco delle attrazioni e resta solo nella sezione Spiagge. Non viene cancellata: puoi rimetterla quando vuoi."}
+              </Text>
+              {editing?.beach_role === "both" || editing?.beach_role === "beach" ? (
+                <View style={s.beachBox} testID="f-beach-link">
+                  <Text style={s.label}>Spiaggia collegata</Text>
+                  <Text style={s.beachSel}>
+                    {editing.beach_id && editing.beach_id !== "new"
+                      ? `🏖️ ${(beaches.data ?? []).find((b) => b.id === editing.beach_id)?.name ?? editing.beach_id}`
+                      : "➕ Nuova scheda spiaggia, creata da questa attrazione"}
+                  </Text>
+                  <Field value={beachQ} onChangeText={setBeachQ} placeholder="Cerca un'altra spiaggia della sezione Spiagge" icon="magnify" testID="f-beach-search" />
+                  <View style={s.beachChoices}>
+                    {(beaches.data ?? [])
+                      .filter((b) => {
+                        const needle = (beachQ || editing.name || "").toLowerCase().split(/[\s,()-]+/).filter((w) => w.length > 3);
+                        const hay = `${b.name} ${b.location}`.toLowerCase();
+                        return beachQ ? hay.includes(beachQ.toLowerCase()) : needle.some((w) => hay.includes(w));
+                      })
+                      .slice(0, 8)
+                      .map((b) => (
+                        <Pressable key={b.id} testID={`f-beach-${b.id}`} onPress={() => setEditing((e) => ({ ...e, beach_id: b.id }))} style={[s.beachChip, editing.beach_id === b.id && s.beachChipOn]}>
+                          <Text style={[s.beachChipTxt, editing.beach_id === b.id && { color: "#FFFFFF" }]}>{b.name} · {b.location}</Text>
+                        </Pressable>
+                      ))}
+                    <Pressable testID="f-beach-new" onPress={() => setEditing((e) => ({ ...e, beach_id: "new" }))} style={[s.beachChip, (!editing.beach_id || editing.beach_id === "new") && s.beachChipOn]}>
+                      <Text style={[s.beachChipTxt, (!editing.beach_id || editing.beach_id === "new") && { color: "#FFFFFF" }]}>➕ Crea nuova spiaggia</Text>
+                    </Pressable>
+                  </View>
+                  <Text style={s.tip}>Se crei una nuova spiaggia, prende nome, posizione, descrizione e foto da questa attrazione. Poi completa venti, parcheggio e servizi da Admin › Spiagge.</Text>
+                </View>
+              ) : null}
+
               {vlabel("Descrizione", "description")}
               <Field value={editing?.description || ""} onChangeText={(v) => setEditing((e) => ({ ...e, description: v }))} placeholder="Descrizione" multiline testID="f-desc" />
               {vlabel("Orari di apertura", "hours")}
@@ -342,6 +405,16 @@ export default function AdminMapPois() {
   );
 }
 
+/** Beach of the Beaches section whose name matches the attraction's, if any. */
+function suggestBeach(name: string, list: { id: string; name: string; location: string }[]): string | undefined {
+  const words = name.toLowerCase().replace(/spiaggia (di|delle|dell'|della)?/g, "").split(/[\s,()'-]+/).filter((w) => w.length > 3);
+  const scored = list
+    .map((b) => ({ id: b.id, n: words.filter((w) => `${b.name} ${b.location}`.toLowerCase().includes(w)).length }))
+    .filter((x) => x.n > 0)
+    .sort((a, b) => b.n - a.n);
+  return scored[0]?.id;
+}
+
 function IoBtn({ icon, label, onPress, c, s, testID }: any) {
   return (
     <Pressable testID={testID} onPress={onPress} style={s.ioBtn}>
@@ -353,6 +426,13 @@ function IoBtn({ icon, label, onPress, c, s, testID }: any) {
 
 const useStyles = makeStyles((c) => ({
   screen: { flex: 1, backgroundColor: c.surface },
+  roleTag: { color: c.info, fontSize: 12, fontWeight: "700", fontFamily: fonts.body, marginTop: 2 },
+  beachBox: { gap: spacing.xs, padding: spacing.sm, borderRadius: radius.md, borderWidth: 1, borderColor: c.border, backgroundColor: c.surfaceTertiary },
+  beachSel: { color: c.onSurface, fontSize: 15, fontWeight: "700", fontFamily: fonts.body },
+  beachChoices: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
+  beachChip: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: radius.pill, borderWidth: 1, borderColor: c.border, backgroundColor: c.surfaceSecondary },
+  beachChipOn: { backgroundColor: c.brandPrimary, borderColor: c.brandPrimary },
+  beachChipTxt: { color: c.onSurface, fontSize: 13, fontFamily: fonts.body },
   mapBox: { height: 340, marginHorizontal: spacing.md, borderRadius: radius.lg, overflow: "hidden", backgroundColor: c.surfaceTertiary, borderWidth: 1, borderColor: c.border },
   addBtn: { width: 40, height: 40, borderRadius: radius.pill, backgroundColor: c.brandPrimary, alignItems: "center", justifyContent: "center" },
   hint: { color: c.muted, fontSize: 12, fontFamily: fonts.body, lineHeight: 17 },

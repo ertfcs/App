@@ -7,7 +7,9 @@ import { Icon, IconName } from "@/src/components/Icon";
 import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
 import { analyzeBeach, type Beach } from "@/src/lib/beaches";
-import { beachText } from "@/src/lib/beachData";
+import { beachText, type BeachLink } from "@/src/lib/beachData";
+import { useItinerary } from "@/src/lib/itinerary";
+import { router } from "expo-router";
 import { localizeDish, type MergedDish } from "@/src/lib/dishes";
 import { useFavorites } from "@/src/lib/favorites";
 
@@ -148,16 +150,26 @@ export function BeachCard({
   image,
   credit,
   extra,
+  link,
 }: {
   beach: Beach;
   windName: string;
   image?: number | { uri: string };
   credit?: string;
   extra?: { desc?: string; howTo?: string; tip?: string; mustSee?: boolean };
+  /** Linked attraction: "Discover the place", itinerary button and its photo when the beach has none. */
+  link?: BeachLink;
 }) {
   const { t, i18n } = useTranslation();
   const s = useStyles();
   const { colors } = useTheme();
+  const itin = useItinerary();
+  if (!image && link?.photo) {
+    image = { uri: link.photo.uri };
+    credit = link.photo.credit;
+  }
+  const itinId = link?.itinPoi?.id;
+  const added = itinId ? itin.has(itinId) : false;
   const bl = beachText(beach, i18n.language);
   const st = windName ? analyzeBeach(beach, windName) : "neutral";
   const status =
@@ -196,7 +208,33 @@ export function BeachCard({
         { icon: "🚗", label: t("ui.place.how_to"), value: extra?.howTo },
       ]}
       tip={extra?.tip ? { title: t("ui.ex.tip"), text: extra.tip } : bl.tips ? { title: t("ui.place.note"), text: bl.tips } : undefined}
+      extra={
+        link?.place ? (
+          <Pressable
+            testID={`beach-place-${beach.id}`}
+            onPress={() => router.push({ pathname: "/place/[id]", params: { id: link.place!.id } })}
+            style={({ pressed }) => [s.placeLink, pressed && { opacity: 0.8 }]}
+            accessibilityRole="link"
+          >
+            <Icon name="map-marker-star-outline" size={20} color={colors.brandText} />
+            <Text style={s.placeLinkTxt}>{t("ui.beaches.discover_place")}</Text>
+            <Icon name="chevron-right" size={18} color={colors.brandText} />
+          </Pressable>
+        ) : null
+      }
       actions={
+        <>
+        {itinId ? (
+          <Pressable
+            testID={`beach-add-${beach.id}`}
+            onPress={() => itin.toggle(itinId)}
+            style={({ pressed }) => [s.mainBtn, s.oliveBtn, added && s.oliveBtnOn, pressed && { opacity: 0.85 }]}
+            accessibilityRole="button"
+          >
+            <Icon name={added ? "check" : "calendar-plus"} size={18} color={added ? colors.olive : "#FFFFFF"} />
+            <Text style={[s.mainTxt, added && { color: colors.olive }]}>{added ? t("ui.ex.added") : t("ui.place.add")}</Text>
+          </Pressable>
+        ) : null}
         <Pressable
           testID={`beach-dir-${beach.id}`}
           onPress={() =>
@@ -208,6 +246,7 @@ export function BeachCard({
           <Icon name="directions" size={18} color="#FFFFFF" />
           <Text style={s.mainTxt}>{t("ui.beaches.take_me")}</Text>
         </Pressable>
+        </>
       }
     />
   );
@@ -238,5 +277,9 @@ const useStyles = makeStyles((c) => ({
   actions: { flexDirection: "row", gap: spacing.sm, marginTop: "auto", paddingTop: 4 },
   mainBtn: { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingVertical: 10, borderRadius: radius.md, backgroundColor: c.brandPrimary, borderWidth: 1, borderColor: c.brandPrimary },
   mainBtnOn: { backgroundColor: c.surfaceSecondary },
+  oliveBtn: { backgroundColor: c.olive, borderColor: c.olive },
+  oliveBtnOn: { backgroundColor: c.surfaceSecondary },
+  placeLink: { flexDirection: "row", alignItems: "center", gap: 8, padding: 10, borderRadius: radius.md, borderWidth: 1, borderColor: c.border, backgroundColor: c.terracottaSoft },
+  placeLinkTxt: { flex: 1, color: c.brandText, fontSize: 14, fontWeight: "700", fontFamily: fonts.body },
   mainTxt: { color: "#FFFFFF", fontSize: 14, fontWeight: "700", fontFamily: fonts.body },
 }));

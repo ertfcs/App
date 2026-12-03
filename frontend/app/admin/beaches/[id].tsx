@@ -14,6 +14,7 @@ import { useAuth } from "@/src/lib/auth";
 import { api, mediaUri } from "@/src/lib/api";
 import { pickAndUploadImage } from "@/src/lib/upload";
 import { useBeaches, type MergedBeach } from "@/src/lib/beachData";
+import { usePois } from "@/src/lib/queries";
 
 const WINDS = ["Tramontana", "Grecale", "Levante", "Scirocco", "Ostro", "Libeccio", "Ponente", "Maestrale"];
 type Form = Record<string, string>;
@@ -61,6 +62,12 @@ function BeachEditor({ beach }: { beach: MergedBeach }) {
   const [good, setGood] = useState<string[]>(beach.wind_good ?? []);
   const [bad, setBad] = useState<string[]>(beach.wind_bad ?? []);
   const [image, setImage] = useState(beach.image ?? "");
+  // Link with the attractions: shown only here ("beach") or also among the attractions ("both")
+  const pois = usePois();
+  const linked = (pois.data ?? []).filter((p) => p.beach_id === id && (p.beach_role === "both" || p.beach_role === "beach"));
+  const linkedMain = linked.find((p) => p.beach_role === "both") ?? linked[0];
+  const currentMode = linked.some((p) => p.beach_role === "both") ? "both" : "beach";
+  const [mode, setMode] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
 
   const set = (k: string) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
@@ -68,9 +75,17 @@ function BeachEditor({ beach }: { beach: MergedBeach }) {
     setList(list.includes(w) ? list.filter((x) => x !== w) : [...list, w]);
 
   const save = useMutation({
-    mutationFn: async () => api.put(`/beaches/${id}`, { ...form, ...flags, parking_type: parking, wind_good: good, wind_bad: bad, image: image || null }),
+    mutationFn: async () => {
+      await api.put(`/beaches/${id}`, { ...form, ...flags, parking_type: parking, wind_good: good, wind_bad: bad, image: image || null });
+      if (mode && mode !== currentMode) {
+        await api.put(`/beaches/${id}/attraction`, {
+          mode, name: form.name, location: form.location, prov: form.prov, lat: beach.lat, lng: beach.lng, desc: form.desc, image: image || null,
+        });
+      }
+    },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["beaches"] });
+      qc.invalidateQueries({ queryKey: ["pois"] });
       toast.show("Spiaggia salvata", "success");
       router.back();
     },
@@ -133,6 +148,22 @@ function BeachEditor({ beach }: { beach: MergedBeach }) {
         <Button testID="b-photo" label={image ? "Cambia foto" : "Carica foto dal telefono"} icon="image-plus" variant="outline" onPress={upload} loading={uploading} />
         <Field value={image} onChangeText={setImage} placeholder="oppure incolla un URL foto" icon="link-variant" autoCapitalize="none" testID="b-image" />
 
+        {label("Dove compare")}
+        <ChipRow
+          items={[{ key: "beach", label: "🏖️ Solo spiaggia" }, { key: "both", label: "🏛️ + 🏖️ Anche tra le attrazioni" }]}
+          selected={mode ?? currentMode}
+          onSelect={setMode}
+        />
+        <Text style={s.hint}>
+          {(mode ?? currentMode) === "both"
+            ? linkedMain
+              ? `Compare anche tra le attrazioni con la scheda «${linkedMain.name}». Le due schede sono collegate da un pulsante.`
+              : "Al salvataggio viene creata una scheda attrazione con nome, posizione, descrizione e foto di questa spiaggia. Orari e prezzi li completi da Admin › Attrazioni."
+            : linkedMain
+              ? `La scheda attrazione «${linkedMain.name}» resta nascosta dall'elenco delle attrazioni (non viene cancellata).`
+              : "Compare solo nella sezione Spiagge."}
+        </Text>
+
         {label("Nome")}
         <Field value={form.name ?? ""} onChangeText={set("name")} placeholder="Nome spiaggia" testID="b-name" />
         <View style={s.row2}>
@@ -186,7 +217,7 @@ function BeachEditor({ beach }: { beach: MergedBeach }) {
         <Text style={s.hint}>{"I testi che scrivi qui valgono per l'italiano; le altre lingue restano quelle già presenti."}</Text>
 
         <Button testID="b-save" label="Salva spiaggia" icon="content-save" onPress={() => save.mutate()} loading={save.isPending} />
-        <Button testID="b-reset" label="Ripristina originale" icon="restore" variant="outline" onPress={() => reset.mutate()} loading={reset.isPending} />
+        <Button testID="b-reset" label={beach.custom ? "Elimina questa spiaggia" : "Ripristina originale"} icon={beach.custom ? "trash-can-outline" : "restore"} variant="outline" onPress={() => reset.mutate()} loading={reset.isPending} />
       </KeyboardAwareScrollView>
     </View>
   );

@@ -1289,5 +1289,245 @@ export const beachTextI18n: Record<string, Record<string, string>> = {
   "es": "Gratis para bicis y scooters en la explanada de tierra junto a la ensenada.",
   "fr": "Gratuit pour vélos et scooters sur le terre-plein derrière l'anse.",
   "de": "Kostenlos für Räder und Roller auf dem Schotterplatz direkt an der Bucht."
+ },
+ "Scogli e piccole calette di sabbia": {
+  "es": "Rocas y pequeñas calas de arena",
+  "fr": "Rochers et petites criques de sable",
+  "de": "Felsen und kleine Sandbuchten"
+ },
+ "Per una spiaggia di sabbia con lidi c'è Lido Valderice, a pochi minuti in auto.": {
+  "es": "Para una playa de arena con chiringuitos está Lido Valderice, a pocos minutos en coche.",
+  "fr": "Pour une plage de sable avec des établissements, Lido Valderice est à quelques minutes en voiture.",
+  "de": "Für einen Sandstrand mit Strandbädern liegt Lido Valderice wenige Autominuten entfernt."
+ },
+ "Borgo di pescatori sotto Monte Erice, con la tonnara storica e il porticciolo. Mare limpido tra scogli bassi e piccoli tratti di sabbia.": {
+  "es": "Pueblo de pescadores bajo el monte Erice, con la almadraba histórica y el pequeño puerto. Mar transparente entre rocas bajas y pequeños tramos de arena.",
+  "fr": "Village de pêcheurs au pied du mont Erice, avec sa madrague historique et son petit port. Eau limpide entre des rochers bas et de petites portions de sable.",
+  "de": "Fischerdorf unterhalb des Monte Erice mit historischer Thunfischanlage und kleinem Hafen. Klares Wasser zwischen flachen Felsen und kleinen Sandstücken."
+ },
+ "Bar e ristoranti di pesce nel borgo": {
+  "es": "Bares y restaurantes de pescado en el pueblo",
+  "fr": "Bars et restaurants de poisson dans le village",
+  "de": "Bars und Fischrestaurants im Dorf"
+ },
+ "Roccioso, a tratti sabbioso": {
+  "es": "Rocoso, con tramos de arena",
+  "fr": "Rocheux, sableux par endroits",
+  "de": "Felsig, stellenweise sandig"
+ },
+ "Gratuito e non custodito vicino al porticciolo e lungo la strada del borgo.": {
+  "es": "Gratis y sin vigilancia junto al puerto y a lo largo de la calle del pueblo.",
+  "fr": "Gratuit et non surveillé près du port et le long de la route du village.",
+  "de": "Kostenlos und unbewacht am Hafen und entlang der Dorfstraße."
+ },
+ "Sabbia e ciottoli": {
+  "es": "Arena y guijarros",
+  "fr": "Sable et galets",
+  "de": "Sand und Kiesel"
+ },
+ "Prima del bagno controlla sul sito del Comune di Palermo i tratti vietati alla balneazione.": {
+  "es": "Antes del baño, consulta en la web del Ayuntamiento de Palermo los tramos donde está prohibido bañarse.",
+  "fr": "Avant la baignade, vérifiez sur le site de la Ville de Palerme les zones où elle est interdite.",
+  "de": "Vor dem Baden auf der Website der Stadt Palermo prüfen, wo das Baden verboten ist."
+ },
+ "Borgata di pescatori ai piedi di Monte Pellegrino, con la tonnara Florio e piccoli lidi su pedane di legno.": {
+  "es": "Barrio de pescadores al pie del monte Pellegrino, con la almadraba Florio y pequeños chiringuitos sobre tarimas de madera.",
+  "fr": "Quartier de pêcheurs au pied du mont Pellegrino, avec la madrague Florio et de petits établissements sur des plateformes en bois.",
+  "de": "Fischerviertel am Fuß des Monte Pellegrino mit der Thunfischanlage Florio und kleinen Strandbädern auf Holzplattformen."
+ },
+ "Lidi con bar, pizzerie e ristoranti di pesce nella borgata": {
+  "es": "Chiringuitos con bar, pizzerías y restaurantes de pescado en el barrio",
+  "fr": "Établissements avec bar, pizzerias et restaurants de poisson dans le quartier",
+  "de": "Strandbäder mit Bar, Pizzerien und Fischrestaurants im Viertel"
+ },
+ "Ciottoli e scogli, scende presto": {
+  "es": "Guijarros y rocas, cubre pronto",
+  "fr": "Galets et rochers, profond rapidement",
+  "de": "Kiesel und Felsen, schnell tief"
+ },
+ "Su strada nella borgata: gratuito, ma difficile da trovare nei weekend d'estate.": {
+  "es": "En la calle del barrio: gratis, pero difícil de encontrar los fines de semana de verano.",
+  "fr": "Dans la rue du quartier : gratuit, mais difficile à trouver les week-ends d'été.",
+  "de": "Am Straßenrand im Viertel: kostenlos, an Sommerwochenenden aber schwer zu finden."
+ },
+ "Scogli e ciottoli": {
+  "es": "Rocas y guijarros",
+  "fr": "Rochers et galets",
+  "de": "Felsen und Kiesel"
+ },
+ "Abbinala alla visita del parco archeologico di Solunto, sulla collina sopra la baia.": {
+  "es": "Combínala con la visita al parque arqueológico de Solunto, en la colina sobre la bahía.",
+  "fr": "À combiner avec la visite du parc archéologique de Solonte, sur la colline au-dessus de la baie.",
+  "de": "Lässt sich gut mit dem Archäologischen Park Solunto auf dem Hügel über der Bucht verbinden."
+ },
+ "Piccola baia selvaggia tra Porticello e Solunto, con acqua limpida e scogli bassi.": {
+  "es": "Pequeña bahía salvaje entre Porticello y Solunto, con agua transparente y rocas bajas.",
+  "fr": "Petite baie sauvage entre Porticello et Solonte, à l'eau limpide et aux rochers bas.",
+  "de": "Kleine, wilde Bucht zwischen Porticello und Solunto mit klarem Wasser und flachen Felsen."
+ },
+ "Nessun servizio in spiaggia: bar e ristoranti a Porticello": {
+  "es": "Sin servicios en la playa: bares y restaurantes en Porticello",
+  "fr": "Aucun service sur la plage : bars et restaurants à Porticello",
+  "de": "Keine Einrichtungen am Strand: Bars und Restaurants in Porticello"
+ },
+ "Roccioso": {
+  "es": "Rocoso",
+  "fr": "Rocheux",
+  "de": "Felsig"
+ },
+ "Strisce blu e qualche posto libero lungo la strada per Porticello; d'estate conviene arrivare presto.": {
+  "es": "Zona azul y algunas plazas libres en la carretera a Porticello; en verano conviene llegar pronto.",
+  "fr": "Stationnement payant et quelques places gratuites sur la route de Porticello ; en été, arrivez tôt.",
+  "de": "Gebührenpflichtige Parkplätze und einige freie Plätze an der Straße nach Porticello; im Sommer früh kommen."
+ },
+ "Al tramonto il sole scende dietro le Egadi.": {
+  "es": "Al atardecer el sol se pone detrás de las Égadas.",
+  "fr": "Au coucher, le soleil descend derrière les îles Égades.",
+  "de": "Bei Sonnenuntergang versinkt die Sonne hinter den Ägadischen Inseln."
+ },
+ "Lunga spiaggia di sabbia a sud di Trapani, con vista sulle Egadi e mare basso adatto ai bambini.": {
+  "es": "Larga playa de arena al sur de Trapani, con vistas a las Égadas y agua poco profunda ideal para niños.",
+  "fr": "Longue plage de sable au sud de Trapani, avec vue sur les Égades et une eau peu profonde idéale pour les enfants.",
+  "de": "Langer Sandstrand südlich von Trapani mit Blick auf die Ägadischen Inseln und flachem, kinderfreundlichem Wasser."
+ },
+ "Lidi con bar e ristorante": {
+  "es": "Chiringuitos con bar y restaurante",
+  "fr": "Établissements avec bar et restaurant",
+  "de": "Strandbäder mit Bar und Restaurant"
+ },
+ "Ampio parcheggio vicino alla spiaggia; i lidi hanno anche un parcheggio per i clienti.": {
+  "es": "Amplio aparcamiento junto a la playa; los chiringuitos también tienen aparcamiento para clientes.",
+  "fr": "Grand parking près de la plage ; les établissements ont aussi un parking pour leurs clients.",
+  "de": "Großer Parkplatz nahe am Strand; die Strandbäder haben auch Kundenparkplätze."
+ },
+ "Ciottoli e scogli": {
+  "es": "Guijarros y rocas",
+  "fr": "Galets et rochers",
+  "de": "Kiesel und Felsen"
+ },
+ "A pagamento, su prenotazione": {
+  "es": "De pago, con reserva",
+  "fr": "Payant, sur réservation",
+  "de": "Kostenpflichtig, mit Reservierung"
+ },
+ "La tonnara storica davanti ai faraglioni: si fa il bagno tra gli scogli e le vecchie barche, in uno dei posti più fotografati della Sicilia.": {
+  "es": "La almadraba histórica frente a los farallones: te bañas entre las rocas y las barcas antiguas, en uno de los lugares más fotografiados de Sicilia.",
+  "fr": "La madrague historique face aux faraglioni : on se baigne entre les rochers et les vieilles barques, dans l'un des lieux les plus photographiés de Sicile.",
+  "de": "Die historische Thunfischanlage vor den Faraglioni: Man badet zwischen Felsen und alten Booten, an einem der meistfotografierten Orte Siziliens."
+ },
+ "Ingressi a numero chiuso": {
+  "es": "Aforo limitado",
+  "fr": "Entrées limitées",
+  "de": "Begrenzter Einlass"
+ },
+ "Bar e ristoranti nel borgo di Scopello, a pochi minuti a piedi": {
+  "es": "Bares y restaurantes en el pueblo de Scopello, a pocos minutos a pie",
+  "fr": "Bars et restaurants dans le village de Scopello, à quelques minutes à pied",
+  "de": "Bars und Restaurants im Dorf Scopello, wenige Gehminuten entfernt"
+ },
+ "Parcheggi a pagamento vicino al borgo di Scopello; poi si scende a piedi.": {
+  "es": "Aparcamientos de pago cerca del pueblo de Scopello; luego se baja a pie.",
+  "fr": "Parkings payants près du village de Scopello ; on descend ensuite à pied.",
+  "de": "Gebührenpflichtige Parkplätze nahe dem Dorf Scopello; dann zu Fuß hinunter."
+ },
+ "Sentiero a piedi": {
+  "es": "Sendero a pie",
+  "fr": "Sentier à pied",
+  "de": "Fußweg"
+ },
+ "Usa le scarpette da scoglio e arriva presto: d'estate tra gli scogli c'è poco posto.": {
+  "es": "Usa escarpines y llega pronto: en verano hay poco sitio entre las rocas.",
+  "fr": "Mettez des chaussures d'eau et arrivez tôt : en été, il y a peu de place sur les rochers.",
+  "de": "Badeschuhe tragen und früh kommen: Im Sommer ist auf den Felsen wenig Platz."
+ },
+ "Lunga scogliera nella riserva naturale di Capo Gallo, con acqua cristallina e fondali ricchi di pesci.": {
+  "es": "Larga costa rocosa en la reserva natural de Capo Gallo, con agua cristalina y fondos llenos de peces.",
+  "fr": "Longue côte rocheuse dans la réserve naturelle de Capo Gallo, à l'eau cristalline et aux fonds riches en poissons.",
+  "de": "Lange Felsküste im Naturschutzgebiet Capo Gallo mit kristallklarem Wasser und fischreichem Meeresgrund."
+ },
+ "Media (spazio limitato tra gli scogli)": {
+  "es": "Media (poco espacio entre las rocas)",
+  "fr": "Moyenne (peu de place sur les rochers)",
+  "de": "Mittel (wenig Platz auf den Felsen)"
+ },
+ "Nessun servizio: porta acqua e cibo": {
+  "es": "Sin servicios: lleva agua y comida",
+  "fr": "Aucun service : apportez eau et nourriture",
+  "de": "Keine Einrichtungen: Wasser und Essen mitbringen"
+ },
+ "Si lascia l'auto a Punta Barcarello (Sferracavallo) e si prosegue a piedi lungo il sentiero; posti limitati.": {
+  "es": "Se deja el coche en Punta Barcarello (Sferracavallo) y se sigue a pie por el sendero; plazas limitadas.",
+  "fr": "On laisse la voiture à Punta Barcarello (Sferracavallo) et on continue à pied sur le sentier ; places limitées.",
+  "de": "Das Auto an der Punta Barcarello (Sferracavallo) lassen und zu Fuß auf dem Weg weitergehen; wenige Plätze."
+ },
+ "Torre Conca, una delle calette più belle della zona, è a pochi minuti.": {
+  "es": "Torre Conca, una de las calas más bonitas de la zona, está a pocos minutos.",
+  "fr": "Torre Conca, l'une des plus belles criques du coin, est à quelques minutes.",
+  "de": "Torre Conca, eine der schönsten Buchten der Gegend, liegt wenige Minuten entfernt."
+ },
+ "Lunga spiaggia della borgata di Finale, tra tratti di sabbia e ciottoli, con lidi e spiaggia libera.": {
+  "es": "Larga playa del pueblo de Finale, con tramos de arena y guijarros, chiringuitos y zona libre.",
+  "fr": "Longue plage du village de Finale, entre sable et galets, avec des établissements et une partie libre.",
+  "de": "Langer Strand im Ortsteil Finale mit Sand- und Kiesabschnitten, Strandbädern und freiem Strand."
+ },
+ "Lidi, bar e ristoranti nella borgata": {
+  "es": "Chiringuitos, bares y restaurantes en el pueblo",
+  "fr": "Établissements, bars et restaurants dans le village",
+  "de": "Strandbäder, Bars und Restaurants im Ort"
+ },
+ "Scende abbastanza presto": {
+  "es": "Cubre bastante pronto",
+  "fr": "Devient assez vite profond",
+  "de": "Wird recht schnell tief"
+ },
+ "Su strada vicino agli accessi alla spiaggia.": {
+  "es": "En la calle, cerca de los accesos a la playa.",
+  "fr": "Dans la rue, près des accès à la plage.",
+  "de": "Am Straßenrand nahe den Strandzugängen."
+ },
+ "Ciottoli e calette": {
+  "es": "Guijarros y calas",
+  "fr": "Galets et criques",
+  "de": "Kiesel und Buchten"
+ },
+ "A piedi o in barca": {
+  "es": "A pie o en barca",
+  "fr": "À pied ou en bateau",
+  "de": "Zu Fuß oder per Boot"
+ },
+ "Il giro dell'isola in barca con i pescatori del porto è il modo migliore per vedere grotte e cale.": {
+  "es": "La vuelta a la isla en barca con los pescadores del puerto es la mejor forma de ver grutas y calas.",
+  "fr": "Le tour de l'île en bateau avec les pêcheurs du port est le meilleur moyen de voir grottes et criques.",
+  "de": "Eine Bootsfahrt rund um die Insel mit den Fischern vom Hafen ist die beste Art, Grotten und Buchten zu sehen."
+ },
+ "L'isola più selvaggia delle Egadi. Dal paese si arriva a piedi a Scalo Vecchio, Scalo Nuovo e alla Praia dei Nacchi; le cale più belle, come Cala Bianca, si raggiungono in barca.": {
+  "es": "La isla más salvaje de las Égadas. Desde el pueblo se llega a pie a Scalo Vecchio, Scalo Nuovo y la Praia dei Nacchi; las calas más bonitas, como Cala Bianca, se alcanzan en barca.",
+  "fr": "La plus sauvage des îles Égades. Depuis le village, on rejoint à pied Scalo Vecchio, Scalo Nuovo et la Praia dei Nacchi ; les plus belles criques, comme Cala Bianca, se rejoignent en bateau.",
+  "de": "Die wildeste der Ägadischen Inseln. Vom Dorf aus erreicht man zu Fuß Scalo Vecchio, Scalo Nuovo und die Praia dei Nacchi; die schönsten Buchten wie Cala Bianca nur per Boot."
+ },
+ "Bassa": {
+  "es": "Baja",
+  "fr": "Faible",
+  "de": "Niedrig"
+ },
+ "Nessun servizio nelle cale: bar e ristoranti in paese": {
+  "es": "Sin servicios en las calas: bares y restaurantes en el pueblo",
+  "fr": "Aucun service dans les criques : bars et restaurants au village",
+  "de": "Keine Einrichtungen in den Buchten: Bars und Restaurants im Dorf"
+ },
+ "Ciottoli, subito profondo": {
+  "es": "Guijarros, profundo enseguida",
+  "fr": "Galets, profond tout de suite",
+  "de": "Kiesel, sofort tief"
+ },
+ "Sull'isola l'auto non serve: si gira a piedi o in barca.": {
+  "es": "En la isla no hace falta coche: se recorre a pie o en barca.",
+  "fr": "Pas besoin de voiture sur l'île : on se déplace à pied ou en bateau.",
+  "de": "Auf der Insel braucht man kein Auto: zu Fuß oder per Boot."
+ },
+ "Da fine settembre 2026 la Tonnara è chiusa al pubblico e un tratto di costa davanti ai Faraglioni risulta vietato alla balneazione: verifica prima di andare. Quando riapre, l'ingresso è a pagamento e a numero chiuso, con prenotazione sul sito ufficiale.": {
+  "es": "Desde finales de septiembre de 2026 la Tonnara está cerrada al público y un tramo de costa frente a los farallones figura como prohibido para el baño: compruébalo antes de ir. Cuando reabra, la entrada es de pago y con aforo limitado, con reserva en la web oficial.",
+  "fr": "Depuis fin septembre 2026, la Tonnara est fermée au public et une portion de côte devant les faraglioni est signalée comme interdite à la baignade : vérifiez avant d'y aller. À sa réouverture, l'entrée est payante et limitée, sur réservation sur le site officiel.",
+  "de": "Seit Ende September 2026 ist die Tonnara für Besucher geschlossen, und ein Küstenabschnitt vor den Faraglioni gilt als Badeverbotszone: vor dem Besuch prüfen. Nach der Wiedereröffnung ist der Eintritt kostenpflichtig und begrenzt, mit Reservierung auf der offiziellen Website."
  }
 };

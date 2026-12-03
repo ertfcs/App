@@ -1,0 +1,113 @@
+{
+ "date": "2026-12-03",
+ "note": "Decided with Matteo: places worth a visit even without swimming stay attractions (both); plain beaches are shown only in the Beaches section (beach). The Tonnara di Scopello has been closed since late September 2026: its beach card starts hidden, to be shown from the admin when it reopens.",
+ "roles": {
+  "Spiaggia di Scopello e Faraglioni": [
+   "attraction",
+   "tonnara-scopello"
+  ],
+  "San Vito Lo Capo": [
+   "both",
+   "san-vito-lo-capo"
+  ],
+  "Spiaggia di Mondello": [
+   "both",
+   "mondello"
+  ],
+  "Marettimo (Isole Egadi)": [
+   "both",
+   "marettimo"
+  ],
+  "Capo Gallo - Cala Rossa": [
+   "both",
+   "capo-gallo"
+  ],
+  "Riserva dello Zingaro": [
+   "both",
+   "zingaro"
+  ],
+  "Spiaggia di Aspra": [
+   "beach",
+   "aspra"
+  ],
+  "Spiaggia di Selinunte (Marinella)": [
+   "beach",
+   "marinella-selinunte"
+  ],
+  "Spiaggia di Bonagia (Valderice)": [
+   "beach",
+   "bonagia"
+  ],
+  "Alcamo Marina": [
+   "beach",
+   "alcamo-marina"
+  ],
+  "Spiaggia di Terrasini (Praia)": [
+   "beach",
+   "la-praiola"
+  ],
+  "Spiaggia di Sferracavallo": [
+   "beach",
+   "sferracavallo"
+  ],
+  "Spiaggia dell'Arenella": [
+   "beach",
+   "arenella"
+  ],
+  "Baia dell'Olivella": [
+   "beach",
+   "olivella"
+  ],
+  "Spiaggia di Isola delle Femmine": [
+   "beach",
+   "isola-femmine"
+  ],
+  "Spiaggia delle Saline (Marsala)": [
+   "beach",
+   "san-teodoro"
+  ],
+  "Spiaggia di Tre Fontane": [
+   "beach",
+   "tre-fontane"
+  ],
+  "Lido Marausa": [
+   "beach",
+   "marausa"
+  ],
+  "Spiaggia di Cornino": [
+   "beach",
+   "cornino"
+  ],
+  "Spiaggia di Balestrate": [
+   "beach",
+   "balestrate"
+  ],
+  "Spiaggia di Trappeto": [
+   "beach",
+   "ciammarita"
+  ],
+  "Spiaggia di Cefalù": [
+   "beach",
+   "cefalu"
+  ],
+  "Pollina - Finale": [
+   "beach",
+   "finale-pollina"
+  ],
+  "Macari - Baia Santa Margherita": [
+   "beach",
+   "santa-margherita"
+  ],
+  "Cala dell'Uzzo (Zingaro)": [
+   "beach",
+   "zingaro"
+  ],
+  "Cala Bianca (Zingaro)": [
+   "beach",
+   "zingaro"
+  ]
+ },
+ "hide_beaches": [
+  "tonnara-scopello"
+ ]
+}

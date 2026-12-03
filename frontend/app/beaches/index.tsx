@@ -8,32 +8,16 @@ import { ChipRow, Field, Loading } from "@/src/components/ui";
 import { IconName } from "@/src/components/Icon";
 import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
-import { windFromDegrees, analyzeBeach, BeachStatus, beaches as builtInBeaches } from "@/src/lib/beaches";
-import { useBeaches, type MergedBeach } from "@/src/lib/beachData";
+import { analyzeBeach, BeachStatus, beaches as builtInBeaches } from "@/src/lib/beaches";
+import { fetchWeather } from "@/src/lib/beachWeather";
+import { usePois } from "@/src/lib/queries";
+import { useBeaches, useBeachLinks, type MergedBeach } from "@/src/lib/beachData";
 import { useGuestAccess } from "@/src/lib/guestAccess";
 import { LockedSection, UnlockedNote } from "@/src/components/LockedSection";
 import { ExampleBeachCard, FreeLabel, EXAMPLE_BEACH, beachExtras } from "@/src/components/GuestExamples";
 import { BeachCard } from "@/src/components/GuideCards";
 import { useTranslation } from "react-i18next";
 import { useLayout } from "@/src/lib/layout";
-
-type Weather = { temp: number; windSpeed: number; windName: string; windLabel: string; uv: number; sunset: string };
-
-async function fetchWeather(): Promise<Weather> {
-  const res = await fetch(
-    "https://api.open-meteo.com/v1/forecast?latitude=38.0667&longitude=13.0333&current_weather=true&daily=sunset,uv_index_max&timezone=Europe%2FRome",
-  );
-  const data = await res.json();
-  const w = windFromDegrees(data.current_weather.winddirection);
-  return {
-    temp: Math.round(data.current_weather.temperature),
-    windSpeed: Math.round(data.current_weather.windspeed),
-    windName: w.name,
-    windLabel: w.label,
-    uv: data.daily?.uv_index_max?.[0] ?? 6,
-    sunset: data.daily?.sunset?.[0]?.split("T")[1] ?? "20:15",
-  };
-}
 
 const NORTH = ["Tramontana", "Grecale", "Maestrale"];
 const SOUTH = ["Scirocco", "Ostro", "Libeccio"];
@@ -48,6 +32,8 @@ export default function BeachesScreen() {
   const { unlocked } = useGuestAccess();
   const beachData = useBeaches();
   const beaches: MergedBeach[] = beachData.data ?? builtInBeaches;
+  const pois = usePois();
+  const links = useBeachLinks(pois.data);
   const { width } = useWindowDimensions();
   const cols = width >= 1100 ? 3 : width >= 600 ? 2 : 1;
 
@@ -104,7 +90,7 @@ export default function BeachesScreen() {
 
   const renderItem = ({ item }: { item: MergedBeach }) => (
     <View style={{ flex: 1, paddingHorizontal: cols > 1 ? 0 : spacing.md }}>
-      <BeachCard beach={item} windName={windName} {...beachExtras(item, t)} />
+      <BeachCard beach={item} windName={windName} link={links.get(item.id)} {...beachExtras(item, t)} />
     </View>
   );
 

@@ -14,6 +14,8 @@ import asyncio
 import json
 import base64
 import csv
+import re
+import unicodedata
 from io import BytesIO, StringIO
 from datetime import datetime, timezone, timedelta, date
 from typing import List, Optional
@@ -32,7 +34,7 @@ from llm_client import LlmChat, UserMessage, TextDelta, StreamDone, ImageContent
 
 # Carmelo IA helpers
 from poi_tickets import apply_poi_tickets
-from poi_content import apply_poi_changes, apply_poi_content, apply_poi_corrections, split_quattro_canti
+from poi_content import apply_beach_roles, apply_poi_changes, apply_poi_content, apply_poi_corrections, split_quattro_canti
 import seo
 from carmelo_ai import (
     MODELS as CARMELO_MODELS,
@@ -339,6 +341,10 @@ class PoiIn(BaseModel):
     i18n: Optional[dict] = None        # traduzioni {lingua: {campo: testo}} (non modificate dall'admin)
     i18n_src: Optional[dict] = None    # testo italiano da cui è stata fatta ogni traduzione
     image_credit: Optional[str] = None  # "Foto: ..." shown on the photo (required by some licences)
+    # Link with the Beaches section: "attraction" (only here), "both" (attraction and beach), "beach" (only in the
+    # Beaches section: hidden from the attractions list). beach_id = linked beach; "new" creates one from this card.
+    beach_role: Optional[str] = None
+    beach_id: Optional[str] = None
 
 
 class DiscountCodeIn(BaseModel):
@@ -542,6 +548,8 @@ async def startup_event():
     await split_quattro_canti(db)
     # Dicembre 2026: "Oratori del Serpotta" diventa "Piazza San Domenico"; tolti Cantieri Culturali e Stand Florio.
     await apply_poi_changes(db)
+    # Dicembre 2026: spiagge-attrazioni collegate alla sezione Spiagge ("both") o mostrate solo lì ("beach").
+    await apply_beach_roles(db)
 
     # Seed POIs: inserimento idempotente per nome (case-insensitive).
     # Ad ogni avvio aggiunge solo i POI di DEFAULT_POIS che non esistono ancora,
@@ -3225,12 +3233,14 @@ async def lookup_poi(q: str = ""):
 async def create_poi(body: PoiIn, _: str = Depends(get_current_admin)):
     if body.category not in ("art", "beach", "nature"):
         raise HTTPException(status_code=400, detail="Categoria non valida")
+    _check_beach_role(body.beach_role)
     doc = {
         "id": str(uuid.uuid4()),
         **body.model_dump(),
         "info_updated": now_utc().date().isoformat(),
         "created_at": now_utc().isoformat(),
     }
+    doc["beach_id"] = await _ensure_beach_link(doc)
     await db.pois.insert_one(doc)
     doc.pop("_id", None)
     return doc
@@ -3240,15 +3250,55 @@ async def create_poi(body: PoiIn, _: str = Depends(get_current_admin)):
 async def update_poi(poi_id: str, body: PoiIn, _: str = Depends(get_current_admin)):
     if body.category not in ("art", "beach", "nature"):
         raise HTTPException(status_code=400, detail="Categoria non valida")
+    _check_beach_role(body.beach_role)
     data = body.model_dump()
-    for k in ("i18n", "i18n_src", "image_credit"):  # managed by the app, never cleared by an admin save
+    for k in ("i18n", "i18n_src", "image_credit", "beach_role", "beach_id"):  # never cleared by a save without them
         if data.get(k) is None:
             data.pop(k, None)
     data["info_updated"] = now_utc().date().isoformat()  # shown to guests as "information updated on"
-    res = await db.pois.update_one({"id": poi_id}, {"$set": data})
-    if res.matched_count == 0:
+    current = await db.pois.find_one({"id": poi_id}, {"_id": 0})
+    if not current:
         raise HTTPException(status_code=404, detail="POI non trovato")
-    return {"ok": True}
+    if "beach_role" in data or "beach_id" in data:
+        data["beach_id"] = await _ensure_beach_link({**current, **data})
+    await db.pois.update_one({"id": poi_id}, {"$set": data})
+    return {"ok": True, "beach_id": data.get("beach_id", current.get("beach_id"))}
+
+
+BEACH_ROLES = ("attraction", "both", "beach")
+
+
+def _check_beach_role(role: Optional[str]) -> None:
+    if role is not None and role not in BEACH_ROLES:
+        raise HTTPException(status_code=400, detail="Tipo non valido")
+
+
+async def _ensure_beach_link(poi: dict) -> Optional[str]:
+    """For an attraction that is also (or only) a beach, return the linked beach id. When none is chosen
+    (empty or "new"), a beach card is created in the Beaches section from the attraction's data; the admin
+    then completes winds, parking and services there."""
+    role = poi.get("beach_role") or "attraction"
+    beach_id = (poi.get("beach_id") or "").strip() or None
+    if role == "attraction":
+        return None if beach_id == "new" else beach_id
+    if beach_id and beach_id != "new":
+        return beach_id
+    base = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", poi.get("name") or "spiaggia")
+                  .encode("ascii", "ignore").decode().lower()).strip("-") or "spiaggia"
+    taken = set(seo.BEACH_IDS) | {d["id"] async for d in db.beach_overrides.find({}, {"id": 1, "_id": 0})}
+    new_id, n = base, 2
+    while new_id in taken:
+        new_id, n = f"{base}-{n}", n + 1
+    now = now_utc().isoformat()
+    await db.beach_overrides.insert_one({
+        "id": new_id, "custom": True, "name": poi.get("name") or new_id, "location": poi.get("town") or "",
+        "prov": poi.get("province") or "PA", "lat": float(poi.get("lat") or 0), "lng": float(poi.get("lng") or 0),
+        "time": "", "dist": "", "kids": False, "lidi": False, "snorkel": False, "park": False, "parking_type": "free",
+        "wind_good": [], "wind_bad": [], "image": poi.get("image_url") or None,
+        "type": "", "access": "", "desc": poi.get("description") or "", "crowd": "", "food": "", "seabed": "",
+        "parking_info": "", "tips": "", "created_at": now, "updated_at": now,
+    })
+    return new_id
 
 
 @api.delete("/pois/{poi_id}")
@@ -5600,6 +5650,8 @@ async def reset_dish(dish_id: str, _: str = Depends(get_current_admin)):
 # ============================================================
 class BeachIn(BaseModel):
     name: Optional[str] = None
+    lat: Optional[float] = None  # only used by beaches created from the admin
+    lng: Optional[float] = None
     location: Optional[str] = None
     prov: Optional[str] = None
     time: Optional[str] = None
@@ -5636,6 +5688,45 @@ async def upsert_beach(beach_id: str, body: BeachIn, _: str = Depends(get_curren
     payload["updated_at"] = datetime.now(timezone.utc).isoformat()
     await db.beach_overrides.update_one({"id": beach_id}, {"$set": payload}, upsert=True)
     return await db.beach_overrides.find_one({"id": beach_id}, {"_id": 0})
+
+
+class BeachAttractionIn(BaseModel):
+    mode: str  # "beach" = only in the Beaches section, "both" = also in the attractions list
+    # Beach data used to create the attraction when none is linked yet
+    name: Optional[str] = None
+    location: Optional[str] = None
+    prov: Optional[str] = None
+    lat: Optional[float] = None
+    lng: Optional[float] = None
+    desc: Optional[str] = None
+    image: Optional[str] = None
+
+
+@api.put("/beaches/{beach_id}/attraction")
+async def set_beach_attraction(beach_id: str, body: BeachAttractionIn, _: str = Depends(get_current_admin)):
+    """From the beach editor: show this beach also among the attractions, or only in the Beaches section."""
+    if body.mode not in ("beach", "both"):
+        raise HTTPException(status_code=400, detail="Tipo non valido")
+    linked = await db.pois.find({"beach_id": beach_id, "beach_role": {"$in": ["both", "beach"]}}, {"_id": 0}).to_list(50)
+    if linked:
+        main = next((p for p in linked if p.get("beach_role") == "both"), linked[0])
+        if body.mode == "both":
+            await db.pois.update_one({"id": main["id"]}, {"$set": {"beach_role": "both"}})
+        else:
+            await db.pois.update_many({"beach_id": beach_id, "beach_role": "both"}, {"$set": {"beach_role": "beach"}})
+        return {"ok": True, "poi_id": main["id"]}
+    if body.mode == "beach":
+        return {"ok": True, "poi_id": None}
+    if not body.name or body.lat is None or body.lng is None:
+        raise HTTPException(status_code=400, detail="Dati spiaggia mancanti")
+    doc = {
+        "id": str(uuid.uuid4()), "name": body.name, "category": "beach", "lat": body.lat, "lng": body.lng,
+        "town": body.location, "province": body.prov, "description": body.desc, "image_url": body.image,
+        "beach_role": "both", "beach_id": beach_id,
+        "info_updated": now_utc().date().isoformat(), "created_at": now_utc().isoformat(),
+    }
+    await db.pois.insert_one(doc)
+    return {"ok": True, "poi_id": doc["id"]}
 
 
 @api.delete("/beaches/{beach_id}")

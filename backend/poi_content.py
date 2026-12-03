@@ -158,3 +158,30 @@ async def apply_poi_changes(db) -> None:
             logger.info("Removed attraction %s", name)
     await db.app_meta.update_one({"_id": MARKER}, {"$set": {"applied": applied}}, upsert=True)
     await db.app_meta.update_one({"_id": marker}, {"$set": {"done": True}}, upsert=True)
+
+
+BEACH_ROLES = Path(__file__).parent / "assets" / "poi" / "beach_roles_2026_12.json"
+
+
+async def apply_beach_roles(db) -> None:
+    """Once: link beach attractions to the Beaches section, as decided with Matteo (December 2026).
+    "both" = attraction that is also a beach; "beach" = shown only in the Beaches section (the attraction is
+    kept, hidden from the attractions list, so it can be brought back from the admin). Attractions whose
+    role was already set in the admin are left alone."""
+    if not BEACH_ROLES.exists():
+        return
+    data = json.loads(BEACH_ROLES.read_text(encoding="utf-8"))
+    marker = f"beach_roles_{data['date']}"
+    if await db.app_meta.find_one({"_id": marker}):
+        return
+    for name, (role, beach_id) in data.get("roles", {}).items():
+        res = await db.pois.update_one(
+            {"name": name, "$or": [{"beach_role": {"$exists": False}}, {"beach_role": None}]},
+            {"$set": {"beach_role": role, "beach_id": beach_id}},
+        )
+        if res.modified_count:
+            logger.info("Attraction %s -> %s (%s)", name, role, beach_id)
+    for beach_id in data.get("hide_beaches", []):  # beach cards prepared but not shown yet (e.g. closed)
+        if not await db.beach_overrides.find_one({"id": beach_id}):
+            await db.beach_overrides.insert_one({"id": beach_id, "hidden": True})
+    await db.app_meta.update_one({"_id": marker}, {"$set": {"done": True}}, upsert=True)

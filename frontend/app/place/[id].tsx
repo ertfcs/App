@@ -2,7 +2,7 @@ import React from "react";
 import { ScrollView, View, Text, Linking } from "react-native";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
-import { useLocalSearchParams } from "expo-router";
+import { Redirect, router, useLocalSearchParams } from "expo-router";
 import { useTranslation } from "react-i18next";
 
 import { Header } from "@/src/components/Header";
@@ -25,6 +25,9 @@ export default function PlaceDetail() {
   const toast = useToast();
   const poi = pois.data?.find((p) => p.id === id);
   const { wide, isDesktop, content } = useLayout();
+
+  // an attraction shown only among the beaches opens its beach card
+  if (poi?.beach_role === "beach" && poi.beach_id) return <Redirect href={{ pathname: "/beach/[id]", params: { id: poi.beach_id } }} />;
 
   if (!poi) {
     return (
@@ -121,6 +124,15 @@ export default function PlaceDetail() {
               }}
             />
             <Button testID="place-directions" label={t("map_page.directions")} icon="directions" onPress={openDirections} />
+            {poi.beach_role === "both" && poi.beach_id ? (
+              <Button
+                testID="place-beach"
+                label={t("ui.beaches.swim")}
+                icon="beach"
+                variant="outline"
+                onPress={() => router.push({ pathname: "/beach/[id]", params: { id: poi.beach_id! } })}
+              />
+            ) : null}
             {poi.ticket_url ? (
               <Button
                 testID="place-tickets"

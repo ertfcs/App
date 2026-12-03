@@ -278,7 +278,7 @@
     "title": "Services",
     "intro": "Everything I have prepared to help you make the most of your holiday. Tap a service to open it.",
     "places_title": "Places and attractions",
-    "places_sub": "121 places between Palermo and Trapani, with opening hours, prices and official ticket links",
+    "places_sub": "101 places between Palermo and Trapani, with opening hours, prices and official ticket links",
     "beaches_title": "Beaches and wind",
     "beaches_sub": "Beaches recommended according to today's weather and wind",
     "food_title": "Food guide",
@@ -296,7 +296,7 @@
     "beaches_short": "Beaches",
     "food_short": "Food guide",
     "festivals_short": "Festivals and fairs",
-    "places_tile": "121 places and attractions, with opening hours and official tickets",
+    "places_tile": "101 places and attractions, with opening hours and official tickets",
     "beaches_tile": "The right beaches for today's wind",
     "food_tile": "The typical dishes of Palermo and Trapani",
     "festivals_tile": "Village festivals during your holiday",
@@ -338,7 +338,11 @@
       "count": "{{n}} beaches",
       "lock_title": "{{n}} more beaches with today's wind",
       "lock_text": "Enter your booking code to see, every day, which beaches to choose and which to avoid.",
-      "services": "Good for"
+      "services": "Good for",
+      "discover_place": "Discover the place: what to see and how to get there",
+      "swim": "Swimming here: wind, parking and tips",
+      "not_found": "Beach not found",
+      "all_beaches": "All beaches"
     },
     "food": {
       "title": "Sicilian cuisine",

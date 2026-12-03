@@ -47,6 +47,7 @@ export default function AdminBeaches() {
         <Text style={s.meta} numberOfLines={1}>
           {item.location} ({item.prov}) · {item.it.type}
           {item.hidden ? " · nascosta" : ""}
+          {item.custom ? " · aggiunta da te" : ""}
         </Text>
       </View>
       <Icon name="pencil" size={20} color={colors.brandPrimary} />

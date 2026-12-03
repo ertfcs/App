@@ -278,7 +278,7 @@
     "title": "Services",
     "intro": "Alles, was ich vorbereitet habe, damit du deinen Urlaub voll genießt. Tippe auf einen Service, um ihn zu öffnen.",
     "places_title": "Orte und Sehenswürdigkeiten",
-    "places_sub": "121 Orte zwischen Palermo und Trapani, mit Öffnungszeiten, Preisen und offiziellen Ticket-Links",
+    "places_sub": "101 Orte zwischen Palermo und Trapani, mit Öffnungszeiten, Preisen und offiziellen Ticket-Links",
     "beaches_title": "Strände und Wind",
     "beaches_sub": "Strände, empfohlen nach Wetter und Wind von heute",
     "food_title": "Kulinarik-Führer",
@@ -296,7 +296,7 @@
     "beaches_short": "Strände",
     "food_short": "Kulinarik-Führer",
     "festivals_short": "Feste und Volksfeste",
-    "places_tile": "121 Orte und Sehenswürdigkeiten, mit Öffnungszeiten und offiziellen Tickets",
+    "places_tile": "101 Orte und Sehenswürdigkeiten, mit Öffnungszeiten und offiziellen Tickets",
     "beaches_tile": "Die richtigen Strände für den Wind von heute",
     "food_tile": "Die typischen Gerichte von Palermo und Trapani",
     "festivals_tile": "Dorffeste während deines Urlaubs",
@@ -338,7 +338,11 @@
       "count": "{{n}} Strände",
       "lock_title": "{{n}} weitere Strände mit dem Wind von heute",
       "lock_text": "Gib den Buchungscode ein, um jeden Tag die empfohlenen und die zu meidenden Strände zu sehen.",
-      "services": "Geeignet für"
+      "services": "Geeignet für",
+      "discover_place": "Den Ort entdecken: Sehenswertes und Anfahrt",
+      "swim": "Hier baden: Wind, Parken und Tipps",
+      "not_found": "Strand nicht gefunden",
+      "all_beaches": "Alle Strände"
     },
     "food": {
       "title": "Sizilianische Küche",

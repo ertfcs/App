@@ -49,7 +49,13 @@ export type Poi = {
   i18n_src?: Record<string, string>;
   image_credit?: string; // shown on the photo, e.g. Wikimedia author and licence
   info_updated?: string; // YYYY-MM-DD: when hours, prices and directions were last updated
+  // Link with the Beaches section: "both" = attraction that is also a beach, "beach" = shown only among the beaches
+  beach_role?: "attraction" | "both" | "beach";
+  beach_id?: string;
 };
+
+/** False for an attraction the host chose to show only in the Beaches section. */
+export const isAttraction = (p: Poi) => p.beach_role !== "beach";
 
 /** Text of a field in the current language. Falls back to the Italian text when there is no translation,
  * or when the Italian text was changed after it was translated (e.g. edited in the admin). */

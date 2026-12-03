@@ -22,6 +22,8 @@ LANGS = ["it", "en", "es", "fr", "de"]
 OG_LOCALE = {"it": "it_IT", "en": "en_GB", "es": "es_ES", "fr": "fr_FR", "de": "de_DE"}
 GUIDE = json.loads((Path(__file__).parent / "assets" / "seo" / "guide.json").read_text(encoding="utf-8"))
 DISHES = {d["id"]: d for d in GUIDE["dishes"]}
+BEACHES = {b["id"]: b for b in GUIDE["beaches"]}
+BEACH_IDS = list(BEACHES)
 HOME_GEO = (38.0676, 13.0363)  # Via Gioacchino Rossini, Trappeto (street position from OpenStreetMap)
 # Same data as the Google Business profile, so search engines and AI tools link site and profile.
 BUSINESS = {
@@ -83,15 +85,15 @@ T = {
     },
     "beaches": {
         "it": ("Spiagge tra Palermo e Trapani consigliate in base al vento",
-               "41 spiagge vicino a Trappeto, da Mondello a San Vito Lo Capo e Favignana: quali scegliere oggi in base al vento, parcheggio, fondale e servizi."),
+               "48 spiagge vicino a Trappeto, da Mondello a San Vito Lo Capo e Favignana: quali scegliere oggi in base al vento, parcheggio, fondale e servizi."),
         "en": ("Beaches between Palermo and Trapani, picked by today's wind",
-               "41 beaches near Trappeto, from Mondello to San Vito Lo Capo and Favignana: which to choose today based on the wind, parking, seabed and facilities."),
+               "48 beaches near Trappeto, from Mondello to San Vito Lo Capo and Favignana: which to choose today based on the wind, parking, seabed and facilities."),
         "es": ("Playas entre Palermo y Trapani según el viento de hoy",
-               "41 playas cerca de Trappeto, de Mondello a San Vito Lo Capo y Favignana: cuál elegir hoy según el viento, aparcamiento, fondo y servicios."),
+               "48 playas cerca de Trappeto, de Mondello a San Vito Lo Capo y Favignana: cuál elegir hoy según el viento, aparcamiento, fondo y servicios."),
         "fr": ("Plages entre Palerme et Trapani selon le vent du jour",
-               "41 plages près de Trappeto, de Mondello à San Vito Lo Capo et Favignana : laquelle choisir aujourd'hui selon le vent, le parking, le fond et les services."),
+               "48 plages près de Trappeto, de Mondello à San Vito Lo Capo et Favignana : laquelle choisir aujourd'hui selon le vent, le parking, le fond et les services."),
         "de": ("Strände zwischen Palermo und Trapani je nach Wind",
-               "41 Strände nahe Trappeto, von Mondello bis San Vito Lo Capo und Favignana: welcher heute je nach Wind passt, mit Parken, Meeresgrund und Service."),
+               "48 Strände nahe Trappeto, von Mondello bis San Vito Lo Capo und Favignana: welcher heute je nach Wind passt, mit Parken, Meeresgrund und Service."),
     },
     "festivals": {
         "it": ("Sagre e feste in provincia di Palermo e Trapani",
@@ -173,6 +175,9 @@ PAGE_TEMPLATES = {
     "dish": {"it": "{name}: piatto tipico siciliano ({region})", "en": "{name}: traditional Sicilian dish ({region})",
              "es": "{name}: plato típico siciliano ({region})", "fr": "{name} : plat typique sicilien ({region})",
              "de": "{name}: typisches sizilianisches Gericht ({region})"},
+    "beach": {"it": "Spiaggia {name} ({town}): vento, parcheggio e servizi", "en": "{name} beach ({town}): wind, parking and facilities",
+              "es": "Playa {name} ({town}): viento, aparcamiento y servicios", "fr": "Plage {name} ({town}) : vent, parking et services",
+              "de": "Strand {name} ({town}): Wind, Parken und Service"},
     "404": {"it": "Pagina non trovata · Appartamento Matteo", "en": "Page not found · Appartamento Matteo",
             "es": "Página no encontrada · Appartamento Matteo", "fr": "Page introuvable · Appartamento Matteo",
             "de": "Seite nicht gefunden · Appartamento Matteo"},
@@ -180,6 +185,8 @@ PAGE_TEMPLATES = {
 SHORT = {  # shorter forms, used when the full title would be cut in search results
     "place": {"it": "{name}: orari e come arrivare", "en": "{name}: hours and directions", "es": "{name}: horarios y cómo llegar",
               "fr": "{name} : horaires et accès", "de": "{name}: Öffnungszeiten und Anfahrt"},
+    "beach": {"it": "Spiaggia {name}: vento e parcheggio", "en": "{name} beach: wind and parking", "es": "Playa {name}: viento y aparcamiento",
+              "fr": "Plage {name} : vent et parking", "de": "Strand {name}: Wind und Parken"},
     "dish": {"it": "{name}: piatto tipico siciliano", "en": "{name}: Sicilian dish", "es": "{name}: plato siciliano",
              "fr": "{name} : plat sicilien", "de": "{name}: sizilianisches Gericht"},
 }
@@ -205,6 +212,49 @@ def place_title(p: dict, lang: str) -> str:
         cands.append(f"{name} ({town})")
     cands.append(name)
     return fit(cands)
+
+
+def beach_title(b: dict, lang: str) -> str:
+    name, town = re.sub(r"\s*\(.*\)$", "", b["name"]), b.get("location") or "Sicilia"
+    cands = []
+    if town.lower() not in name.lower():
+        cands.append(PAGE_TEMPLATES["beach"][lang].format(name=name, town=town))
+    cands += [SHORT["beach"][lang].format(name=name), name]
+    return fit(cands)
+
+
+async def beach_data(db, beach_id: str, lang: str) -> Optional[dict]:
+    """A beach of the guide in the given language, with the admin's changes (Italian) and beaches added in the admin."""
+    base = BEACHES.get(beach_id)
+    o = await db.beach_overrides.find_one({"id": beach_id}, {"_id": 0}) if db is not None else None
+    if (o and o.get("hidden")) or (not base and not (o and o.get("custom"))):
+        return None
+    b = {"id": beach_id, "name": "", "location": "", "prov": "", "lat": None, "lng": None, "tx": {}}
+    if base:
+        b.update({k: base[k] for k in ("name", "location", "prov", "lat", "lng")})
+        b["tx"] = dict(base["text"].get(lang) or base["text"]["it"])
+    if o:
+        for k in ("name", "location", "prov", "lat", "lng"):
+            if o.get(k) not in (None, ""):
+                b[k] = o[k]
+        for f in ("type", "access", "desc", "seabed", "parking_info", "tips"):
+            # an Italian text changed in the admin replaces the built-in one in every language
+            if o.get(f) and (not base or o[f] != base["text"]["it"].get(f)):
+                b["tx"][f] = o[f]
+        b["image"] = o.get("image")
+    return b
+
+
+async def beach_page(db, beach_id: str, lang: str) -> Optional[dict]:
+    b = await beach_data(db, beach_id, lang)
+    if not b:
+        return None
+    poi = await db.pois.find_one({"beach_id": beach_id, "beach_role": "both"}, {"_id": 0, "id": 1, "name": 1, "image_url": 1})
+    if not b.get("image"):
+        any_poi = poi or await db.pois.find_one({"beach_id": beach_id, "image_url": {"$nin": [None, ""]}}, {"_id": 0, "image_url": 1})
+        b["image"] = (any_poi or {}).get("image_url")
+    return {"kind": "beach", "beach": b, "poi": poi, "title": beach_title(b, lang),
+            "desc": cut(b["tx"].get("desc", "")) or T["beaches"][lang][1], "canonical_path": f"beach/{beach_id}"}
 
 
 def dish_title(d: dict, lang: str) -> str:
@@ -239,7 +289,24 @@ LABELS = {
                  "es": "La página que buscas no existe.", "fr": "La page que vous cherchez n'existe pas.",
                  "de": "Die gesuchte Seite gibt es nicht."},
 }
+BEACH_LABELS = {
+    "type": {"it": "Tipo", "en": "Type", "es": "Tipo", "fr": "Type", "de": "Art"},
+    "access": {"it": "Accesso", "en": "Access", "es": "Acceso", "fr": "Accès", "de": "Zugang"},
+    "seabed": {"it": "Fondale", "en": "Seabed", "es": "Fondo", "fr": "Fond marin", "de": "Meeresgrund"},
+    "parking_info": {"it": "Parcheggio", "en": "Parking", "es": "Aparcamiento", "fr": "Parking", "de": "Parken"},
+}
 STATIC = list(T.keys())
+
+
+async def beach_list(db) -> list:
+    """Beaches shown in the guide: built-in ones not hidden in the admin, plus beaches added in the admin."""
+    overrides = {o["id"]: o async for o in db.beach_overrides.find({}, {"_id": 0})}
+    out = [{"id": b["id"], "name": (overrides.get(b["id"]) or {}).get("name") or b["name"],
+            "location": (overrides.get(b["id"]) or {}).get("location") or b["location"]}
+           for b in GUIDE["beaches"] if not (overrides.get(b["id"]) or {}).get("hidden")]
+    out += [{"id": o["id"], "name": o.get("name") or o["id"], "location": o.get("location") or ""}
+            for o in overrides.values() if o.get("custom") and not o.get("hidden") and o["id"] not in BEACHES]
+    return out
 UPDATED = {"it": "Informazioni aggiornate a {date}", "en": "Information updated {date}", "es": "Información actualizada en {date}",
            "fr": "Informations mises à jour en {date}", "de": "Informationen aktualisiert im {date}"}
 MONTH_NAMES = {
@@ -330,8 +397,13 @@ async def resolve(db, path: str, lang: str):
         p = await db.pois.find_one({"id": m.group(1)}, {"_id": 0})
         if not p:
             return None
+        if p.get("beach_role") == "beach" and p.get("beach_id"):  # shown only in the Beaches section
+            return await beach_page(db, p["beach_id"], lang)
         return {"kind": "place", "poi": p, "title": place_title(p, lang),
                 "desc": cut(poi_text(p, "description", lang)) or T["places"][lang][1]}
+    m = re.fullmatch(r"beach/([a-z0-9-]{2,64})", path)
+    if m:
+        return await beach_page(db, m.group(1), lang)
     m = re.fullmatch(r"food/([a-z0-9-]{2,64})", path)
     if m:
         d = DISHES.get(m.group(1))
@@ -375,6 +447,18 @@ async def body_html(db, page: dict, lang: str, base: str, explicit: bool) -> str
         if upd:
             parts.append(f"<p><small>{e(UPDATED[lang].format(date=upd))}</small></p>")
         parts.append(f"<p>{link('places', NAV['places'][lang])}</p>")
+    elif kind == "beach":
+        b = page["beach"]
+        parts.append(f"<h1>{e(b['name'])}</h1><p>{e(b.get('location'))}</p><p>{e(b['tx'].get('desc'))}</p><ul>")
+        for f in ("type", "access", "seabed", "parking_info"):
+            if b["tx"].get(f):
+                parts.append(f"<li><strong>{e(BEACH_LABELS[f][lang])}:</strong> {e(b['tx'][f])}</li>")
+        parts.append("</ul>")
+        if b["tx"].get("tips"):
+            parts.append(f"<p>{e(b['tx']['tips'])}</p>")
+        if page.get("poi"):
+            parts.append(f"<p>{link('place/' + page['poi']['id'], page['poi']['name'])}</p>")
+        parts.append(f"<p>{link('beaches', NAV['beaches'][lang])}</p>")
     elif kind == "dish":
         d = page["dish"]
         parts.append(f"<h1>{e(d['name'])}</h1><p>{e(d.get('region'))}</p><p>{e(d['tx'].get('description'))}</p>")
@@ -391,17 +475,19 @@ async def body_html(db, page: dict, lang: str, base: str, explicit: bool) -> str
             parts.append(f"<address>{e(BUSINESS['streetAddress'])}, {e(BUSINESS['postalCode'])} Trappeto (PA), Italia · "
                          f'<a href="tel:{e(BUSINESS["telephone"].replace(" ", ""))}">{e(BUSINESS["telephone"])}</a></address>')
         if kind == "places":
-            pois = await db.pois.find({}, {"_id": 0, "id": 1, "name": 1, "town": 1}).sort("name", 1).to_list(1000)
+            pois = await db.pois.find({"beach_role": {"$ne": "beach"}}, {"_id": 0, "id": 1, "name": 1, "town": 1}).sort("name", 1).to_list(1000)
             parts.append("<ul>" + "".join(f"<li>{link('place/' + p['id'], p['name'])} · {e(p.get('town'))}</li>" for p in pois) + "</ul>")
         elif kind == "food":
             parts.append("<ul>" + "".join(f"<li>{link('food/' + d['id'], d['name'])} · {e(d['region'])}</li>" for d in GUIDE["dishes"]) + "</ul>")
         elif kind == "beaches":
-            parts.append("<ul>" + "".join(f"<li>{e(b['name'])} · {e(b['location'])}</li>" for b in GUIDE["beaches"]) + "</ul>")
+            beaches = [b for b in (await beach_list(db)) if b]
+            parts.append("<ul>" + "".join(f"<li>{link('beach/' + b['id'], b['name'])} · {e(b['location'])}</li>" for b in beaches) + "</ul>")
     nav = " · ".join(link(k, NAV[k][lang]) for k in ("", "services", "places", "beaches", "food", "festivals", "map", "photos", "info", "booking"))
     return f'<main class="seo">{"".join(parts)}<nav>{nav}</nav></main>'
 
 
 async def head_html(db, page: dict, path: str, lang: str, explicit: bool, base: str) -> str:
+    path = page.get("canonical_path") or path  # e.g. an attraction shown only as a beach points to the beach page
     canonical = page_url(base, path, lang if explicit else None)
     tags = [f"<title>{e(page['title'])}</title>",
             f'<meta name="description" content="{e(page["desc"])}">']
@@ -412,6 +498,8 @@ async def head_html(db, page: dict, path: str, lang: str, explicit: bool, base: 
         tags += [f'<link rel="alternate" hreflang="{l}" href="{e(page_url(base, path, l))}">' for l in LANGS]
         tags.append(f'<link rel="alternate" hreflang="x-default" href="{e(page_url(base, path, None))}">')
     image = f"{base}/api/og-image.jpg"
+    if page["kind"] == "beach" and (page["beach"].get("image") or "").startswith("/api/"):
+        image = base + page["beach"]["image"]
     if page["kind"] == "place" and (page["poi"].get("image_url") or "").startswith("/api/"):
         image = base + page["poi"]["image_url"]
     tags += [
@@ -449,6 +537,15 @@ async def json_ld(db, page: dict, lang: str, base: str, url: str, image: str):
         site = {"@type": "WebSite", "@id": f"{base}/#website", "name": "Appartamento Matteo", "url": f"{base}/",
                 "inLanguage": LANGS, "publisher": {"@id": f"{base}/#lodging"}}
         return {"@context": "https://schema.org", "@graph": [site, {k: v for k, v in lodging.items() if v}]}
+    if kind == "beach":
+        b = page["beach"]
+        data = {"@context": "https://schema.org", "@type": "Beach", "name": b["name"], "description": b["tx"].get("desc") or "",
+                "url": url, "address": {"@type": "PostalAddress", "addressLocality": b.get("location") or "", "addressCountry": "IT"}}
+        if b.get("lat") is not None:
+            data["geo"] = {"@type": "GeoCoordinates", "latitude": b["lat"], "longitude": b["lng"]}
+        if image and not image.endswith("/api/og-image.jpg"):
+            data["image"] = image
+        return data
     if kind == "place":
         p = page["poi"]
         data = {"@context": "https://schema.org", "@type": "TouristAttraction", "name": p["name"],
@@ -505,8 +602,9 @@ async def render(db, request: Request, path: str, index_html: str) -> HTMLRespon
 async def sitemap_xml(db, request: Request) -> Response:
     base = base_url(request)
     paths = [p for p in STATIC]
-    pois = await db.pois.find({}, {"_id": 0, "id": 1}).to_list(2000)
+    pois = await db.pois.find({"beach_role": {"$ne": "beach"}}, {"_id": 0, "id": 1}).to_list(2000)
     paths += [f"place/{p['id']}" for p in pois if p.get("id")]
+    paths += [f"beach/{b['id']}" for b in await beach_list(db)]
     hidden = {o["id"] async for o in db.dish_overrides.find({"hidden": True}, {"_id": 0, "id": 1})}
     paths += [f"food/{d}" for d in DISHES if d not in hidden]
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -547,7 +645,7 @@ async def llms_txt(db, request: Request) -> Response:
     base = base_url(request)
     prop = await db.settings.find_one({"_id": "property"}, {"_id": 0}) or {}
     fees = await db.settings.find_one({"_id": "fees"}, {"_id": 0}) or {}
-    n_pois = await db.pois.count_documents({})
+    n_pois = await db.pois.count_documents({"beach_role": {"$ne": "beach"}})
     eur = lambda v: f"€{float(v):g}"  # noqa: E731
     amen = ", ".join(AMENITIES.get(a, {}).get("en", a) for a in (prop.get("amenities") or []))
     lines = [
@@ -577,7 +675,7 @@ async def llms_txt(db, request: Request) -> Response:
         f"- [Book]({base}/booking?lang=en): availability calendar and price for your dates",
         f"- [Places and attractions]({base}/places?lang=en): {n_pois} sights between Palermo and Trapani with hours, prices,"
         " directions from Trappeto and official ticket links (one page each, listed in the sitemap)",
-        f"- [Beaches]({base}/beaches?lang=en): {len(GUIDE['beaches'])} beaches and which ones suit today's wind",
+        f"- [Beaches]({base}/beaches?lang=en): {len(await beach_list(db))} beaches and which ones suit today's wind",
         f"- [Sicilian food]({base}/food?lang=en): {len(GUIDE['dishes'])} traditional dishes of Palermo and Trapani",
         f"- [Festivals]({base}/festivals?lang=en): food fairs, patron-saint feasts and holidays in every town of the two provinces",
         f"- [Itineraries]({base}/map?lang=en): suggested day trips from Trappeto",

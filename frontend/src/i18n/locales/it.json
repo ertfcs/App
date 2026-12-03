@@ -299,7 +299,7 @@
     "title": "I servizi",
     "intro": "Tutto quello che ho preparato per farti vivere al meglio la tua vacanza. Tocca un servizio per aprirlo.",
     "places_title": "Luoghi e attrazioni",
-    "places_sub": "121 luoghi fra Palermo e Trapani, con orari, prezzi e link ufficiali per i biglietti",
+    "places_sub": "101 luoghi fra Palermo e Trapani, con orari, prezzi e link ufficiali per i biglietti",
     "beaches_title": "Spiagge e vento",
     "beaches_sub": "Le spiagge consigliate in base al meteo e al vento di oggi",
     "food_title": "Guida gastronomica",
@@ -318,7 +318,7 @@
     "beaches_short": "Spiagge",
     "food_short": "Guida culinaria",
     "festivals_short": "Sagre e feste",
-    "places_tile": "121 luoghi e attrazioni, con orari e biglietti ufficiali",
+    "places_tile": "101 luoghi e attrazioni, con orari e biglietti ufficiali",
     "beaches_tile": "Le spiagge giuste in base al vento di oggi",
     "food_tile": "I piatti tipici di Palermo e Trapani",
     "festivals_tile": "Le feste di paese durante la tua vacanza",
@@ -394,7 +394,11 @@
       "count": "{{n}} spiagge",
       "lock_title": "Altre {{n}} spiagge con il vento di oggi",
       "lock_text": "Inserisci il codice della prenotazione per vedere ogni giorno le spiagge consigliate e quelle da evitare.",
-      "services": "Adatta a"
+      "services": "Adatta a",
+      "discover_place": "Scopri il posto: cosa vedere e come arrivare",
+      "swim": "Fare il bagno qui: vento, parcheggio e consigli",
+      "not_found": "Spiaggia non trovata",
+      "all_beaches": "Tutte le spiagge"
     },
     "food": {
       "title": "Cucina siciliana",
