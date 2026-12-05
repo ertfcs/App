@@ -26,5 +26,41 @@
  "isola-femmine": {
   "file": "isola-femmine.jpg",
   "credit": null
+ },
+ "sferracavallo": {
+  "file": "sferracavallo.jpg",
+  "credit": null
+ },
+ "arenella": {
+  "file": "arenella.jpg",
+  "credit": null
+ },
+ "addaura": {
+  "file": "addaura.jpg",
+  "credit": null
+ },
+ "aspra": {
+  "file": "aspra.jpg",
+  "credit": null
+ },
+ "sant-elia": {
+  "file": "sant-elia.jpg",
+  "credit": null
+ },
+ "cala-petrolo": {
+  "file": "cala-petrolo.jpg",
+  "credit": null
+ },
+ "la-playa": {
+  "file": "la-playa.jpg",
+  "credit": null
+ },
+ "guidaloca": {
+  "file": "guidaloca.jpg",
+  "credit": null
+ },
+ "olivella": {
+  "file": "olivella.jpg",
+  "credit": null
  }
 }

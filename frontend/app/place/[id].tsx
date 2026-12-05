@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import { ScrollView, View, Text, Linking } from "react-native";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
@@ -25,6 +25,9 @@ export default function PlaceDetail() {
   const toast = useToast();
   const poi = pois.data?.find((p) => p.id === id);
   const { wide, isDesktop, content } = useLayout();
+  // the name is already large on the photo: the top bar shows it only once the photo has scrolled away
+  const heroH = useRef(0);
+  const [pastHero, setPastHero] = useState(false);
 
   // an attraction shown only among the beaches opens its beach card
   if (poi?.beach_role === "beach" && poi.beach_id) return <Redirect href={{ pathname: "/beach/[id]", params: { id: poi.beach_id } }} />;
@@ -51,7 +54,7 @@ export default function PlaceDetail() {
   ].filter((r) => r.value);
 
   const heroEl = (
-        <View style={[s.hero, wide && s.heroWide]}>
+        <View style={[s.hero, wide && s.heroWide]} onLayout={(e) => { heroH.current = e.nativeEvent.layout.height; }}>
           {poi.image_url ? (
             <Image source={{ uri: mediaUri(poi.image_url) }} accessibilityLabel={poi.town ? `${poi.name}, ${poi.town}` : poi.name} style={s.heroImg} contentFit="cover" />
           ) : (
@@ -82,8 +85,16 @@ export default function PlaceDetail() {
 
   return (
     <View style={s.screen}>
-      <Header title={poi.name} showBack showLang={false} />
-      <ScrollView contentContainerStyle={{ paddingBottom: spacing.xxl }} showsVerticalScrollIndicator={false}>
+      <Header title={poi.name} showBack showLang={false} titleHidden={!pastHero} />
+      <ScrollView
+        contentContainerStyle={{ paddingBottom: spacing.xxl }}
+        showsVerticalScrollIndicator={false}
+        scrollEventThrottle={32}
+        onScroll={(e) => {
+          const past = e.nativeEvent.contentOffset.y > heroH.current - 120;
+          if (past !== pastHero) setPastHero(past);
+        }}
+      >
         {wide ? null : heroEl}
         <View style={wide ? [content, s.wideRow] : s.body}>
         <View style={wide ? s.mainCol : null}>

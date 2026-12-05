@@ -79,6 +79,7 @@ export function Header({
   showLang = true,
   right,
   hideTitleOnWide,
+  titleHidden,
 }: {
   title: string;
   kicker?: string;
@@ -86,6 +87,8 @@ export function Header({
   showLang?: boolean;
   right?: React.ReactNode;
   hideTitleOnWide?: boolean;
+  /** On phones, keep the title out of sight (e.g. while the page shows it large on its photo). */
+  titleHidden?: boolean;
 }) {
   const insets = useSafeAreaInsets();
   const s = useStyles();
@@ -107,7 +110,12 @@ export function Header({
           ) : null}
           <View style={{ flexShrink: 1 }}>
             {kicker ? <Text style={s.kicker}>{kicker.toUpperCase()}</Text> : null}
-            <Text style={[s.title, wide && s.titleWide]} numberOfLines={1}>
+            <Text
+              style={[s.title, wide && s.titleWide, titleHidden && !wide && { opacity: 0 }]}
+              numberOfLines={1}
+              accessibilityElementsHidden={titleHidden && !wide}
+              importantForAccessibility={titleHidden && !wide ? "no-hide-descendants" : "auto"}
+            >
               {title}
             </Text>
           </View>

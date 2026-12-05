@@ -4374,15 +4374,15 @@
    "how_to": "🚗 In auto da Trappeto circa 35 min (circa 35 km)"
   }
  },
- "Real Casina di Caccia (Ficuzza)": {
-  "description": "Palazzina di caccia di Ferdinando di Borbone ai piedi della Rocca Busambra. Intorno si estende il grande Bosco della Ficuzza.",
-  "hours": "Di solito mattina e primo pomeriggio, aperture variabili",
-  "price": "Circa €5",
-  "duration": "1 ora",
+ "Real Casina di Caccia e Bosco della Ficuzza": {
+  "description": "La palazzina di caccia di Ferdinando di Borbone ai piedi della Rocca Busambra, circondata dal Bosco della Ficuzza: uno dei boschi più estesi della Sicilia occidentale, con sentieri tra querce, laghetti e cascate.",
+  "hours": "Bosco sempre accessibile · Casina di solito mattina e primo pomeriggio, aperture variabili",
+  "price": "Bosco gratis · Casina circa €5",
+  "duration": "Mezza giornata",
   "how_to": "🚗 In auto da Trappeto circa 55 min (circa 55 km)",
-  "notes": "Abbinala a una passeggiata nel bosco.",
+  "notes": "Visita la Casina e poi fai una passeggiata nel bosco: scarpe comode e acqua. D'estate è un'ottima fuga dal caldo.",
   "must_see": false,
-  "maps_query": "Real Casina di Caccia (Ficuzza), Corleone, Sicilia",
+  "maps_query": "Real Casina di Caccia di Ficuzza, Corleone, Sicilia",
   "to_verify": [
    "hours",
    "how_to",
@@ -4390,45 +4390,45 @@
   ],
   "i18n": {
    "en": {
-    "description": "Ferdinand of Bourbon's hunting lodge at the foot of Rocca Busambra. Around it stretches the large Ficuzza Wood.",
-    "hours": "Usually morning and early afternoon, varying opening times",
-    "price": "Approx. €5",
-    "duration": "1 hour",
-    "notes": "Combine it with a walk in the woods.",
+    "description": "Ferdinand of Bourbon's hunting lodge at the foot of Rocca Busambra, surrounded by the Ficuzza Wood: one of the largest woods in western Sicily, with trails among oaks, ponds and waterfalls.",
+    "hours": "Wood always open · Lodge usually morning and early afternoon, varying opening times",
+    "price": "Wood free · Lodge approx. €5",
+    "duration": "Half a day",
+    "notes": "Visit the Lodge, then take a walk in the woods: comfortable shoes and water. In summer it's a great escape from the heat.",
     "how_to": "🚗 By car from Trappeto approx. 55 min (approx. 55 km)"
    },
    "es": {
-    "description": "Pabellón de caza de Fernando de Borbón a los pies de la Rocca Busambra. A su alrededor se extiende el gran Bosque de la Ficuzza.",
-    "hours": "Normalmente mañana y primera hora de la tarde, apertura variable",
-    "price": "Aprox. 5 €",
-    "duration": "1 hora",
-    "notes": "Combínala con un paseo por el bosque.",
+    "description": "El pabellón de caza de Fernando de Borbón a los pies de la Rocca Busambra, rodeado por el Bosque de la Ficuzza: uno de los bosques más extensos de Sicilia occidental, con senderos entre robles, lagunas y cascadas.",
+    "hours": "Bosque siempre accesible · Pabellón normalmente mañana y primera hora de la tarde, apertura variable",
+    "price": "Bosque gratis · Pabellón aprox. 5 €",
+    "duration": "Medio día",
+    "notes": "Visita el Pabellón y luego da un paseo por el bosque: calzado cómodo y agua. En verano es una gran escapada del calor.",
     "how_to": "🚗 En coche desde Trappeto aprox. 55 min (aprox. 55 km)"
    },
    "fr": {
-    "description": "Pavillon de chasse de Ferdinand de Bourbon au pied de la Rocca Busambra. Tout autour s'étend le grand bois de la Ficuzza.",
-    "hours": "En général le matin et en début d'après-midi, ouverture variable",
-    "price": "Env. 5 €",
-    "duration": "1 heure",
-    "notes": "Associez-la à une promenade dans les bois.",
+    "description": "Le pavillon de chasse de Ferdinand de Bourbon au pied de la Rocca Busambra, entouré par le bois de la Ficuzza : l'un des plus vastes bois de Sicile occidentale, avec des sentiers parmi les chênes, des étangs et des cascades.",
+    "hours": "Bois toujours accessible · Pavillon en général le matin et en début d'après-midi, ouverture variable",
+    "price": "Bois gratuit · Pavillon env. 5 €",
+    "duration": "Une demi-journée",
+    "notes": "Visitez le Pavillon puis promenez-vous dans les bois : chaussures confortables et eau. L'été, c'est un excellent refuge contre la chaleur.",
     "how_to": "🚗 En voiture depuis Trappeto env. 55 min (env. 55 km)"
    },
    "de": {
-    "description": "Jagdschloss Ferdinands von Bourbon am Fuß der Rocca Busambra. Ringsum erstreckt sich der große Wald von Ficuzza.",
-    "hours": "Meist vormittags und am frühen Nachmittag, wechselnde Zeiten",
-    "price": "Ca. 5 €",
-    "duration": "1 Stunde",
-    "notes": "Mit einem Waldspaziergang verbinden.",
+    "description": "Das Jagdschloss Ferdinands von Bourbon am Fuß der Rocca Busambra, umgeben vom Wald von Ficuzza: einer der größten Wälder Westsiziliens, mit Wegen zwischen Eichen, Teichen und Wasserfällen.",
+    "hours": "Wald immer zugänglich · Jagdschloss meist vormittags und am frühen Nachmittag, wechselnde Zeiten",
+    "price": "Wald gratis · Jagdschloss ca. 5 €",
+    "duration": "Ein halber Tag",
+    "notes": "Erst das Jagdschloss besichtigen, dann im Wald spazieren: bequeme Schuhe und Wasser. Im Sommer eine tolle Flucht vor der Hitze.",
     "how_to": "🚗 Mit dem Auto ab Trappeto ca. 55 min (ca. 55 km)"
    }
   },
   "i18n_src": {
-   "description": "Palazzina di caccia di Ferdinando di Borbone ai piedi della Rocca Busambra. Intorno si estende il grande Bosco della Ficuzza.",
-   "hours": "Di solito mattina e primo pomeriggio, aperture variabili",
-   "price": "Circa €5",
-   "duration": "1 ora",
-   "notes": "Abbinala a una passeggiata nel bosco.",
-   "how_to": "🚗 In auto da Trappeto circa 55 min (circa 55 km)"
+   "description": "La palazzina di caccia di Ferdinando di Borbone ai piedi della Rocca Busambra, circondata dal Bosco della Ficuzza: uno dei boschi più estesi della Sicilia occidentale, con sentieri tra querce, laghetti e cascate.",
+   "hours": "Bosco sempre accessibile · Casina di solito mattina e primo pomeriggio, aperture variabili",
+   "price": "Bosco gratis · Casina circa €5",
+   "duration": "Mezza giornata",
+   "how_to": "🚗 In auto da Trappeto circa 55 min (circa 55 km)",
+   "notes": "Visita la Casina e poi fai una passeggiata nel bosco: scarpe comode e acqua. D'estate è un'ottima fuga dal caldo."
   }
  },
  "Centro storico di Corleone": {
@@ -5858,61 +5858,6 @@
    "duration": "Una giornata",
    "notes": "Aliscafo o traghetto da Palermo; controlla le corse di ritorno.",
    "how_to": "🚗 In auto fino al porto di Palermo (circa 45 min), poi ⛴️ aliscafo (circa 1 h 30) o traghetto (circa 2 h 30) per Ustica"
-  }
- },
- "Bosco della Ficuzza": {
-  "description": "Uno dei boschi più estesi della Sicilia occidentale, ai piedi della Rocca Busambra. Sentieri tra querce, laghetti e cascate.",
-  "hours": "Sempre accessibile",
-  "price": "Gratis",
-  "duration": "Mezza giornata",
-  "how_to": "🚗 In auto da Trappeto circa 55 min (circa 60 km)",
-  "notes": "Scarpe da trekking e acqua; d'estate è un'ottima fuga dal caldo.",
-  "must_see": false,
-  "maps_query": "Bosco della Ficuzza, Corleone, Sicilia",
-  "to_verify": [
-   "how_to"
-  ],
-  "i18n": {
-   "en": {
-    "description": "One of the largest woods in western Sicily, at the foot of Rocca Busambra. Trails among oaks, ponds and waterfalls.",
-    "hours": "Always open",
-    "price": "Free",
-    "duration": "Half a day",
-    "notes": "Hiking shoes and water; in summer it's a great escape from the heat.",
-    "how_to": "🚗 By car from Trappeto approx. 55 min (approx. 60 km)"
-   },
-   "es": {
-    "description": "Uno de los bosques más extensos de Sicilia occidental, a los pies de la Rocca Busambra. Senderos entre robles, lagunas y cascadas.",
-    "hours": "Siempre accesible",
-    "price": "Gratis",
-    "duration": "Medio día",
-    "notes": "Calzado de trekking y agua; en verano es una gran escapada del calor.",
-    "how_to": "🚗 En coche desde Trappeto aprox. 55 min (aprox. 60 km)"
-   },
-   "fr": {
-    "description": "L'un des plus vastes bois de Sicile occidentale, au pied de la Rocca Busambra. Sentiers parmi les chênes, étangs et cascades.",
-    "hours": "Toujours accessible",
-    "price": "Gratuit",
-    "duration": "Une demi-journée",
-    "notes": "Chaussures de randonnée et eau ; l'été, c'est un excellent refuge contre la chaleur.",
-    "how_to": "🚗 En voiture depuis Trappeto env. 55 min (env. 60 km)"
-   },
-   "de": {
-    "description": "Einer der größten Wälder Westsiziliens am Fuß der Rocca Busambra. Wege zwischen Eichen, Teichen und Wasserfällen.",
-    "hours": "Immer zugänglich",
-    "price": "Gratis",
-    "duration": "Ein halber Tag",
-    "notes": "Wanderschuhe und Wasser; im Sommer eine tolle Flucht vor der Hitze.",
-    "how_to": "🚗 Mit dem Auto ab Trappeto ca. 55 min (ca. 60 km)"
-   }
-  },
-  "i18n_src": {
-   "description": "Uno dei boschi più estesi della Sicilia occidentale, ai piedi della Rocca Busambra. Sentieri tra querce, laghetti e cascate.",
-   "hours": "Sempre accessibile",
-   "price": "Gratis",
-   "duration": "Mezza giornata",
-   "notes": "Scarpe da trekking e acqua; d'estate è un'ottima fuga dal caldo.",
-   "how_to": "🚗 In auto da Trappeto circa 55 min (circa 60 km)"
   }
  },
  "Piano Zucchi (Madonie)": {

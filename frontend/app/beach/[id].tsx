@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
@@ -26,6 +26,9 @@ export default function BeachDetail() {
   const links = useBeachLinks(pois.data);
   const weather = useQuery({ queryKey: ["beach-weather"], queryFn: fetchWeather, staleTime: 10 * 60 * 1000 });
   const beach = beaches.data?.find((b) => b.id === id);
+  // the card shows the name under its photo: the top bar shows it only once that has scrolled away
+  const nameAt = useRef(0);
+  const [pastName, setPastName] = useState(false);
 
   if (beaches.isLoading) return <Loading />;
   if (!beach) {
@@ -39,12 +42,19 @@ export default function BeachDetail() {
 
   return (
     <View style={s.screen}>
-      <Header title={beach.name} kicker={t("ui.beaches.kicker")} showBack showLang={false} />
+      <Header title={beach.name} kicker={t("ui.beaches.kicker")} showBack showLang={false} titleHidden={!pastName} />
       <ScrollView
+        scrollEventThrottle={32}
+        onScroll={(e) => {
+          const past = e.nativeEvent.contentOffset.y > nameAt.current;
+          if (past !== pastName) setPastName(past);
+        }}
         contentContainerStyle={[{ padding: spacing.md, paddingBottom: spacing.xxl, gap: spacing.md }, layout.content, layout.wide && { maxWidth: 720 }]}
         showsVerticalScrollIndicator={false}
       >
+        <View onLayout={(e) => { nameAt.current = (e.nativeEvent.layout.width * 9) / 16 + 30; }}>
         <BeachCard beach={beach} windName={weather.data?.windName ?? ""} link={links.get(beach.id)} {...beachExtras(beach, t)} />
+        </View>
         <Button testID="beach-all" label={t("ui.beaches.all_beaches")} icon="beach" variant="outline" onPress={() => router.push("/beaches")} />
       </ScrollView>
     </View>

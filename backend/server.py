@@ -3285,7 +3285,7 @@ DEFAULT_POIS = [
     {"name": "Gangi (borgo)", "category": "art", "lat": 37.7960, "lng": 14.2062, "description": "Borgo medievale abbarbicato sul Monte Marone, 'borgo dei borghi'.", "town": "Gangi", "province": "PA"},
     {"name": "Polizzi Generosa", "category": "art", "lat": 37.8127, "lng": 14.0195, "description": "Cittadina delle Madonie con chiese barocche e la nocciola gentile.", "town": "Polizzi Generosa", "province": "PA"},
     {"name": "Piana degli Albanesi", "category": "art", "lat": 37.9947, "lng": 13.2820, "description": "Comunità arbëreshë con rito bizantino, celebre la Pasqua in costume.", "town": "Piana degli Albanesi", "province": "PA"},
-    {"name": "Real Casina di Caccia (Ficuzza)", "category": "art", "lat": 37.8720, "lng": 13.4093, "description": "Palazzina borbonica ai margini del bosco, mercatini nel weekend.", "town": "Corleone", "province": "PA"},
+    {"name": "Real Casina di Caccia e Bosco della Ficuzza", "category": "nature", "lat": 37.8720, "lng": 13.4093, "description": "Palazzina di caccia borbonica circondata dal grande Bosco della Ficuzza, con sentieri e cascate.", "town": "Corleone", "province": "PA"},
     {"name": "Centro storico di Corleone", "category": "art", "lat": 37.8107, "lng": 13.3021, "description": "Chiese, torri saracene e il museo dell'antimafia in un borgo dell'entroterra.", "town": "Corleone", "province": "PA"},
     {"name": "Museo del Carretto Siciliano (Terrasini)", "category": "art", "lat": 38.1531, "lng": 13.0788, "description": "Palazzo D'Aumale con la più ricca collezione di carretti siciliani.", "town": "Terrasini", "province": "PA"},
     {"name": "Centro storico di Cinisi", "category": "art", "lat": 38.1585, "lng": 13.1051, "description": "Borgo di Peppino Impastato, chiesa madre e strade in pietra.", "town": "Cinisi", "province": "PA"},
@@ -3319,7 +3319,6 @@ DEFAULT_POIS = [
 
     # ===== NUOVI POI · NATURA & PANORAMI =====
     {"name": "Riserva marina di Ustica", "category": "nature", "lat": 38.7060, "lng": 13.1830, "description": "Prima riserva marina d'Italia, paradiso per snorkeling e diving.", "town": "Ustica", "province": "PA"},
-    {"name": "Bosco della Ficuzza", "category": "nature", "lat": 37.8595, "lng": 13.4030, "description": "Uno dei boschi più estesi della Sicilia occidentale, sentieri e cascate.", "town": "Corleone", "province": "PA"},
     {"name": "Piano Zucchi (Madonie)", "category": "nature", "lat": 37.9014, "lng": 14.0088, "description": "Altopiano di boschi e pascoli, escursioni estive e sci d'inverno.", "town": "Isnello", "province": "PA"},
     {"name": "Riserva Foce del Belice", "category": "nature", "lat": 37.5820, "lng": 12.8698, "description": "Dune e stagni salmastri, area di sosta per uccelli migratori.", "town": "Menfi", "province": "TP"},
     {"name": "Grotta del Genovese (Levanzo)", "category": "nature", "lat": 38.0026, "lng": 12.3320, "description": "Grotta con graffiti preistorici raggiungibile in barca o a piedi.", "town": "Favignana", "province": "TP"},
