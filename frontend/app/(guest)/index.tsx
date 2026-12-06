@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { ScrollView, View, Text, Pressable, RefreshControl, Modal } from "react-native";
+import { ScrollView, View, Text, Pressable, RefreshControl, Modal, Platform } from "react-native";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { useTranslation } from "react-i18next";
@@ -200,7 +200,8 @@ export default function HomeScreen() {
         <View style={wide ? s.mainCol : null}>
           {/* 1. Prezzo + prenota (telefono: una scheda unica; tablet e computer: vedi colonna destra) */}
           {wide ? null : (
-          <Animated.View entering={FadeInDown.delay(80)}>
+          // no entrance animation on the web: the server already drew this card (seo.home_shell), it must not blink
+          <Animated.View entering={Platform.OS === "web" ? undefined : FadeInDown.delay(80)}>
             <Card style={{ marginTop: -spacing.xl }}>
               {priceBlock}
               {perksBlock}

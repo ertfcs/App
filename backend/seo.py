@@ -339,17 +339,101 @@ CSS = ("#root>.seo{box-sizing:border-box;overflow:auto;height:100%;"
        "@media (prefers-color-scheme:dark){#root>.seo{color:#F3EEE7;background:#1E1C1A}#root>.seo a{color:#D98A63}}"
        # Visitors with JavaScript see a short loading screen instead of this text until the app replaces it;
        # crawlers and link previews still read the text (LOADER_JS reveals it again if the app fails to start).
-       ".js #root>.seo{visibility:hidden}"
-       ".js #root>.seo::before{content:'Appartamento Matteo';visibility:visible;position:fixed;inset:0;z-index:10;"
+       ".js #root>.seo:not(.home){visibility:hidden}"
+       ".js #root>.seo:not(.home)::before{content:'Appartamento Matteo';visibility:visible;position:fixed;inset:0;z-index:10;"
        "display:flex;align-items:center;justify-content:center;padding-bottom:56px;"
        "font:600 26px/1.2 Georgia,serif;color:#2C2A28;background:#FAF8F5}"
-       ".js #root>.seo::after{content:'';visibility:visible;position:fixed;left:50%;top:50%;z-index:11;"
+       ".js #root>.seo:not(.home)::after{content:'';visibility:visible;position:fixed;left:50%;top:50%;z-index:11;"
        "width:24px;height:24px;margin:8px 0 0 -15px;border:3px solid #E6DED3;border-top-color:#9A4F31;"
        "border-radius:50%;animation:seo-spin .8s linear infinite}"
        "@keyframes seo-spin{to{transform:rotate(360deg)}}"
-       "@media (prefers-reduced-motion:reduce){.js #root>.seo::after{animation-duration:2.4s}}"
-       "@media (prefers-color-scheme:dark){.js #root>.seo::before{color:#F3EEE7;background:#1E1C1A}"
-       ".js #root>.seo::after{border-color:#3A3633;border-top-color:#D98A63}}")
+       "@media (prefers-reduced-motion:reduce){.js #root>.seo:not(.home)::after{animation-duration:2.4s}}"
+       "@media (prefers-color-scheme:dark){.js #root>.seo:not(.home)::before{color:#F3EEE7;background:#1E1C1A}"
+       ".js #root>.seo:not(.home)::after{border-color:#3A3633;border-top-color:#D98A63}}")
+# Home: static copy of the app's first screen (see home_shell). Light colours only, like the app.
+HOME_CSS = (
+    "#root>.seo.home{background:#FAF8F5;color:#2C2A28;padding-bottom:64px}"
+    "#root>.seo.home{scrollbar-width:none}#root>.seo.home::-webkit-scrollbar{display:none}"
+    "body:has(>#root>.seo.home){margin:0}#root>.seo.home{width:100%;flex:1}"
+    "#root>.home .hs-nav,#root>.home .hs-tabs{margin-top:0;font-size:inherit}"
+    "#root>.seo.home a{color:inherit;text-decoration:none}"
+    "#root>.home .i{display:block;flex:none}"
+    "#root>.home .hs-top{background:#FAF8F5;border-bottom:1px solid #EDE8E0;padding:8px 16px}"
+    "#root>.home .hs-in{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:44px}"
+    "#root>.home .hs-brand{display:flex;flex-direction:column;gap:1px}"
+    "#root>.home .kick{color:#9A5238;font-size:12px;line-height:16px;letter-spacing:2px;font-weight:700}"
+    "#root>.home .brand{font:24px/1.15 Georgia,serif;color:#2C2A28}"
+    "#root>.home .hs-nav{display:none}"
+    "#root>.home .hs-right{display:flex;align-items:center;gap:8px}"
+    "#root>.home .lang{display:flex;align-items:center;gap:4px;height:40px;padding:0 6px 0 10px;border-radius:999px;"
+    "background:#F5F1E9;border:1px solid #E6E2DB;font-size:13px;font-weight:700;letter-spacing:.5px;color:#2C2A28}"
+    "#root>.home .lang .i{color:#4A463F}"
+    "#root>.home .book{display:none}"
+    "#root>.home .hs-hero{position:relative;height:340px;background:#2C2A28;overflow:hidden}"
+    "#root>.home .hs-hero img{display:block;width:100%;height:100%;object-fit:cover}"
+    "#root>.home .hs-heroTxt{position:absolute;inset:0;display:flex;align-items:flex-end;padding:0 16px 32px;"
+    "background:linear-gradient(rgba(44,42,40,.1),rgba(44,42,40,.75))}"
+    "#root>.home .hs-col{width:100%}"
+    "#root>.home .hs-hero h1{font:42px/44px Georgia,serif;color:#fff;margin:0}"
+    "#root>.home .hs-hero p{color:rgba(255,255,255,.9);font-size:14px;margin:8px 0 0}"
+    "#root>.home .hs-body{padding:0 16px}"
+    "#root>.home .hs-card{background:#fff;border:1px solid #E6E2DB;border-radius:22px;padding:16px;box-shadow:0 4px 12px rgba(44,42,40,.06)}"
+    "#root>.home .hs-phoneCard{margin-top:-32px;position:relative}"
+    "#root>.home .hs-perksCard,#root>.home .hs-side{display:none}"
+    "#root>.home .price{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}"
+    "#root>.home .from{display:block;color:#6E6862;font-size:12px;letter-spacing:1px;text-transform:uppercase}"
+    "#root>.home .eur{font:30px Georgia,serif}#root>.home .eur small{font:14px system-ui,sans-serif;color:#6E6862}"
+    "#root>.home .nofee{display:flex;align-items:center;gap:4px;background:#627260;color:#fff;font-size:12px;font-weight:700;"
+    "padding:6px 12px;border-radius:999px}"
+    "#root>.home .pt2{font-size:15px;font-weight:700;margin:0 0 8px}"
+    "#root>.home .code{display:flex;gap:8px;align-items:center;background:#9E5D45;border-radius:22px;padding:16px;margin-bottom:16px;color:#fff}"
+    "#root>.home .ci{width:42px;height:42px;border-radius:21px;background:#fff;color:#9E5D45;display:flex;align-items:center;justify-content:center;flex:none}"
+    "#root>.home .code b{display:block;font:17px Georgia,serif}#root>.home .code small{display:block;font-size:13px;line-height:18px;color:rgba(255,255,255,.92);margin-top:2px}"
+    "#root>.home .perks{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}"
+    "#root>.home .perk{display:flex;align-items:center;gap:8px;padding:2px 0}"
+    "#root>.home .pi{width:32px;height:32px;border-radius:16px;background:#FBF1ED;color:#9E5D45;display:flex;align-items:center;justify-content:center;flex:none}"
+    "#root>.home .pt{flex:1;color:#4A463F;font-size:14px;line-height:19px}"
+    "#root>.home .chev{color:#6E6862}"
+    "#root>.home .pill{background:#DCE6D2;color:#4E5E40;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}"
+    "#root>.home .guide{display:flex;flex-direction:column;gap:10px;padding:8px;border-radius:14px;background:#F5F1E9}"
+    "#root>.home .gh{display:flex;align-items:center;gap:6px;color:#627260}#root>.home .gh b{color:#2C2A28;font-size:14px}"
+    "#root>.home .cal{border-top:1px solid #E6E2DB;padding-top:16px;margin-bottom:16px}"
+    "#root>.home .calbox{height:300px;border-radius:14px;background:#F5F1E9}"
+    "#root>.home .cta{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:999px;"
+    "background:#9E5D45;color:#fff!important;font-weight:700;font-size:16px}"
+    "#root>.home .hs-tabs{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;background:#fff;border-top:1px solid #EDE8E0;z-index:5}"
+    "#root>.home .hs-tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;"
+    "color:#6E6862;font-size:12px;font-weight:600}"
+    "#root>.home .hs-tabs a.on{color:#9E5D45}"
+    "#root>.home main{padding-top:32px}"
+    # tablet: navigation bar on top, one wide centred column
+    "@media (min-width:768px){"
+    "#root>.seo.home{padding-bottom:0}#root>.home .hs-tabs{display:none}"
+    "#root>.home .hs-top{background:#fff;padding:12px 24px}#root>.home .hs-in{max-width:1200px;margin:0 auto}"
+    "#root>.home .brand{font-size:22px;line-height:26px}"
+    "#root>.home .hs-nav{display:flex;flex:1;justify-content:center;gap:4px}"
+    "#root>.home .hs-nav a{padding:9px 14px;border-radius:999px;font-size:15px;font-weight:600;color:#4A463F}"
+    "#root>.home .hs-nav a.on{background:#FBF1ED;color:#9A5238}"
+    "#root>.home .book{display:flex;align-items:center;gap:6px;height:42px;padding:0 18px;border-radius:999px;background:#9E5D45;color:#fff!important;font-weight:700}"
+    "#root>.home .book span{display:none}"
+    "#root>.home .hs-hero{height:440px}"
+    "#root>.home .hs-col,#root>.home .hs-body>.hs-main{max-width:760px;margin:0 auto}"
+    "#root>.home .hs-col{padding:0 16px}"
+    "#root>.home .hs-hero h1{font-size:52px;line-height:56px}}"
+    # computer: hero in the content column, booking card on the right
+    "@media (min-width:1100px){"
+    "#root>.home .hs-top{padding:12px 32px}#root>.home .book span{display:inline}"
+    "#root>.home .hs-heroWrap,#root>.home .hs-body{max-width:1200px;margin:0 auto;padding:0 32px}"
+    "#root>.home .hs-heroWrap{margin-top:24px}"
+    "#root>.home .hs-hero{height:460px;border-radius:22px}"
+    "#root>.home .hs-heroTxt{padding:0 0 48px}#root>.home .hs-col{max-width:none;padding:0 460px 0 40px}"
+    "#root>.home .hs-hero h1{font-size:64px;line-height:68px}#root>.home .hs-hero p{font-size:18px;line-height:26px;max-width:620px}"
+    "#root>.home .hs-body{display:flex;gap:32px;align-items:flex-start}"
+    "#root>.home .hs-body>.hs-main{flex:1;min-width:0;max-width:none;margin:0}"
+    "#root>.home .hs-phoneCard{display:none}#root>.home .hs-perksCard{display:block;margin-top:24px}"
+    "#root>.home .hs-side{display:block;width:400px;margin-top:-140px;position:relative}"
+    "#root>.home .hs-side .hs-card{box-shadow:0 12px 40px rgba(44,42,40,.14)}}"
+)
 LOADER_JS = ("<script>document.documentElement.classList.add('js');setTimeout(function(){"
              "if(document.querySelector('#root>.seo'))document.documentElement.classList.remove('js')},8000)</script>")
 
@@ -400,12 +484,73 @@ HOME = {
 }
 
 
-async def home_html(db, lang: str, link) -> tuple[str, str]:
+SHELL = json.loads((Path(__file__).parent / "assets" / "home_shell.json").read_text(encoding="utf-8"))
+FLAGS = {"it": "🇮🇹", "en": "🇬🇧", "es": "🇪🇸", "fr": "🇫🇷", "de": "🇩🇪"}
+
+
+def icon(name: str, size: int = 18, cls: str = "") -> str:
+    return (f'<svg class="i {cls}" width="{size}" height="{size}" viewBox="0 0 24 24" aria-hidden="true">'
+            f'<path d="{SHELL["icons"][name]}" fill="currentColor"/></svg>')
+
+
+def home_shell(lang: str, price: float, href, alt: str) -> str:
+    """Static copy of the top of the home page (header, photo, booking card), drawn by the server so visitors
+    see it at once; the app replaces it as soon as it has loaded. Kept in step with app/(guest)/index.tsx."""
+    t = SHELL["text"][lang]
+    nav = [("", "nav.home", "home-variant"), ("services", "services.tab", "room-service-outline"),
+           ("map", "services.itineraries_tab", "map-marker-path"), ("info", None, "information-outline")]
+    label = lambda k: "Info" if k is None else t[k]  # noqa: E731
+    links = "".join(f'<a class="{"on" if not path else ""}" href="{e(href(path))}">{e(label(k))}</a>' for path, k, _ in nav)
+    tabs = "".join(f'<a class="{"on" if not path else ""}" href="{e(href(path))}">{icon(ic, 24)}<span>{e(label(k))}</span></a>'
+                   for path, k, ic in nav)
+    lang_btn = f'<span class="lang">{FLAGS[lang]} {lang.upper()}{icon("chevron-down", 16)}</span>'
+    brand = '<span class="kick">TRAPPETO · SICILIA</span><span class="brand">Appartamento Matteo</span>'
+    preview = f'<span class="pill">{e(t["lock.see_preview"])}</span>'
+    chev = icon("chevron-right", 20, "chev")
+    def perk(ic, key, path=None, locked=False):
+        inner = f'<span class="pi">{icon(ic)}</span><span class="pt">{e(t[key])}</span>{preview if locked else chev}'
+        return f'<a class="perk" href="{e(href(path))}">{inner}</a>' if path else f'<div class="perk">{inner}</div>'
+    guide = (f'<div class="guide"><div class="gh">{icon("compass-outline")}<b>{e(t["home_new.guide_title"])}</b></div>'
+             + perk("bank-outline", "home_new.perk_places", "places", True)
+             + perk("weather-windy", "home_new.perk_beaches", "beaches", True)
+             + perk("calendar-star", "home_new.perk_festivals", "festivals")
+             + perk("silverware-fork-knife", "home_new.perk_food", "food", True) + "</div>")
+    perks = (f'<p class="pt2">{e(t["home_new.perks_title"])}</p>'
+             f'<div class="code"><span class="ci">{icon("key-variant", 22)}</span><span><b>{e(t["lock.home_code_title"])}</b>'
+             f'<small>{e(t["lock.home_note"])}</small></span></div>'
+             f'<div class="perks">{perk("key-chain-variant", "home_new.perk_keyring")}{guide}'
+             f'{perk("map-marker-path", "home_new.perk_itinerary", "map")}</div>')
+    price_html = (f'<div class="price"><div><span class="from">{e(t["booking.from"])}</span>'
+                  f'<span class="eur">€{price:g}<small> {e(t["booking.per_night"])}</small></span></div>'
+                  f'<span class="nofee">{icon("tag-outline", 14)}{e(t["home_new.no_fees_badge"])}</span></div>')
+    cal = (f'<div class="cal"><p class="pt2">{e(t["home_new.pick_dates"])}</p><div class="calbox"></div></div>'
+           f'<a class="cta" href="{e(href("booking"))}">{icon("calendar-check")}{e(t["home_new.see_availability"])}</a>')
+    return (
+        f'<header class="hs-top"><div class="hs-in">{brand_link(href, brand)}<nav class="hs-nav">{links}</nav>'
+        f'<div class="hs-right">{lang_btn}<a class="book" href="{e(href("booking"))}">{icon("calendar-check")}'
+        f'<span>{e(t["nav.book"])}</span></a></div></div></header>'
+        f'<div class="hs-heroWrap"><section class="hs-hero"><img src="{e(HERO_URL)}" alt="{e(alt)}" width="968" height="648" fetchpriority="high">'
+        f'<div class="hs-heroTxt"><div class="hs-col"><h1>Appartamento Matteo</h1><p>{e(t["hero.subtitle"])}</p></div></div></section></div>'
+        f'<div class="hs-body"><div class="hs-main"><div class="hs-card hs-phoneCard">{price_html}{perks}{cal}</div>'
+        f'<div class="hs-card hs-perksCard">{perks}</div></div>'
+        f'<aside class="hs-side"><div class="hs-card">{price_html}{cal}</div></aside></div>'
+        f'<nav class="hs-tabs">{tabs}</nav>')
+
+
+def brand_link(href, brand: str) -> str:
+    return f'<a class="hs-brand" href="{e(href(""))}">{brand}</a>'
+
+
+async def home_html(db, lang: str, link, href=None) -> tuple[str, str]:
     """(hero, content) of the home page."""
     H = HOME[lang]
     prop = await db.settings.find_one({"_id": "property"}, {"_id": 0}) or {}
     hero = ""
-    if HERO_URL:
+    if HERO_URL and href:
+        alt = SHELL["text"][lang]["ui.hero_alt"]
+        fees = await db.settings.find_one({"_id": "fees"}, {"_id": 0, "base_price_per_night": 1}) or {}
+        hero = home_shell(lang, float(fees.get("base_price_per_night") or 80), href, alt)
+    elif HERO_URL:
         alt = {"it": "Il porto e la costa di Trappeto al tramonto", "en": "Trappeto harbour and coastline at sunset",
                "es": "El puerto y la costa de Trappeto al atardecer", "fr": "Le port et la côte de Trappeto au coucher du soleil",
                "de": "Hafen und Küste von Trappeto bei Sonnenuntergang"}[lang]
@@ -569,7 +714,7 @@ async def body_html(db, page: dict, lang: str, base: str, explicit: bool) -> str
     elif kind == "404":
         parts.append(f"<h1>{e(page['title'])}</h1><p>{e(LABELS['notfound'][lang])}</p>")
     elif kind == "home":
-        hero, content = await home_html(db, lang, link)
+        hero, content = await home_html(db, lang, link, lambda p: page_url("", p, L) or "/")
         parts.append(content)
     else:
         parts.append(f"<h1>{e(NAV[page.get('path', '')][lang])}</h1><p>{e(page['desc'])}</p>")
@@ -582,7 +727,8 @@ async def body_html(db, page: dict, lang: str, base: str, explicit: bool) -> str
             beaches = [b for b in (await beach_list(db)) if b]
             parts.append("<ul>" + "".join(f"<li>{link('beach/' + b['id'], b['name'])} · {e(b['location'])}</li>" for b in beaches) + "</ul>")
     nav = " · ".join(link(k, NAV[k][lang]) for k in ("", "services", "places", "beaches", "food", "festivals", "map", "photos", "info", "booking"))
-    return f'<div class="seo">{hero}<main>{"".join(parts)}<nav>{nav}</nav></main></div>'
+    cls = "seo home" if kind == "home" and hero.startswith("<header") else "seo"
+    return f'<div class="{cls}">{hero}<main>{"".join(parts)}<nav>{nav}</nav></main></div>'
 
 
 async def head_html(db, page: dict, path: str, lang: str, explicit: bool, base: str) -> str:
@@ -616,7 +762,7 @@ async def head_html(db, page: dict, path: str, lang: str, explicit: bool, base: 
         tags.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>")
     if page["kind"] == "home" and HERO_URL:
         tags.append(f'<link rel="preload" as="image" href="{e(HERO_URL)}" fetchpriority="high">')
-    tags.append(f"<style>{CSS}</style>{LOADER_JS}")
+    tags.append(f"<style>{CSS}{HOME_CSS if page['kind'] == 'home' else ''}</style>{LOADER_JS}")
     return "".join(tags)
 
 
