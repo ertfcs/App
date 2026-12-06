@@ -2890,61 +2890,6 @@
    "how_to": "🚗 In auto da Trappeto circa 55 min (circa 55 km). 🚡 In alternativa funivia Trapani–Erice (circa 10 min)"
   }
  },
- "Lago Rubino": {
-  "description": "Piccolo lago artificiale nella campagna trapanese, circondato da canneti e uccelli. Luogo tranquillo per una passeggiata.",
-  "hours": "Sempre accessibile",
-  "price": "Gratis",
-  "duration": "1 ora",
-  "how_to": "🚗 In auto da Trappeto circa 50 min (circa 50 km)",
-  "notes": "Ideale per chi ama il birdwatching.",
-  "must_see": false,
-  "maps_query": "Lago Rubino, Trapani, Sicilia",
-  "to_verify": [
-   "how_to"
-  ],
-  "i18n": {
-   "en": {
-    "description": "A small artificial lake in the Trapani countryside, surrounded by reeds and birds. A peaceful place for a walk.",
-    "hours": "Always open",
-    "price": "Free",
-    "duration": "1 hour",
-    "notes": "Ideal for birdwatchers.",
-    "how_to": "🚗 By car from Trappeto approx. 50 min (approx. 50 km)"
-   },
-   "es": {
-    "description": "Pequeño lago artificial en el campo de Trapani, rodeado de cañaverales y aves. Un lugar tranquilo para pasear.",
-    "hours": "Siempre accesible",
-    "price": "Gratis",
-    "duration": "1 hora",
-    "notes": "Ideal para los amantes de la observación de aves.",
-    "how_to": "🚗 En coche desde Trappeto aprox. 50 min (aprox. 50 km)"
-   },
-   "fr": {
-    "description": "Petit lac artificiel dans la campagne de Trapani, entouré de roseaux et d'oiseaux. Un endroit tranquille pour se promener.",
-    "hours": "Toujours accessible",
-    "price": "Gratuit",
-    "duration": "1 heure",
-    "notes": "Idéal pour les amateurs d'ornithologie.",
-    "how_to": "🚗 En voiture depuis Trappeto env. 50 min (env. 50 km)"
-   },
-   "de": {
-    "description": "Kleiner Stausee in der Landschaft um Trapani, umgeben von Schilf und Vögeln. Ein ruhiger Ort für einen Spaziergang.",
-    "hours": "Immer zugänglich",
-    "price": "Gratis",
-    "duration": "1 Stunde",
-    "notes": "Ideal für Vogelbeobachter.",
-    "how_to": "🚗 Mit dem Auto ab Trappeto ca. 50 min (ca. 50 km)"
-   }
-  },
-  "i18n_src": {
-   "description": "Piccolo lago artificiale nella campagna trapanese, circondato da canneti e uccelli. Luogo tranquillo per una passeggiata.",
-   "hours": "Sempre accessibile",
-   "price": "Gratis",
-   "duration": "1 ora",
-   "notes": "Ideale per chi ama il birdwatching.",
-   "how_to": "🚗 In auto da Trappeto circa 50 min (circa 50 km)"
-  }
- },
  "Riserva Bosco di Scorace": {
   "description": "Sughereta secolare tra Buseto Palizzolo ed Erice, con sentieri ombreggiati e aree picnic. Tranquillità assoluta.",
   "hours": "Sempre accessibile",

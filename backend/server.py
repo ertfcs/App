@@ -339,6 +339,7 @@ class PoiIn(BaseModel):
     how_to: Optional[str] = None       # come arrivare / mezzi (es. "In auto da Trappeto circa 40 min")
     maps_query: Optional[str] = None   # testo per la ricerca su Google Maps (indirizzo o nome + comune)
     must_see: Optional[bool] = None    # ★ Imperdibile
+    tourism: Optional[str] = None      # admin only: "high" | "medium" | "low" ("" = none); never sent to guests
     to_verify: Optional[List[str]] = None  # campi da ricontrollare (solo admin)
     i18n: Optional[dict] = None        # traduzioni {lingua: {campo: testo}} (non modificate dall'admin)
     i18n_src: Optional[dict] = None    # testo italiano da cui è stata fatta ogni traduzione
@@ -586,6 +587,7 @@ async def startup_event():
             logger.info("Attached %d bundled photos to beaches", n_beach)
     except Exception as e:
         logger.warning("Bundled attraction photos not attached (will retry at next start): %s", e)
+    await apply_poi_tourism()
 
     # Seed foto Galleria privata (Dashboard → Galleria) dal batch fornito dall'host.
     # Idempotente e "definitivo": usa un registro persistente delle seed_key
@@ -962,6 +964,23 @@ async def move_inline_photos_to_files() -> int:
 
 
 POI_PHOTOS = ROOT_DIR / "assets" / "poi" / "photos"
+
+
+async def apply_poi_tourism() -> None:
+    """Apply each bundled tourism_*.json once (marker in app_meta): the admin-only tourism levels and the
+    places to mark as must-see. A level is set only where the admin has not chosen one yet."""
+    for path in sorted((ROOT_DIR / "assets" / "poi").glob("tourism_*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        marker = f"poi_tourism_{data['date']}"
+        if await db.app_meta.find_one({"_id": marker}):
+            continue
+        for name in data.get("must_see_add", []):
+            await db.pois.update_one({"name": name}, {"$set": {"must_see": True}})
+        for name, level in data.get("levels", {}).items():
+            if level in TOURISM_LEVELS:
+                await db.pois.update_one({"name": name, "tourism": {"$in": [None, ""]}}, {"$set": {"tourism": level}})
+        await db.app_meta.update_one({"_id": marker}, {"$set": {"applied_at": now_utc().isoformat()}}, upsert=True)
+        logger.info("Tourism levels applied from %s", path.name)
 
 
 async def apply_poi_photos() -> int:
@@ -3257,7 +3276,6 @@ DEFAULT_POIS = [
     {"name": "Riserva di Monte Cofano", "category": "nature", "lat": 38.1322, "lng": 12.6739, "description": "Promontorio calcareo a picco sul mare turchese.", "town": "Custonaci", "province": "TP"},
     {"name": "Stagnone di Marsala", "category": "nature", "lat": 37.8800, "lng": 12.4650, "description": "Laguna salata con tramonti leggendari e kitesurf.", "town": "Marsala", "province": "TP"},
     {"name": "Belvedere di Erice", "category": "nature", "lat": 38.0395, "lng": 12.5905, "description": "Vista che spazia dalle Egadi fino a Cofano.", "town": "Erice", "province": "TP"},
-    {"name": "Lago Rubino", "category": "nature", "lat": 37.9275, "lng": 12.6694, "description": "Lago artificiale immerso nella campagna trapanese.", "town": "Trapani", "province": "TP"},
     {"name": "Riserva Bosco di Scorace", "category": "nature", "lat": 37.9750, "lng": 12.8350, "description": "Sughereta secolare, ideale per passeggiate.", "town": "Buseto Palizzolo", "province": "TP"},
     {"name": "Isole Egadi - Favignana", "category": "nature", "lat": 37.9325, "lng": 12.3267, "description": "Calette turchesi raggiungibili in traghetto da Trapani.", "town": "Favignana", "province": "TP"},
     {"name": "Isole Egadi - Levanzo", "category": "nature", "lat": 38.0029, "lng": 12.3358, "description": "Piccola isola con la Grotta del Genovese.", "town": "Favignana", "province": "TP"},
@@ -3329,21 +3347,38 @@ DEFAULT_POIS = [
 # ============================================================
 # POIs (Map)
 # ============================================================
+TOURISM_LEVELS = ("high", "medium", "low")
+
+
+async def is_admin_request(request: Request) -> bool:
+    """True when the request carries a valid admin token. Never raises: guests and expired tokens get False."""
+    try:
+        await get_current_admin(request)
+        return True
+    except HTTPException:
+        return False
+
+
+async def poi_projection(request: Request) -> dict:
+    """Guests never receive the admin-only fields (how touristy a place is)."""
+    return {"_id": 0} if await is_admin_request(request) else {"_id": 0, "tourism": 0}
+
+
 @api.get("/pois")
-async def list_pois():
-    cur = db.pois.find({}, {"_id": 0}).sort("category", 1)
+async def list_pois(request: Request):
+    cur = db.pois.find({}, await poi_projection(request)).sort("category", 1)
     return await cur.to_list(500)
 
 
 @api.get("/pois/lookup")
-async def lookup_poi(q: str = ""):
+async def lookup_poi(request: Request, q: str = ""):
     """Fuzzy lookup di un POI dal nome (per auto-fill nell'editor itinerario).
     Ritorna il match migliore o null. Non richiede auth (letture pubbliche)."""
     query = (q or "").strip()
     if not query or len(query) < 2:
         return {"match": None}
     key = _norm(query)
-    pois = await db.pois.find({}, {"_id": 0}).to_list(1000)
+    pois = await db.pois.find({}, await poi_projection(request)).to_list(1000)
     # 1) match esatto normalizzato
     for p in pois:
         if _norm(p.get("name") or "") == key:
@@ -3368,6 +3403,7 @@ async def create_poi(body: PoiIn, _: str = Depends(get_current_admin)):
     if body.category not in ("art", "beach", "nature"):
         raise HTTPException(status_code=400, detail="Categoria non valida")
     _check_beach_role(body.beach_role)
+    _check_tourism(body.tourism)
     doc = {
         "id": str(uuid.uuid4()),
         **body.model_dump(),
@@ -3385,8 +3421,9 @@ async def update_poi(poi_id: str, body: PoiIn, _: str = Depends(get_current_admi
     if body.category not in ("art", "beach", "nature"):
         raise HTTPException(status_code=400, detail="Categoria non valida")
     _check_beach_role(body.beach_role)
+    _check_tourism(body.tourism)
     data = body.model_dump()
-    for k in ("i18n", "i18n_src", "image_credit", "beach_role", "beach_id"):  # never cleared by a save without them
+    for k in ("i18n", "i18n_src", "image_credit", "beach_role", "beach_id", "tourism"):  # never cleared by a save without them
         if data.get(k) is None:
             data.pop(k, None)
     data["info_updated"] = now_utc().date().isoformat()  # shown to guests as "information updated on"
@@ -3405,6 +3442,11 @@ BEACH_ROLES = ("attraction", "both", "beach")
 def _check_beach_role(role: Optional[str]) -> None:
     if role is not None and role not in BEACH_ROLES:
         raise HTTPException(status_code=400, detail="Tipo non valido")
+
+
+def _check_tourism(level: Optional[str]) -> None:
+    if level not in (None, "", *TOURISM_LEVELS):
+        raise HTTPException(status_code=400, detail="Livello turistico non valido")
 
 
 async def _ensure_beach_link(poi: dict) -> Optional[str]:

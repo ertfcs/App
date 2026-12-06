@@ -7,7 +7,7 @@ import { Icon, IconName } from "@/src/components/Icon";
 import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
 import { mediaUri } from "@/src/lib/api";
-import { infoUpdatedLabel, poiText, type Poi } from "@/src/lib/queries";
+import { infoUpdatedLabel, poiText, TOURISM, type Poi } from "@/src/lib/queries";
 import { useItinerary } from "@/src/lib/itinerary";
 
 // Attraction card: photo with badges, description, practical info, tip, "add to itinerary" + map button.
@@ -71,7 +71,16 @@ export function PlaceCard({ poi, override }: { poi: Poi; override?: PlaceOverrid
           <Text style={[s.badge, s.badgeLight]}>
             {cat.emoji} {t(`map_page.categories.${poi.category}`)}
           </Text>
-          {poi.must_see ? <Text style={[s.badge, s.badgeStar]}>{t("ui.ex.must")}</Text> : null}
+          {poi.must_see || poi.tourism ? (
+            <View style={s.right}>
+              {poi.tourism ? (
+                <Text testID={`place-tourism-${poi.id}`} style={[s.badge, { backgroundColor: TOURISM[poi.tourism].color }]}>
+                  {TOURISM[poi.tourism].label}
+                </Text>
+              ) : null}
+              {poi.must_see ? <Text style={[s.badge, s.badgeStar]}>{t("ui.ex.must")}</Text> : null}
+            </View>
+          ) : null}
         </View>
         {image && (override?.credit ?? poi.image_credit) ? (
           <Text style={s.credit} numberOfLines={1}>
@@ -155,7 +164,8 @@ const useStyles = makeStyles((c) => ({
   badges: { position: "absolute", top: 10, left: 10, right: 10, flexDirection: "row", flexWrap: "wrap", gap: 6 },
   badge: { overflow: "hidden", fontSize: 12, fontWeight: "700", fontFamily: fonts.body, color: "#FFFFFF", backgroundColor: "rgba(28,26,24,0.82)", paddingHorizontal: 9, paddingVertical: 3, borderRadius: radius.pill },
   badgeLight: { backgroundColor: "rgba(255,255,255,0.93)", color: "#2C2A28" },
-  badgeStar: { backgroundColor: "#9A5238", marginLeft: "auto" },
+  badgeStar: { backgroundColor: "#9A5238" },
+  right: { marginLeft: "auto", flexDirection: "row", flexWrap: "wrap", justifyContent: "flex-end", gap: 6 },
   credit: { position: "absolute", right: 6, bottom: 6, maxWidth: "92%", fontSize: 11, color: "#FFFFFF", backgroundColor: "rgba(0,0,0,0.55)", paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4, overflow: "hidden" },
   body: { padding: 14, gap: 8, flexGrow: 1 },
   title: { color: c.onSurface, fontSize: 18, lineHeight: 22, fontFamily: fonts.heading },

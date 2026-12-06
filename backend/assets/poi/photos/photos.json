@@ -238,5 +238,57 @@
  "Real Casina di Caccia e Bosco della Ficuzza": {
   "file": "ficuzza.jpg",
   "credit": null
+ },
+ "Centro storico di Trapani": {
+  "file": "trapani-centro.jpg",
+  "credit": null
+ },
+ "Cattedrale di San Lorenzo (Trapani)": {
+  "file": "cattedrale-trapani.jpg",
+  "credit": null
+ },
+ "Santuario dell'Annunziata (Trapani)": {
+  "file": "annunziata-trapani.jpg",
+  "credit": null
+ },
+ "Museo Pepoli (Trapani)": {
+  "file": "museo-pepoli.jpg",
+  "credit": null
+ },
+ "Torre di Ligny": {
+  "file": "torre-ligny.jpg",
+  "credit": null
+ },
+ "Castello di Venere (Erice)": {
+  "file": "castello-venere.jpg",
+  "credit": null
+ },
+ "Belvedere di Erice": {
+  "file": "belvedere-erice.jpg",
+  "credit": null
+ },
+ "Museo del Sale (Nubia)": {
+  "file": "museo-sale-nubia.jpg",
+  "credit": null
+ },
+ "Riserva di Monte Cofano": {
+  "file": "monte-cofano.jpg",
+  "credit": null
+ },
+ "Grotta Mangiapane (Custonaci)": {
+  "file": "grotta-mangiapane.jpg",
+  "credit": null
+ },
+ "Riserva Bosco di Scorace": {
+  "file": "bosco-scorace.jpg",
+  "credit": null
+ },
+ "Castello arabo-normanno di Salemi": {
+  "file": "salemi.jpg",
+  "credit": null
+ },
+ "Ruderi di Poggioreale antica": {
+  "file": "poggioreale.jpg",
+  "credit": null
  }
 }

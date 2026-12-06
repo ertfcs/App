@@ -107,6 +107,7 @@ export default function AdminMapPois() {
       how_to: editing.how_to || null,
       maps_query: editing.maps_query || null,
       must_see: !!editing.must_see,
+      tourism: editing.tourism || "",
       to_verify: editing.to_verify ?? [],
       beach_role: editing.beach_role || "attraction",
       beach_id: editing.beach_role && editing.beach_role !== "attraction" ? editing.beach_id || "new" : editing.beach_id || null,
@@ -302,6 +303,18 @@ export default function AdminMapPois() {
                 <Icon name={editing?.must_see ? "checkbox-marked" : "checkbox-blank-outline"} size={24} color={colors.brandPrimary} />
                 <Text style={s.mustTxt}>⭐ Contrassegna come «Imperdibile»</Text>
               </Pressable>
+
+              {label("Livello turistico (lo vedi solo tu)")}
+              <ChipRow
+                items={[
+                  { key: "", label: "Nessuno" },
+                  { key: "high", label: "Molto turistico" },
+                  { key: "medium", label: "Turistico" },
+                  { key: "low", label: "Poco turistico" },
+                ]}
+                selected={editing?.tourism || ""}
+                onSelect={(k) => setEditing((e) => ({ ...e, tourism: k as any }))}
+              />
 
               {label("Dove compare")}
               <ChipRow

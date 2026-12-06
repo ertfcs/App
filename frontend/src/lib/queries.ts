@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { api, mediaUri } from "./api";
+import { useAuth } from "./auth";
 
 export type Property = {
   name: string;
@@ -44,6 +45,7 @@ export type Poi = {
   how_to?: string;
   maps_query?: string;
   must_see?: boolean;
+  tourism?: TourismLevel | ""; // admin only: the server sends it only to a logged-in host
   to_verify?: string[];
   i18n?: Record<string, Record<string, string>>;
   i18n_src?: Record<string, string>;
@@ -52,6 +54,14 @@ export type Poi = {
   // Link with the Beaches section: "both" = attraction that is also a beach, "beach" = shown only among the beaches
   beach_role?: "attraction" | "both" | "beach";
   beach_id?: string;
+};
+
+export type TourismLevel = "high" | "medium" | "low";
+/** How touristy a place is: seen only by the logged-in host (labels in Italian, like the rest of the admin). */
+export const TOURISM: Record<TourismLevel, { label: string; color: string }> = {
+  high: { label: "Molto turistico", color: "#8A5A00" },
+  medium: { label: "Turistico", color: "#2B6A5B" },
+  low: { label: "Poco turistico", color: "#56646B" },
 };
 
 /** False for an attraction the host chose to show only in the Beaches section. */
@@ -137,11 +147,14 @@ export const useAvailability = () =>
     queryFn: async () => (await api.get<Availability>("/availability")).data,
   });
 
-export const usePois = () =>
-  useQuery({
-    queryKey: ["pois"],
+export const usePois = () => {
+  // the list differs for the logged-in host (admin-only fields), so it is cached per login state
+  const { token } = useAuth();
+  return useQuery({
+    queryKey: ["pois", !!token],
     queryFn: async () => (await api.get<Poi[]>("/pois")).data,
   });
+};
 
 export const useFaqs = (lang: string) =>
   useQuery({

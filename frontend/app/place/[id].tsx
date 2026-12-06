@@ -10,7 +10,7 @@ import { Button, Card, EmptyState, useToast } from "@/src/components/ui";
 import { Icon, IconName } from "@/src/components/Icon";
 import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
-import { usePois, poiText, infoUpdatedLabel } from "@/src/lib/queries";
+import { usePois, poiText, infoUpdatedLabel, TOURISM } from "@/src/lib/queries";
 import { useItinerary } from "@/src/lib/itinerary";
 import { mediaUri } from "@/src/lib/api";
 import { useLayout } from "@/src/lib/layout";
@@ -70,8 +70,15 @@ export default function PlaceDetail() {
           <LinearGradient colors={["transparent", "rgba(44,42,40,0.7)"]} style={s.heroOverlay} />
           <View style={[s.heroContent, wide && { left: 24, right: 24, bottom: 24 }]}>
             <View style={{ gap: wide ? 8 : 6 }}>
-            <View style={s.catBadge}>
-              <Text style={s.catTxt}>{t(`map_page.categories.${poi.category}`)}</Text>
+            <View style={s.badgeRow}>
+              <View style={s.catBadge}>
+                <Text style={s.catTxt}>{t(`map_page.categories.${poi.category}`)}</Text>
+              </View>
+              {poi.tourism ? (
+                <View testID="place-tourism" style={[s.catBadge, { backgroundColor: TOURISM[poi.tourism].color }]}>
+                  <Text style={[s.catTxt, { color: "#FFFFFF" }]}>{TOURISM[poi.tourism].label}</Text>
+                </View>
+              ) : null}
             </View>
             {wide ? null : <Text style={s.heroTitle}>{poi.name}</Text>}
             <View style={s.metaRow}>
@@ -174,6 +181,7 @@ const useStyles = makeStyles((c) => ({
   credit: { position: "absolute", right: 6, top: 6, maxWidth: "80%", fontSize: 11, color: "#FFFFFF", backgroundColor: "rgba(0,0,0,0.55)", paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4, overflow: "hidden" },
   heroOverlay: { position: "absolute", left: 0, right: 0, bottom: 0, top: 0 },
   heroContent: { position: "absolute", left: spacing.md, right: spacing.md, bottom: spacing.md, gap: 6 },
+  badgeRow: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
   catBadge: { alignSelf: "flex-start", backgroundColor: c.brandPrimary, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill },
   catTxt: { color: c.onBrandPrimary, fontSize: 12, fontWeight: "700", fontFamily: fonts.body },
   heroTitle: { color: "#fff", fontSize: 30, fontFamily: fonts.heading, lineHeight: 33 },
