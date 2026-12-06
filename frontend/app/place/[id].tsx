@@ -12,7 +12,7 @@ import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
 import { usePois, poiText, infoUpdatedLabel, TOURISM } from "@/src/lib/queries";
 import { useItinerary } from "@/src/lib/itinerary";
-import { mediaUri } from "@/src/lib/api";
+import { imgUri } from "@/src/lib/api";
 import { useLayout } from "@/src/lib/layout";
 
 export default function PlaceDetail() {
@@ -56,7 +56,7 @@ export default function PlaceDetail() {
   const heroEl = (
         <View style={[s.hero, wide && s.heroWide]} onLayout={(e) => { heroH.current = e.nativeEvent.layout.height; }}>
           {poi.image_url ? (
-            <Image source={{ uri: mediaUri(poi.image_url) }} accessibilityLabel={poi.town ? `${poi.name}, ${poi.town}` : poi.name} style={s.heroImg} contentFit="cover" />
+            <Image source={{ uri: imgUri(poi.image_url, 720) }} accessibilityLabel={poi.town ? `${poi.name}, ${poi.town}` : poi.name} style={s.heroImg} contentFit="cover" priority="high" transition={150} />
           ) : (
             <View style={[s.heroImg, { backgroundColor: colors.olive, alignItems: "center", justifyContent: "center" }]}>
               <Icon name="image-off-outline" size={40} color={colors.onOlive} />
@@ -176,7 +176,7 @@ export default function PlaceDetail() {
 const useStyles = makeStyles((c) => ({
   screen: { flex: 1, backgroundColor: c.surface },
   updated: { color: c.muted, fontSize: 12, fontFamily: fonts.body, textAlign: "center" },
-  hero: { height: 260 },
+  hero: { height: 260, backgroundColor: c.surfaceTertiary },
   heroImg: { width: "100%", height: "100%" },
   credit: { position: "absolute", right: 6, top: 6, maxWidth: "80%", fontSize: 11, color: "#FFFFFF", backgroundColor: "rgba(0,0,0,0.55)", paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4, overflow: "hidden" },
   heroOverlay: { position: "absolute", left: 0, right: 0, bottom: 0, top: 0 },

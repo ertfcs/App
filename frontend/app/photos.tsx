@@ -9,7 +9,7 @@ import { PhotoViewer } from "@/src/components/PhotoViewer";
 import { makeStyles } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
 import { useAllPhotos } from "@/src/lib/queries";
-import { sizedUri } from "@/src/lib/api";
+import { imgUri } from "@/src/lib/api";
 import { useLayout, useScreenSize } from "@/src/lib/layout";
 
 // Every photo: the house first, then the gallery. Tap one to open it full screen.
@@ -38,14 +38,14 @@ export default function PhotosScreen() {
                 accessibilityRole="imagebutton"
                 style={[s.cell, { flexBasis: cols === 3 ? "31%" : "47%" }, i === 0 && s.first]}
               >
-                <Image source={{ uri: sizedUri(p.data_url, 640) }} accessibilityLabel={t("ui.photo_alt", { n: i + 1 })} style={s.img} contentFit="cover" transition={200} />
+                <Image source={{ uri: imgUri(p.data_url, i === 0 ? Math.min(width, 1200) : Math.min(width, 1200) / cols) }} accessibilityLabel={t("ui.photo_alt", { n: i + 1 })} style={s.img} contentFit="cover" transition={200} />
               </Pressable>
             ))}
           </View>
           {photos.data.length === 0 ? <Text style={s.empty}>—</Text> : null}
         </ScrollView>
       )}
-      <PhotoViewer photos={photos.data.map((p) => ({ id: p.id, uri: p.data_url }))} index={viewerIndex} onClose={() => setViewerIndex(null)} />
+      <PhotoViewer photos={photos.data.map((p) => ({ id: p.id, uri: imgUri(p.data_url, 1000) }))} index={viewerIndex} onClose={() => setViewerIndex(null)} />
     </View>
   );
 }

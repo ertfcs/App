@@ -18,7 +18,7 @@ import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
 import { useProperty, useAllPhotos, useAvailability } from "@/src/lib/queries";
 import { euro } from "@/src/lib/format";
-import { sizedUri } from "@/src/lib/api";
+import { imgUri } from "@/src/lib/api";
 import { useGuestAccess } from "@/src/lib/guestAccess";
 import { DateRangeCalendar, DateRange, RangeHint } from "@/src/components/CalendarLazy";
 
@@ -228,7 +228,7 @@ export default function HomeScreen() {
               <SectionTitle title={t("home_new.gallery_title")} />
               <View style={wide ? s.mosaic : null}>
               <Pressable onPress={() => setViewerIndex(0)} testID="gallery-photo-0" accessibilityRole="imagebutton" style={wide ? { flex: 1 } : null}>
-                <Image source={{ uri: sizedUri(allPhotos.data[0].data_url, 1080) }} accessibilityLabel={t("ui.photo_alt", { n: 1 })} style={[s.photoMain, wide && s.photoMainWide]} contentFit="cover" transition={200} />
+                <Image source={{ uri: imgUri(allPhotos.data[0].data_url, wide ? 640 : 420) }} accessibilityLabel={t("ui.photo_alt", { n: 1 })} style={[s.photoMain, wide && s.photoMainWide]} contentFit="cover" transition={200} />
               </Pressable>
               <View style={[s.photoGrid, wide && s.photoGridWide]}>
                 {allPhotos.data.slice(1, 5).map((p, k) => {
@@ -243,7 +243,7 @@ export default function HomeScreen() {
                       testID={`gallery-photo-${i}`}
                       accessibilityRole="imagebutton"
                     >
-                      <Image source={{ uri: sizedUri(p.data_url, 480) }} accessibilityLabel={t("ui.photo_alt", { n: k + 2 })} style={s.photoThumb} contentFit="cover" transition={200} />
+                      <Image source={{ uri: imgUri(p.data_url, 220) }} accessibilityLabel={t("ui.photo_alt", { n: k + 2 })} style={s.photoThumb} contentFit="cover" transition={200} />
                       {last ? (
                         <View style={s.moreOverlay}>
                           <Text style={s.moreTxt}>+{rest}</Text>
@@ -335,7 +335,7 @@ export default function HomeScreen() {
         </Pressable>
       </Modal>
       <PhotoViewer
-        photos={allPhotos.data.map((p) => ({ id: p.id, uri: p.data_url }))}
+        photos={allPhotos.data.map((p) => ({ id: p.id, uri: imgUri(p.data_url, 1000) }))}
         index={viewerIndex}
         onClose={() => setViewerIndex(null)}
       />

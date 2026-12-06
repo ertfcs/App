@@ -1,4 +1,5 @@
 import axios from "axios";
+import { PixelRatio } from "react-native";
 import { storage } from "@/src/utils/storage";
 
 const BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
@@ -10,6 +11,17 @@ export const api = axios.create({ baseURL: API_BASE, timeout: 60000 });
 
 // Resolve backend-relative media paths (e.g. "/api/files/...") to absolute URLs.
 export const mediaUri = (u?: string | null) => (u && u.startsWith("/api/") ? `${BACKEND_URL}${u}` : u || "");
+
+// Widths the server prepares for every photo (IMAGE_WIDTHS in backend/server.py).
+const IMAGE_WIDTHS = [320, 480, 640, 800, 1080, 1600];
+
+/** An uploaded photo at the size it fills on screen (cssWidth points × pixel density, so it stays
+ *  sharp), as a light WebP copy that the server has ready. Other images are returned unchanged. */
+export const imgUri = (u: string | null | undefined, cssWidth: number) => {
+  const full = mediaUri(u);
+  const px = cssWidth * Math.min(PixelRatio.get() || 1, 2.5);
+  return sizedUri(full, IMAGE_WIDTHS.find((w) => w >= px) ?? IMAGE_WIDTHS[IMAGE_WIDTHS.length - 1]);
+};
 
 /** A smaller copy of an uploaded photo (the server resizes it), for thumbnails and previews. */
 export const sizedUri = (u: string, width: number) => (u.includes("/api/files/") && !u.includes("?") ? `${u}?w=${width}` : u);

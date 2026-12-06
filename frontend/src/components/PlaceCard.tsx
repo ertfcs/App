@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { Icon, IconName } from "@/src/components/Icon";
 import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
-import { mediaUri } from "@/src/lib/api";
+import { imgUri } from "@/src/lib/api";
 import { infoUpdatedLabel, poiText, TOURISM, type Poi } from "@/src/lib/queries";
 import { useItinerary } from "@/src/lib/itinerary";
 
@@ -44,7 +44,7 @@ export function PlaceCard({ poi, override }: { poi: Poi; override?: PlaceOverrid
   const L = (f: keyof Poi & string) => poiText(poi, f, i18n.language);
   const added = has(poi.id);
   const cat = CAT[poi.category] ?? CAT.art;
-  const image = override?.image ?? (poi.image_url ? { uri: mediaUri(poi.image_url) } : null);
+  const image = override?.image ?? (poi.image_url ? { uri: imgUri(poi.image_url, 420) } : null);
   const tip = override?.tip ?? L("notes");
 
   const duration = override?.duration ?? L("duration");

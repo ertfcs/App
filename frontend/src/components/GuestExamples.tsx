@@ -1,4 +1,4 @@
-import { mediaUri } from "@/src/lib/api";
+import { imgUri } from "@/src/lib/api";
 import React from "react";
 import { View, Text } from "react-native";
 import { useTranslation } from "react-i18next";
@@ -93,10 +93,10 @@ export function dishPhoto(dish: { id: string; image?: string }) {
 
 /** Extra photo/texts for the example beach (same with and without the code). */
 export function beachExtras(beach: { id: string; image?: string; image_credit?: string }, t: (k: string) => string) {
-  const own = beach.image ? { image: { uri: mediaUri(beach.image) }, credit: beach.image_credit || undefined } : {};
+  const own = beach.image ? { image: { uri: imgUri(beach.image, 420) }, credit: beach.image_credit || undefined } : {};
   if (beach.id !== EXAMPLE_BEACH.id) return own;
   return {
-    image: beach.image ? { uri: mediaUri(beach.image) } : (EXAMPLE_BEACH.image as number),
+    image: beach.image ? { uri: imgUri(beach.image, 420) } : (EXAMPLE_BEACH.image as number),
     credit: beach.image ? undefined : EXAMPLE_BEACH.credit,
     extra: { desc: t("ui.ex.beach_extra"), howTo: t("ui.ex.beach_howto"), tip: t("ui.ex.beach_tip"), mustSee: true },
   };

@@ -512,6 +512,7 @@ async def startup_event():
     await db.visits.create_index("session_id")
     await db.visits.create_index("created_at")
     await db.marketing_content.create_index("created_at")
+    await db.image_variants.create_index([("path", 1), ("width", 1)], unique=True)
 
     # Seed admin
     existing = await db.admin.find_one({"username": ADMIN_USERNAME})
@@ -917,6 +918,7 @@ async def store_photo_bytes(data: bytes, mime: str, filename: Optional[str] = No
         "is_deleted": False,
         "created_at": now_utc().isoformat(),
     })
+    asyncio.create_task(prepare_image_variants([res["path"]]))
     return f"/api/files/{res['path']}"
 
 
@@ -6064,12 +6066,16 @@ async def admin_upload_image(body: PhotoIn, _: str = Depends(get_current_admin))
         "is_deleted": False,
         "created_at": now_utc().isoformat(),
     })
+    asyncio.create_task(prepare_image_variants([res["path"]]))
     return {"url": f"/api/files/{res['path']}", "path": res["path"]}
 
 
 # Widths a photo can be asked for with ?w=..., so the phone downloads a small copy and not the original.
+# The pages ask for the width that fills the image on the screen at its pixel density (frontend imgUri).
 IMAGE_WIDTHS = (320, 480, 640, 800, 1080, 1600)
-_resized_cache: "collections.OrderedDict[tuple, bytes]" = collections.OrderedDict()
+# Widths made in advance for every photo (the ones the pages use), so no visitor waits for a resize.
+PREPARED_WIDTHS = (480, 640, 800, 1080, 1600)
+_resized_cache: "collections.OrderedDict[tuple, tuple]" = collections.OrderedDict()  # (bytes, type)
 
 
 def _resize_webp(data: bytes, width: int) -> Optional[bytes]:
@@ -6082,11 +6088,79 @@ def _resize_webp(data: bytes, width: int) -> Optional[bytes]:
         if im.mode not in ("RGB", "RGBA"):
             im = im.convert("RGBA" if "A" in im.getbands() else "RGB")
         out = io.BytesIO()
-        im.save(out, "WEBP", quality=78, method=4)
+        # High quality (no visible difference from the original); made once and kept.
+        im.save(out, "WEBP", quality=85, method=6)
         return out.getvalue()
     except Exception as e:  # not an image Pillow can read: serve the original
         logger.warning("Resize failed: %s", e)
         return None
+
+
+def _resizable(ctype: str) -> bool:
+    return ctype.startswith("image/") and "svg" not in ctype and "gif" not in ctype
+
+
+def _remember_variant(key: tuple, data: tuple) -> None:
+    _resized_cache[key] = data
+    _resized_cache.move_to_end(key)
+    while sum(len(v[0]) for v in _resized_cache.values()) > 40 * 1024 * 1024:
+        _resized_cache.popitem(last=False)
+
+
+async def _make_variant(path: str, width: int, original: Optional[bytes] = None,
+                        original_type: str = "") -> Optional[tuple]:
+    """Resize once and keep the copy in the database (it survives restarts and new versions).
+    Returns (bytes, content type). When the photo is already that small, the WebP copy can come out
+    bigger than the original: then the original itself is kept."""
+    if original is None:
+        original, original_type = await asyncio.to_thread(object_storage.get_object, path)
+    small = await asyncio.to_thread(_resize_webp, original, width)
+    if small is None:
+        return None
+    ctype = "image/webp"
+    if len(small) >= len(original):
+        small, ctype = original, original_type or "image/jpeg"
+    await db.image_variants.update_one(
+        {"path": path, "width": width},
+        {"$set": {"path": path, "width": width, "data": small, "type": ctype, "created_at": now_utc().isoformat()}},
+        upsert=True)
+    return small, ctype
+
+
+async def prepare_image_variants(paths: Optional[list] = None) -> int:
+    """Make the PREPARED_WIDTHS copies of photos that do not have them yet (one photo at a time,
+    so visitors are not slowed down). Without paths: every photo in file storage."""
+    if paths is None:
+        paths = [f["storage_path"] async for f in db.files.find(
+            {"is_deleted": False, "content_type": {"$regex": "^image/"}}, {"_id": 0, "storage_path": 1, "content_type": 1})
+            if _resizable(f.get("content_type") or "")]
+    made = 0
+    for path in paths:
+        have = {v["width"] async for v in db.image_variants.find({"path": path}, {"_id": 0, "width": 1})}
+        missing = [w for w in PREPARED_WIDTHS if w not in have]
+        if not missing:
+            continue
+        try:
+            original, original_type = await asyncio.to_thread(object_storage.get_object, path)
+            for w in missing:
+                await _make_variant(path, w, original, original_type)
+                made += 1
+        except Exception as e:
+            logger.warning("Preparing photo copies failed for %s: %s", path, e)
+    return made
+
+
+@app.on_event("startup")
+async def _prepare_images_on_start():
+    async def run():
+        await asyncio.sleep(20)  # let the site start first
+        try:
+            n = await prepare_image_variants()
+            if n:
+                logger.info("Prepared %d photo copies", n)
+        except Exception as e:
+            logger.warning("Preparing photo copies failed: %s", e)
+    asyncio.create_task(run())
 
 
 @api.get("/files/{path:path}")
@@ -6095,26 +6169,28 @@ async def serve_file(path: str, w: Optional[int] = None):
     if not rec:
         raise HTTPException(status_code=404, detail="File non trovato")
     ctype = rec.get("content_type") or ""
-    headers = {"Cache-Control": "public, max-age=31536000"}
-    if w and ctype.startswith("image/") and "svg" not in ctype and "gif" not in ctype:
+    headers = {"Cache-Control": "public, max-age=31536000, immutable"}
+    if w and _resizable(ctype):
         width = next((x for x in IMAGE_WIDTHS if x >= w), IMAGE_WIDTHS[-1])
         key = (path, width)
-        cached = _resized_cache.get(key)
-        if cached is not None:
-            _resized_cache.move_to_end(key)
-            return Response(content=cached, media_type="image/webp", headers=headers)
+        small = _resized_cache.get(key)
+        if small is None:
+            v = await db.image_variants.find_one({"path": path, "width": width}, {"_id": 0, "data": 1, "type": 1})
+            small = (bytes(v["data"]), v.get("type") or "image/webp") if v and v.get("data") else None
+        if small is None:
+            try:
+                small = await _make_variant(path, width)
+            except Exception as e:
+                logger.exception("File fetch failed: %s", e)
+                raise HTTPException(status_code=502, detail="File temporaneamente non disponibile")
+        if small is not None:
+            _remember_variant(key, small)
+            return Response(content=small[0], media_type=small[1], headers=headers)
     try:
         data, ct = await asyncio.to_thread(object_storage.get_object, path)
     except Exception as e:
         logger.exception("File fetch failed: %s", e)
         raise HTTPException(status_code=502, detail="File temporaneamente non disponibile")
-    if w and ctype.startswith("image/") and "svg" not in ctype and "gif" not in ctype:
-        small = await asyncio.to_thread(_resize_webp, data, width)
-        if small is not None:
-            _resized_cache[key] = small
-            while sum(len(v) for v in _resized_cache.values()) > 40 * 1024 * 1024:
-                _resized_cache.popitem(last=False)
-            return Response(content=small, media_type="image/webp", headers=headers)
     return Response(content=data, media_type=ctype or ct, headers=headers)
 
 
