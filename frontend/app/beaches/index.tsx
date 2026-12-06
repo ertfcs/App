@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { View, Text, FlatList } from "react-native";
+import { CARD_PHOTO_WIDTH, imgUri } from "@/src/lib/api";
+import { usePrefetchAhead } from "@/src/lib/prefetchAhead";
 import { LinearGradient } from "expo-linear-gradient";
 import { useQuery } from "@tanstack/react-query";
 
@@ -88,6 +90,10 @@ export default function BeachesScreen() {
 
 
 
+  const prefetch = usePrefetchAhead(
+    useMemo(() => (unlocked ? filtered : []).map((b) => (b.image ? imgUri(b.image, CARD_PHOTO_WIDTH) : null)), [filtered, unlocked]),
+  );
+
   const renderItem = ({ item }: { item: MergedBeach }) => (
     <View style={{ flex: 1, paddingHorizontal: cols > 1 ? 0 : spacing.md }}>
       <BeachCard beach={item} windName={windName} link={links.get(item.id)} {...beachExtras(item, t)} />
@@ -102,6 +108,7 @@ export default function BeachesScreen() {
         data={unlocked ? filtered : []}
         keyExtractor={(b) => b.id}
         renderItem={renderItem}
+        {...prefetch}
         key={cols}
         numColumns={cols}
         columnWrapperStyle={cols > 1 ? { gap: spacing.md, paddingHorizontal: spacing.md } : undefined}

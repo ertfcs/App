@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { View, Text, FlatList } from "react-native";
+import { CARD_PHOTO_WIDTH, imgUri } from "@/src/lib/api";
+import { usePrefetchAhead } from "@/src/lib/prefetchAhead";
 import { useTranslation } from "react-i18next";
 
 import { Header } from "@/src/components/Header";
@@ -73,6 +75,10 @@ export default function PlacesScreen() {
   const lockedNames = all.filter((p) => !FREE_PLACES.includes(p.name)).slice(0, 6).map((p) => p.name);
 
 
+  const prefetch = usePrefetchAhead(
+    useMemo(() => (unlocked ? sorted : []).map((p) => (p.image_url ? imgUri(p.image_url, CARD_PHOTO_WIDTH) : null)), [sorted, unlocked]),
+  );
+
   const renderItem = ({ item }: { item: Poi }) => (
     <View style={{ flex: 1 }}>
       <PlaceCard poi={item} override={placeOverride(item, t)} />
@@ -105,6 +111,7 @@ export default function PlacesScreen() {
           data={unlocked ? sorted : []}
           keyExtractor={(p) => p.id}
           renderItem={renderItem}
+          {...prefetch}
           numColumns={cols}
           columnWrapperStyle={cols > 1 ? { gap: spacing.md } : undefined}
           contentContainerStyle={[{ padding: spacing.md, paddingBottom: spacing.xxl, gap: spacing.md }, layout.content]}
