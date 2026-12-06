@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import { ScrollView, View, Text, Linking } from "react-native";
-import { Image } from "expo-image";
+import { Photo } from "@/src/components/Photo";
 import { LinearGradient } from "expo-linear-gradient";
 import { Redirect, router, useLocalSearchParams } from "expo-router";
 import { useTranslation } from "react-i18next";
@@ -56,7 +56,7 @@ export default function PlaceDetail() {
   const heroEl = (
         <View style={[s.hero, wide && s.heroWide]} onLayout={(e) => { heroH.current = e.nativeEvent.layout.height; }}>
           {poi.image_url ? (
-            <Image source={{ uri: imgUri(poi.image_url, 720) }} accessibilityLabel={poi.town ? `${poi.name}, ${poi.town}` : poi.name} style={s.heroImg} contentFit="cover" priority="high" transition={150} />
+            <Photo source={{ uri: imgUri(poi.image_url, 720) }} accessibilityLabel={poi.town ? `${poi.name}, ${poi.town}` : poi.name} style={s.heroImg} contentFit="cover" priority="high" />
           ) : (
             <View style={[s.heroImg, { backgroundColor: colors.olive, alignItems: "center", justifyContent: "center" }]}>
               <Icon name="image-off-outline" size={40} color={colors.onOlive} />

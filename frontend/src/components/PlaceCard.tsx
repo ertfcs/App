@@ -1,6 +1,6 @@
 import React from "react";
 import { View, Text, Pressable, Linking } from "react-native";
-import { Image } from "expo-image";
+import { Photo } from "./Photo";
 import { useTranslation } from "react-i18next";
 
 import { Icon, IconName } from "@/src/components/Icon";
@@ -60,7 +60,7 @@ export function PlaceCard({ poi, override }: { poi: Poi; override?: PlaceOverrid
     <View style={s.card} testID={`place-${poi.id}`}>
       <View style={s.photo}>
         {image ? (
-          <Image source={image} accessibilityLabel={poi.town ? `${poi.name}, ${poi.town}` : poi.name} style={s.photoImg} contentFit="cover" transition={200} />
+          <Photo source={image} accessibilityLabel={poi.town ? `${poi.name}, ${poi.town}` : poi.name} style={s.photoImg} contentFit="cover" />
         ) : (
           <View style={[s.photoImg, s.noPhoto]}>
             <Icon name={cat.icon} size={44} color={colors.muted} />

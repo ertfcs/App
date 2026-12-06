@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { ScrollView, View, Text, Pressable, RefreshControl, Modal, Platform } from "react-native";
-import { Image } from "expo-image";
+import { Photo } from "@/src/components/Photo";
 import { Asset } from "expo-asset";
 import { LinearGradient } from "expo-linear-gradient";
 import { useTranslation } from "react-i18next";
@@ -193,7 +193,7 @@ export default function HomeScreen() {
               style: { width: "100%", height: "100%", objectFit: "cover", display: "block" },
             })
           ) : (
-            <Image source={HERO_IMG} accessibilityLabel={t("ui.hero_alt")} style={s.heroImg} contentFit="cover" priority="high" loading="eager" />
+            <Photo source={HERO_IMG} accessibilityLabel={t("ui.hero_alt")} style={s.heroImg} contentFit="cover" priority="high" />
           )}
           <LinearGradient colors={["rgba(44,42,40,0.1)", "rgba(44,42,40,0.75)"]} style={s.heroOverlay} />
           <View style={[s.heroContent, wide && s.heroContentWide]}>
@@ -228,7 +228,7 @@ export default function HomeScreen() {
               <SectionTitle title={t("home_new.gallery_title")} />
               <View style={wide ? s.mosaic : null}>
               <Pressable onPress={() => setViewerIndex(0)} testID="gallery-photo-0" accessibilityRole="imagebutton" style={wide ? { flex: 1 } : null}>
-                <Image source={{ uri: imgUri(allPhotos.data[0].data_url, wide ? 640 : 420) }} accessibilityLabel={t("ui.photo_alt", { n: 1 })} style={[s.photoMain, wide && s.photoMainWide]} contentFit="cover" transition={200} />
+                <Photo source={{ uri: imgUri(allPhotos.data[0].data_url, wide ? 640 : 420) }} accessibilityLabel={t("ui.photo_alt", { n: 1 })} style={[s.photoMain, wide && s.photoMainWide]} contentFit="cover" />
               </Pressable>
               <View style={[s.photoGrid, wide && s.photoGridWide]}>
                 {allPhotos.data.slice(1, 5).map((p, k) => {
@@ -243,7 +243,7 @@ export default function HomeScreen() {
                       testID={`gallery-photo-${i}`}
                       accessibilityRole="imagebutton"
                     >
-                      <Image source={{ uri: imgUri(p.data_url, 220) }} accessibilityLabel={t("ui.photo_alt", { n: k + 2 })} style={s.photoThumb} contentFit="cover" transition={200} />
+                      <Photo source={{ uri: imgUri(p.data_url, 220) }} accessibilityLabel={t("ui.photo_alt", { n: k + 2 })} style={s.photoThumb} contentFit="cover" />
                       {last ? (
                         <View style={s.moreOverlay}>
                           <Text style={s.moreTxt}>+{rest}</Text>
@@ -318,7 +318,7 @@ export default function HomeScreen() {
         <Pressable style={s.kBackdrop} onPress={() => setKeyringOpen(false)} testID="keyring-backdrop">
           <Pressable style={s.kSheet} onPress={() => {}}>
             {KEYRING_PHOTO ? (
-              <Image source={KEYRING_PHOTO} accessibilityLabel={t("ui.keyring_alt")} style={s.kPhoto} contentFit="cover" />
+              <Photo source={KEYRING_PHOTO} accessibilityLabel={t("ui.keyring_alt")} style={s.kPhoto} contentFit="cover" />
             ) : (
               <View style={[s.kPhoto, s.kPlaceholder]}>
                 <Icon name="key-chain-variant" size={48} color={colors.brandPrimary} />

@@ -945,6 +945,11 @@ async def photo_bytes(data_url: str) -> tuple:
     return base64.b64decode(b64), header[5:].split(";")[0] or "image/jpeg"
 
 
+# Content type of each file being served, so a photo request needs no database read for it.
+# Only files that exist are remembered; a deleted file is forgotten in release_photo_file.
+_file_types: dict = {}
+
+
 async def release_photo_file(data_url: Optional[str]) -> None:
     """Stop serving a deleted photo's file when no other photo uses it."""
     if not data_url or not data_url.startswith("/api/files/"):
@@ -952,7 +957,9 @@ async def release_photo_file(data_url: Optional[str]) -> None:
     for coll in (db.photos, db.private_photos):
         if await coll.find_one({"data_url": data_url}, {"_id": 1}):
             return
-    await db.files.update_one({"storage_path": data_url[len("/api/files/"):]}, {"$set": {"is_deleted": True}})
+    path = data_url[len("/api/files/"):]
+    await db.files.update_one({"storage_path": path}, {"$set": {"is_deleted": True}})
+    _file_types.pop(path, None)
 
 
 async def move_inline_photos_to_files() -> int:
@@ -6165,10 +6172,12 @@ async def _prepare_images_on_start():
 
 @api.get("/files/{path:path}")
 async def serve_file(path: str, w: Optional[int] = None):
-    rec = await db.files.find_one({"storage_path": path, "is_deleted": False}, {"_id": 0})
-    if not rec:
-        raise HTTPException(status_code=404, detail="File non trovato")
-    ctype = rec.get("content_type") or ""
+    ctype = _file_types.get(path)
+    if ctype is None:
+        rec = await db.files.find_one({"storage_path": path, "is_deleted": False}, {"_id": 0, "content_type": 1})
+        if not rec:
+            raise HTTPException(status_code=404, detail="File non trovato")
+        ctype = _file_types[path] = rec.get("content_type") or ""
     headers = {"Cache-Control": "public, max-age=31536000, immutable"}
     if w and _resizable(ctype):
         width = next((x for x in IMAGE_WIDTHS if x >= w), IMAGE_WIDTHS[-1])

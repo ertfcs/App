@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import React from "react";
 import { dishImageSource } from "@/src/components/GuestExamples";
 import { ScrollView, View, Text, Pressable } from "react-native";
-import { Image } from "expo-image";
+import { Photo } from "@/src/components/Photo";
 import { LinearGradient } from "expo-linear-gradient";
 import { useLocalSearchParams } from "expo-router";
 
@@ -59,7 +59,7 @@ export default function FoodDetail() {
         <View style={[s.hero, layout.wide && { height: undefined, aspectRatio: 16 / 9, borderRadius: radius.lg, overflow: "hidden", marginTop: spacing.lg }]}>
           {dishImageSource(dish.id, (dish as { image?: string }).image) ? (
             <>
-              <Image source={dishImageSource(dish.id, (dish as { image?: string }).image)} accessibilityLabel={dish.name} style={s.heroBg} contentFit="cover" transition={250} />
+              <Photo source={dishImageSource(dish.id, (dish as { image?: string }).image)!} accessibilityLabel={dish.name} style={s.heroBg} contentFit="cover" />
               <LinearGradient colors={["rgba(44,42,40,0.15)", "rgba(44,42,40,0.55)"]} style={s.heroBg} />
             </>
           ) : (

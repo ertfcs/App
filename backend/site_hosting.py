@@ -10,6 +10,7 @@ import hashlib
 import hmac
 import html
 import os
+import re
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
@@ -104,49 +105,33 @@ def setup(app: FastAPI, db=None) -> None:
             return resp
 
     dist = Path(os.environ.get("FRONTEND_DIST") or Path(__file__).parent.parent / "frontend" / "dist").resolve()
-    pages = dist / "_pages"
-    if (pages / "it" / "index.html").is_file():
-        prebuilt_pages(app, db, dist, pages)
-    elif (dist / "index.html").is_file():
-        index = dist / "index.html"
+    if (dist / "_pages" / "phone" / "it" / "index.html").is_file():
+        prebuilt_pages(app, db, dist)
 
-        index_html = index.read_text(encoding="utf-8")
-        hero = sorted(dist.glob("assets/**/hero-trappeto.*.jpg"))
-        if hero:
-            seo.HERO_URL = "/" + hero[0].relative_to(dist).as_posix()
 
-        @app.api_route("/sitemap.xml", methods=["GET", "HEAD"], include_in_schema=False)
-        async def sitemap(request: Request):
-            return await seo.sitemap_xml(db, request)
+TABLET_UA = re.compile(r"iPad|Tablet|Kindle|Silk|PlayBook")
+PHONE_UA = re.compile(r"Mobile|iPhone|iPod|Android")
+SCREENS = ("phone", "tablet", "desktop")
 
-        @app.api_route("/llms.txt", methods=["GET", "HEAD"], include_in_schema=False)
-        async def llms(request: Request):
-            return await seo.llms_txt(db, request)
 
-        @app.api_route("/robots.txt", methods=["GET", "HEAD"], include_in_schema=False)
-        async def robots(request: Request):
-            return seo.robots_txt(request)
-
-        @app.api_route("/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
-        async def frontend(path: str, request: Request):
-            if path.startswith("api/"):
-                raise HTTPException(status_code=404, detail="Not Found")
-            f = (dist / path).resolve()
-            if path and f.is_file() and dist in f.parents:
-                # Bundles and assets have a content hash in their name: a new build gets new names,
-                # so browsers can keep them for a year without asking again.
-                hashed = path.startswith(("_expo/static/", "assets/"))
-                return FileResponse(f, headers={"Cache-Control": IMMUTABLE if hashed else "public, max-age=3600"})
-            if db is None:
-                return FileResponse(index, headers={"Cache-Control": "no-cache"})
-            # Each page gets its own title, description, language links and readable content (see seo.py).
-            return await seo.render(db, request, path, index_html)
+def screen_of(request: Request) -> str:
+    """Which set of pre-built pages to send: 'phone', 'tablet' or 'desktop'. Each page notes the real
+    width of the screen in the 'scr' cookie (app/+html.tsx), so from the second page on this is exact;
+    on a first visit it is guessed from the browser name. A wrong guess only means the page stays
+    hidden until the app has laid it out for the real screen."""
+    scr = request.cookies.get("scr")
+    if scr in SCREENS:
+        return scr
+    ua = request.headers.get("user-agent") or ""
+    if TABLET_UA.search(ua) or ("Android" in ua and "Mobile" not in ua):
+        return "tablet"
+    return "phone" if PHONE_UA.search(ua) else "desktop"
 
 
 def find_prebuilt(pages: Path):
-    """URL path -> pre-built HTML file of that language (scripts/build-web.sh), or None.
+    """(screen, language, URL path) -> pre-built HTML file (scripts/build-web.sh), or None.
     'place/abc' -> place/[id].html, 'food' -> food/index.html, '' -> index.html."""
-    cache: dict[tuple[str, str], Path | None] = {}
+    cache: dict[tuple[str, str, str], Path | None] = {}
 
     def lookup(root: Path, parts: list[str]) -> Path | None:
         if not parts:
@@ -164,17 +149,18 @@ def find_prebuilt(pages: Path):
                 return found
         return None
 
-    def find(lang: str, path: str) -> Path | None:
-        key = (lang, path)
+    def find(screen: str, lang: str, path: str) -> Path | None:
+        key = (screen, lang, path)
         if key not in cache:
+            root = pages / screen if (pages / screen).is_dir() else pages / "phone"
             parts = [p for p in path.split("/") if p]
-            if any(p.startswith((".", "_", "[")) or p.startswith("(") for p in parts):
+            if any(p.startswith((".", "_", "[", "(")) for p in parts):
                 cache[key] = None
             elif parts == ["+not-found"]:
-                f = pages / lang / "+not-found.html"
-                cache[key] = f if f.is_file() else pages / "it" / "+not-found.html"
+                f = root / lang / "+not-found.html"
+                cache[key] = f if f.is_file() else root / "it" / "+not-found.html"
             else:
-                cache[key] = lookup(pages / lang, parts) or (lookup(pages / "it", parts) if lang != "it" else None)
+                cache[key] = lookup(root / lang, parts) or (lookup(root / "it", parts) if lang != "it" else None)
             if len(cache) > 5000:
                 cache.clear()
         return cache[key]
@@ -182,19 +168,20 @@ def find_prebuilt(pages: Path):
     return find
 
 
-def prebuilt_pages(app: FastAPI, db, dist: Path, pages: Path) -> None:
-    """Serve the web app built with pages already drawn (web "static" output, one set per language)."""
-    find_page = find_prebuilt(pages)
+def prebuilt_pages(app: FastAPI, db, dist: Path) -> None:
+    """Serve the web app built with pages already drawn (web "static" output), one set per screen
+    (phone, tablet, desktop) and language."""
+    find = find_prebuilt(dist / "_pages")
     hero = sorted(dist.glob("assets/**/hero-trappeto.*.jpg"))
     if hero:
         seo.HERO_URL = "/" + hero[0].relative_to(dist).as_posix()
     font = sorted(dist.glob("assets/**/MaterialDesignIcons*.ttf"))
     # The icon font, declared in the page itself so icons show with the first drawing.
-    font_head = ""
+    font_head = b""
     if font:
         url = "/" + font[0].relative_to(dist).as_posix()
         font_head = (f'<link rel="preload" href="{url}" as="font" type="font/ttf" crossorigin>'
-                     f'<style>@font-face{{font-family:"MaterialDesignIcons";src:url("{url}") format("truetype");font-display:block}}</style>')
+                     f'<style>@font-face{{font-family:"MaterialDesignIcons";src:url("{url}") format("truetype");font-display:block}}</style>').encode()
 
     @app.api_route("/sitemap.xml", methods=["GET", "HEAD"], include_in_schema=False)
     async def sitemap(request: Request):
@@ -214,14 +201,19 @@ def prebuilt_pages(app: FastAPI, db, dist: Path, pages: Path) -> None:
             raise HTTPException(status_code=404, detail="Not Found")
         f = (dist / path).resolve()
         if path and not path.startswith("_pages") and f.is_file() and dist in f.parents:
+            # Scripts and images have a content hash in their name: a new build gets new names,
+            # so browsers can keep them for a year without asking again.
             hashed = path.startswith(("_expo/static/", "assets/"))
             return FileResponse(f, headers={"Cache-Control": IMMUTABLE if hashed else "public, max-age=3600"})
+        screen = screen_of(request)
+        find_page = lambda lang, p: find(screen, lang, p)  # noqa: E731
         if db is None:
             lang, _ = seo.page_lang(request)
             page = find_page(lang, path.strip("/")) or find_page(lang, "+not-found")
             return HTMLResponse(page.read_text(encoding="utf-8"), headers={"Cache-Control": "no-cache"})
         resp = await seo.render_prebuilt(db, request, path, find_page)
+        resp.headers["Vary"] = "Accept-Language, User-Agent, Cookie"
         if font_head:
-            resp.body = resp.body.replace(b"</head>", font_head.encode() + b"</head>", 1)
+            resp.body = resp.body.replace(b"</head>", font_head + b"</head>", 1)
             resp.headers["content-length"] = str(len(resp.body))
         return resp

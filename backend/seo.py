@@ -329,250 +329,24 @@ CSS = ("#root>.seo{box-sizing:border-box;overflow:auto;height:100%;"
        "#root>.seo h1{font:600 26px/1.2 Georgia,serif;margin:0 0 12px}#root>.seo h2{font:600 20px/1.25 Georgia,serif;margin:24px 0 8px}"
        "#root>.seo a{color:#9A4F31}"
        "#root>.seo ul{padding-left:20px}#root>.seo nav{margin-top:24px;font-size:14px}"
-       # Home: the same photo the app opens with, so the page shows it from the first moment.
-       "#root>.seo .hero{position:relative;height:380px;margin-top:61px;background:#2C2A28;color:#fff}"
-       "#root>.seo .hero img{display:block;width:100%;height:100%;object-fit:cover}"
-       "#root>.seo .hero div{position:absolute;left:0;right:0;bottom:0;padding:24px 16px 40px;"
-       "background:linear-gradient(rgba(44,42,40,.1),rgba(44,42,40,.75))}"
-       "#root>.seo .hero h1{font-size:42px;line-height:1.05;color:#fff;margin:0 0 8px}#root>.seo .hero p{margin:0}"
-       "@media (min-width:768px){#root>.seo .hero{height:500px}}"
-       "@media (prefers-color-scheme:dark){#root>.seo{color:#F3EEE7;background:#1E1C1A}#root>.seo a{color:#D98A63}}"
        # Visitors with JavaScript see a short loading screen instead of this text until the app replaces it;
        # crawlers and link previews still read the text (LOADER_JS reveals it again if the app fails to start).
-       ".js #root>.seo:not(.home){visibility:hidden}"
-       ".js #root>.seo:not(.home)::before{content:'Appartamento Matteo';visibility:visible;position:fixed;inset:0;z-index:10;"
+       ".js #root>.seo{visibility:hidden}"
+       ".js #root>.seo::before{content:'Appartamento Matteo';visibility:visible;position:fixed;inset:0;z-index:10;"
        "display:flex;align-items:center;justify-content:center;padding-bottom:56px;"
        "font:600 26px/1.2 Georgia,serif;color:#2C2A28;background:#FAF8F5}"
-       ".js #root>.seo:not(.home)::after{content:'';visibility:visible;position:fixed;left:50%;top:50%;z-index:11;"
+       ".js #root>.seo::after{content:'';visibility:visible;position:fixed;left:50%;top:50%;z-index:11;"
        "width:24px;height:24px;margin:8px 0 0 -15px;border:3px solid #E6DED3;border-top-color:#9A4F31;"
        "border-radius:50%;animation:seo-spin .8s linear infinite}"
        "@keyframes seo-spin{to{transform:rotate(360deg)}}"
-       "@media (prefers-reduced-motion:reduce){.js #root>.seo:not(.home)::after{animation-duration:2.4s}}"
-       "@media (prefers-color-scheme:dark){.js #root>.seo:not(.home)::before{color:#F3EEE7;background:#1E1C1A}"
-       ".js #root>.seo:not(.home)::after{border-color:#3A3633;border-top-color:#D98A63}}")
-# Home: static copy of the app's first screen (see home_shell). Light colours only, like the app.
-HOME_CSS = (
-    "#root>.seo.home{background:#FAF8F5;color:#2C2A28;padding-bottom:64px}"
-    "#root>.seo.home{scrollbar-width:none}#root>.seo.home::-webkit-scrollbar{display:none}"
-    "body:has(>#root>.seo.home){margin:0}#root>.seo.home{width:100%;flex:1}"
-    "#root>.home .hs-nav,#root>.home .hs-tabs{margin-top:0;font-size:inherit}"
-    "#root>.seo.home a{color:inherit;text-decoration:none}"
-    "#root>.home .i{display:block;flex:none}"
-    "#root>.home .hs-top{background:#FAF8F5;border-bottom:1px solid #EDE8E0;padding:8px 16px}"
-    "#root>.home .hs-in{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:44px}"
-    "#root>.home .hs-brand{display:flex;flex-direction:column;gap:1px}"
-    "#root>.home .kick{color:#9A5238;font-size:12px;line-height:16px;letter-spacing:2px;font-weight:700}"
-    "#root>.home .brand{font:24px/1.15 Georgia,serif;color:#2C2A28}"
-    "#root>.home .hs-nav{display:none}"
-    "#root>.home .hs-right{display:flex;align-items:center;gap:8px}"
-    "#root>.home .lang{display:flex;align-items:center;gap:4px;height:40px;padding:0 6px 0 10px;border-radius:999px;"
-    "background:#F5F1E9;border:1px solid #E6E2DB;font-size:13px;font-weight:700;letter-spacing:.5px;color:#2C2A28}"
-    "#root>.home .lang .i{color:#4A463F}"
-    "#root>.home .book{display:none}"
-    "#root>.home .hs-hero{position:relative;height:340px;background:#2C2A28;overflow:hidden}"
-    "#root>.home .hs-hero img{display:block;width:100%;height:100%;object-fit:cover}"
-    "#root>.home .hs-heroTxt{position:absolute;inset:0;display:flex;align-items:flex-end;padding:0 16px 32px;"
-    "background:linear-gradient(rgba(44,42,40,.1),rgba(44,42,40,.75))}"
-    "#root>.home .hs-col{width:100%}"
-    "#root>.home .hs-hero h1{font:42px/44px Georgia,serif;color:#fff;margin:0}"
-    "#root>.home .hs-hero p{color:rgba(255,255,255,.9);font-size:14px;margin:8px 0 0}"
-    "#root>.home .hs-body{padding:0 16px}"
-    "#root>.home .hs-card{background:#fff;border:1px solid #E6E2DB;border-radius:22px;padding:16px;box-shadow:0 4px 12px rgba(44,42,40,.06)}"
-    "#root>.home .hs-phoneCard{margin-top:-32px;position:relative}"
-    "#root>.home .hs-perksCard,#root>.home .hs-side{display:none}"
-    "#root>.home .price{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}"
-    "#root>.home .from{display:block;color:#6E6862;font-size:12px;letter-spacing:1px;text-transform:uppercase}"
-    "#root>.home .eur{font:30px Georgia,serif}#root>.home .eur small{font:14px system-ui,sans-serif;color:#6E6862}"
-    "#root>.home .nofee{display:flex;align-items:center;gap:4px;background:#627260;color:#fff;font-size:12px;font-weight:700;"
-    "padding:6px 12px;border-radius:999px}"
-    "#root>.home .pt2{font-size:15px;font-weight:700;margin:0 0 8px}"
-    "#root>.home .code{display:flex;gap:8px;align-items:center;background:#9E5D45;border-radius:22px;padding:16px;margin-bottom:16px;color:#fff}"
-    "#root>.home .ci{width:42px;height:42px;border-radius:21px;background:#fff;color:#9E5D45;display:flex;align-items:center;justify-content:center;flex:none}"
-    "#root>.home .code b{display:block;font:17px Georgia,serif}#root>.home .code small{display:block;font-size:13px;line-height:18px;color:rgba(255,255,255,.92);margin-top:2px}"
-    "#root>.home .perks{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}"
-    "#root>.home .perk{display:flex;align-items:center;gap:8px;padding:2px 0}"
-    "#root>.home .pi{width:32px;height:32px;border-radius:16px;background:#FBF1ED;color:#9E5D45;display:flex;align-items:center;justify-content:center;flex:none}"
-    "#root>.home .pt{flex:1;color:#4A463F;font-size:14px;line-height:19px}"
-    "#root>.home .chev{color:#6E6862}"
-    "#root>.home .pill{background:#DCE6D2;color:#4E5E40;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}"
-    "#root>.home .guide{display:flex;flex-direction:column;gap:10px;padding:8px;border-radius:14px;background:#F5F1E9}"
-    "#root>.home .gh{display:flex;align-items:center;gap:6px;color:#627260}#root>.home .gh b{color:#2C2A28;font-size:14px}"
-    "#root>.home .cal{border-top:1px solid #E6E2DB;padding-top:16px;margin-bottom:16px}"
-    "#root>.home .calbox{height:300px;border-radius:14px;background:#F5F1E9}"
-    "#root>.home .cta{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:999px;"
-    "background:#9E5D45;color:#fff!important;font-weight:700;font-size:16px}"
-    "#root>.home .hs-tabs{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;background:#fff;border-top:1px solid #EDE8E0;z-index:5}"
-    "#root>.home .hs-tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;"
-    "color:#6E6862;font-size:12px;font-weight:600}"
-    "#root>.home .hs-tabs a.on{color:#9E5D45}"
-    "#root>.home main{padding-top:32px}"
-    # tablet: navigation bar on top, one wide centred column
-    "@media (min-width:768px){"
-    "#root>.seo.home{padding-bottom:0}#root>.home .hs-tabs{display:none}"
-    "#root>.home .hs-top{background:#fff;padding:12px 24px}#root>.home .hs-in{max-width:1200px;margin:0 auto}"
-    "#root>.home .brand{font-size:22px;line-height:26px}"
-    "#root>.home .hs-nav{display:flex;flex:1;justify-content:center;gap:4px}"
-    "#root>.home .hs-nav a{padding:9px 14px;border-radius:999px;font-size:15px;font-weight:600;color:#4A463F}"
-    "#root>.home .hs-nav a.on{background:#FBF1ED;color:#9A5238}"
-    "#root>.home .book{display:flex;align-items:center;gap:6px;height:42px;padding:0 18px;border-radius:999px;background:#9E5D45;color:#fff!important;font-weight:700}"
-    "#root>.home .book span{display:none}"
-    "#root>.home .hs-hero{height:440px}"
-    "#root>.home .hs-col,#root>.home .hs-body>.hs-main{max-width:760px;margin:0 auto}"
-    "#root>.home .hs-col{padding:0 16px}"
-    "#root>.home .hs-hero h1{font-size:52px;line-height:56px}}"
-    # computer: hero in the content column, booking card on the right
-    "@media (min-width:1100px){"
-    "#root>.home .hs-top{padding:12px 32px}#root>.home .book span{display:inline}"
-    "#root>.home .hs-heroWrap,#root>.home .hs-body{max-width:1200px;margin:0 auto;padding:0 32px}"
-    "#root>.home .hs-heroWrap{margin-top:24px}"
-    "#root>.home .hs-hero{height:460px;border-radius:22px}"
-    "#root>.home .hs-heroTxt{padding:0 0 48px}#root>.home .hs-col{max-width:none;padding:0 460px 0 40px}"
-    "#root>.home .hs-hero h1{font-size:64px;line-height:68px}#root>.home .hs-hero p{font-size:18px;line-height:26px;max-width:620px}"
-    "#root>.home .hs-body{display:flex;gap:32px;align-items:flex-start}"
-    "#root>.home .hs-body>.hs-main{flex:1;min-width:0;max-width:none;margin:0}"
-    "#root>.home .hs-phoneCard{display:none}#root>.home .hs-perksCard{display:block;margin-top:24px}"
-    "#root>.home .hs-side{display:block;width:400px;margin-top:-140px;position:relative}"
-    "#root>.home .hs-side .hs-card{box-shadow:0 12px 40px rgba(44,42,40,.14)}}"
-)
+       "@media (prefers-reduced-motion:reduce){.js #root>.seo::after{animation-duration:2.4s}}"
+       "@media (prefers-color-scheme:dark){.js #root>.seo::before{color:#F3EEE7;background:#1E1C1A}"
+       ".js #root>.seo::after{border-color:#3A3633;border-top-color:#D98A63}}")
 LOADER_JS = ("<script>document.documentElement.classList.add('js');setTimeout(function(){"
              "if(document.querySelector('#root>.seo'))document.documentElement.classList.remove('js')},8000)</script>")
 
 # Set by site_hosting from the exported app: address of the bundled home photo (it has a content hash in its name).
 HERO_URL: Optional[str] = None
-
-# Straight-line distances from the apartment (computed from map coordinates).
-DISTANCES = [("Aeroporto di Palermo", "Palermo airport", 13), ("Castellammare del Golfo", None, 14), ("Scopello", None, 19),
-             ("Monreale", None, 22), ("Segesta", None, 23), ("Palermo", None, 29), ("San Vito Lo Capo", None, 29),
-             ("Trapani", None, 44)]
-
-HOME = {
-    "it": {"sub": "La tua casa fra il mare e la collina. Un soggiorno autentico nel cuore della costa nord-occidentale siciliana.",
-           "apt": "L'appartamento", "apt_txt": "{rooms} camere da letto, {baths} bagno, cucina e soggiorno, per un massimo di {guests} ospiti.",
-           "amen": "Servizi", "where": "Dove si trova",
-           "where_txt": "Nel borgo marinaro di Trappeto, in provincia di Palermo, sul Golfo di Castellammare: a metà strada tra Palermo e Trapani, vicino alle spiagge e alle riserve della costa.",
-           "dist": "Distanze in linea d'aria", "direct": "Prenota direttamente",
-           "direct_txt": "Prenotando dal sito ricevi la guida dell'ospite: luoghi da visitare con orari e biglietti, spiagge consigliate in base al vento, sagre e feste, piatti tipici.",
-           "airport": "Aeroporto di Palermo"},
-    "en": {"sub": "Your home between the sea and the hills. An authentic stay in the heart of north-western Sicily.",
-           "apt": "The apartment", "apt_txt": "{rooms} bedrooms, {baths} bathroom, kitchen and living room, for up to {guests} guests.",
-           "amen": "Amenities", "where": "Location",
-           "where_txt": "In the fishing village of Trappeto, province of Palermo, on the Gulf of Castellammare: halfway between Palermo and Trapani, close to the beaches and nature reserves of the coast.",
-           "dist": "Straight-line distances", "direct": "Book direct",
-           "direct_txt": "Book on this site and get the guest guide: places to visit with opening hours and tickets, beaches picked by the wind, festivals and typical dishes.",
-           "airport": "Palermo airport"},
-    "es": {"sub": "Tu hogar entre el mar y las colinas. Una estancia auténtica en el corazón de la costa noroccidental siciliana.",
-           "apt": "El apartamento", "apt_txt": "{rooms} dormitorios, {baths} baño, cocina y salón, para un máximo de {guests} huéspedes.",
-           "amen": "Servicios", "where": "Ubicación",
-           "where_txt": "En el pueblo marinero de Trappeto, provincia de Palermo, en el golfo de Castellammare: a medio camino entre Palermo y Trapani, cerca de las playas y reservas de la costa.",
-           "dist": "Distancias en línea recta", "direct": "Reserva directa",
-           "direct_txt": "Reservando en este sitio recibes la guía del huésped: lugares con horarios y entradas, playas según el viento, fiestas y platos típicos.",
-           "airport": "Aeropuerto de Palermo"},
-    "fr": {"sub": "Votre maison entre la mer et les collines. Un séjour authentique au cœur de la côte nord-ouest sicilienne.",
-           "apt": "L'appartement", "apt_txt": "{rooms} chambres, {baths} salle de bain, cuisine et séjour, jusqu'à {guests} personnes.",
-           "amen": "Équipements", "where": "Emplacement",
-           "where_txt": "Dans le village de pêcheurs de Trappeto, province de Palerme, sur le golfe de Castellammare : à mi-chemin entre Palerme et Trapani, près des plages et des réserves de la côte.",
-           "dist": "Distances à vol d'oiseau", "direct": "Réservez en direct",
-           "direct_txt": "En réservant sur ce site, vous recevez le guide de l'hôte : lieux à visiter avec horaires et billets, plages selon le vent, fêtes et plats typiques.",
-           "airport": "Aéroport de Palerme"},
-    "de": {"sub": "Ihr Zuhause zwischen Meer und Hügeln. Ein authentischer Aufenthalt im Herzen der nordwestsizilianischen Küste.",
-           "apt": "Die Wohnung", "apt_txt": "{rooms} Schlafzimmer, {baths} Bad, Küche und Wohnzimmer, für bis zu {guests} Gäste.",
-           "amen": "Ausstattung", "where": "Lage",
-           "where_txt": "Im Fischerdorf Trappeto, Provinz Palermo, am Golf von Castellammare: auf halbem Weg zwischen Palermo und Trapani, nahe den Stränden und Naturreservaten der Küste.",
-           "dist": "Entfernungen (Luftlinie)", "direct": "Direkt buchen",
-           "direct_txt": "Bei einer Buchung über diese Seite erhältst du den Gäste-Guide: Sehenswürdigkeiten mit Öffnungszeiten und Tickets, Strände je nach Wind, Feste und typische Gerichte.",
-           "airport": "Flughafen Palermo"},
-}
-
-
-SHELL = json.loads((Path(__file__).parent / "assets" / "home_shell.json").read_text(encoding="utf-8"))
-FLAGS = {"it": "🇮🇹", "en": "🇬🇧", "es": "🇪🇸", "fr": "🇫🇷", "de": "🇩🇪"}
-
-
-def icon(name: str, size: int = 18, cls: str = "") -> str:
-    return (f'<svg class="i {cls}" width="{size}" height="{size}" viewBox="0 0 24 24" aria-hidden="true">'
-            f'<path d="{SHELL["icons"][name]}" fill="currentColor"/></svg>')
-
-
-def home_shell(lang: str, price: float, href, alt: str) -> str:
-    """Static copy of the top of the home page (header, photo, booking card), drawn by the server so visitors
-    see it at once; the app replaces it as soon as it has loaded. Kept in step with app/(guest)/index.tsx."""
-    t = SHELL["text"][lang]
-    nav = [("", "nav.home", "home-variant"), ("services", "services.tab", "room-service-outline"),
-           ("map", "services.itineraries_tab", "map-marker-path"), ("info", None, "information-outline")]
-    label = lambda k: "Info" if k is None else t[k]  # noqa: E731
-    links = "".join(f'<a class="{"on" if not path else ""}" href="{e(href(path))}">{e(label(k))}</a>' for path, k, _ in nav)
-    tabs = "".join(f'<a class="{"on" if not path else ""}" href="{e(href(path))}">{icon(ic, 24)}<span>{e(label(k))}</span></a>'
-                   for path, k, ic in nav)
-    lang_btn = f'<span class="lang">{FLAGS[lang]} {lang.upper()}{icon("chevron-down", 16)}</span>'
-    brand = '<span class="kick">TRAPPETO · SICILIA</span><span class="brand">Appartamento Matteo</span>'
-    preview = f'<span class="pill">{e(t["lock.see_preview"])}</span>'
-    chev = icon("chevron-right", 20, "chev")
-    def perk(ic, key, path=None, locked=False):
-        inner = f'<span class="pi">{icon(ic)}</span><span class="pt">{e(t[key])}</span>{preview if locked else chev}'
-        return f'<a class="perk" href="{e(href(path))}">{inner}</a>' if path else f'<div class="perk">{inner}</div>'
-    guide = (f'<div class="guide"><div class="gh">{icon("compass-outline")}<b>{e(t["home_new.guide_title"])}</b></div>'
-             + perk("bank-outline", "home_new.perk_places", "places", True)
-             + perk("weather-windy", "home_new.perk_beaches", "beaches", True)
-             + perk("calendar-star", "home_new.perk_festivals", "festivals")
-             + perk("silverware-fork-knife", "home_new.perk_food", "food", True) + "</div>")
-    perks = (f'<p class="pt2">{e(t["home_new.perks_title"])}</p>'
-             f'<div class="code"><span class="ci">{icon("key-variant", 22)}</span><span><b>{e(t["lock.home_code_title"])}</b>'
-             f'<small>{e(t["lock.home_note"])}</small></span></div>'
-             f'<div class="perks">{perk("key-chain-variant", "home_new.perk_keyring")}{guide}'
-             f'{perk("map-marker-path", "home_new.perk_itinerary", "map")}</div>')
-    price_html = (f'<div class="price"><div><span class="from">{e(t["booking.from"])}</span>'
-                  f'<span class="eur">€{price:g}<small> {e(t["booking.per_night"])}</small></span></div>'
-                  f'<span class="nofee">{icon("tag-outline", 14)}{e(t["home_new.no_fees_badge"])}</span></div>')
-    cal = (f'<div class="cal"><p class="pt2">{e(t["home_new.pick_dates"])}</p><div class="calbox"></div></div>'
-           f'<a class="cta" href="{e(href("booking"))}">{icon("calendar-check")}{e(t["home_new.see_availability"])}</a>')
-    return (
-        f'<header class="hs-top"><div class="hs-in">{brand_link(href, brand)}<nav class="hs-nav">{links}</nav>'
-        f'<div class="hs-right">{lang_btn}<a class="book" href="{e(href("booking"))}">{icon("calendar-check")}'
-        f'<span>{e(t["nav.book"])}</span></a></div></div></header>'
-        f'<div class="hs-heroWrap"><section class="hs-hero"><img src="{e(HERO_URL)}" alt="{e(alt)}" width="968" height="648" fetchpriority="high">'
-        f'<div class="hs-heroTxt"><div class="hs-col"><h1>Appartamento Matteo</h1><p>{e(t["hero.subtitle"])}</p></div></div></section></div>'
-        f'<div class="hs-body"><div class="hs-main"><div class="hs-card hs-phoneCard">{price_html}{perks}{cal}</div>'
-        f'<div class="hs-card hs-perksCard">{perks}</div></div>'
-        f'<aside class="hs-side"><div class="hs-card">{price_html}{cal}</div></aside></div>'
-        f'<nav class="hs-tabs">{tabs}</nav>')
-
-
-def brand_link(href, brand: str) -> str:
-    return f'<a class="hs-brand" href="{e(href(""))}">{brand}</a>'
-
-
-async def home_html(db, lang: str, link, href=None) -> tuple[str, str]:
-    """(hero, content) of the home page."""
-    H = HOME[lang]
-    prop = await db.settings.find_one({"_id": "property"}, {"_id": 0}) or {}
-    hero = ""
-    if HERO_URL and href:
-        alt = SHELL["text"][lang]["ui.hero_alt"]
-        fees = await db.settings.find_one({"_id": "fees"}, {"_id": 0, "base_price_per_night": 1}) or {}
-        hero = home_shell(lang, float(fees.get("base_price_per_night") or 80), href, alt)
-    elif HERO_URL:
-        alt = {"it": "Il porto e la costa di Trappeto al tramonto", "en": "Trappeto harbour and coastline at sunset",
-               "es": "El puerto y la costa de Trappeto al atardecer", "fr": "Le port et la côte de Trappeto au coucher du soleil",
-               "de": "Hafen und Küste von Trappeto bei Sonnenuntergang"}[lang]
-        hero = (f'<section class="hero"><img src="{e(HERO_URL)}" alt="{e(alt)}" width="968" height="648" fetchpriority="high">'
-                f"<div><h1>Appartamento Matteo</h1><p>{e(H['sub'])}</p></div></section>")
-    parts = [] if hero else ["<h1>Appartamento Matteo · Trappeto</h1>"]
-    parts.append(f"<h2>{e(H['apt'])}</h2>")
-    parts.append("<p>" + e(H["apt_txt"].format(rooms=prop.get("rooms") or 2, baths=prop.get("bathrooms") or 1,
-                                                guests=prop.get("max_guests") or 5)) + "</p>")
-    if lang == "it" and prop.get("description"):
-        parts.append(f"<p>{e(prop['description'])}</p>")
-    amen = [AMENITIES.get(a, {}).get(lang, a) if lang != "it" else a for a in (prop.get("amenities") or [])]
-    if amen:
-        parts.append(f"<h2>{e(H['amen'])}</h2><ul>" + "".join(f"<li>{e(a)}</li>" for a in amen) + "</ul>")
-    parts.append(f"<h2>{e(H['where'])}</h2><p>{e(H['where_txt'])}</p>")
-    parts.append(f"<p>{e(H['dist'])}:</p><ul>" + "".join(
-        f"<li>{e(H['airport'] if en else name)}: {km} km</li>" for name, en, km in DISTANCES) + "</ul>")
-    parts.append(f"<address>{e(BUSINESS['streetAddress'])}, {e(BUSINESS['postalCode'])} Trappeto (PA), Italia · "
-                 f'<a href="tel:{e(BUSINESS["telephone"].replace(" ", ""))}">{e(BUSINESS["telephone"])}</a></address>')
-    parts.append(f"<h2>{e(H['direct'])}</h2><p>{e(H['direct_txt'])}</p><p>{link('booking', NAV['booking'][lang])}</p>")
-    return hero, "".join(parts)
-
 
 def e(s) -> str:
     return html.escape(str(s or ""), quote=True)
@@ -590,18 +364,6 @@ def base_url(request: Request) -> str:
     proto = request.headers.get("x-forwarded-proto", request.url.scheme or "https").split(",")[0].strip()
     host = (request.headers.get("x-forwarded-host") or request.headers.get("host") or "").split(",")[0].strip()
     return f"{proto}://{host}"
-
-
-def pick_lang(request: Request) -> tuple[str, bool]:
-    """(language, explicit). Explicit when ?lang= is a supported language."""
-    q = (request.query_params.get("lang") or "").lower()[:2]
-    if q in LANGS:
-        return q, True
-    for part in (request.headers.get("accept-language") or "").split(","):
-        code = part.split(";")[0].strip().lower()[:2]
-        if code in LANGS:
-            return code, False
-    return "en", False  # crawlers send no language; their browser renders the app in English
 
 
 # Short values that also come from other sources (ticket data, admin) without a stored translation.
@@ -674,7 +436,6 @@ async def resolve(db, path: str, lang: str):
 
 async def body_html(db, page: dict, lang: str, base: str, explicit: bool) -> str:
     L = lang if explicit else None
-    hero = ""
     link = lambda p, text: f'<a href="{e(page_url("", p, L) or "/")}">{e(text)}</a>'  # noqa: E731
     parts = []
     kind = page["kind"]
@@ -713,22 +474,8 @@ async def body_html(db, page: dict, lang: str, base: str, explicit: bool) -> str
         parts.append(f"<p>{link('food', NAV['food'][lang])}</p>")
     elif kind == "404":
         parts.append(f"<h1>{e(page['title'])}</h1><p>{e(LABELS['notfound'][lang])}</p>")
-    elif kind == "home":
-        hero, content = await home_html(db, lang, link, lambda p: page_url("", p, L) or "/")
-        parts.append(content)
-    else:
-        parts.append(f"<h1>{e(NAV[page.get('path', '')][lang])}</h1><p>{e(page['desc'])}</p>")
-        if kind == "places":
-            pois = await db.pois.find({"beach_role": {"$ne": "beach"}}, {"_id": 0, "id": 1, "name": 1, "town": 1}).sort("name", 1).to_list(1000)
-            parts.append("<ul>" + "".join(f"<li>{link('place/' + p['id'], p['name'])} · {e(p.get('town'))}</li>" for p in pois) + "</ul>")
-        elif kind == "food":
-            parts.append("<ul>" + "".join(f"<li>{link('food/' + d['id'], d['name'])} · {e(d['region'])}</li>" for d in GUIDE["dishes"]) + "</ul>")
-        elif kind == "beaches":
-            beaches = [b for b in (await beach_list(db)) if b]
-            parts.append("<ul>" + "".join(f"<li>{link('beach/' + b['id'], b['name'])} · {e(b['location'])}</li>" for b in beaches) + "</ul>")
     nav = " · ".join(link(k, NAV[k][lang]) for k in ("", "services", "places", "beaches", "food", "festivals", "map", "photos", "info", "booking"))
-    cls = "seo home" if kind == "home" and hero.startswith("<header") else "seo"
-    return f'<div class="{cls}">{hero}<main>{"".join(parts)}<nav>{nav}</nav></main></div>'
+    return f'<div class="seo"><main>{"".join(parts)}<nav>{nav}</nav></main></div>'
 
 
 async def head_html(db, page: dict, path: str, lang: str, explicit: bool, base: str, prebuilt: bool = False) -> str:
@@ -763,7 +510,7 @@ async def head_html(db, page: dict, path: str, lang: str, explicit: bool, base: 
     if page["kind"] == "home" and HERO_URL:
         tags.append(f'<link rel="preload" as="image" href="{e(HERO_URL)}" fetchpriority="high">')
     if not prebuilt:
-        tags.append(f"<style>{CSS}{HOME_CSS if page['kind'] == 'home' else ''}</style>{LOADER_JS}")
+        tags.append(f"<style>{CSS}</style>{LOADER_JS}")
     return "".join(tags)
 
 
@@ -879,26 +626,6 @@ async def render_prebuilt(db, request: Request, path: str, find_page) -> HTMLRes
     if detail:
         html_text = replace_root(html_text, await body_html(db, page, lang, base, explicit))
     return HTMLResponse(html_text, status_code=status, headers=headers)
-
-
-async def render(db, request: Request, path: str, index_html: str) -> HTMLResponse:
-    path = path.strip("/")
-    lang, explicit = pick_lang(request)
-    base = base_url(request)
-    headers = {"Cache-Control": "no-cache", "Vary": "Accept-Language"}
-    if path == "admin" or path.startswith("admin/"):
-        title = "Admin · Appartamento Matteo"
-        headers["X-Robots-Tag"] = "noindex, nofollow"
-        return HTMLResponse(inject(index_html, f"<title>{title}</title>", "", lang, noindex=True), headers=headers)
-    page = await resolve(db, path, lang)
-    status = 200
-    if page is None:
-        status = 404
-        page = {"kind": "404", "title": PAGE_TEMPLATES["404"][lang], "desc": LABELS["notfound"][lang]}
-    page["path"] = path
-    head = await head_html(db, page, path, lang, explicit, base)
-    body = await body_html(db, page, lang, base, explicit)
-    return HTMLResponse(inject(index_html, head, body, lang), status_code=status, headers=headers)
 
 
 async def sitemap_xml(db, request: Request) -> Response:

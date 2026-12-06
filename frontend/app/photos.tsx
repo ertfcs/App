@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { View, Pressable, ScrollView, Text } from "react-native";
-import { Image } from "expo-image";
+import { Photo } from "@/src/components/Photo";
 import { useTranslation } from "react-i18next";
 
 import { Header } from "@/src/components/Header";
@@ -38,7 +38,7 @@ export default function PhotosScreen() {
                 accessibilityRole="imagebutton"
                 style={[s.cell, { flexBasis: cols === 3 ? "31%" : "47%" }, i === 0 && s.first]}
               >
-                <Image source={{ uri: imgUri(p.data_url, i === 0 ? Math.min(width, 1200) : Math.min(width, 1200) / cols) }} accessibilityLabel={t("ui.photo_alt", { n: i + 1 })} style={s.img} contentFit="cover" transition={200} />
+                <Photo source={{ uri: imgUri(p.data_url, i === 0 ? Math.min(width, 1200) : Math.min(width, 1200) / cols) }} accessibilityLabel={t("ui.photo_alt", { n: i + 1 })} style={s.img} contentFit="cover" />
               </Pressable>
             ))}
           </View>

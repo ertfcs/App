@@ -1,6 +1,6 @@
 import React from "react";
 import { View, Text, Pressable, Linking } from "react-native";
-import { Image } from "expo-image";
+import { Photo } from "./Photo";
 import { useTranslation } from "react-i18next";
 
 import { Icon, IconName } from "@/src/components/Icon";
@@ -41,7 +41,7 @@ function GuideCard(props: {
     <View style={s.card} testID={props.testID}>
       <View style={s.photo}>
         {props.image ? (
-          <Image source={props.image} accessibilityLabel={props.title} style={s.photoImg} contentFit="cover" transition={200} />
+          <Photo source={props.image} accessibilityLabel={props.title} style={s.photoImg} contentFit="cover" />
         ) : (
           <View style={[s.photoImg, s.noPhoto]}>
             {props.placeholderEmoji ? (
