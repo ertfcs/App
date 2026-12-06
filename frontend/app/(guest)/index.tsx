@@ -79,7 +79,10 @@ export default function HomeScreen() {
   const [keyringOpen, setKeyringOpen] = useState(false);
   const [range, setRange] = useState<DateRange>({ start: null, end: null });
   const { unlocked, lock } = useGuestAccess();
-  const { wide, isDesktop, content } = useLayout();
+  const { isDesktop, isTablet, content } = useLayout();
+  // Two columns (booking card on the side) only on computers; tablets get the phone layout, wider and centered.
+  const wide = isDesktop;
+  const tabletCol = isTablet ? s.tabletCol : null;
 
   const av = availability.data;
   const blocked = useMemo(() => new Set(av?.blocked_dates ?? []), [av]);
@@ -178,13 +181,13 @@ export default function HomeScreen() {
       >
         {/* Hero */}
         <View style={wide ? [content, { marginTop: spacing.lg }] : null}>
-        <View style={[s.hero, wide && { height: isDesktop ? 460 : 380, borderRadius: radius.lg, overflow: "hidden" }]}>
+        <View style={[s.hero, isTablet && s.heroTablet, wide && { height: 460, borderRadius: radius.lg, overflow: "hidden" }]}>
           {/* First thing on screen: load it at once, with no fade, so it shows as early as possible. */}
           <Image source={HERO_IMG} accessibilityLabel={t("ui.hero_alt")} style={s.heroImg} contentFit="cover" priority="high" loading="eager" />
           <LinearGradient colors={["rgba(44,42,40,0.1)", "rgba(44,42,40,0.75)"]} style={s.heroOverlay} />
           <View style={[s.heroContent, wide && s.heroContentWide]}>
-            <View style={wide ? { paddingHorizontal: isDesktop ? 40 : 28, paddingRight: isDesktop ? 460 : 400 } : null}>
-              <Text style={[s.heroTitle, wide && s.heroTitleWide]}>
+            <View style={wide ? { paddingHorizontal: 40, paddingRight: 460 } : [tabletCol, isTablet && { paddingHorizontal: spacing.md }]}>
+              <Text style={[s.heroTitle, wide && s.heroTitleWide, isTablet && s.heroTitleTablet]}>
                 {t("hero.title_line1")} {t("hero.title_line2")}
               </Text>
               <Text style={[s.heroSub, wide && s.heroSubWide]}>{t("hero.subtitle")}</Text>
@@ -193,7 +196,7 @@ export default function HomeScreen() {
         </View>
 
         </View>
-        <View style={wide ? [content, s.wideRow] : s.body}>
+        <View style={wide ? [content, s.wideRow] : [s.body, tabletCol]}>
         <View style={wide ? s.mainCol : null}>
           {/* 1. Prezzo + prenota (telefono: una scheda unica; tablet e computer: vedi colonna destra) */}
           {wide ? null : (
@@ -288,7 +291,7 @@ export default function HomeScreen() {
 
         </View>
         {wide ? (
-          <View style={[s.sideCol, { width: isDesktop ? 400 : 340 }]}>
+          <View style={[s.sideCol, { width: 400 }]}>
             <Card style={s.sideCard}>
               {priceBlock}
               {calendarBlock}
@@ -347,15 +350,19 @@ const useStyles = makeStyles((c) => ({
   hero: { height: 340, backgroundColor: c.surfaceInverse },
   heroContentWide: { left: 0, right: 0, bottom: 48 },
   heroTitleWide: { fontSize: 64, lineHeight: 68 },
+  heroTitleTablet: { fontSize: 52, lineHeight: 56 },
+  heroTablet: { height: 440 },
+  tabletCol: { width: "100%", maxWidth: 760, alignSelf: "center" },
   heroSubWide: { fontSize: 18, lineHeight: 26, maxWidth: 620 },
   wideRow: { flexDirection: "row", alignItems: "flex-start", gap: 32 },
   mainCol: { flex: 1, minWidth: 0 },
   sideCol: { marginTop: -140, position: "sticky" as "relative", top: 16 },
   sideCard: { boxShadow: "0 12px 40px rgba(44, 42, 40, 0.14)" },
-  mosaic: { flexDirection: "row", gap: spacing.sm, height: 420 },
+  mosaic: { flexDirection: "row", gap: spacing.sm, height: 420, overflow: "hidden" },
   photoMainWide: { aspectRatio: undefined, height: "100%" },
   photoGridWide: { flex: 1, marginTop: 0 },
-  photoCellWide: { aspectRatio: undefined, height: 206 },
+  // 40% basis: two per row even when the column is narrow (tablet); 48% plus the gap wrapped to one per row
+  photoCellWide: { aspectRatio: undefined, height: 206, flexBasis: "40%" },
   heroImg: { width: "100%", height: "100%" },
   heroOverlay: { position: "absolute", left: 0, right: 0, bottom: 0, top: 0 },
   heroContent: { position: "absolute", left: spacing.md, right: spacing.md, bottom: spacing.xl },

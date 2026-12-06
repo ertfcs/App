@@ -336,7 +336,22 @@ CSS = ("#root>.seo{box-sizing:border-box;overflow:auto;height:100%;"
        "background:linear-gradient(rgba(44,42,40,.1),rgba(44,42,40,.75))}"
        "#root>.seo .hero h1{font-size:42px;line-height:1.05;color:#fff;margin:0 0 8px}#root>.seo .hero p{margin:0}"
        "@media (min-width:768px){#root>.seo .hero{height:500px}}"
-       "@media (prefers-color-scheme:dark){#root>.seo{color:#F3EEE7;background:#1E1C1A}#root>.seo a{color:#D98A63}}")
+       "@media (prefers-color-scheme:dark){#root>.seo{color:#F3EEE7;background:#1E1C1A}#root>.seo a{color:#D98A63}}"
+       # Visitors with JavaScript see a short loading screen instead of this text until the app replaces it;
+       # crawlers and link previews still read the text (LOADER_JS reveals it again if the app fails to start).
+       ".js #root>.seo{visibility:hidden}"
+       ".js #root>.seo::before{content:'Appartamento Matteo';visibility:visible;position:fixed;inset:0;z-index:10;"
+       "display:flex;align-items:center;justify-content:center;padding-bottom:56px;"
+       "font:600 26px/1.2 Georgia,serif;color:#2C2A28;background:#FAF8F5}"
+       ".js #root>.seo::after{content:'';visibility:visible;position:fixed;left:50%;top:50%;z-index:11;"
+       "width:24px;height:24px;margin:8px 0 0 -15px;border:3px solid #E6DED3;border-top-color:#9A4F31;"
+       "border-radius:50%;animation:seo-spin .8s linear infinite}"
+       "@keyframes seo-spin{to{transform:rotate(360deg)}}"
+       "@media (prefers-reduced-motion:reduce){.js #root>.seo::after{animation-duration:2.4s}}"
+       "@media (prefers-color-scheme:dark){.js #root>.seo::before{color:#F3EEE7;background:#1E1C1A}"
+       ".js #root>.seo::after{border-color:#3A3633;border-top-color:#D98A63}}")
+LOADER_JS = ("<script>document.documentElement.classList.add('js');setTimeout(function(){"
+             "if(document.querySelector('#root>.seo'))document.documentElement.classList.remove('js')},8000)</script>")
 
 # Set by site_hosting from the exported app: address of the bundled home photo (it has a content hash in its name).
 HERO_URL: Optional[str] = None
@@ -601,7 +616,7 @@ async def head_html(db, page: dict, path: str, lang: str, explicit: bool, base: 
         tags.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>")
     if page["kind"] == "home" and HERO_URL:
         tags.append(f'<link rel="preload" as="image" href="{e(HERO_URL)}" fetchpriority="high">')
-    tags.append(f"<style>{CSS}</style>")
+    tags.append(f"<style>{CSS}</style>{LOADER_JS}")
     return "".join(tags)
 
 
