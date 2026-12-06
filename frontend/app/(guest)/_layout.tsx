@@ -1,5 +1,7 @@
 import { Tabs } from "expo-router";
 import { Platform } from "react-native";
+import type { BottomTabBarButtonProps } from "expo-router/build/react-navigation/bottom-tabs";
+import { PlatformPressable } from "expo-router/build/react-navigation/elements";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "@/src/theme";
 import { fonts } from "@/src/lib/typography";
@@ -19,6 +21,13 @@ export default function GuestLayout() {
     return TabBarIcon;
   };
 
+  // Web: each tab is a real link, so it works even in the first seconds, while the
+  // page sent by the server is shown and the app is still loading.
+  const link = (href: string) =>
+    Platform.OS === "web"
+      ? { tabBarButton: (props: BottomTabBarButtonProps) => <PlatformPressable {...props} href={href} /> }
+      : {};
+
   return (
     <Tabs
       screenOptions={{
@@ -37,19 +46,19 @@ export default function GuestLayout() {
     >
       <Tabs.Screen
         name="index"
-        options={{ title: t("nav.home"), tabBarIcon: makeIcon("home-variant") }}
+        options={{ ...link("/"), title: t("nav.home"), tabBarIcon: makeIcon("home-variant") }}
       />
       <Tabs.Screen
         name="services"
-        options={{ title: t("services.tab"), tabBarIcon: makeIcon("room-service-outline") }}
+        options={{ ...link("/services"), title: t("services.tab"), tabBarIcon: makeIcon("room-service-outline") }}
       />
       <Tabs.Screen
         name="map"
-        options={{ title: t("services.itineraries_tab"), tabBarIcon: makeIcon("map-marker-path") }}
+        options={{ ...link("/map"), title: t("services.itineraries_tab"), tabBarIcon: makeIcon("map-marker-path") }}
       />
       <Tabs.Screen
         name="info"
-        options={{ title: "Info", tabBarIcon: makeIcon("information-outline") }}
+        options={{ ...link("/info"), title: "Info", tabBarIcon: makeIcon("information-outline") }}
       />
     </Tabs>
   );

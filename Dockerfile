@@ -6,7 +6,7 @@ WORKDIR /web
 COPY frontend/package.json frontend/yarn.lock frontend/.npmrc ./
 RUN yarn install --frozen-lockfile --ignore-scripts --network-timeout 600000
 COPY frontend/ ./
-RUN EXPO_PUBLIC_BACKEND_URL="" CI=1 npx expo export -p web --output-dir dist
+RUN sh scripts/build-web.sh dist
 
 # 2) Backend FastAPI che serve anche il frontend
 FROM python:3.13-slim

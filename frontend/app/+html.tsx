@@ -24,6 +24,7 @@ export default function Root({ children }: PropsWithChildren) {
               body > div:first-child { position: fixed !important; top: 0; left: 0; right: 0; bottom: 0; }
               [role="tablist"] [role="tab"] * { overflow: visible !important; }
               [role="heading"], [role="heading"] * { overflow: visible !important; }
+              @media (min-width: 768px) { html:not(.app-ready) #root { visibility: hidden; } }
             `,
           }}
         />

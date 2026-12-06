@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { View, Text, FlatList, useWindowDimensions } from "react-native";
+import { View, Text, FlatList } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { useQuery } from "@tanstack/react-query";
 
@@ -17,7 +17,7 @@ import { LockedSection, UnlockedNote } from "@/src/components/LockedSection";
 import { ExampleBeachCard, FreeLabel, EXAMPLE_BEACH, beachExtras } from "@/src/components/GuestExamples";
 import { BeachCard } from "@/src/components/GuideCards";
 import { useTranslation } from "react-i18next";
-import { useLayout } from "@/src/lib/layout";
+import { useLayout, useScreenSize } from "@/src/lib/layout";
 
 const NORTH = ["Tramontana", "Grecale", "Maestrale"];
 const SOUTH = ["Scirocco", "Ostro", "Libeccio"];
@@ -34,7 +34,7 @@ export default function BeachesScreen() {
   const beaches: MergedBeach[] = beachData.data ?? builtInBeaches;
   const pois = usePois();
   const links = useBeachLinks(pois.data);
-  const { width } = useWindowDimensions();
+  const { width } = useScreenSize();
   const cols = width >= 1100 ? 3 : width >= 600 ? 2 : 1;
 
   const weather = useQuery({ queryKey: ["beach-weather"], queryFn: fetchWeather, staleTime: 10 * 60 * 1000 });

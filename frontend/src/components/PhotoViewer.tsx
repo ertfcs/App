@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
-import { FlatList, Modal, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from "react-native";
+import { useScreenSize } from "@/src/lib/layout";
+import { FlatList, Modal, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { Image } from "expo-image";
 import { useTranslation } from "react-i18next";
 
@@ -15,7 +16,7 @@ export function PhotoViewer({ photos, index, onClose }: { photos: Photo[]; index
 }
 
 function ViewerBody({ photos, index, onClose }: { photos: Photo[]; index: number; onClose: () => void }) {
-  const { width, height } = useWindowDimensions();
+  const { width, height } = useScreenSize();
   const { t } = useTranslation();
   const list = useRef<FlatList<Photo>>(null);
   const [current, setCurrent] = useState(index);

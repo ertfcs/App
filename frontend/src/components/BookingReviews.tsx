@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react";
-import { View, Text, Pressable, ScrollView, Linking, useWindowDimensions, NativeSyntheticEvent, NativeScrollEvent } from "react-native";
+import { useScreenSize } from "@/src/lib/layout";
+import { View, Text, Pressable, ScrollView, Linking, NativeSyntheticEvent, NativeScrollEvent } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 
@@ -59,7 +60,7 @@ export function BookingReviews() {
   // Reviews whose original text the visitor asked to see instead of the translation
   const [orig, setOrig] = useState<Record<string, boolean>>({});
   const s = useStyles();
-  const { width } = useWindowDimensions();
+  const { width } = useScreenSize();
   const ref = useRef<ScrollView>(null);
   const [idx, setIdx] = useState(0);
   const [tab, setTab] = useState<Source>("booking");

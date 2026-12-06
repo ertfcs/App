@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { ScrollView, View, Text, Pressable, RefreshControl, Modal, Platform } from "react-native";
 import { Image } from "expo-image";
+import { Asset } from "expo-asset";
 import { LinearGradient } from "expo-linear-gradient";
 import { useTranslation } from "react-i18next";
 import { useLayout } from "@/src/lib/layout";
@@ -19,7 +20,7 @@ import { useProperty, useAllPhotos, useAvailability } from "@/src/lib/queries";
 import { euro } from "@/src/lib/format";
 import { sizedUri } from "@/src/lib/api";
 import { useGuestAccess } from "@/src/lib/guestAccess";
-import { DateRangeCalendar, DateRange, RangeHint } from "@/src/components/DateRangeCalendar";
+import { DateRangeCalendar, DateRange, RangeHint } from "@/src/components/CalendarLazy";
 
 const HERO_IMG = require("../../assets/images/hero-trappeto.jpg");
 const AMENITIES_PREVIEW = 6;
@@ -183,7 +184,17 @@ export default function HomeScreen() {
         <View style={wide ? [content, { marginTop: spacing.lg }] : null}>
         <View style={[s.hero, isTablet && s.heroTablet, wide && { height: 460, borderRadius: radius.lg, overflow: "hidden" }]}>
           {/* First thing on screen: load it at once, with no fade, so it shows as early as possible. */}
-          <Image source={HERO_IMG} accessibilityLabel={t("ui.hero_alt")} style={s.heroImg} contentFit="cover" priority="high" loading="eager" />
+          {Platform.OS === "web" ? (
+            // A plain <img> is already in the page sent by the server, so the photo shows at once.
+            React.createElement("img", {
+              src: Asset.fromModule(HERO_IMG).uri,
+              alt: t("ui.hero_alt"),
+              fetchPriority: "high",
+              style: { width: "100%", height: "100%", objectFit: "cover", display: "block" },
+            })
+          ) : (
+            <Image source={HERO_IMG} accessibilityLabel={t("ui.hero_alt")} style={s.heroImg} contentFit="cover" priority="high" loading="eager" />
+          )}
           <LinearGradient colors={["rgba(44,42,40,0.1)", "rgba(44,42,40,0.75)"]} style={s.heroOverlay} />
           <View style={[s.heroContent, wide && s.heroContentWide]}>
             <View style={wide ? { paddingHorizontal: 40, paddingRight: 460 } : [tabletCol, isTablet && { paddingHorizontal: spacing.md }]}>

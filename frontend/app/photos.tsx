@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Pressable, ScrollView, Text, useWindowDimensions } from "react-native";
+import { View, Pressable, ScrollView, Text } from "react-native";
 import { Image } from "expo-image";
 import { useTranslation } from "react-i18next";
 
@@ -10,14 +10,14 @@ import { makeStyles } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
 import { useAllPhotos } from "@/src/lib/queries";
 import { sizedUri } from "@/src/lib/api";
-import { useLayout } from "@/src/lib/layout";
+import { useLayout, useScreenSize } from "@/src/lib/layout";
 
 // Every photo: the house first, then the gallery. Tap one to open it full screen.
 export default function PhotosScreen() {
   const layout = useLayout();
   const { t } = useTranslation();
   const s = useStyles();
-  const { width } = useWindowDimensions();
+  const { width } = useScreenSize();
   const photos = useAllPhotos();
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
   const cols = width >= 760 ? 3 : 2;

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { View, Text, FlatList, useWindowDimensions } from "react-native";
+import { View, Text, FlatList } from "react-native";
 import { useTranslation } from "react-i18next";
 
 import { Header } from "@/src/components/Header";
@@ -14,7 +14,7 @@ import { useGuestAccess } from "@/src/lib/guestAccess";
 import { LockedSection, UnlockedNote } from "@/src/components/LockedSection";
 import { ExamplePlaceCard, FreeLabel, placeOverride } from "@/src/components/GuestExamples";
 import { PlaceCard } from "@/src/components/PlaceCard";
-import { useLayout } from "@/src/lib/layout";
+import { useLayout, useScreenSize } from "@/src/lib/layout";
 
 
 const FREE_PLACES = ["Cattedrale di Palermo", "Tempio di Segesta"];
@@ -62,7 +62,7 @@ export default function PlacesScreen() {
     }
     return list;
   }, [all, cat, q, isHost, level]);
-  const { width } = useWindowDimensions();
+  const { width } = useScreenSize();
   const cols = width >= 1100 ? 3 : width >= 600 ? 2 : 1;
   // must-see first, then with a photo, then by name
   const sorted = useMemo(

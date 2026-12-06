@@ -15,7 +15,7 @@ import { fonts, radius, spacing } from "@/src/lib/typography";
 import { api } from "@/src/lib/api";
 import { euro, nightsBetween } from "@/src/lib/format";
 import { useAvailability } from "@/src/lib/queries";
-import { DateRangeCalendar, DateRange, RangeHint } from "@/src/components/DateRangeCalendar";
+import { DateRangeCalendar, DateRange, RangeHint } from "@/src/components/CalendarLazy";
 import { useLayout } from "@/src/lib/layout";
 
 export default function BookingScreen() {

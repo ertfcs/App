@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import { ScrollView, View, Text, Pressable, useWindowDimensions } from "react-native";
+import { ScrollView, View, Text, Pressable } from "react-native";
 import { useTranslation } from "react-i18next";
 import { router, type Href } from "expo-router";
 
@@ -11,7 +11,7 @@ import { upcomingFestivals } from "@/src/lib/festivals";
 import { localizeFestival } from "@/src/lib/festivalsI18n";
 import { useGuestAccess } from "@/src/lib/guestAccess";
 import { LockedSection, UnlockedNote } from "@/src/components/LockedSection";
-import { useLayout } from "@/src/lib/layout";
+import { useLayout, useScreenSize } from "@/src/lib/layout";
 
 // The four territory guides as colour tiles (soft bohemian palette, readable in both themes).
 type Tile = { key: string; icon: IconName; href: Href; bg: string; ink: string; locked: boolean };
@@ -26,7 +26,7 @@ export default function ServicesScreen() {
   const layout = useLayout();
   const { t, i18n } = useTranslation();
   const s = useStyles();
-  const { width } = useWindowDimensions();
+  const { width } = useScreenSize();
   const { unlocked } = useGuestAccess();
   const nextFestival = useMemo(() => upcomingFestivals()[0], []);
   const wide = width >= 760;

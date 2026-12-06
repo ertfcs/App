@@ -731,7 +731,7 @@ async def body_html(db, page: dict, lang: str, base: str, explicit: bool) -> str
     return f'<div class="{cls}">{hero}<main>{"".join(parts)}<nav>{nav}</nav></main></div>'
 
 
-async def head_html(db, page: dict, path: str, lang: str, explicit: bool, base: str) -> str:
+async def head_html(db, page: dict, path: str, lang: str, explicit: bool, base: str, prebuilt: bool = False) -> str:
     path = page.get("canonical_path") or path  # e.g. an attraction shown only as a beach points to the beach page
     canonical = page_url(base, path, lang if explicit else None)
     tags = [f"<title>{e(page['title'])}</title>",
@@ -762,7 +762,8 @@ async def head_html(db, page: dict, path: str, lang: str, explicit: bool, base: 
         tags.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>")
     if page["kind"] == "home" and HERO_URL:
         tags.append(f'<link rel="preload" as="image" href="{e(HERO_URL)}" fetchpriority="high">')
-    tags.append(f"<style>{CSS}{HOME_CSS if page['kind'] == 'home' else ''}</style>{LOADER_JS}")
+    if not prebuilt:
+        tags.append(f"<style>{CSS}{HOME_CSS if page['kind'] == 'home' else ''}</style>{LOADER_JS}")
     return "".join(tags)
 
 
@@ -814,7 +815,7 @@ SITE_VERIFICATION = [
 
 
 def inject(index_html: str, head: str, body: str, lang: str, noindex: bool = False) -> str:
-    out = re.sub(r"<title>.*?</title>", "", index_html, count=1, flags=re.S)
+    out = re.sub(r"<title[^>]*>.*?</title>", "", index_html, flags=re.S)
     out = re.sub(r'<html lang="[^"]*"', f'<html lang="{lang}"', out, count=1)
     # The readable content below replaces the default English "enable JavaScript" notice.
     out = re.sub(r"<noscript>.*?</noscript>", "", out, count=1, flags=re.S)
@@ -824,6 +825,60 @@ def inject(index_html: str, head: str, body: str, lang: str, noindex: bool = Fal
     out = out.replace("</head>", head + "</head>", 1)
     out = out.replace('<div id="root"></div>', f'<div id="root">{body}</div>', 1)
     return out
+
+
+def page_lang(request: Request) -> tuple[str, bool]:
+    """Language of the pre-built page to send: the same one the app will choose in the
+    browser (?lang=, else the browser's first language, else Italian), so the page the
+    server sends and the app agree. No Accept-Language at all (crawlers): English."""
+    q = (request.query_params.get("lang") or "").lower()[:2]
+    if q in LANGS:
+        return q, True
+    header = (request.headers.get("accept-language") or "").strip()
+    if not header:
+        return "en", False
+    code = header.split(",")[0].split(";")[0].strip().lower()[:2]
+    return (code if code in LANGS else "it"), False
+
+
+# Pages with an id in the address (place/…, beach/…, food/…): the pre-built page has no data
+# (it would only show the app's spinner), so it gets the readable text below instead.
+DETAIL_KINDS = {"place", "beach", "dish"}
+
+
+def replace_root(page_html: str, body: str) -> str:
+    start = page_html.find('<div id="root">')
+    end = page_html.find("<script", start)
+    if start < 0 or end < 0:
+        return page_html
+    return page_html[:start] + f'<div id="root">{body}</div>' + page_html[end:]
+
+
+async def render_prebuilt(db, request: Request, path: str, find_page) -> HTMLResponse:
+    """Send the page already drawn by the app at build time (web "static" output), with the
+    title, description, language links and structured data of seo.py in its head."""
+    path = path.strip("/")
+    lang, explicit = page_lang(request)
+    base = base_url(request)
+    headers = {"Cache-Control": "no-cache", "Vary": "Accept-Language"}
+    file = find_page(lang, path)
+    if path == "admin" or path.startswith("admin/"):
+        headers["X-Robots-Tag"] = "noindex, nofollow"
+        html_text = (file or find_page(lang, "+not-found")).read_text(encoding="utf-8")
+        return HTMLResponse(inject(html_text, "<title>Admin · Appartamento Matteo</title>", "", lang, noindex=True), headers=headers)
+    page = await resolve(db, path, lang)
+    status = 200
+    if page is None or file is None:
+        status = 404
+        page = {"kind": "404", "title": PAGE_TEMPLATES["404"][lang], "desc": LABELS["notfound"][lang]}
+        file = find_page(lang, "+not-found")
+    page["path"] = path
+    detail = page["kind"] in DETAIL_KINDS
+    head = await head_html(db, page, path, lang, explicit, base, prebuilt=not detail)
+    html_text = inject(file.read_text(encoding="utf-8"), head, "", lang)
+    if detail:
+        html_text = replace_root(html_text, await body_html(db, page, lang, base, explicit))
+    return HTMLResponse(html_text, status_code=status, headers=headers)
 
 
 async def render(db, request: Request, path: str, index_html: str) -> HTMLResponse:

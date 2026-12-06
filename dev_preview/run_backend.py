@@ -33,6 +33,9 @@ import uvicorn
 from fastapi.responses import FileResponse
 import server
 from server import app
+if os.environ.get("PREVIEW_GZIP"):  # like the live site, where the host compresses files
+    from starlette.middleware.gzip import GZipMiddleware
+    app.add_middleware(GZipMiddleware, minimum_size=1000)
 
 DATA = os.path.join(HERE, "data", "db.json")
 DB_NAME = os.environ["DB_NAME"]

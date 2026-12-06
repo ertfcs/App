@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { View, Text, Pressable, FlatList, useWindowDimensions } from "react-native";
+import { View, Text, Pressable, FlatList } from "react-native";
 import { useTranslation } from "react-i18next";
 import { useGuestAccess } from "@/src/lib/guestAccess";
 import { LockedSection, UnlockedNote } from "@/src/components/LockedSection";
@@ -15,7 +15,7 @@ import { fonts, radius, spacing } from "@/src/lib/typography";
 import { culinaryData } from "@/src/lib/culinary";
 import { useDishes, foodCategories, MergedDish } from "@/src/lib/dishes";
 import { useFavorites } from "@/src/lib/favorites";
-import { useLayout } from "@/src/lib/layout";
+import { useLayout, useScreenSize } from "@/src/lib/layout";
 
 export default function FoodList() {
   const layout = useLayout();
@@ -27,7 +27,7 @@ export default function FoodList() {
   const [cat, setCat] = useState("All");
   const [favOnly, setFavOnly] = useState(false);
   const { unlocked } = useGuestAccess();
-  const { width } = useWindowDimensions();
+  const { width } = useScreenSize();
   const cols = width >= 1100 ? 3 : width >= 600 ? 2 : 1;
 
   const chips = foodCategories.map((c) => ({ key: c, label: c === "All" ? t("ui.food.all") : c }));
@@ -109,7 +109,7 @@ export default function FoodList() {
           unlocked ? null : (
             <LockedSection
               names={(dishes.data ?? []).filter((d) => d.id !== "arancina" && d.id !== "pane-ca-meusa").slice(0, 6).map((d) => d.name)}
-              title={t("ui.food.lock_title", { n: (dishes.data?.length ?? 0) - 2 })} text={t("ui.food.lock_text")} />
+              title={t("ui.food.lock_title", { n: (dishes.data?.length ?? culinaryData.length) - 2 })} text={t("ui.food.lock_text")} />
           )
         }
         ListEmptyComponent={

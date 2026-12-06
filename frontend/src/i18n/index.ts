@@ -39,6 +39,13 @@ function deviceLanguage(): string {
   }
 }
 
+// Pages pre-built on the server (web "static" output) are made once per language:
+// the build passes the language in STATIC_LANG (see scripts/build-web.sh).
+function staticLanguage(): string {
+  const code = (typeof process !== "undefined" && process.env?.STATIC_LANG) || "it";
+  return SUPPORTED.includes(code) ? code : "it";
+}
+
 if (!i18n.isInitialized) {
   i18n.use(initReactI18next).init({
     resources: {
@@ -48,7 +55,7 @@ if (!i18n.isInitialized) {
       fr: { translation: fr },
       de: { translation: de },
     },
-    lng: urlLanguage() ?? deviceLanguage(),
+    lng: typeof window === "undefined" ? staticLanguage() : urlLanguage() ?? deviceLanguage(),
     fallbackLng: "it",
     supportedLngs: SUPPORTED,
     interpolation: { escapeValue: false },
