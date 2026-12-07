@@ -201,7 +201,6 @@ export default function HomeScreen() {
               <Text style={[s.heroTitle, wide && s.heroTitleWide, isTablet && s.heroTitleTablet]}>
                 {t("hero.title_line1")} {t("hero.title_line2")}
               </Text>
-              <Text style={[s.heroSub, wide && s.heroSubWide]}>{t("hero.subtitle")}</Text>
             </View>
           </View>
         </View>
@@ -365,7 +364,6 @@ const useStyles = makeStyles((c) => ({
   heroTitleTablet: { fontSize: 52, lineHeight: 56 },
   heroTablet: { height: 440 },
   tabletCol: { width: "100%", maxWidth: 760, alignSelf: "center" },
-  heroSubWide: { fontSize: 18, lineHeight: 26, maxWidth: 620 },
   wideRow: { flexDirection: "row", alignItems: "flex-start", gap: 32 },
   mainCol: { flex: 1, minWidth: 0 },
   sideCol: { marginTop: -140, position: "sticky" as "relative", top: 16 },
@@ -379,7 +377,6 @@ const useStyles = makeStyles((c) => ({
   heroOverlay: { position: "absolute", left: 0, right: 0, bottom: 0, top: 0 },
   heroContent: { position: "absolute", left: spacing.md, right: spacing.md, bottom: spacing.xl },
   heroTitle: { color: "#FFFFFF", fontSize: 42, fontFamily: fonts.heading, lineHeight: 44 },
-  heroSub: { color: "rgba(255,255,255,0.9)", fontSize: 14, marginTop: spacing.sm, fontFamily: fonts.body },
   body: { paddingHorizontal: spacing.md },
   priceRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: spacing.md },
   priceKicker: { color: c.muted, fontSize: 12, letterSpacing: 1, fontFamily: fonts.body, textTransform: "uppercase" },
