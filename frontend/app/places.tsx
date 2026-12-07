@@ -9,6 +9,7 @@ import { ChipRow, EmptyState, Loading, Field } from "@/src/components/ui";
 import { IconName } from "@/src/components/Icon";
 import { makeStyles } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
+import { fillRows } from "@/src/lib/gridFill";
 import { usePois, Poi, isAttraction, TOURISM, TourismLevel } from "@/src/lib/queries";
 import { useAuth } from "@/src/lib/auth";
 import { ItineraryFab } from "@/src/components/ItineraryFab";
@@ -80,10 +81,8 @@ export default function PlacesScreen() {
     useMemo(() => (unlocked ? sorted : []).map((p) => (p.image_url ? imgUri(p.image_url, CARD_PHOTO_WIDTH) : null)), [sorted, unlocked]),
   );
 
-  const renderItem = ({ item }: { item: Poi }) => (
-    <View style={{ flex: 1 }}>
-      <PlaceCard poi={item} override={placeOverride(item, t)} />
-    </View>
+  const renderItem = ({ item }: { item: Poi | null }) => (
+    <View style={{ flex: 1 }}>{item ? <PlaceCard poi={item} override={placeOverride(item, t)} openable /> : null}</View>
   );
 
   return (
@@ -109,8 +108,8 @@ export default function PlacesScreen() {
         <FlatList
           testID="poi-list"
           key={cols}
-          data={unlocked ? sorted : []}
-          keyExtractor={(p) => p.id}
+          data={fillRows(unlocked ? sorted : [], cols)}
+          keyExtractor={(p, i) => p?.id ?? `empty-${i}`}
           renderItem={renderItem}
           {...prefetch}
           numColumns={cols}

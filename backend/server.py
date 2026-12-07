@@ -592,6 +592,9 @@ async def startup_event():
     await apply_poi_tourism()
     # official bathing-water data of every beach, re-read from the Ministry every 12 hours
     app.state.bathing_task = asyncio.create_task(bathing.refresh_loop(db))
+    n_anchor = await apply_beach_itinerary_anchors()
+    if n_anchor:
+        logger.info("Beaches that can now be added to the itinerary: %d", n_anchor)
     n_zones = await apply_beach_zones()
     if n_zones:
         logger.info("Linked %d beaches to their reserve or island", n_zones)
@@ -1047,6 +1050,32 @@ async def apply_beach_zones() -> int:
             done.add(beach_id)
             await db.app_meta.update_one({"_id": "beach_zones_seed"}, {"$set": {"done": sorted(done)}}, upsert=True)
     return linked
+
+
+async def apply_beach_itinerary_anchors() -> int:
+    """Every built-in beach can be added to the itinerary: the itinerary holds attractions, so a beach with no
+    linked attraction gets a hidden one (beach_role "beach": shown only in the Beaches section). Done once per
+    beach; deleting it later in the admin is respected."""
+    done_doc = await db.app_meta.find_one({"_id": "beach_anchor_seed"}) or {}
+    done = set(done_doc.get("done", []))
+    linked = {p["beach_id"] async for p in db.pois.find({"beach_role": {"$in": ["both", "beach"]}}, {"_id": 0, "beach_id": 1}) if p.get("beach_id")}
+    names = {(p.get("name") or "").strip().lower() async for p in db.pois.find({}, {"_id": 0, "name": 1})}
+    added = 0
+    for b in seo.GUIDE["beaches"]:
+        if b["id"] in done:
+            continue
+        if b["id"] not in linked:
+            name = b["name"] if b["name"].strip().lower() not in names else f'{b["name"]} (spiaggia)'
+            await db.pois.insert_one({
+                "id": str(uuid.uuid4()), "name": name, "category": "beach", "lat": b["lat"], "lng": b["lng"],
+                "town": b["location"], "province": b["prov"], "description": (b.get("text") or {}).get("it", {}).get("desc"),
+                "beach_role": "beach", "beach_id": b["id"],
+            })
+            names.add(name.lower())
+            added += 1
+        done.add(b["id"])
+    await db.app_meta.update_one({"_id": "beach_anchor_seed"}, {"$set": {"done": sorted(done)}}, upsert=True)
+    return added
 
 
 async def apply_beach_photos() -> int:
@@ -6010,6 +6039,13 @@ class BeachIn(BaseModel):
 @api.get("/beaches/overrides")
 async def list_beach_overrides():
     return await db.beach_overrides.find({}, {"_id": 0}).to_list(1000)
+
+
+@api.get("/beaches/bathing-summary")
+async def get_bathing_summary(response: Response):
+    """Bathing status of every beach in one answer, for the beach list."""
+    response.headers["Cache-Control"] = "public, max-age=1800"
+    return await bathing.summary(db)
 
 
 @api.get("/beaches/{beach_id}/bathing")

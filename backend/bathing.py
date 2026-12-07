@@ -145,3 +145,24 @@ async def refresh_loop(db) -> None:
         except Exception as e:
             log.warning("bathing: background refresh failed, retrying later: %s", e)
         await asyncio.sleep(REFRESH_EVERY_S)
+
+
+async def summary(db) -> dict:
+    """Short status of every beach for the beach list, from the cached copies only (kept fresh by refresh_loop)."""
+    cache = {d["code"]: d async for d in db.bathing_cache.find({}, {"_id": 0})}
+    out = {}
+    for beach_id, entry in BEACHES.items():
+        areas = [cache[a["code"]] for a in entry["areas"] if a["code"] in cache]
+        if not areas:
+            continue
+        banned = [a for a in areas if not a.get("open")]
+        if not banned:
+            state = "open"
+        elif entry["match"] == "near":
+            state = "ban_near"
+        elif len(banned) == len(areas):
+            state = "ban"
+        else:
+            state = "ban_part"
+        out[beach_id] = {"state": state, "quality": areas[0].get("quality", "na")}
+    return out

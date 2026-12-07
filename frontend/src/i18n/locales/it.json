@@ -497,7 +497,8 @@
       "note": "Nota:",
       "add": "Aggiungi all'itinerario",
       "open_map": "Apri in Google Maps",
-      "updated": "Informazioni aggiornate a {{date}}"
+      "updated": "Informazioni aggiornate a {{date}}",
+      "more": "Scopri di più"
     },
     "photo_alt": "Appartamento Matteo a Trappeto: foto {{n}}",
     "hero_alt": "Il porto di Trappeto e la costa al tramonto",
@@ -507,7 +508,9 @@
       "beaches_near": "Spiagge vicine",
       "part_of": "Fa parte di",
       "part_of_sub": "Cosa vedere e come arrivare",
-      "see_near": "Da vedere qui vicino"
+      "see_near": "Da vedere qui vicino",
+      "n_beaches_one": "{{count}} spiaggia in questa zona",
+      "n_beaches_other": "{{count}} spiagge in questa zona"
     },
     "bathing": {
       "title": "Balneazione: dati ufficiali",
@@ -534,7 +537,11 @@
       "last_sample": "ultimo prelievo {{d}}",
       "off_season": "Fuori stagione balneare (dal {{from}} al {{to}}): i prelievi riprendono con la nuova stagione.",
       "source": "Fonte: {{src}}, verificato il {{d}}.",
-      "open_map": "Apri la mappa ufficiale"
+      "open_map": "Apri la mappa ufficiale",
+      "button": "Balneazione e dettagli della spiaggia",
+      "line_ban": "Divieto di balneazione",
+      "line_ban_part": "Divieto in un tratto della spiaggia",
+      "line_ban_near": "Divieto al punto di controllo più vicino"
     }
   },
   "not_found": {

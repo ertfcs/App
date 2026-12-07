@@ -9,6 +9,8 @@ import { fonts, radius, spacing } from "@/src/lib/typography";
 import { CARD_PHOTO_WIDTH, imgUri } from "@/src/lib/api";
 import { infoUpdatedLabel, poiText, TOURISM, type Poi } from "@/src/lib/queries";
 import { useItinerary } from "@/src/lib/itinerary";
+import { useBeaches } from "@/src/lib/beachData";
+import { router } from "expo-router";
 
 // Attraction card: photo with badges, description, practical info, tip, "add to itinerary" + map button.
 // `override` lets the free example cards use translated texts and a bundled photo.
@@ -36,11 +38,16 @@ export function mapsUrl(p: Poi) {
 
 export type PlaceOverride = { image?: number; credit?: string; description?: string; duration?: string; tip?: string };
 
-export function PlaceCard({ poi, override }: { poi: Poi; override?: PlaceOverride }) {
+/** openable: in the attractions list, photo and name open the place page ("Discover more"). */
+export function PlaceCard({ poi, override, openable }: { poi: Poi; override?: PlaceOverride; openable?: boolean }) {
   const { t, i18n } = useTranslation();
   const s = useStyles();
   const { colors } = useTheme();
   const { has, toggle } = useItinerary();
+  const beaches = useBeaches();
+  const zoneCount = openable ? (beaches.data ?? []).filter((b) => b.zone === poi.id).length : 0;
+  const open = () => router.push({ pathname: "/place/[id]", params: { id: poi.id } });
+  const PhotoBox = openable ? Pressable : View;
   const L = (f: keyof Poi & string) => poiText(poi, f, i18n.language);
   const added = has(poi.id);
   const cat = CAT[poi.category] ?? CAT.art;
@@ -58,7 +65,7 @@ export function PlaceCard({ poi, override }: { poi: Poi; override?: PlaceOverrid
 
   return (
     <View style={s.card} testID={`place-${poi.id}`}>
-      <View style={s.photo}>
+      <PhotoBox style={s.photo} {...(openable ? { onPress: open, accessibilityRole: "link" as const, testID: `place-open-${poi.id}` } : {})}>
         {image ? (
           <Photo source={image} accessibilityLabel={poi.town ? `${poi.name}, ${poi.town}` : poi.name} style={s.photoImg} contentFit="cover" />
         ) : (
@@ -87,10 +94,16 @@ export function PlaceCard({ poi, override }: { poi: Poi; override?: PlaceOverrid
             Foto: {override?.credit ?? poi.image_credit}
           </Text>
         ) : null}
-      </View>
+      </PhotoBox>
 
       <View style={s.body}>
-        <Text style={s.title}>{poi.name}</Text>
+        {openable ? (
+          <Pressable onPress={open} accessibilityRole="link">
+            <Text style={[s.title, s.titleLink]}>{poi.name}</Text>
+          </Pressable>
+        ) : (
+          <Text style={s.title}>{poi.name}</Text>
+        )}
         <Text style={s.sub}>{t("ui.ex.km", { km: kmFromHome(poi.lat, poi.lng) })}</Text>
         {override?.description ?? L("description") ? <Text style={s.desc}>{override?.description ?? L("description")}</Text> : null}
 
@@ -131,6 +144,20 @@ export function PlaceCard({ poi, override }: { poi: Poi; override?: PlaceOverrid
           </Text>
         ) : null}
 
+        {zoneCount ? (
+          <Pressable testID={`place-zone-${poi.id}`} onPress={open} accessibilityRole="link" style={({ pressed }) => [s.moreLink, pressed && { opacity: 0.8 }]}>
+            <Icon name="beach" size={20} color={colors.brandText} />
+            <Text style={s.moreTxt}>{t("ui.zone.n_beaches", { count: zoneCount })}</Text>
+            <Icon name="chevron-right" size={18} color={colors.brandText} />
+          </Pressable>
+        ) : null}
+        {openable ? (
+          <Pressable testID={`place-more-${poi.id}`} onPress={open} accessibilityRole="link" style={({ pressed }) => [s.moreLink, s.moreLinkPlain, pressed && { opacity: 0.8 }]}>
+            <Icon name="information-outline" size={20} color={colors.brandText} />
+            <Text style={s.moreTxt}>{t("ui.place.more")}</Text>
+            <Icon name="chevron-right" size={18} color={colors.brandText} />
+          </Pressable>
+        ) : null}
         <View style={s.actions}>
           <Pressable
             testID={`place-add-${poi.id}`}
@@ -169,6 +196,10 @@ const useStyles = makeStyles((c) => ({
   credit: { position: "absolute", right: 6, bottom: 6, maxWidth: "92%", fontSize: 11, color: "#FFFFFF", backgroundColor: "rgba(0,0,0,0.55)", paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4, overflow: "hidden" },
   body: { padding: 14, gap: 8, flexGrow: 1 },
   title: { color: c.onSurface, fontSize: 18, lineHeight: 22, fontFamily: fonts.heading },
+  titleLink: { textDecorationLine: "underline", textDecorationColor: c.border },
+  moreLink: { flexDirection: "row", alignItems: "center", gap: 8, padding: 10, borderRadius: radius.md, borderWidth: 1, borderColor: c.border, backgroundColor: c.terracottaSoft, marginBottom: spacing.sm },
+  moreLinkPlain: { backgroundColor: c.surface },
+  moreTxt: { flex: 1, color: c.brandText, fontSize: 14, fontWeight: "700", fontFamily: fonts.body },
   sub: { color: c.muted, fontSize: 12, fontFamily: fonts.body, marginTop: -5 },
   desc: { color: c.onSurfaceSecondary, fontSize: 14, lineHeight: 20, fontFamily: fonts.body },
   box: { gap: 5, padding: 10, borderRadius: radius.md, borderWidth: 1, borderColor: c.border, backgroundColor: c.surfaceTertiary },

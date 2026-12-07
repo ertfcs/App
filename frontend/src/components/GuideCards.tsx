@@ -12,6 +12,36 @@ import { useItinerary } from "@/src/lib/itinerary";
 import { router } from "expo-router";
 import { localizeDish, type MergedDish } from "@/src/lib/dishes";
 import { useFavorites } from "@/src/lib/favorites";
+import { useQuery } from "@tanstack/react-query";
+import { api } from "@/src/lib/api";
+import { usePois } from "@/src/lib/queries";
+import { useHydrated } from "@/src/lib/layout";
+
+type BathingState = "open" | "ban" | "ban_part" | "ban_near";
+/** Bathing status of every beach, one request for the whole list (data from the Ministry, cached on the server). */
+function useBathingSummary(enabled: boolean) {
+  return useQuery({
+    queryKey: ["bathing-summary"],
+    queryFn: async () => (await api.get<Record<string, { state: BathingState; quality: string }>>("/beaches/bathing-summary")).data,
+    staleTime: 30 * 60 * 1000,
+    enabled,
+  }).data;
+}
+
+function useZonePoi(zone?: string) {
+  const pois = usePois();
+  return zone ? pois.data?.find((p) => p.id === zone) : undefined;
+}
+
+function BathingLine({ state, quality }: { state: BathingState; quality: string }) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const s = useStyles();
+  if (!useHydrated()) return null;
+  const ban = state !== "open";
+  const text = ban ? `⛔ ${t(`ui.bathing.line_${state}`)}` : `🌊 ${t("ui.bathing.quality")}: ${t(`ui.bathing.q_${quality}`)}`;
+  return <Text testID="bathing-line" style={[s.bathLine, { color: ban ? colors.error : colors.success }]}>{text}</Text>;
+}
 
 // Food and beach cards with the same look as the attraction cards (PlaceCard).
 
@@ -33,13 +63,18 @@ function GuideCard(props: {
   extra?: React.ReactNode;
   tip?: { title: string; text: string };
   actions: React.ReactNode;
+  /** Opens the item's own page when the photo or the title is tapped. */
+  onOpen?: () => void;
+  /** Short line under the subtitle (e.g. bathing status). */
+  note?: React.ReactNode;
 }) {
   const s = useStyles();
   const { colors } = useTheme();
   const rows = (props.rows ?? []).filter((r) => r.value);
+  const Photo_ = props.onOpen ? Pressable : View;
   return (
     <View style={s.card} testID={props.testID}>
-      <View style={s.photo}>
+      <Photo_ style={s.photo} {...(props.onOpen ? { onPress: props.onOpen, accessibilityRole: "link" as const, accessibilityLabel: props.title, testID: `${props.testID}-open` } : {})}>
         {props.image ? (
           <Photo source={props.image} accessibilityLabel={props.title} style={s.photoImg} contentFit="cover" />
         ) : (
@@ -63,13 +98,20 @@ function GuideCard(props: {
             Foto: {props.credit}
           </Text>
         ) : null}
-      </View>
+      </Photo_>
       <View style={s.body}>
         {props.status ? (
           <Text style={[s.status, { color: props.status.color, backgroundColor: props.status.color + "1F" }]}>{props.status.text}</Text>
         ) : null}
-        <Text style={s.title}>{props.title}</Text>
+        {props.onOpen ? (
+          <Pressable onPress={props.onOpen} accessibilityRole="link">
+            <Text style={[s.title, s.titleLink]}>{props.title}</Text>
+          </Pressable>
+        ) : (
+          <Text style={s.title}>{props.title}</Text>
+        )}
         {props.sub ? <Text style={s.sub}>{props.sub}</Text> : null}
+        {props.note}
         {props.desc ? <Text style={s.desc}>{props.desc}</Text> : null}
         {rows.length ? (
           <View style={s.box}>
@@ -151,19 +193,25 @@ export function BeachCard({
   credit,
   extra,
   link,
+  openable,
 }: {
-  beach: Beach;
+  beach: Beach & { zone?: string };
   windName: string;
   image?: number | { uri: string };
   credit?: string;
   extra?: { desc?: string; howTo?: string; tip?: string; mustSee?: boolean };
   /** Linked attraction: "Discover the place", itinerary button and its photo when the beach has none. */
   link?: BeachLink;
+  /** In the beach list: photo and name open the beach page; adds the bathing line and button. */
+  openable?: boolean;
 }) {
   const { t, i18n } = useTranslation();
   const s = useStyles();
   const { colors } = useTheme();
   const itin = useItinerary();
+  const bathing = useBathingSummary(!!openable)?.[beach.id];
+  const zonePoi = useZonePoi(openable ? beach.zone : undefined); // the beach page has its own "Part of" box
+  const openBeach = () => router.push({ pathname: "/beach/[id]", params: { id: beach.id } });
   if (!image && link?.photo) {
     image = { uri: link.photo.uri };
     credit = link.photo.credit;
@@ -198,6 +246,8 @@ export function BeachCard({
       title={beach.name.replace(/\s*\(.*\)$/, "")}
       sub={`${beach.location} (${beach.prov}) · ${beach.time} · ${beach.dist}`}
       desc={extra?.desc ? `${bl.desc} ${extra.desc}` : bl.desc}
+      onOpen={openable ? openBeach : undefined}
+      note={bathing ? <BathingLine state={bathing.state} quality={bathing.quality} /> : null}
       rows={[
         { icon: "🧗", label: t("ui.ex.access"), value: bl.access },
         { icon: "🌊", label: t("ui.ex.seabed"), value: bl.seabed },
@@ -209,7 +259,32 @@ export function BeachCard({
       ]}
       tip={extra?.tip ? { title: t("ui.ex.tip"), text: extra.tip } : bl.tips ? { title: t("ui.place.note"), text: bl.tips } : undefined}
       extra={
-        link?.place ? (
+        <>
+        {zonePoi ? (
+          <Pressable
+            testID={`beach-zone-${beach.id}`}
+            onPress={() => router.push({ pathname: "/place/[id]", params: { id: zonePoi.id } })}
+            style={({ pressed }) => [s.placeLink, pressed && { opacity: 0.8 }]}
+            accessibilityRole="link"
+          >
+            <Icon name="map-marker-radius-outline" size={20} color={colors.brandText} />
+            <Text style={s.placeLinkTxt}>{t("ui.zone.part_of")}: {zonePoi.name}</Text>
+            <Icon name="chevron-right" size={18} color={colors.brandText} />
+          </Pressable>
+        ) : null}
+        {openable ? (
+          <Pressable
+            testID={`beach-bathing-${beach.id}`}
+            onPress={openBeach}
+            style={({ pressed }) => [s.placeLink, s.seaLink, pressed && { opacity: 0.8 }]}
+            accessibilityRole="link"
+          >
+            <Icon name="waves" size={20} color={colors.brandText} />
+            <Text style={s.placeLinkTxt}>{t("ui.bathing.button")}</Text>
+            <Icon name="chevron-right" size={18} color={colors.brandText} />
+          </Pressable>
+        ) : null}
+        {link?.place ? (
           <Pressable
             testID={`beach-place-${beach.id}`}
             onPress={() => router.push({ pathname: "/place/[id]", params: { id: link.place!.id } })}
@@ -220,7 +295,8 @@ export function BeachCard({
             <Text style={s.placeLinkTxt}>{t("ui.beaches.discover_place")}</Text>
             <Icon name="chevron-right" size={18} color={colors.brandText} />
           </Pressable>
-        ) : null
+        ) : null}
+        </>
       }
       actions={
         <>
@@ -280,6 +356,9 @@ const useStyles = makeStyles((c) => ({
   oliveBtn: { backgroundColor: c.olive, borderColor: c.olive },
   oliveBtnOn: { backgroundColor: c.surfaceSecondary },
   placeLink: { flexDirection: "row", alignItems: "center", gap: 8, padding: 10, borderRadius: radius.md, borderWidth: 1, borderColor: c.border, backgroundColor: c.terracottaSoft },
+  seaLink: { marginTop: 8 },
+  bathLine: { fontSize: 13, fontWeight: "700", fontFamily: fonts.body, marginTop: 2 },
+  titleLink: { textDecorationLine: "underline", textDecorationColor: c.border },
   placeLinkTxt: { flex: 1, color: c.brandText, fontSize: 14, fontWeight: "700", fontFamily: fonts.body },
   mainTxt: { color: "#FFFFFF", fontSize: 14, fontWeight: "700", fontFamily: fonts.body },
 }));

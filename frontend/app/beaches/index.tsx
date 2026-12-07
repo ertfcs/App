@@ -18,6 +18,7 @@ import { useGuestAccess } from "@/src/lib/guestAccess";
 import { LockedSection, UnlockedNote } from "@/src/components/LockedSection";
 import { ExampleBeachCard, FreeLabel, EXAMPLE_BEACH, beachExtras } from "@/src/components/GuestExamples";
 import { BeachCard } from "@/src/components/GuideCards";
+import { fillRows } from "@/src/lib/gridFill";
 import { useTranslation } from "react-i18next";
 import { useLayout, useScreenSize } from "@/src/lib/layout";
 
@@ -94,9 +95,9 @@ export default function BeachesScreen() {
     useMemo(() => (unlocked ? filtered : []).map((b) => (b.image ? imgUri(b.image, CARD_PHOTO_WIDTH) : null)), [filtered, unlocked]),
   );
 
-  const renderItem = ({ item }: { item: MergedBeach }) => (
+  const renderItem = ({ item }: { item: MergedBeach | null }) => (
     <View style={{ flex: 1, paddingHorizontal: cols > 1 ? 0 : spacing.md }}>
-      <BeachCard beach={item} windName={windName} link={links.get(item.id)} {...beachExtras(item, t)} />
+      {item ? <BeachCard beach={item} windName={windName} link={links.get(item.id)} openable {...beachExtras(item, t)} /> : null}
     </View>
   );
 
@@ -105,8 +106,8 @@ export default function BeachesScreen() {
       <Header title={t("ui.beaches.title")} kicker={t("ui.beaches.kicker")} showBack />
       <FlatList
         testID="beaches-list"
-        data={unlocked ? filtered : []}
-        keyExtractor={(b) => b.id}
+        data={fillRows(unlocked ? filtered : [], cols)}
+        keyExtractor={(b, i) => b?.id ?? `empty-${i}`}
         renderItem={renderItem}
         {...prefetch}
         key={cols}

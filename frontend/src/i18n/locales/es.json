@@ -441,7 +441,8 @@
       "note": "Nota:",
       "add": "Añadir al itinerario",
       "open_map": "Abrir en Google Maps",
-      "updated": "Información actualizada en {{date}}"
+      "updated": "Información actualizada en {{date}}",
+      "more": "Descubre más"
     },
     "photo_alt": "Appartamento Matteo en Trappeto: foto {{n}}",
     "hero_alt": "El puerto de Trappeto y la costa al atardecer",
@@ -451,7 +452,9 @@
       "beaches_near": "Playas cercanas",
       "part_of": "Forma parte de",
       "part_of_sub": "Qué ver y cómo llegar",
-      "see_near": "Qué ver cerca"
+      "see_near": "Qué ver cerca",
+      "n_beaches_one": "{{count}} playa en esta zona",
+      "n_beaches_other": "{{count}} playas en esta zona"
     },
     "bathing": {
       "title": "Baño: datos oficiales",
@@ -478,7 +481,11 @@
       "last_sample": "último muestreo {{d}}",
       "off_season": "Fuera de la temporada de baño ({{from}} – {{to}}): los muestreos se reanudan con la nueva temporada.",
       "source": "Fuente: {{src}} (Ministerio de Sanidad italiano), comprobado el {{d}}.",
-      "open_map": "Abrir el mapa oficial"
+      "open_map": "Abrir el mapa oficial",
+      "button": "Baño y detalles de la playa",
+      "line_ban": "Prohibido el baño",
+      "line_ban_part": "Prohibido el baño en un tramo de la playa",
+      "line_ban_near": "Prohibición en el punto de control más cercano"
     }
   },
   "home_new": {
