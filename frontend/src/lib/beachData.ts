@@ -8,7 +8,13 @@ import type { Poi } from "./queries";
 
 // Beaches = built-in list + changes saved from the admin (overrides). Italian texts are editable;
 // translations (beachText) are used only while the Italian text is unchanged.
-export type MergedBeach = Beach & { image?: string; hidden?: boolean; custom?: boolean };
+export type MergedBeach = Beach & {
+  image?: string;
+  hidden?: boolean;
+  custom?: boolean;
+  /** Id of the attraction (reserve, island) this beach is part of; set from the admin. */
+  zone?: string;
+};
 export type BeachOverride = Partial<Omit<MergedBeach, "it" | "en">> & {
   id: string;
   custom?: boolean; // beach added from the admin (not in the built-in list)
@@ -40,6 +46,7 @@ function customBeach(o: BeachOverride): MergedBeach {
     lat: Number(o.lat ?? 0), lng: Number(o.lng ?? 0), time: o.time ?? "", dist: o.dist ?? "",
     kids: !!o.kids, lidi: !!o.lidi, snorkel: !!o.snorkel, park: !!o.park, parking_type: o.parking_type ?? "free",
     wind_bad: o.wind_bad ?? [], wind_good: o.wind_good ?? [], it, en: it, image: o.image ?? undefined, hidden: !!o.hidden, custom: true,
+    zone: o.zone || undefined,
   };
 }
 

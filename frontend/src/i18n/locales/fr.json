@@ -445,7 +445,41 @@
     },
     "photo_alt": "Appartamento Matteo à Trappeto : photo {{n}}",
     "hero_alt": "Le port de Trappeto et la côte au coucher du soleil",
-    "keyring_alt": "Le porte-clés souvenir de l'Appartamento Matteo"
+    "keyring_alt": "Le porte-clés souvenir de l'Appartamento Matteo",
+    "zone": {
+      "beaches_here": "Plages de ce secteur",
+      "beaches_near": "Plages à proximité",
+      "part_of": "Fait partie de",
+      "part_of_sub": "À voir et comment y aller",
+      "see_near": "À voir à proximité"
+    },
+    "bathing": {
+      "title": "Baignade : données officielles",
+      "same_one": "Point de contrôle officiel de cette plage :",
+      "same_many": "Points de contrôle officiels le long de cette plage :",
+      "near_intro": "Cette plage n'a pas de point de contrôle propre. Le plus proche :",
+      "dist": "à {{d}}",
+      "pill_open": "Baignade autorisée",
+      "pill_banned": "Interdiction",
+      "state_open": "Baignade autorisée",
+      "state_banned_pollution": "Temporairement interdite pour pollution",
+      "state_banned_other": "Temporairement interdite pour d'autres raisons",
+      "state_not_bathing_pollution": "Non destinée à la baignade pour pollution",
+      "quality": "Qualité de l'eau",
+      "q_excellent": "Excellente",
+      "q_good": "Bonne",
+      "q_sufficient": "Suffisante",
+      "q_poor": "Insuffisante",
+      "q_insufficiently_sampled": "Échantillons insuffisants",
+      "q_new": "Nouvelle zone, pas encore classée",
+      "q_changes": "En cours de révision",
+      "q_closed": "Fermée",
+      "q_na": "Données non disponibles",
+      "last_sample": "dernier prélèvement {{d}}",
+      "off_season": "Hors saison balnéaire ({{from}} – {{to}}) : les prélèvements reprennent avec la nouvelle saison.",
+      "source": "Source : {{src}} (ministère italien de la Santé), vérifié le {{d}}.",
+      "open_map": "Ouvrir la carte officielle"
+    }
   },
   "home_new": {
     "no_fees_badge": "Sans frais",

@@ -445,7 +445,41 @@
     },
     "photo_alt": "Appartamento Matteo in Trappeto: photo {{n}}",
     "hero_alt": "Trappeto harbour and coastline at sunset",
-    "keyring_alt": "The Appartamento Matteo souvenir keyring"
+    "keyring_alt": "The Appartamento Matteo souvenir keyring",
+    "zone": {
+      "beaches_here": "Beaches in this area",
+      "beaches_near": "Beaches nearby",
+      "part_of": "Part of",
+      "part_of_sub": "What to see and how to get there",
+      "see_near": "Worth seeing nearby"
+    },
+    "bathing": {
+      "title": "Bathing water: official data",
+      "same_one": "Official monitoring point for this beach:",
+      "same_many": "Official monitoring points along this beach:",
+      "near_intro": "This beach has no monitoring point of its own. The closest one:",
+      "dist": "{{d}} away",
+      "pill_open": "Open for bathing",
+      "pill_banned": "Ban",
+      "state_open": "Open for bathing",
+      "state_banned_pollution": "Temporarily closed due to pollution",
+      "state_banned_other": "Temporarily closed for other reasons",
+      "state_not_bathing_pollution": "Not designated for bathing due to pollution",
+      "quality": "Water quality",
+      "q_excellent": "Excellent",
+      "q_good": "Good",
+      "q_sufficient": "Sufficient",
+      "q_poor": "Poor",
+      "q_insufficiently_sampled": "Not enough samples",
+      "q_new": "New area, not yet classified",
+      "q_changes": "Under review",
+      "q_closed": "Closed",
+      "q_na": "No data available",
+      "last_sample": "last sample {{d}}",
+      "off_season": "Outside the bathing season ({{from}} – {{to}}): sampling resumes with the new season.",
+      "source": "Source: {{src}} (Italian Ministry of Health), checked on {{d}}.",
+      "open_map": "Open the official map"
+    }
   },
   "home_new": {
     "no_fees_badge": "No fees",

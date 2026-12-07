@@ -445,7 +445,41 @@
     },
     "photo_alt": "Appartamento Matteo en Trappeto: foto {{n}}",
     "hero_alt": "El puerto de Trappeto y la costa al atardecer",
-    "keyring_alt": "El llavero de recuerdo del Appartamento Matteo"
+    "keyring_alt": "El llavero de recuerdo del Appartamento Matteo",
+    "zone": {
+      "beaches_here": "Playas de esta zona",
+      "beaches_near": "Playas cercanas",
+      "part_of": "Forma parte de",
+      "part_of_sub": "Qué ver y cómo llegar",
+      "see_near": "Qué ver cerca"
+    },
+    "bathing": {
+      "title": "Baño: datos oficiales",
+      "same_one": "Punto de control oficial de esta playa:",
+      "same_many": "Puntos de control oficiales a lo largo de esta playa:",
+      "near_intro": "Esta playa no tiene un punto de control propio. El más cercano:",
+      "dist": "a {{d}}",
+      "pill_open": "Apta para el baño",
+      "pill_banned": "Prohibición",
+      "state_open": "Apta para el baño",
+      "state_banned_pollution": "Prohibida temporalmente por contaminación",
+      "state_banned_other": "Prohibida temporalmente por otros motivos",
+      "state_not_bathing_pollution": "No destinada al baño por contaminación",
+      "quality": "Calidad del agua",
+      "q_excellent": "Excelente",
+      "q_good": "Buena",
+      "q_sufficient": "Suficiente",
+      "q_poor": "Insuficiente",
+      "q_insufficiently_sampled": "Muestras insuficientes",
+      "q_new": "Zona nueva, aún sin clasificar",
+      "q_changes": "En revisión",
+      "q_closed": "Cerrada",
+      "q_na": "Sin datos",
+      "last_sample": "último muestreo {{d}}",
+      "off_season": "Fuera de la temporada de baño ({{from}} – {{to}}): los muestreos se reanudan con la nueva temporada.",
+      "source": "Fuente: {{src}} (Ministerio de Sanidad italiano), comprobado el {{d}}.",
+      "open_map": "Abrir el mapa oficial"
+    }
   },
   "home_new": {
     "no_fees_badge": "Sin comisiones",

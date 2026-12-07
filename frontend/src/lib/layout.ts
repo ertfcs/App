@@ -59,3 +59,12 @@ export function useLayout() {
   const content: ViewStyle = wide ? { width: "100%", maxWidth: CONTENT_MAX, alignSelf: "center", paddingHorizontal: isDesktop ? 32 : 24 } : {};
   return { width, isPhone: !wide, isTablet, isDesktop, wide, content };
 }
+
+const noSubscribe = () => () => {};
+/**
+ * False while the page drawn in advance is being taken over (hydration), true afterwards. Use it for parts
+ * that depend on data the pre-drawn page could not have, so the first client render matches that page.
+ */
+export function useHydrated() {
+  return useSyncExternalStore(noSubscribe, () => true, () => false);
+}

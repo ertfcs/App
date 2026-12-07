@@ -15,6 +15,7 @@ import { api, mediaUri } from "@/src/lib/api";
 import { pickAndUploadImage } from "@/src/lib/upload";
 import { useBeaches, type MergedBeach } from "@/src/lib/beachData";
 import { usePois } from "@/src/lib/queries";
+import { kmBetween } from "@/src/components/BeachZone";
 
 const WINDS = ["Tramontana", "Grecale", "Levante", "Scirocco", "Ostro", "Libeccio", "Ponente", "Maestrale"];
 type Form = Record<string, string>;
@@ -68,6 +69,14 @@ function BeachEditor({ beach }: { beach: MergedBeach }) {
   const linkedMain = linked.find((p) => p.beach_role === "both") ?? linked[0];
   const currentMode = linked.some((p) => p.beach_role === "both") ? "both" : "beach";
   const [mode, setMode] = useState<string | null>(null);
+  // Reserve or island the beach is part of: the closest nature places, plus the current choice
+  const [zone, setZone] = useState<string>(beach.zone ?? "");
+  const zoneChoices = (pois.data ?? [])
+    .filter((p) => p.beach_role !== "beach" && p.beach_id !== id && (p.category === "nature" || p.id === zone))
+    .map((p) => ({ p, km: kmBetween(beach, p) }))
+    .filter((x) => x.km <= 30 || x.p.id === zone)
+    .sort((a, b) => a.km - b.km)
+    .slice(0, 6);
   const [uploading, setUploading] = useState(false);
 
   const set = (k: string) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
@@ -76,7 +85,7 @@ function BeachEditor({ beach }: { beach: MergedBeach }) {
 
   const save = useMutation({
     mutationFn: async () => {
-      await api.put(`/beaches/${id}`, { ...form, ...flags, parking_type: parking, wind_good: good, wind_bad: bad, image: image || null });
+      await api.put(`/beaches/${id}`, { ...form, ...flags, parking_type: parking, wind_good: good, wind_bad: bad, image: image || null, zone });
       if (mode && mode !== currentMode) {
         await api.put(`/beaches/${id}/attraction`, {
           mode, name: form.name, location: form.location, prov: form.prov, lat: beach.lat, lng: beach.lng, desc: form.desc, image: image || null,
@@ -147,6 +156,16 @@ function BeachEditor({ beach }: { beach: MergedBeach }) {
         </View>
         <Button testID="b-photo" label={image ? "Cambia foto" : "Carica foto dal telefono"} icon="image-plus" variant="outline" onPress={upload} loading={uploading} />
         <Field value={image} onChangeText={setImage} placeholder="oppure incolla un URL foto" icon="link-variant" autoCapitalize="none" testID="b-image" />
+
+        {label("Fa parte di (riserva o isola)")}
+        <ChipRow
+          items={[{ key: "", label: "Nessuna" }, ...zoneChoices.map(({ p, km }) => ({ key: p.id, label: `${p.name} · ${Math.round(km)} km` }))]}
+          selected={zone}
+          onSelect={setZone}
+        />
+        <Text style={s.hint}>
+          Nella pagina della riserva o isola la spiaggia compare in «Spiagge in questa zona»; nella pagina della spiaggia compare «Fa parte di». Le spiagge entro 8 km compaiono comunque tra le «Spiagge vicine».
+        </Text>
 
         {label("Dove compare")}
         <ChipRow

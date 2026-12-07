@@ -39,6 +39,7 @@ from llm_client import LlmChat, UserMessage, TextDelta, StreamDone, ImageContent
 from poi_tickets import apply_poi_tickets
 from poi_content import apply_beach_roles, apply_poi_changes, apply_poi_content, apply_poi_corrections, split_quattro_canti
 import seo
+import bathing
 from carmelo_ai import (
     MODELS as CARMELO_MODELS,
     MODEL_LABELS as CARMELO_MODEL_LABELS,
@@ -589,6 +590,9 @@ async def startup_event():
     except Exception as e:
         logger.warning("Bundled attraction photos not attached (will retry at next start): %s", e)
     await apply_poi_tourism()
+    n_zones = await apply_beach_zones()
+    if n_zones:
+        logger.info("Linked %d beaches to their reserve or island", n_zones)
 
     # Seed foto Galleria privata (Dashboard → Galleria) dal batch fornito dall'host.
     # Idempotente e "definitivo": usa un registro persistente delle seed_key
@@ -1019,6 +1023,28 @@ async def apply_poi_photos() -> int:
         done.add(name)
         await db.app_meta.update_one({"_id": "poi_photos_seed"}, {"$set": {"done": sorted(done)}}, upsert=True)
     return added
+
+
+async def apply_beach_zones() -> int:
+    """Link beaches to the reserve or island they are part of (beach_zones_*.json: beach id -> attraction name).
+    Each beach is linked once; a choice made later in the admin (even "none") is never overwritten."""
+    done_doc = await db.app_meta.find_one({"_id": "beach_zones_seed"}) or {}
+    done = set(done_doc.get("done", []))
+    linked = 0
+    for f in sorted((ROOT_DIR / "assets" / "poi").glob("beach_zones_*.json")):
+        for beach_id, poi_name in json.loads(f.read_text(encoding="utf-8"))["zones"].items():
+            if beach_id in done:
+                continue
+            poi = await db.pois.find_one({"name": poi_name}, {"_id": 0, "id": 1})
+            if not poi:
+                continue  # attraction renamed or removed: try again at the next start
+            o = await db.beach_overrides.find_one({"id": beach_id}, {"_id": 0, "zone": 1}) or {}
+            if "zone" not in o:
+                await db.beach_overrides.update_one({"id": beach_id}, {"$set": {"id": beach_id, "zone": poi["id"]}}, upsert=True)
+                linked += 1
+            done.add(beach_id)
+            await db.app_meta.update_one({"_id": "beach_zones_seed"}, {"$set": {"done": sorted(done)}}, upsert=True)
+    return linked
 
 
 async def apply_beach_photos() -> int:
@@ -5976,11 +6002,22 @@ class BeachIn(BaseModel):
     parking_info: Optional[str] = None
     tips: Optional[str] = None
     hidden: Optional[bool] = None
+    zone: Optional[str] = None  # id of the attraction (reserve, island) the beach is part of; "" = none
 
 
 @api.get("/beaches/overrides")
 async def list_beach_overrides():
     return await db.beach_overrides.find({}, {"_id": 0}).to_list(1000)
+
+
+@api.get("/beaches/{beach_id}/bathing")
+async def get_beach_bathing(beach_id: str, response: Response):
+    """Official bathing-water status (Portale Acque) of the monitoring points linked to this beach."""
+    data = await bathing.beach_bathing(db, beach_id)
+    if data is None:
+        raise HTTPException(status_code=404, detail="No bathing data for this beach")
+    response.headers["Cache-Control"] = "public, max-age=1800"
+    return data
 
 
 @api.put("/beaches/{beach_id}")

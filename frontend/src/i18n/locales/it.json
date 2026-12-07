@@ -501,7 +501,41 @@
     },
     "photo_alt": "Appartamento Matteo a Trappeto: foto {{n}}",
     "hero_alt": "Il porto di Trappeto e la costa al tramonto",
-    "keyring_alt": "Il portachiavi souvenir dell'Appartamento Matteo"
+    "keyring_alt": "Il portachiavi souvenir dell'Appartamento Matteo",
+    "zone": {
+      "beaches_here": "Spiagge in questa zona",
+      "beaches_near": "Spiagge vicine",
+      "part_of": "Fa parte di",
+      "part_of_sub": "Cosa vedere e come arrivare",
+      "see_near": "Da vedere qui vicino"
+    },
+    "bathing": {
+      "title": "Balneazione: dati ufficiali",
+      "same_one": "Punto di controllo ufficiale di questa spiaggia:",
+      "same_many": "Punti di controllo ufficiali lungo questa spiaggia:",
+      "near_intro": "Questa spiaggia non ha un punto di controllo proprio. Il più vicino:",
+      "dist": "a {{d}}",
+      "pill_open": "Balneabile",
+      "pill_banned": "Divieto",
+      "state_open": "Balneabile",
+      "state_banned_pollution": "Temporaneamente vietata per inquinamento",
+      "state_banned_other": "Temporaneamente vietata per altri motivi",
+      "state_not_bathing_pollution": "Non adibita alla balneazione per inquinamento",
+      "quality": "Qualità dell'acqua",
+      "q_excellent": "Eccellente",
+      "q_good": "Buona",
+      "q_sufficient": "Sufficiente",
+      "q_poor": "Scarsa",
+      "q_insufficiently_sampled": "Campioni insufficienti",
+      "q_new": "Nuova area, non ancora classificata",
+      "q_changes": "In revisione",
+      "q_closed": "Chiusa",
+      "q_na": "Dati non disponibili",
+      "last_sample": "ultimo prelievo {{d}}",
+      "off_season": "Fuori stagione balneare (dal {{from}} al {{to}}): i prelievi riprendono con la nuova stagione.",
+      "source": "Fonte: {{src}}, verificato il {{d}}.",
+      "open_map": "Apri la mappa ufficiale"
+    }
   },
   "not_found": {
     "title": "Pagina non trovata",

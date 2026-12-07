@@ -445,7 +445,41 @@
     },
     "photo_alt": "Appartamento Matteo in Trappeto: Foto {{n}}",
     "hero_alt": "Der Hafen von Trappeto und die Küste bei Sonnenuntergang",
-    "keyring_alt": "Der Souvenir-Schlüsselanhänger des Appartamento Matteo"
+    "keyring_alt": "Der Souvenir-Schlüsselanhänger des Appartamento Matteo",
+    "zone": {
+      "beaches_here": "Strände in diesem Gebiet",
+      "beaches_near": "Strände in der Nähe",
+      "part_of": "Gehört zu",
+      "part_of_sub": "Sehenswertes und Anfahrt",
+      "see_near": "Sehenswertes in der Nähe"
+    },
+    "bathing": {
+      "title": "Badegewässer: amtliche Daten",
+      "same_one": "Amtliche Messstelle dieses Strandes:",
+      "same_many": "Amtliche Messstellen entlang dieses Strandes:",
+      "near_intro": "Dieser Strand hat keine eigene Messstelle. Die nächste:",
+      "dist": "{{d}} entfernt",
+      "pill_open": "Baden erlaubt",
+      "pill_banned": "Badeverbot",
+      "state_open": "Baden erlaubt",
+      "state_banned_pollution": "Vorübergehend gesperrt wegen Verschmutzung",
+      "state_banned_other": "Vorübergehend gesperrt aus anderen Gründen",
+      "state_not_bathing_pollution": "Wegen Verschmutzung nicht zum Baden ausgewiesen",
+      "quality": "Wasserqualität",
+      "q_excellent": "Ausgezeichnet",
+      "q_good": "Gut",
+      "q_sufficient": "Ausreichend",
+      "q_poor": "Mangelhaft",
+      "q_insufficiently_sampled": "Zu wenige Proben",
+      "q_new": "Neues Gebiet, noch nicht eingestuft",
+      "q_changes": "In Überprüfung",
+      "q_closed": "Geschlossen",
+      "q_na": "Keine Daten",
+      "last_sample": "letzte Probe {{d}}",
+      "off_season": "Außerhalb der Badesaison ({{from}} – {{to}}): Die Proben werden mit der neuen Saison fortgesetzt.",
+      "source": "Quelle: {{src}} (italienisches Gesundheitsministerium), geprüft am {{d}}.",
+      "open_map": "Amtliche Karte öffnen"
+    }
   },
   "home_new": {
     "no_fees_badge": "Ohne Gebühren",

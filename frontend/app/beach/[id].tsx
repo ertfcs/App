@@ -8,6 +8,7 @@ import { Header } from "@/src/components/Header";
 import { Button, EmptyState, Loading } from "@/src/components/ui";
 import { BeachCard } from "@/src/components/GuideCards";
 import { beachExtras } from "@/src/components/GuestExamples";
+import { BathingBox, BeachPlaces } from "@/src/components/BeachZone";
 import { makeStyles } from "@/src/theme";
 import { spacing } from "@/src/lib/typography";
 import { useBeaches, useBeachLinks } from "@/src/lib/beachData";
@@ -55,6 +56,8 @@ export default function BeachDetail() {
         <View onLayout={(e) => { nameAt.current = (e.nativeEvent.layout.width * 9) / 16 + 30; }}>
         <BeachCard beach={beach} windName={weather.data?.windName ?? ""} link={links.get(beach.id)} {...beachExtras(beach, t)} />
         </View>
+        <BathingBox beachId={beach.id} />
+        <BeachPlaces beach={beach} />
         <Button testID="beach-all" label={t("ui.beaches.all_beaches")} icon="beach" variant="outline" onPress={() => router.push("/beaches")} />
       </ScrollView>
     </View>

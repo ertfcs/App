@@ -14,6 +14,7 @@ import { usePois, poiText, infoUpdatedLabel, TOURISM } from "@/src/lib/queries";
 import { useItinerary } from "@/src/lib/itinerary";
 import { imgUri } from "@/src/lib/api";
 import { useLayout } from "@/src/lib/layout";
+import { ZoneBeaches } from "@/src/components/BeachZone";
 
 export default function PlaceDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -165,6 +166,9 @@ export default function PlaceDetail() {
                 {t("ui.place.updated", { date: infoUpdatedLabel(poi, i18n.language) })}
               </Text>
             ) : null}
+          </View>
+          <View style={{ marginTop: spacing.md, gap: spacing.md }}>
+            <ZoneBeaches poi={poi} />
           </View>
         </View>
         </View>
