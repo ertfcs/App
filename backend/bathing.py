@@ -113,3 +113,35 @@ async def beach_bathing(db, beach_id: str) -> dict | None:
         "source": "Portale Acque – Ministero della Salute",
         "source_url": SOURCE_URL,
     }
+
+
+REFRESH_EVERY_S = 3600  # how often the background loop looks for areas older than CACHE_HOURS
+
+
+async def refresh_all(db) -> int:
+    """Re-read every monitoring area whose copy is older than CACHE_HOURS, one at a time."""
+    codes = sorted({a["code"] for e in BEACHES.values() for a in e["areas"]})
+    now = datetime.now(timezone.utc)
+    fresh = {d["code"] async for d in db.bathing_cache.find(
+        {"checked_at": {"$gt": (now - timedelta(hours=CACHE_HOURS)).isoformat()}}, {"_id": 0, "code": 1})}
+    done = 0
+    for code in codes:
+        if code in fresh:
+            continue
+        if await area_status(db, code):
+            done += 1
+        await asyncio.sleep(1)  # gentle on the Ministry's server
+    return done
+
+
+async def refresh_loop(db) -> None:
+    """Keep every beach's official data fresh even when nobody opens its page."""
+    await asyncio.sleep(60)  # let the server finish starting
+    while True:
+        try:
+            n = await refresh_all(db)
+            if n:
+                log.info("bathing: %d monitoring areas refreshed from Portale Acque", n)
+        except Exception as e:
+            log.warning("bathing: background refresh failed, retrying later: %s", e)
+        await asyncio.sleep(REFRESH_EVERY_S)

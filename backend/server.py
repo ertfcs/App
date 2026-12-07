@@ -590,6 +590,8 @@ async def startup_event():
     except Exception as e:
         logger.warning("Bundled attraction photos not attached (will retry at next start): %s", e)
     await apply_poi_tourism()
+    # official bathing-water data of every beach, re-read from the Ministry every 12 hours
+    app.state.bathing_task = asyncio.create_task(bathing.refresh_loop(db))
     n_zones = await apply_beach_zones()
     if n_zones:
         logger.info("Linked %d beaches to their reserve or island", n_zones)
