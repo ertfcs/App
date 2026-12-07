@@ -173,25 +173,18 @@
    "match": "same",
    "areas": [
     {
-     "code": 2429,
-     "name": "LIDO TRAPPETO",
-     "comune": "Trappeto",
-     "comune_code": "082074",
-     "dist_m": 200
-    },
-    {
-     "code": 2343,
-     "name": "OVEST LIDO TRAPPETO",
-     "comune": "Balestrate",
-     "comune_code": "082007",
-     "dist_m": 460
-    },
-    {
      "code": 2431,
      "name": "LOCALITA' CIAMMARITA",
      "comune": "Trappeto",
      "comune_code": "082074",
-     "dist_m": 2600
+     "dist_m": 130
+    },
+    {
+     "code": 2430,
+     "name": "300 MT. OVEST TORRENTE PINTO",
+     "comune": "Trappeto",
+     "comune_code": "082074",
+     "dist_m": 570
     }
    ]
   },
