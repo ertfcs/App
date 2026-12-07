@@ -598,7 +598,11 @@ def replace_root(page_html: str, body: str) -> str:
     end = page_html.find("<script", start)
     if start < 0 or end < 0:
         return page_html
-    return page_html[:start] + f'<div id="root">{body}</div>' + page_html[end:]
+    out = page_html[:start] + f'<div id="root">{body}</div>' + page_html[end:]
+    # The root now holds this readable text, not the page the app drew at build time: the app must
+    # draw itself from scratch (createRoot) instead of taking over that page (hydration), which
+    # would not match and makes React report error #418.
+    return out.replace("__EXPO_ROUTER_HYDRATE__=true", "__EXPO_ROUTER_HYDRATE__=false", 1)
 
 
 async def render_prebuilt(db, request: Request, path: str, find_page) -> HTMLResponse:

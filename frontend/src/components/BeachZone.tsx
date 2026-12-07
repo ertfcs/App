@@ -146,7 +146,10 @@ function titleCase(s: string) {
 /** The name without the town when the portal repeats it ("Cala Mazzo di Sciacca Castellammare del Golfo"). */
 function areaName(name: string, comune: string) {
   const n = name.trim(), c = comune.trim();
-  return titleCase(n.toUpperCase().endsWith(" " + c.toUpperCase()) ? n.slice(0, -c.length).trim() : n);
+  const rest = n.slice(0, -c.length).trim();
+  // keep short names whole: "LIDO TRAPPETO" stays "Lido Trappeto"
+  const cut = n.toUpperCase().endsWith(" " + c.toUpperCase()) && rest.split(/\s+/).length >= 3;
+  return titleCase(cut ? rest : n);
 }
 
 function fmtDate(d: string | undefined | null, lang: string) {
