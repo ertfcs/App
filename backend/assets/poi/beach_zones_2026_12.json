@@ -1,12 +1,15 @@
 {
  "date": "2026-12-07",
- "note": "Beaches that are part of a reserve or island shown among the attractions (beach id -> attraction name). Applied once per beach; afterwards the admin choice wins. Beaches that are the same place as an attraction (Zingaro, Marettimo, Capo Gallo) are linked by beach_role instead.",
+ "note": "Beaches that are part of a reserve or island shown among the attractions (beach id -> attraction name). Applied once per beach; afterwards the admin choice wins. Beaches that are the same place as an attraction (Zingaro, Marettimo, Capo Gallo) are linked by beach_role instead. 2026-12-07: Cefalù and Selinunte beaches added.",
  "zones": {
   "cala-rossa-favignana": "Isole Egadi - Favignana",
   "cala-azzurra": "Isole Egadi - Favignana",
   "bue-marino": "Isole Egadi - Favignana",
   "cala-rotonda": "Isole Egadi - Favignana",
   "lido-burrone": "Isole Egadi - Favignana",
-  "san-teodoro": "Stagnone di Marsala"
+  "san-teodoro": "Stagnone di Marsala",
+  "cefalu": "Centro storico di Cefalù",
+  "mazzaforno": "Centro storico di Cefalù",
+  "marinella-selinunte": "Parco archeologico di Selinunte"
  }
 }

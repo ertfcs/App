@@ -3282,7 +3282,7 @@ DEFAULT_POIS = [
     {"name": "Castello arabo-normanno di Salemi", "category": "art", "lat": 37.8156, "lng": 12.8050, "description": "Borgo arroccato con castello del XII secolo.", "town": "Salemi", "province": "TP"},
 
     # ===== SPIAGGE (Provincia Palermo) =====
-    {"name": "Spiaggia di Mondello", "category": "beach", "lat": 38.2049, "lng": 13.3252, "description": "Sabbia bianca a mezzaluna a 11 km da Palermo.", "town": "Palermo", "province": "PA"},
+    {"name": "Mondello", "category": "art", "lat": 38.2049, "lng": 13.3252, "description": "Sabbia bianca a mezzaluna a 11 km da Palermo.", "town": "Palermo", "province": "PA"},
     {"name": "Spiaggia di Cefalù", "category": "beach", "lat": 38.0405, "lng": 14.0177, "description": "Sabbia dorata sotto la Rocca, ideale per famiglie.", "town": "Cefalù", "province": "PA"},
     {"name": "Spiaggia di Trappeto", "category": "beach", "lat": 38.0815, "lng": 13.0431, "description": "Sabbia fine e mare turchese, perfetta a due passi da casa.", "town": "Trappeto", "province": "PA"},
     {"name": "Spiaggia di Balestrate", "category": "beach", "lat": 38.0506, "lng": 13.0024, "description": "Lunga spiaggia di sabbia, ottimi stabilimenti.", "town": "Balestrate", "province": "PA"},
@@ -3291,11 +3291,11 @@ DEFAULT_POIS = [
     {"name": "Pollina - Finale", "category": "beach", "lat": 38.0220, "lng": 14.1660, "description": "Lunghe spiagge di sabbia a est di Cefalù.", "town": "Pollina", "province": "PA"},
 
     # ===== SPIAGGE (Provincia Trapani) =====
-    {"name": "San Vito Lo Capo", "category": "beach", "lat": 38.1832, "lng": 12.7320, "description": "Iconica spiaggia bianca tra mare caraibico e Monte Monaco.", "town": "San Vito Lo Capo", "province": "TP"},
+    {"name": "San Vito Lo Capo", "category": "art", "lat": 38.1832, "lng": 12.7320, "description": "Iconica spiaggia bianca tra mare caraibico e Monte Monaco.", "town": "San Vito Lo Capo", "province": "TP"},
     {"name": "Macari - Baia Santa Margherita", "category": "beach", "lat": 38.1648, "lng": 12.7137, "description": "Caletta selvaggia con scogli e fondali cristallini.", "town": "San Vito Lo Capo", "province": "TP"},
     {"name": "Cala dell'Uzzo (Zingaro)", "category": "beach", "lat": 38.1085, "lng": 12.7902, "description": "Caletta della Riserva dello Zingaro, accesso a piedi.", "town": "San Vito Lo Capo", "province": "TP"},
     {"name": "Cala Bianca (Zingaro)", "category": "beach", "lat": 38.1011, "lng": 12.7929, "description": "Acque turchesi nel cuore della riserva.", "town": "Custonaci", "province": "TP"},
-    {"name": "Spiaggia di Scopello e Faraglioni", "category": "beach", "lat": 38.0689, "lng": 12.8281, "description": "La cartolina della Sicilia: tonnara e faraglioni.", "town": "Castellammare del Golfo", "province": "TP"},
+    {"name": "Faraglioni di Scopello", "category": "nature", "lat": 38.0689, "lng": 12.8281, "description": "La cartolina della Sicilia: tonnara e faraglioni.", "town": "Castellammare del Golfo", "province": "TP"},
     {"name": "Spiaggia di Cornino", "category": "beach", "lat": 38.1187, "lng": 12.6649, "description": "Sabbia chiara ai piedi di Monte Cofano.", "town": "Custonaci", "province": "TP"},
     {"name": "Lido Marausa", "category": "beach", "lat": 37.8866, "lng": 12.4775, "description": "Sabbia bianca a sud di Trapani, fondale basso.", "town": "Misiliscemi", "province": "TP"},
     {"name": "Spiaggia di Tre Fontane", "category": "beach", "lat": 37.5660, "lng": 12.7224, "description": "Lunga spiaggia di sabbia dorata, ideale per surf.", "town": "Campobello di Mazara", "province": "TP"},
@@ -3367,7 +3367,7 @@ DEFAULT_POIS = [
     {"name": "Spiaggia di Terrasini (Praia)", "category": "beach", "lat": 38.1520, "lng": 13.0800, "description": "Cala Rossa e Praiola, scogli e piccole calette a pochi km da Trappeto.", "town": "Terrasini", "province": "PA"},
 
     # ===== NUOVI POI · SPIAGGE (Trapani) =====
-    {"name": "Marettimo (Isole Egadi)", "category": "beach", "lat": 37.9636, "lng": 12.0728, "description": "L'isola più selvaggia delle Egadi, grotte marine e sentieri montani.", "town": "Favignana", "province": "TP"},
+    {"name": "Marettimo (Isole Egadi)", "category": "nature", "lat": 37.9636, "lng": 12.0728, "description": "L'isola più selvaggia delle Egadi, grotte marine e sentieri montani.", "town": "Favignana", "province": "TP"},
     {"name": "Alcamo Marina", "category": "beach", "lat": 38.0430, "lng": 12.9412, "description": "Lunga spiaggia di sabbia sul Golfo di Castellammare.", "town": "Alcamo", "province": "TP"},
     {"name": "Spiaggia di Bonagia (Valderice)", "category": "beach", "lat": 38.0640, "lng": 12.5665, "description": "Borgo di pescatori con tonnara storica e mare turchese.", "town": "Valderice", "province": "TP"},
     {"name": "Spiaggia di Selinunte (Marinella)", "category": "beach", "lat": 37.5822, "lng": 12.8228, "description": "Ampia spiaggia accanto al parco archeologico, sabbia dorata.", "town": "Castelvetrano", "province": "TP"},

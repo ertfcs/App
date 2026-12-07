@@ -1501,21 +1501,21 @@
    "how_to": "🚗 In auto da Trappeto circa 50 min (circa 50 km)"
   }
  },
- "Spiaggia di Mondello": {
-  "description": "La spiaggia dei palermitani: sabbia bianca a mezzaluna tra Monte Pellegrino e Capo Gallo, con lo storico stabilimento liberty sul mare.",
+ "Mondello": {
+  "description": "Il borgo marinaro di Palermo, tra Monte Pellegrino e Capo Gallo: ville liberty, il vecchio villaggio dei pescatori con le barche colorate e lo storico stabilimento balneare liberty sul mare. Davanti, la spiaggia di sabbia bianca a mezzaluna.",
   "hours": "Sempre accessibile",
   "price": "Spiaggia libera (gratis) · lidi a pagamento in estate",
   "duration": "Mezza giornata",
   "how_to": "🚗 In auto da Trappeto circa 45 min (circa 45 km)",
   "notes": "Nel weekend è affollatissima: meglio in settimana o la mattina presto.",
   "must_see": true,
-  "maps_query": "Spiaggia di Mondello, Palermo, Sicilia",
+  "maps_query": "Mondello, Palermo, Sicilia",
   "to_verify": [
    "how_to"
   ],
   "i18n": {
    "en": {
-    "description": "Palermo's own beach: a crescent of white sand between Monte Pellegrino and Capo Gallo, with the historic Art Nouveau bathhouse on the sea.",
+    "description": "Palermo's seaside village between Monte Pellegrino and Capo Gallo: Art Nouveau villas, the old fishing village with its colourful boats and the historic Art Nouveau bathhouse on the sea. In front, a crescent of white sand.",
     "hours": "Always open",
     "price": "Free public beach · paid beach clubs in summer",
     "duration": "Half a day",
@@ -1523,7 +1523,7 @@
     "how_to": "🚗 By car from Trappeto approx. 45 min (approx. 45 km)"
    },
    "es": {
-    "description": "La playa de los palermitanos: una media luna de arena blanca entre el Monte Pellegrino y Capo Gallo, con el histórico balneario modernista sobre el mar.",
+    "description": "El pueblo marinero de Palermo, entre el Monte Pellegrino y Capo Gallo: villas modernistas, el antiguo barrio de pescadores con sus barcas de colores y el histórico balneario modernista sobre el mar. Delante, una media luna de arena blanca.",
     "hours": "Siempre accesible",
     "price": "Playa libre (gratis) · lidos de pago en verano",
     "duration": "Medio día",
@@ -1531,7 +1531,7 @@
     "how_to": "🚗 En coche desde Trappeto aprox. 45 min (aprox. 45 km)"
    },
    "fr": {
-    "description": "La plage des Palermitains : un croissant de sable blanc entre le Monte Pellegrino et Capo Gallo, avec l'établissement balnéaire Art nouveau historique sur la mer.",
+    "description": "Le village balnéaire de Palerme, entre le Monte Pellegrino et Capo Gallo : villas Art nouveau, l'ancien village de pêcheurs aux barques colorées et l'établissement balnéaire Art nouveau historique sur la mer. Devant, un croissant de sable blanc.",
     "hours": "Toujours accessible",
     "price": "Plage libre (gratuite) · établissements payants en été",
     "duration": "Une demi-journée",
@@ -1539,7 +1539,7 @@
     "how_to": "🚗 En voiture depuis Trappeto env. 45 min (env. 45 km)"
    },
    "de": {
-    "description": "Der Strand der Palermitaner: ein Halbmond aus weißem Sand zwischen Monte Pellegrino und Capo Gallo mit dem historischen Jugendstil-Badehaus auf dem Meer.",
+    "description": "Palermos Fischer- und Badeort zwischen Monte Pellegrino und Capo Gallo: Jugendstilvillen, das alte Fischerdorf mit bunten Booten und das historische Jugendstil-Badehaus auf dem Meer. Davor ein Halbmond aus weißem Sand.",
     "hours": "Immer zugänglich",
     "price": "Freier Strand (gratis) · kostenpflichtige Strandbäder im Sommer",
     "duration": "Ein halber Tag",
@@ -1548,7 +1548,7 @@
    }
   },
   "i18n_src": {
-   "description": "La spiaggia dei palermitani: sabbia bianca a mezzaluna tra Monte Pellegrino e Capo Gallo, con lo storico stabilimento liberty sul mare.",
+   "description": "Il borgo marinaro di Palermo, tra Monte Pellegrino e Capo Gallo: ville liberty, il vecchio villaggio dei pescatori con le barche colorate e lo storico stabilimento balneare liberty sul mare. Davanti, la spiaggia di sabbia bianca a mezzaluna.",
    "hours": "Sempre accessibile",
    "price": "Spiaggia libera (gratis) · lidi a pagamento in estate",
    "duration": "Mezza giornata",
@@ -1889,7 +1889,7 @@
   }
  },
  "San Vito Lo Capo": {
-  "description": "Spiaggia di sabbia bianchissima e mare turchese ai piedi del Monte Monaco, tra le più belle d'Italia. A settembre ospita il Cous Cous Fest.",
+  "description": "Paese di case basse e bianche raccolto attorno al santuario-fortezza di San Vito, ai piedi del Monte Monaco. La sua spiaggia di sabbia bianchissima e mare turchese è tra le più belle d'Italia; a settembre ospita il Cous Cous Fest.",
   "hours": "Sempre accessibile",
   "price": "Spiaggia libera (gratis) · lidi a pagamento in estate",
   "duration": "Una giornata",
@@ -1902,7 +1902,7 @@
   ],
   "i18n": {
    "en": {
-    "description": "A beach of brilliant white sand and turquoise sea at the foot of Monte Monaco, among the most beautiful in Italy. In September it hosts the Cous Cous Fest.",
+    "description": "A village of low white houses gathered around the fortified sanctuary of San Vito, at the foot of Monte Monaco. Its beach of brilliant white sand and turquoise sea is among the most beautiful in Italy; in September it hosts the Cous Cous Fest.",
     "hours": "Always open",
     "price": "Free public beach · paid beach clubs in summer",
     "duration": "A full day",
@@ -1910,7 +1910,7 @@
     "how_to": "🚗 By car from Trappeto approx. 40 min (approx. 45 km)"
    },
    "es": {
-    "description": "Playa de arena blanquísima y mar turquesa a los pies del Monte Monaco, de las más bellas de Italia. En septiembre acoge el Cous Cous Fest.",
+    "description": "Pueblo de casas bajas y blancas reunido en torno al santuario-fortaleza de San Vito, a los pies del Monte Monaco. Su playa de arena blanquísima y mar turquesa es de las más bellas de Italia; en septiembre acoge el Cous Cous Fest.",
     "hours": "Siempre accesible",
     "price": "Playa libre (gratis) · lidos de pago en verano",
     "duration": "Un día entero",
@@ -1918,7 +1918,7 @@
     "how_to": "🚗 En coche desde Trappeto aprox. 40 min (aprox. 45 km)"
    },
    "fr": {
-    "description": "Plage de sable très blanc et mer turquoise au pied du Monte Monaco, parmi les plus belles d'Italie. En septembre, elle accueille le Cous Cous Fest.",
+    "description": "Village de maisons basses et blanches serré autour du sanctuaire-forteresse de San Vito, au pied du Monte Monaco. Sa plage de sable très blanc et de mer turquoise est parmi les plus belles d'Italie ; en septembre, il accueille le Cous Cous Fest.",
     "hours": "Toujours accessible",
     "price": "Plage libre (gratuite) · établissements payants en été",
     "duration": "Une journée",
@@ -1926,7 +1926,7 @@
     "how_to": "🚗 En voiture depuis Trappeto env. 40 min (env. 45 km)"
    },
    "de": {
-    "description": "Strand mit strahlend weißem Sand und türkisem Meer am Fuß des Monte Monaco, einer der schönsten Italiens. Im September findet hier das Cous Cous Fest statt.",
+    "description": "Ein Ort aus niedrigen weißen Häusern rund um die Wehrkirche San Vito am Fuß des Monte Monaco. Sein Strand mit strahlend weißem Sand und türkisem Meer gehört zu den schönsten Italiens; im September findet hier das Cous Cous Fest statt.",
     "hours": "Immer zugänglich",
     "price": "Freier Strand (gratis) · kostenpflichtige Strandbäder im Sommer",
     "duration": "Ein ganzer Tag",
@@ -1935,7 +1935,7 @@
    }
   },
   "i18n_src": {
-   "description": "Spiaggia di sabbia bianchissima e mare turchese ai piedi del Monte Monaco, tra le più belle d'Italia. A settembre ospita il Cous Cous Fest.",
+   "description": "Paese di case basse e bianche raccolto attorno al santuario-fortezza di San Vito, ai piedi del Monte Monaco. La sua spiaggia di sabbia bianchissima e mare turchese è tra le più belle d'Italia; a settembre ospita il Cous Cous Fest.",
    "hours": "Sempre accessibile",
    "price": "Spiaggia libera (gratis) · lidi a pagamento in estate",
    "duration": "Una giornata",
@@ -2114,14 +2114,14 @@
    "how_to": "🚗 In auto da Trappeto circa 35 min (circa 35 km). 🥾 Dall'ingresso sud (Scopello) si prosegue solo a piedi"
   }
  },
- "Spiaggia di Scopello e Faraglioni": {
+ "Faraglioni di Scopello": {
   "description": "La cartolina della Sicilia: i faraglioni davanti all'antica tonnara di Scopello, acqua cristallina e scogli. Il borgo è minuscolo e incantevole.",
   "hours": "Accesso regolato da ordinanze: verificare prima di andare",
   "duration": "Mezza giornata",
   "how_to": "🚗 In auto da Trappeto circa 30 min (circa 30 km)",
   "notes": "Da fine settembre 2026 la Tonnara di Scopello non accoglie visitatori e la balneazione ai Faraglioni è vietata da ordinanza: verificare prima di andare.",
   "must_see": true,
-  "maps_query": "Spiaggia di Scopello e Faraglioni, Castellammare del Golfo, Sicilia",
+  "maps_query": "Faraglioni di Scopello, Castellammare del Golfo, Sicilia",
   "to_verify": [
    "hours",
    "how_to",

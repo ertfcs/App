@@ -116,7 +116,7 @@ POI_TICKETS = {
         "hours": "10:00–18:00; dal 1 maggio al 31 agosto 10:00–20:00",
         "ticket_url": "https://www.liveticket.it/grottamangiapane",
     },
-    "Spiaggia di Scopello e Faraglioni": {
+    "Faraglioni di Scopello": {
         "notes": "Da fine settembre 2026 la Tonnara di Scopello non accoglie visitatori e la balneazione ai Faraglioni è vietata da ordinanza: verificare prima di andare.",
     },
 }

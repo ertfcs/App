@@ -44,7 +44,8 @@ export default function PlacesScreen() {
   const chips = [
     { key: "all", label: t("map_page.title"), icon: "map-marker-multiple" as IconName },
     { key: "art", label: t("map_page.categories.art"), icon: "bank" as IconName },
-    { key: "beach", label: t("map_page.categories.beach"), icon: "beach" as IconName },
+    // shown only while some attraction is still in the beaches category (beaches have their own section)
+    ...(all.some((p) => p.category === "beach") ? [{ key: "beach", label: t("map_page.categories.beach"), icon: "beach" as IconName }] : []),
     { key: "nature", label: t("map_page.categories.nature"), icon: "pine-tree" as IconName },
   ];
 

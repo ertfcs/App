@@ -146,7 +146,8 @@ async def _apply_changes_file(db, data: dict) -> None:
         unset = {f: "" for f, v in info.get("old", {}).items() if f in doc and doc.get(f) == v}
         if doc.get("description") and doc.get("description") == info.get("old_default"):
             unset["description"] = ""
-        upd = {"$set": {"name": info["new"], "lat": info["lat"], "lng": info["lng"],
+        upd = {"$set": {"name": info["new"],
+                        **({"lat": info["lat"], "lng": info["lng"]} if "lat" in info else {}),
                         **({"category": info["category"]} if info.get("category") else {})}}
         if unset:
             upd["$unset"] = unset
@@ -154,6 +155,22 @@ async def _apply_changes_file(db, data: dict) -> None:
         applied.pop(old_name, None)
         applied.pop(info["new"], None)
         logger.info("Renamed attraction %s -> %s", old_name, info["new"])
+    # Same name, new category (only while it is still the old one) and new texts: a text still equal to the
+    # old built-in one is cleared, so the new one in content.json is applied; admin edits are kept.
+    for name, info in data.get("update", {}).items():
+        doc = await db.pois.find_one({"name": name}, {"_id": 0})
+        if not doc:
+            continue
+        upd = {}
+        if info.get("category") and doc.get("category") == info.get("from_category", doc.get("category")):
+            upd["$set"] = {"category": info["category"]}
+        unset = {f: "" for f, v in info.get("old", {}).items() if doc.get(f) == v}
+        if unset:
+            upd["$unset"] = unset
+            applied[name] = [f for f in applied.get(name, []) if f not in unset]
+        if upd:
+            await db.pois.update_one({"name": name}, upd)
+            logger.info("Updated attraction %s", name)
     for name in data.get("remove", []):
         res = await db.pois.delete_one({"name": name})
         applied.pop(name, None)
