@@ -582,6 +582,7 @@ async def startup_event():
     await apply_poi_corrections(db)
     try:
         n_photos = await apply_poi_photos()
+        n_photos += await apply_poi_photo_replacements()
         if n_photos:
             logger.info("Attached %d bundled photos to attractions", n_photos)
         n_beach = await apply_beach_photos()
@@ -1076,6 +1077,27 @@ async def apply_beach_itinerary_anchors() -> int:
         done.add(b["id"])
     await db.app_meta.update_one({"_id": "beach_anchor_seed"}, {"$set": {"done": sorted(done)}}, upsert=True)
     return added
+
+
+async def apply_poi_photo_replacements() -> int:
+    """Once per file (photo_replace_*.json): give an attraction a new bundled photo, decided with Matteo,
+    only while it still shows the exact old photo listed in "replaces"; a photo chosen in the admin is kept."""
+    changed = 0
+    for path in sorted(POI_PHOTOS.glob("photo_replace_*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        marker = f"poi_photo_replace_{data['date']}"
+        if await db.app_meta.find_one({"_id": marker}):
+            continue
+        for name, info in data.get("replace", {}).items():
+            doc = await db.pois.find_one({"name": name}, {"_id": 0, "image_url": 1})
+            if doc is None or doc.get("image_url") not in info.get("replaces", []):
+                continue
+            url = await store_photo_bytes((POI_PHOTOS / info["file"]).read_bytes(), "image/jpeg", info["file"])
+            await db.pois.update_one({"name": name}, {"$set": {"image_url": url, "image_credit": info.get("credit")}})
+            changed += 1
+            logger.info("Replaced the photo of %s", name)
+        await db.app_meta.update_one({"_id": marker}, {"$set": {"done": True}}, upsert=True)
+    return changed
 
 
 async def apply_beach_photos() -> int:
