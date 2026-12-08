@@ -10,7 +10,7 @@ export const ARCHAEOLOGY = [
   "Parco archeologico di Selinunte",
   "Cave di Cusa",
   "Scavi di Solunto",
-  "Himera - Parco archeologico",
+  "Scavi di Himera",
   "Isola di Mozia (Mothia)",
   "Museo Archeologico Salinas",
   "Museo del Satiro Danzante",
@@ -86,14 +86,14 @@ const NOTES: Record<string, Note> = {
     fr: "Les métopes du musée viennent de ces temples",
     de: "Die Metopen des Museums stammen von diesen Tempeln",
   },
-  "Himera - Parco archeologico|Museo Archeologico Salinas": {
+  "Scavi di Himera|Museo Archeologico Salinas": {
     it: "Qui sono esposte le teste di leone del Tempio della Vittoria",
     en: "The lion heads of the Temple of Victory are shown here",
     es: "Aquí se exponen las cabezas de león del Templo de la Victoria",
     fr: "Les têtes de lion du temple de la Victoire y sont exposées",
     de: "Hier sind die Löwenköpfe vom Siegestempel ausgestellt",
   },
-  "Museo Archeologico Salinas|Himera - Parco archeologico": {
+  "Museo Archeologico Salinas|Scavi di Himera": {
     it: "Le teste di leone del museo vengono da qui",
     en: "The museum's lion heads come from here",
     es: "Las cabezas de león del museo proceden de aquí",

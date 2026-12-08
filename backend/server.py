@@ -3374,7 +3374,7 @@ DEFAULT_POIS = [
     {"name": "Museo del Carretto Siciliano (Terrasini)", "category": "art", "lat": 38.1531, "lng": 13.0788, "description": "Palazzo D'Aumale con la più ricca collezione di carretti siciliani.", "town": "Terrasini", "province": "PA"},
     {"name": "Centro storico di Cinisi", "category": "art", "lat": 38.1585, "lng": 13.1051, "description": "Borgo di Peppino Impastato, chiesa madre e strade in pietra.", "town": "Cinisi", "province": "PA"},
     {"name": "Duomo di Termini Imerese", "category": "art", "lat": 37.9860, "lng": 13.6970, "description": "Cattedrale barocca affacciata sul mare, centro termale sin dall'antichità.", "town": "Termini Imerese", "province": "PA"},
-    {"name": "Himera - Parco archeologico", "category": "art", "lat": 37.9660, "lng": 13.8422, "description": "Colonia greca del 648 a.C. con Tempio della Vittoria.", "town": "Termini Imerese", "province": "PA"},
+    {"name": "Scavi di Himera", "category": "art", "lat": 37.9660, "lng": 13.8422, "description": "Colonia greca del 648 a.C. con Tempio della Vittoria.", "town": "Termini Imerese", "province": "PA"},
     {"name": "Santuario di Gibilmanna", "category": "art", "lat": 37.9830, "lng": 14.0293, "description": "Santuario francescano sul Pizzo Sant'Angelo, vista su Cefalù e Madonie.", "town": "Cefalù", "province": "PA"},
 
     # ===== NUOVI POI · ARTE (Trapani città + provincia) =====

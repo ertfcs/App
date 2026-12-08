@@ -66,7 +66,7 @@ POI_TICKETS = {
     "Cave di Cusa": {"price": "€2 (ridotto €1)", "hours": "Ora legale 9:00–19:00 (biglietteria fino alle 18:00)", "discount": FREE_SUNDAY},
     "Museo del Satiro Danzante": {"price": "€8 (ridotto €4)", "discount": FREE_SUNDAY},
     "Scavi di Solunto": {"price": "€6 (ridotto €3)", "discount": FREE_SUNDAY},
-    "Himera - Parco archeologico": {"price": "€6 (ridotto €3)", "discount": FREE_SUNDAY},
+    "Scavi di Himera": {"price": "€6 (ridotto €3)", "discount": FREE_SUNDAY},
     "Palazzo Abatellis (Galleria Regionale)": {"price": "€10", "discount": FREE_SUNDAY},
     "Museo Archeologico Salinas": {"price": "€8", "discount": FREE_SUNDAY},
     "Palazzo della Zisa": {"price": "€8", "discount": FREE_SUNDAY},
