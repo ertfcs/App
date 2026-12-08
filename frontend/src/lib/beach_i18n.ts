@@ -1525,9 +1525,9 @@ export const beachTextI18n: Record<string, Record<string, string>> = {
   "fr": "Pas besoin de voiture sur l'île : on se déplace à pied ou en bateau.",
   "de": "Auf der Insel braucht man kein Auto: zu Fuß oder per Boot."
  },
- "Da fine settembre 2026 la Tonnara è chiusa al pubblico e un tratto di costa davanti ai Faraglioni risulta vietato alla balneazione: verifica prima di andare. Quando riapre, l'ingresso è a pagamento e a numero chiuso, con prenotazione sul sito ufficiale.": {
-  "es": "Desde finales de septiembre de 2026 la Tonnara está cerrada al público y un tramo de costa frente a los farallones figura como prohibido para el baño: compruébalo antes de ir. Cuando reabra, la entrada es de pago y con aforo limitado, con reserva en la web oficial.",
-  "fr": "Depuis fin septembre 2026, la Tonnara est fermée au public et une portion de côte devant les faraglioni est signalée comme interdite à la baignade : vérifiez avant d'y aller. À sa réouverture, l'entrée est payante et limitée, sur réservation sur le site officiel.",
-  "de": "Seit Ende September 2026 ist die Tonnara für Besucher geschlossen, und ein Küstenabschnitt vor den Faraglioni gilt als Badeverbotszone: vor dem Besuch prüfen. Nach der Wiedereröffnung ist der Eintritt kostenpflichtig und begrenzt, mit Reservierung auf der offiziellen Website."
+ "Da fine settembre 2026 la Tonnara è chiusa al pubblico e per il bagno davanti ai Faraglioni potrebbero esserci divieti: verifica con il Comune o la Capitaneria prima di andare. Quando riapre, l'ingresso è a pagamento e a numero chiuso, con prenotazione sul sito ufficiale.": {
+  "es": "Desde finales de septiembre de 2026 la Tonnara está cerrada al público y el baño frente a los farallones podría estar prohibido: consulta con el Ayuntamiento o la Capitanía antes de ir. Cuando reabra, la entrada es de pago y con aforo limitado, con reserva en la web oficial.",
+  "fr": "Depuis fin septembre 2026, la Tonnara est fermée au public et la baignade devant les faraglioni peut être interdite : renseignez-vous auprès de la mairie ou de la capitainerie avant d'y aller. À sa réouverture, l'entrée est payante et limitée, sur réservation sur le site officiel.",
+  "de": "Seit Ende September 2026 ist die Tonnara für Besucher geschlossen, und das Baden vor den Faraglioni kann verboten sein: vorher bei der Gemeinde oder der Küstenwache nachfragen. Nach der Wiedereröffnung ist der Eintritt kostenpflichtig und begrenzt, mit Reservierung auf der offiziellen Website."
  }
 };

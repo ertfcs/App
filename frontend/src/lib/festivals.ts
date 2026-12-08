@@ -99,7 +99,7 @@ const DEFS: Def[] = [
   pat("Aliminusa", "PA", "Sant'Anna", fx(7, 26)),
   pat("Altavilla Milicia", "PA", "Madonna della Milicia", fx(9, 8), { name: "Madonna della Milicia", description: "Festa mariana con la venerata immagine di Maria SS. della Milicia, tra fede e folklore.", curiosity: "Il santuario è meta di pellegrinaggio da tutta la Sicilia occidentale." }),
   pat("Altofonte", "PA", "Sant'Anna", fx(7, 26)),
-  pat("Bagheria", "PA", "San Giuseppe", fx(3, 19), { curiosity: "Bagheria è celebre per le sue splendide ville barocche settecentesche.", note: "I grandi festeggiamenti esterni si tengono in estate/inizio autunno a data variabile (nel 2026: 21–28 settembre, per il bicentenario della città)." }),
+  pat("Bagheria", "PA", "San Giuseppe", fx(3, 19), { curiosity: "Bagheria è celebre per le sue splendide ville barocche settecentesche.", note: "I grandi festeggiamenti esterni si tengono in estate o a inizio autunno, a data variabile (nel 2026 si sono svolti dal 21 al 28 settembre, per il bicentenario della città)." }),
   pat("Balestrate", "PA", "Maria SS. Addolorata", fx(9, 15)),
   { id: "balestrate-san-pietro", name: "Festa di San Pietro e del Mare", place: "Balestrate", province: "PA", rule: fx(6, 29), category: "folklore", icon: "⛵", description: "La festa dei pescatori di Balestrate: il simulacro di San Pietro, loro protettore, viene portato in processione; la giornata si chiude con la sagra del pesce fritto e i fuochi d'artificio sul mare.", curiosity: "A Balestrate segna l'inizio dell'estate, a pochi minuti da Trappeto.", approx: true, note: VERIFY },
   pat("Baucina", "PA", "Santa Fortunata", fx(2, 14)),

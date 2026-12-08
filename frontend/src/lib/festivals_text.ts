@@ -270,11 +270,11 @@ export const festText: Record<string, Record<string, string>> = {
   "fr": "Bagheria est célèbre pour ses splendides villas baroques du XVIIIe siècle.",
   "de": "Bagheria ist berühmt für seine prächtigen Barockvillen aus dem 18. Jahrhundert."
  },
- "I grandi festeggiamenti esterni si tengono in estate/inizio autunno a data variabile (nel 2026: 21–28 settembre, per il bicentenario della città).": {
-  "en": "The big outdoor celebrations are held in summer/early autumn on variable dates (in 2026: 21–28 September, for the town's bicentenary).",
-  "es": "Las grandes fiestas al aire libre se celebran en verano/principios de otoño en fecha variable (en 2026: 21–28 de septiembre, por el bicentenario de la ciudad).",
-  "fr": "Les grandes festivités en plein air ont lieu en été/début d'automne à date variable (en 2026 : 21–28 septembre, pour le bicentenaire de la ville).",
-  "de": "Die großen Feiern im Freien finden im Sommer/Frühherbst zu wechselnden Terminen statt (2026: 21.–28. September, zum 200-jährigen Stadtjubiläum)."
+ "I grandi festeggiamenti esterni si tengono in estate o a inizio autunno, a data variabile (nel 2026 si sono svolti dal 21 al 28 settembre, per il bicentenario della città).": {
+  "en": "The big outdoor celebrations are held in summer or early autumn on variable dates (in 2026 they took place from 21 to 28 September, for the town's bicentenary).",
+  "es": "Las grandes fiestas al aire libre se celebran en verano o a principios de otoño, en fecha variable (en 2026 tuvieron lugar del 21 al 28 de septiembre, por el bicentenario de la ciudad).",
+  "fr": "Les grandes festivités en plein air ont lieu en été ou au début de l'automne, à date variable (en 2026, elles se sont déroulées du 21 au 28 septembre, pour le bicentenaire de la ville).",
+  "de": "Die großen Feiern im Freien finden im Sommer oder Frühherbst zu wechselnden Terminen statt (2026 fanden sie vom 21. bis 28. September statt, zum 200-jährigen Stadtjubiläum)."
  },
  "Seconda festa patronale di Baucina, in onore di San Marco evangelista.": {
   "en": "Baucina's second patron-saint feast, in honour of St Mark the Evangelist.",

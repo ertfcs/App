@@ -1,6 +1,6 @@
 {
  "date": "2026-12-08b",
- "note": "Full check of the guest app (December 2026): driving times aligned between attraction and beach cards, Cala dell'Uzzo reached from the north entrance, Cala Bianca is in Castellammare del Golfo (not Custonaci), Bosco di Scorace coordinates fixed, Erice cable car until 7 January, Cave di Cusa winter hours to check, Osterio Magno ticket, notes without minutes. \"Riserva di Monte Catalfano\" is called \"Monte Catalfano\": it is a Natura 2000 site, not a regional reserve.",
+ "note": "Full check of the guest app (December 2026): driving times aligned between attraction and beach cards, Cala dell'Uzzo reached from the north entrance, Cala Bianca is in Castellammare del Golfo (not Custonaci), Bosco di Scorace coordinates fixed, Erice cable car until 7 January, Cave di Cusa winter hours to check, Osterio Magno ticket, notes without minutes. \"Riserva di Monte Catalfano\" is called \"Monte Catalfano\": it is a Natura 2000 site, not a regional reserve. The Faraglioni swimming ban is not confirmed by a current ordinance: the note now says to check.",
  "rename": {
   "Riserva di Monte Catalfano": {
    "new": "Monte Catalfano"
@@ -24,7 +24,8 @@
   },
   "Faraglioni di Scopello": {
    "old": {
-    "how_to": "🚗 In auto da Trappeto circa 30 min (circa 30 km)"
+    "how_to": "🚗 In auto da Trappeto circa 30 min (circa 30 km)",
+    "notes": "Da fine settembre 2026 la Tonnara di Scopello non accoglie visitatori e la balneazione ai Faraglioni è vietata da ordinanza: verificare prima di andare."
    }
   },
   "Mondello": {

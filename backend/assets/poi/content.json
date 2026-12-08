@@ -2119,7 +2119,7 @@
   "hours": "Accesso regolato da ordinanze: verificare prima di andare",
   "duration": "Mezza giornata",
   "how_to": "🚗 In auto da Trappeto circa 40 min (circa 35 km)",
-  "notes": "Da fine settembre 2026 la Tonnara di Scopello non accoglie visitatori e la balneazione ai Faraglioni è vietata da ordinanza: verificare prima di andare.",
+  "notes": "Da fine settembre 2026 la Tonnara di Scopello è chiusa al pubblico; per il bagno ai Faraglioni potrebbero esserci divieti: verifica con il Comune o la Capitaneria prima di andare.",
   "must_see": true,
   "maps_query": "Faraglioni di Scopello, Castellammare del Golfo, Sicilia",
   "to_verify": [
@@ -2132,28 +2132,28 @@
     "description": "Sicily's postcard: the sea stacks in front of the old Scopello tuna fishery, crystal-clear water and rocks. The village is tiny and enchanting.",
     "hours": "Access regulated by local ordinances: check before you go",
     "duration": "Half a day",
-    "notes": "From late September 2026 the Scopello Tonnara does not admit visitors and swimming at the Faraglioni is banned by ordinance: check before you go.",
+    "notes": "Since late September 2026 the Scopello Tonnara has been closed to the public; swimming at the Faraglioni may be restricted: check with the town council or the coast guard before you go.",
     "how_to": "🚗 By car from Trappeto approx. 40 min (approx. 35 km)"
    },
    "es": {
     "description": "La postal de Sicilia: los farallones frente a la antigua almadraba de Scopello, agua cristalina y rocas. El pueblo es minúsculo y encantador.",
     "hours": "Acceso regulado por ordenanzas: compruébalo antes de ir",
     "duration": "Medio día",
-    "notes": "Desde finales de septiembre de 2026 la Tonnara de Scopello no admite visitantes y el baño en los Faraglioni está prohibido por ordenanza: compruébalo antes de ir.",
+    "notes": "Desde finales de septiembre de 2026 la Tonnara de Scopello está cerrada al público; el baño en los Faraglioni podría estar prohibido: consulta con el Ayuntamiento o la Capitanía antes de ir.",
     "how_to": "🚗 En coche desde Trappeto aprox. 40 min (aprox. 35 km)"
    },
    "fr": {
     "description": "La carte postale de la Sicile : les faraglioni devant l'ancienne madrague de Scopello, eau cristalline et rochers. Le village est minuscule et enchanteur.",
     "hours": "Accès réglementé par arrêté : vérifiez avant d'y aller",
     "duration": "Une demi-journée",
-    "notes": "Depuis fin septembre 2026, la Tonnara de Scopello n'accueille plus de visiteurs et la baignade aux Faraglioni est interdite par arrêté : vérifiez avant d'y aller.",
+    "notes": "Depuis fin septembre 2026, la Tonnara de Scopello est fermée au public ; la baignade aux Faraglioni peut être interdite : renseignez-vous auprès de la mairie ou de la capitainerie avant d'y aller.",
     "how_to": "🚗 En voiture depuis Trappeto env. 40 min (env. 35 km)"
    },
    "de": {
     "description": "Siziliens Postkartenmotiv: die Felsnadeln vor der alten Thunfischfabrik von Scopello, glasklares Wasser und Felsen. Das Dorf ist winzig und bezaubernd.",
     "hours": "Zugang per Verordnung geregelt: vorher prüfen",
     "duration": "Ein halber Tag",
-    "notes": "Seit Ende September 2026 nimmt die Tonnara von Scopello keine Besucher auf und das Baden an den Faraglioni ist per Verordnung verboten: vorher prüfen.",
+    "notes": "Seit Ende September 2026 ist die Tonnara von Scopello für Besucher geschlossen; das Baden an den Faraglioni kann verboten sein: vorher bei der Gemeinde oder der Küstenwache nachfragen.",
     "how_to": "🚗 Mit dem Auto ab Trappeto ca. 40 min (ca. 35 km)"
    }
   },
@@ -2161,7 +2161,7 @@
    "description": "La cartolina della Sicilia: i faraglioni davanti all'antica tonnara di Scopello, acqua cristallina e scogli. Il borgo è minuscolo e incantevole.",
    "hours": "Accesso regolato da ordinanze: verificare prima di andare",
    "duration": "Mezza giornata",
-   "notes": "Da fine settembre 2026 la Tonnara di Scopello non accoglie visitatori e la balneazione ai Faraglioni è vietata da ordinanza: verificare prima di andare.",
+   "notes": "Da fine settembre 2026 la Tonnara di Scopello è chiusa al pubblico; per il bagno ai Faraglioni potrebbero esserci divieti: verifica con il Comune o la Capitaneria prima di andare.",
    "how_to": "🚗 In auto da Trappeto circa 40 min (circa 35 km)"
   }
  },

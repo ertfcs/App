@@ -117,7 +117,7 @@ POI_TICKETS = {
         "ticket_url": "https://www.liveticket.it/grottamangiapane",
     },
     "Faraglioni di Scopello": {
-        "notes": "Da fine settembre 2026 la Tonnara di Scopello non accoglie visitatori e la balneazione ai Faraglioni è vietata da ordinanza: verificare prima di andare.",
+        "notes": "Da fine settembre 2026 la Tonnara di Scopello è chiusa al pubblico; per il bagno ai Faraglioni potrebbero esserci divieti: verifica con il Comune o la Capitaneria prima di andare.",
     },
 }
 
