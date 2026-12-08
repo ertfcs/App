@@ -504,6 +504,7 @@
     "hero_alt": "Il porto di Trappeto e la costa al tramonto",
     "keyring_alt": "Il portachiavi souvenir dell'Appartamento Matteo",
     "zone": {
+      "theme_archaeology": "Archeologia: altri siti",
       "beaches_here": "Spiagge in questa zona",
       "beaches_near": "Spiagge vicine",
       "part_of": "Fa parte di",

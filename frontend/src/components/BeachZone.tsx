@@ -12,6 +12,7 @@ import { api } from "@/src/lib/api";
 import { useBeaches, type MergedBeach } from "@/src/lib/beachData";
 import { usePois, type Poi } from "@/src/lib/queries";
 import { useHydrated } from "@/src/lib/layout";
+import { ARCHAEOLOGY, themeNote } from "@/src/lib/themes";
 
 /** Beaches and places within this distance are shown as "nearby". */
 export const NEAR_KM = 8;
@@ -26,7 +27,7 @@ function kmLabel(km: number, lang: string) {
   return km < 1 ? `${Math.max(100, Math.round(km * 10) * 100)} m` : `${km.toLocaleString(lang, { maximumFractionDigits: 1 })} km`;
 }
 
-type Row = { key: string; title: string; sub: string; onPress: () => void; icon: "beach" | "map-marker" | "image-filter-hdr" };
+type Row = { key: string; title: string; sub: string; note?: string; onPress: () => void; icon: "beach" | "map-marker" | "image-filter-hdr" | "pillar" };
 
 function LinkRows({ title, rows, testID }: { title: string; rows: Row[]; testID: string }) {
   const s = useStyles();
@@ -42,6 +43,7 @@ function LinkRows({ title, rows, testID }: { title: string; rows: Row[]; testID:
           <View style={{ flex: 1 }}>
             <Text style={s.rowTitle}>{r.title}</Text>
             {r.sub ? <Text style={s.rowSub}>{r.sub}</Text> : null}
+            {r.note ? <Text style={s.rowNote}>{r.note}</Text> : null}
           </View>
           <Icon name="chevron-right" size={18} color={colors.muted} />
         </Pressable>
@@ -82,6 +84,28 @@ export function ZoneBeaches({ poi }: { poi: Poi }) {
       <LinkRows testID="near-beaches" title={t("ui.zone.beaches_near")} rows={near.map((x) => row(x.b, x.km))} />
     </>
   );
+}
+
+/** On the page of an archaeological site: the other sites, nearest first, with why they belong together. */
+export function ThemePlaces({ poi }: { poi: Poi }) {
+  const { t, i18n } = useTranslation();
+  const pois = usePois();
+  const rows = useMemo(() => {
+    if (!ARCHAEOLOGY.includes(poi.name)) return [];
+    return (pois.data ?? [])
+      .filter((p) => p.id !== poi.id && ARCHAEOLOGY.includes(p.name) && p.lat && p.lng)
+      .map((p) => ({ p, km: kmBetween(poi, p) }))
+      .sort((a, b) => a.km - b.km)
+      .map(({ p, km }): Row => ({
+        key: p.id,
+        title: p.name,
+        sub: `${p.town ?? ""}${p.town ? " · " : ""}${kmLabel(km, i18n.language)}`,
+        note: themeNote(poi.name, p.name, i18n.language),
+        onPress: () => openPlace(p.id),
+        icon: "pillar",
+      }));
+  }, [pois.data, poi, i18n.language]);
+  return <LinkRows testID="theme-archaeology" title={t("ui.zone.theme_archaeology")} rows={rows} />;
 }
 
 /** On a beach page: the reserve or island it is part of, then places worth seeing nearby. */
@@ -225,6 +249,7 @@ const useStyles = makeStyles((c) => ({
   title: { color: c.onSurface, fontSize: 17, fontFamily: fonts.heading },
   row: { flexDirection: "row", alignItems: "center", gap: spacing.sm, paddingVertical: 8, minHeight: 44 },
   rowTitle: { color: c.onSurface, fontSize: 15, fontFamily: fonts.body, fontWeight: "600" },
+  rowNote: { color: c.brandPrimary, fontSize: 13, fontFamily: fonts.body, fontWeight: "600", lineHeight: 19 },
   rowSub: { color: c.muted, fontSize: 13, fontFamily: fonts.body, fontWeight: "400", lineHeight: 19 },
   strong: { color: c.onSurface, fontWeight: "700" },
   area: { borderWidth: 1, borderColor: c.border, borderRadius: radius.md, padding: spacing.sm, gap: 4, backgroundColor: c.surface },

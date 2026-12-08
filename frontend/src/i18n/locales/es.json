@@ -448,6 +448,7 @@
     "hero_alt": "El puerto de Trappeto y la costa al atardecer",
     "keyring_alt": "El llavero de recuerdo del Appartamento Matteo",
     "zone": {
+      "theme_archaeology": "Arqueología: otros sitios",
       "beaches_here": "Playas de esta zona",
       "beaches_near": "Playas cercanas",
       "part_of": "Forma parte de",

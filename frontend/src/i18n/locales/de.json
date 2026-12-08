@@ -448,6 +448,7 @@
     "hero_alt": "Der Hafen von Trappeto und die Küste bei Sonnenuntergang",
     "keyring_alt": "Der Souvenir-Schlüsselanhänger des Appartamento Matteo",
     "zone": {
+      "theme_archaeology": "Archäologie: weitere Stätten",
       "beaches_here": "Strände in diesem Gebiet",
       "beaches_near": "Strände in der Nähe",
       "part_of": "Gehört zu",
