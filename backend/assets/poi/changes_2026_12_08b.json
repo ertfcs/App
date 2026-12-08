@@ -1,0 +1,104 @@
+{
+ "date": "2026-12-08b",
+ "note": "Full check of the guest app (December 2026): driving times aligned between attraction and beach cards, Cala dell'Uzzo reached from the north entrance, Cala Bianca is in Castellammare del Golfo (not Custonaci), Bosco di Scorace coordinates fixed, Erice cable car until 7 January, Cave di Cusa winter hours to check, Osterio Magno ticket, notes without minutes. \"Riserva di Monte Catalfano\" is called \"Monte Catalfano\": it is a Natura 2000 site, not a regional reserve.",
+ "rename": {
+  "Riserva di Monte Catalfano": {
+   "new": "Monte Catalfano"
+  }
+ },
+ "update": {
+  "San Vito Lo Capo": {
+   "old": {
+    "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km)"
+   }
+  },
+  "Macari - Baia Santa Margherita": {
+   "old": {
+    "how_to": "🚗 In auto da Trappeto circa 45 min (circa 45 km)"
+   }
+  },
+  "Riserva dello Zingaro": {
+   "old": {
+    "how_to": "🚗 In auto da Trappeto circa 30 min (circa 35 km). 🥾 Dall'ingresso sud (Scopello) si prosegue solo a piedi"
+   }
+  },
+  "Faraglioni di Scopello": {
+   "old": {
+    "how_to": "🚗 In auto da Trappeto circa 30 min (circa 30 km)"
+   }
+  },
+  "Mondello": {
+   "old": {
+    "how_to": "🚗 In auto da Trappeto circa 45 min (circa 45 km)"
+   }
+  },
+  "Spiaggia di Aspra": {
+   "old": {
+    "how_to": "🚗 In auto da Trappeto circa 55 min (circa 65 km)"
+   }
+  },
+  "Cala Bianca (Zingaro)": {
+   "old": {
+    "how_to": "🚗 In auto da Trappeto circa 35 min (circa 35 km). 🥾 Dall'ingresso sud (Scopello) si prosegue solo a piedi",
+    "hours": "Riserva dello Zingaro: tutti i giorni, orari che cambiano con la stagione (circa 7:00–19:00 in estate)",
+    "maps_query": "Cala Bianca (Zingaro), Custonaci, Sicilia"
+   },
+   "set": {
+    "town": [
+     "Custonaci",
+     "Castellammare del Golfo"
+    ]
+   }
+  },
+  "Cala dell'Uzzo (Zingaro)": {
+   "old": {
+    "how_to": "🚗 In auto da Trappeto circa 35 min (circa 35 km). 🥾 Dall'ingresso sud (Scopello) si prosegue solo a piedi"
+   }
+  },
+  "Castello di Carini": {
+   "old": {
+    "notes": "A soli 20 minuti da Trappeto; d'estate ospita spettacoli serali."
+   }
+  },
+  "Spiaggia di Isola delle Femmine": {
+   "old": {
+    "notes": "A soli 25 minuti da Trappeto; d'estate prenota il lido."
+   }
+  },
+  "Alcamo Marina": {
+   "old": {
+    "notes": "A 10 minuti da Trappeto; d'estate attenzione al vento di maestrale che alza le onde."
+   }
+  },
+  "Riserva Bosco di Scorace": {
+   "old": {
+    "description": "Sughereta secolare tra Buseto Palizzolo ed Erice, con sentieri ombreggiati e aree picnic. Tranquillità assoluta."
+   },
+   "set": {
+    "lat": [
+     37.975,
+     37.9868
+    ],
+    "lng": [
+     12.835,
+     12.7679
+    ]
+   }
+  },
+  "Borgo medievale di Erice": {
+   "old": {
+    "hours": "Borgo sempre accessibile · Funivia da Trapani: aperta dal 5 dicembre al 6 gennaio (lun 14–20, mar–gio 8:30–20, ven 8:30–23, sab–dom 9–24), chiusa a novembre e da gennaio a metà marzo · in auto sempre raggiungibile"
+   }
+  },
+  "Cave di Cusa": {
+   "old": {
+    "hours": "Ora legale 9:00–19:00 (biglietteria fino alle 18:00)"
+   }
+  },
+  "Duomo di Cefalù": {
+   "old": {
+    "notes": "I biglietti includono l'Osterio Magno."
+   }
+  }
+ }
+}

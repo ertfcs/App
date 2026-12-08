@@ -3345,7 +3345,7 @@ DEFAULT_POIS = [
     {"name": "San Vito Lo Capo", "category": "art", "lat": 38.1832, "lng": 12.7320, "description": "Iconica spiaggia bianca tra mare caraibico e Monte Monaco.", "town": "San Vito Lo Capo", "province": "TP"},
     {"name": "Macari - Baia Santa Margherita", "category": "beach", "lat": 38.1648, "lng": 12.7137, "description": "Caletta selvaggia con scogli e fondali cristallini.", "town": "San Vito Lo Capo", "province": "TP"},
     {"name": "Cala dell'Uzzo (Zingaro)", "category": "beach", "lat": 38.1085, "lng": 12.7902, "description": "Caletta della Riserva dello Zingaro, accesso a piedi.", "town": "San Vito Lo Capo", "province": "TP"},
-    {"name": "Cala Bianca (Zingaro)", "category": "beach", "lat": 38.1011, "lng": 12.7929, "description": "Acque turchesi nel cuore della riserva.", "town": "Custonaci", "province": "TP"},
+    {"name": "Cala Bianca (Zingaro)", "category": "beach", "lat": 38.1011, "lng": 12.7929, "description": "Acque turchesi nel cuore della riserva.", "town": "Castellammare del Golfo", "province": "TP"},
     {"name": "Faraglioni di Scopello", "category": "nature", "lat": 38.0689, "lng": 12.8281, "description": "La cartolina della Sicilia: tonnara e faraglioni.", "town": "Castellammare del Golfo", "province": "TP"},
     {"name": "Spiaggia di Cornino", "category": "beach", "lat": 38.1187, "lng": 12.6649, "description": "Sabbia chiara ai piedi di Monte Cofano.", "town": "Custonaci", "province": "TP"},
     {"name": "Lido Marausa", "category": "beach", "lat": 37.8866, "lng": 12.4775, "description": "Sabbia bianca a sud di Trapani, fondale basso.", "town": "Misiliscemi", "province": "TP"},
@@ -3356,7 +3356,7 @@ DEFAULT_POIS = [
     {"name": "Monte Pellegrino e Santuario di Santa Rosalia", "category": "nature", "lat": 38.1700, "lng": 13.3550, "description": "Panorama spettacolare sul golfo di Palermo.", "town": "Palermo", "province": "PA"},
     {"name": "Madonie - Piano Battaglia", "category": "nature", "lat": 37.8689, "lng": 14.0119, "description": "Parco delle Madonie, sentieri e d'inverno neve.", "town": "Petralia Sottana", "province": "PA"},
     {"name": "La Rocca di Cefalù", "category": "nature", "lat": 38.0444, "lng": 14.0294, "description": "Salita panoramica con rovine medievali in cima.", "town": "Cefalù", "province": "PA"},
-    {"name": "Riserva di Monte Catalfano", "category": "nature", "lat": 38.0686, "lng": 13.5519, "description": "Vista a 360° sul Golfo di Palermo, antica Solunto.", "town": "Bagheria", "province": "PA"},
+    {"name": "Monte Catalfano", "category": "nature", "lat": 38.0686, "lng": 13.5519, "description": "Vista a 360° sul Golfo di Palermo, antica Solunto.", "town": "Bagheria", "province": "PA"},
     {"name": "Gole del Pollina", "category": "nature", "lat": 37.9967, "lng": 14.1581, "description": "Trekking tra canyon nei pressi dei Nebrodi.", "town": "Pollina", "province": "PA"},
 
     # ===== NATURA & PANORAMI (Provincia Trapani) =====
@@ -3364,7 +3364,7 @@ DEFAULT_POIS = [
     {"name": "Riserva di Monte Cofano", "category": "nature", "lat": 38.1322, "lng": 12.6739, "description": "Promontorio calcareo a picco sul mare turchese.", "town": "Custonaci", "province": "TP"},
     {"name": "Stagnone di Marsala", "category": "nature", "lat": 37.8800, "lng": 12.4650, "description": "Laguna salata con tramonti leggendari e kitesurf.", "town": "Marsala", "province": "TP"},
     {"name": "Belvedere di Erice", "category": "nature", "lat": 38.0395, "lng": 12.5905, "description": "Vista che spazia dalle Egadi fino a Cofano.", "town": "Erice", "province": "TP"},
-    {"name": "Riserva Bosco di Scorace", "category": "nature", "lat": 37.9750, "lng": 12.8350, "description": "Sughereta secolare, ideale per passeggiate.", "town": "Buseto Palizzolo", "province": "TP"},
+    {"name": "Riserva Bosco di Scorace", "category": "nature", "lat": 37.9868, "lng": 12.7679, "description": "Sughereta secolare, ideale per passeggiate.", "town": "Buseto Palizzolo", "province": "TP"},
     {"name": "Isole Egadi - Favignana", "category": "nature", "lat": 37.9325, "lng": 12.3267, "description": "Calette turchesi raggiungibili in traghetto da Trapani.", "town": "Favignana", "province": "TP"},
     {"name": "Isole Egadi - Levanzo", "category": "nature", "lat": 38.0029, "lng": 12.3358, "description": "Piccola isola con la Grotta del Genovese.", "town": "Favignana", "province": "TP"},
 

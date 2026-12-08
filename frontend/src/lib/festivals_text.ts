@@ -1,5 +1,23 @@
 // Generated: Italian festival text -> en/es/fr/de. Generic patron-feast texts are built from templates in festivalsI18n.ts.
 export const festText: Record<string, Record<string, string>> = {
+ "Festa di San Pietro e del Mare": {
+  "en": "Feast of Saint Peter and the Sea",
+  "es": "Fiesta de San Pedro y del Mar",
+  "fr": "Fête de saint Pierre et de la Mer",
+  "de": "Fest des heiligen Petrus und des Meeres"
+ },
+ "La festa dei pescatori di Balestrate: il simulacro di San Pietro, loro protettore, viene portato in processione; la giornata si chiude con la sagra del pesce fritto e i fuochi d'artificio sul mare.": {
+  "en": "The fishermen's feast in Balestrate: the statue of Saint Peter, their protector, is carried in procession; the day ends with a fried-fish festival and fireworks over the sea.",
+  "es": "La fiesta de los pescadores de Balestrate: la imagen de San Pedro, su protector, sale en procesión; el día termina con la fiesta del pescado frito y fuegos artificiales sobre el mar.",
+  "fr": "La fête des pêcheurs de Balestrate : la statue de saint Pierre, leur protecteur, est portée en procession ; la journée se termine par une fête de la friture de poisson et un feu d'artifice sur la mer.",
+  "de": "Das Fest der Fischer von Balestrate: Die Statue des heiligen Petrus, ihres Schutzpatrons, wird in einer Prozession getragen; der Tag endet mit einem Fest des frittierten Fischs und Feuerwerk über dem Meer."
+ },
+ "A Balestrate segna l'inizio dell'estate, a pochi minuti da Trappeto.": {
+  "en": "In Balestrate it marks the start of summer, a few minutes from Trappeto.",
+  "es": "En Balestrate marca el inicio del verano, a pocos minutos de Trappeto.",
+  "fr": "À Balestrate, elle marque le début de l'été, à quelques minutes de Trappeto.",
+  "de": "In Balestrate markiert es den Beginn des Sommers, wenige Minuten von Trappeto entfernt."
+ },
  "Capodanno": {
   "en": "New Year's Day",
   "es": "Año Nuevo",

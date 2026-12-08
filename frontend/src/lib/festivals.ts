@@ -101,6 +101,7 @@ const DEFS: Def[] = [
   pat("Altofonte", "PA", "Sant'Anna", fx(7, 26)),
   pat("Bagheria", "PA", "San Giuseppe", fx(3, 19), { curiosity: "Bagheria è celebre per le sue splendide ville barocche settecentesche.", note: "I grandi festeggiamenti esterni si tengono in estate/inizio autunno a data variabile (nel 2026: 21–28 settembre, per il bicentenario della città)." }),
   pat("Balestrate", "PA", "Maria SS. Addolorata", fx(9, 15)),
+  { id: "balestrate-san-pietro", name: "Festa di San Pietro e del Mare", place: "Balestrate", province: "PA", rule: fx(6, 29), category: "folklore", icon: "⛵", description: "La festa dei pescatori di Balestrate: il simulacro di San Pietro, loro protettore, viene portato in processione; la giornata si chiude con la sagra del pesce fritto e i fuochi d'artificio sul mare.", curiosity: "A Balestrate segna l'inizio dell'estate, a pochi minuti da Trappeto.", approx: true, note: VERIFY },
   pat("Baucina", "PA", "Santa Fortunata", fx(2, 14)),
   pat("Baucina", "PA", "San Marco", fx(4, 25), { description: "Seconda festa patronale di Baucina, in onore di San Marco evangelista." }),
   pat("Belmonte Mezzagno", "PA", "SS. Crocifisso", fx(9, 14), { name: "Festa del SS. Crocifisso" }),

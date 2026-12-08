@@ -105,7 +105,7 @@
   "map_cta": {
     "kicker": "Interactive map",
     "title": "Discover the wonders of Palermo and Trapani",
-    "subtitle": "Over 50 curated attractions: art and culture, dreamy beaches, nature and unmissable views.",
+    "subtitle": "Curated attractions: art and culture, dreamy beaches, nature and unmissable views.",
     "open": "Open the map →"
   },
   "map_page": {
@@ -289,7 +289,7 @@
     "title": "Services",
     "intro": "Everything I have prepared to help you make the most of your holiday. Tap a service to open it.",
     "places_title": "Places and attractions",
-    "places_sub": "96 places between Palermo and Trapani, with opening hours, prices and official ticket links",
+    "places_sub": "{{n}} places between Palermo and Trapani, with opening hours, prices and official ticket links",
     "beaches_title": "Beaches and wind",
     "beaches_sub": "Beaches recommended according to today's weather and wind",
     "food_title": "Food guide",
@@ -307,7 +307,8 @@
     "beaches_short": "Beaches",
     "food_short": "Food guide",
     "festivals_short": "Festivals and fairs",
-    "places_tile": "96 places and attractions, with opening hours and official tickets",
+    "places_tile": "{{n}} places and attractions, with hours and official tickets",
+    "places_tile_plain": "Places and attractions, with hours and official tickets",
     "beaches_tile": "The right beaches for today's wind",
     "food_tile": "The typical dishes of Palermo and Trapani",
     "festivals_tile": "Village festivals during your holiday",
@@ -421,7 +422,7 @@
       "cathedral_tip": "Go up to the roofs towards sunset: the light over the city is beautiful. Shoulders and legs must be covered in church.",
       "segesta_desc": "A 5th-century BC Doric temple in the middle of the countryside, almost intact. One of the best-preserved Greek temples in the world.",
       "segesta_duration": "1–2 hours (with the theatre)",
-      "segesta_tip": "About 30 minutes from Trappeto: go early in the morning or late in the afternoon.",
+      "segesta_tip": "About 35 minutes from Trappeto: go early in the morning or late in the afternoon.",
       "beach_extra": "It is the most photographed cove in the Egadi Islands.",
       "beach_howto": "Hydrofoil Trapani–Favignana, then bike or scooter (about 4 km from the port)",
       "beach_tip": "No facilities and no shade: bring water, a hat and water shoes. Arrive early: by mid-morning it is already full."

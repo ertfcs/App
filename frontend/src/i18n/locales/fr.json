@@ -105,7 +105,7 @@
   "map_cta": {
     "kicker": "Carte interactive",
     "title": "Explorez les merveilles de Palerme et Trapani",
-    "subtitle": "Plus de 50 attractions sélectionnées : art et culture, plages de rêve, nature et panoramas inoubliables.",
+    "subtitle": "Attractions sélectionnées : art et culture, plages de rêve, nature et panoramas inoubliables.",
     "open": "Ouvrir la carte →"
   },
   "map_page": {
@@ -289,7 +289,7 @@
     "title": "Services",
     "intro": "Tout ce que j'ai préparé pour que vous profitiez au mieux de vos vacances. Touchez un service pour l'ouvrir.",
     "places_title": "Lieux et attractions",
-    "places_sub": "96 lieux entre Palerme et Trapani, avec horaires, prix et liens officiels pour les billets",
+    "places_sub": "{{n}} lieux entre Palerme et Trapani, avec horaires, prix et liens officiels pour les billets",
     "beaches_title": "Plages et vent",
     "beaches_sub": "Plages conseillées selon la météo et le vent du jour",
     "food_title": "Guide gastronomique",
@@ -307,7 +307,8 @@
     "beaches_short": "Plages",
     "food_short": "Guide culinaire",
     "festivals_short": "Fêtes et foires",
-    "places_tile": "96 lieux et attractions, avec horaires et billets officiels",
+    "places_tile": "{{n}} lieux et attractions, avec horaires et billets officiels",
+    "places_tile_plain": "Lieux et attractions, avec horaires et billets officiels",
     "beaches_tile": "Les bonnes plages selon le vent du jour",
     "food_tile": "Les plats typiques de Palerme et Trapani",
     "festivals_tile": "Les fêtes de village pendant vos vacances",
@@ -421,7 +422,7 @@
       "cathedral_tip": "Montez sur les toits vers le coucher du soleil : la lumière sur la ville est magnifique. Épaules et jambes couvertes dans l'église.",
       "segesta_desc": "Temple dorique du Ve siècle av. J.-C. en pleine campagne, presque intact. C'est l'un des temples grecs les mieux conservés au monde.",
       "segesta_duration": "1–2 heures (avec le théâtre)",
-      "segesta_tip": "À environ 30 minutes de Trappeto : allez-y tôt le matin ou en fin d'après-midi.",
+      "segesta_tip": "À environ 35 minutes de Trappeto : allez-y tôt le matin ou en fin d'après-midi.",
       "beach_extra": "C'est la crique la plus photographiée des Égades.",
       "beach_howto": "Hydroglisseur Trapani–Favignana, puis vélo ou scooter (environ 4 km du port)",
       "beach_tip": "Ni services ni ombre : apportez de l'eau, un chapeau et des chaussures d'eau. Arrivez tôt : en milieu de matinée c'est déjà plein."

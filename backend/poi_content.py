@@ -165,6 +165,10 @@ async def _apply_changes_file(db, data: dict) -> None:
         if info.get("category") and doc.get("category") == info.get("from_category", doc.get("category")):
             upd["$set"] = {"category": info["category"]}
         unset = {f: "" for f, v in info.get("old", {}).items() if doc.get(f) == v}
+        # Plain values (town, coordinates): set only while the attraction still has the old value.
+        fix = {f: pair[1] for f, pair in info.get("set", {}).items() if doc.get(f) == pair[0]}
+        if fix:
+            upd.setdefault("$set", {}).update(fix)
         if unset:
             upd["$unset"] = unset
             applied[name] = [f for f in applied.get(name, []) if f not in unset]

@@ -12,6 +12,7 @@ import { localizeFestival } from "@/src/lib/festivalsI18n";
 import { useGuestAccess } from "@/src/lib/guestAccess";
 import { LockedSection, UnlockedNote } from "@/src/components/LockedSection";
 import { useLayout, useScreenSize } from "@/src/lib/layout";
+import { usePois, isAttraction } from "@/src/lib/queries";
 
 // The four territory guides as colour tiles (soft bohemian palette, readable in both themes).
 type Tile = { key: string; icon: IconName; href: Href; bg: string; ink: string; locked: boolean };
@@ -29,6 +30,8 @@ export default function ServicesScreen() {
   const { width } = useScreenSize();
   const { unlocked } = useGuestAccess();
   const nextFestival = useMemo(() => upcomingFestivals()[0], []);
+  const { data: pois } = usePois();
+  const nPlaces = useMemo(() => (pois ?? []).filter(isAttraction).length, [pois]);
   const wide = width >= 760;
 
   return (
@@ -52,7 +55,7 @@ export default function ServicesScreen() {
               </View>
               <Text style={[s.tileTitle, { color: tl.ink }]}>{t(`services.${tl.key}_short`)}</Text>
               <Text style={s.tileSub} numberOfLines={3}>
-                {tl.key === "festivals" && nextFestival ? t("services.festivals_next_short", { name: localizeFestival(nextFestival, i18n.language).name }) : t(`services.${tl.key}_tile`)}
+                {tl.key === "festivals" && nextFestival ? t("services.festivals_next_short", { name: localizeFestival(nextFestival, i18n.language).name }) : tl.key === "places" && !nPlaces ? t("services.places_tile_plain") : t(`services.${tl.key}_tile`, { n: nPlaces })}
               </Text>
               {tl.locked && !unlocked ? (
                 <View style={s.pastelPill}>

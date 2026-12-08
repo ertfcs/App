@@ -34,7 +34,7 @@ POI_TICKETS = {
     },
     "Duomo di Cefalù": {
         "price": "Chiesa gratis · Itinerario completo €13 · Torri e tetti €10 · Tesoro e chiostro €10",
-        "notes": "I biglietti includono l'Osterio Magno.",
+        "notes": "L'Osterio Magno è incluso in tutti e tre gli itinerari a pagamento; si può visitare anche da solo con un biglietto da €2.",
     },
     "La Rocca di Cefalù": {
         "price": "€5 (6–14 anni e over 65 €2,50)",
@@ -63,7 +63,7 @@ POI_TICKETS = {
         "ticket_url": "https://parchiarcheologici.regione.sicilia.it/selinunte-cave-cusa-pantelleria/biglietti/",
         "duration": "mezza giornata",
     },
-    "Cave di Cusa": {"price": "€2 (ridotto €1)", "hours": "Ora legale 9:00–19:00 (biglietteria fino alle 18:00)", "discount": FREE_SUNDAY},
+    "Cave di Cusa": {"price": "€2 (ridotto €1)", "hours": "Ora legale 9:00–19:00 (biglietteria fino alle 18:00) · in inverno orario ridotto: verificalo sul sito ufficiale prima di andare", "discount": FREE_SUNDAY},
     "Museo del Satiro Danzante": {"price": "€8 (ridotto €4)", "discount": FREE_SUNDAY},
     "Scavi di Solunto": {"price": "€6 (ridotto €3)", "discount": FREE_SUNDAY},
     "Scavi di Himera": {"price": "€6 (ridotto €3)", "discount": FREE_SUNDAY},

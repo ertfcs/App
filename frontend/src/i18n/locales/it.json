@@ -105,7 +105,7 @@
   "map_cta": {
     "kicker": "Mappa interattiva",
     "title": "Esplora le meraviglie di Palermo e Trapani",
-    "subtitle": "Oltre 50 attrazioni curate: arte e cultura, spiagge da sogno, natura e panorami da non perdere.",
+    "subtitle": "Attrazioni curate: arte e cultura, spiagge da sogno, natura e panorami da non perdere.",
     "open": "Apri la mappa →"
   },
   "map_page": {
@@ -310,7 +310,7 @@
     "title": "I servizi",
     "intro": "Tutto quello che ho preparato per farti vivere al meglio la tua vacanza. Tocca un servizio per aprirlo.",
     "places_title": "Luoghi e attrazioni",
-    "places_sub": "96 luoghi fra Palermo e Trapani, con orari, prezzi e link ufficiali per i biglietti",
+    "places_sub": "{{n}} luoghi fra Palermo e Trapani, con orari, prezzi e link ufficiali per i biglietti",
     "beaches_title": "Spiagge e vento",
     "beaches_sub": "Le spiagge consigliate in base al meteo e al vento di oggi",
     "food_title": "Guida gastronomica",
@@ -329,7 +329,8 @@
     "beaches_short": "Spiagge",
     "food_short": "Guida culinaria",
     "festivals_short": "Sagre e feste",
-    "places_tile": "96 luoghi e attrazioni, con orari e biglietti ufficiali",
+    "places_tile": "{{n}} luoghi e attrazioni, con orari e biglietti ufficiali",
+    "places_tile_plain": "Luoghi e attrazioni, con orari e biglietti ufficiali",
     "beaches_tile": "Le spiagge giuste in base al vento di oggi",
     "food_tile": "I piatti tipici di Palermo e Trapani",
     "festivals_tile": "Le feste di paese durante la tua vacanza",
@@ -477,7 +478,7 @@
       "cathedral_tip": "Sali sui tetti verso il tramonto: la luce sulla città è bellissima. In chiesa servono spalle e gambe coperte.",
       "segesta_desc": "Tempio dorico del V secolo a.C. in mezzo alla campagna, quasi intatto. È uno dei templi greci meglio conservati al mondo.",
       "segesta_duration": "1–2 ore (con il teatro)",
-      "segesta_tip": "A circa 30 minuti da Trappeto: vai al mattino presto o nel tardo pomeriggio.",
+      "segesta_tip": "A circa 35 minuti da Trappeto: vai al mattino presto o nel tardo pomeriggio.",
       "beach_extra": "È la caletta più fotografata delle Egadi.",
       "beach_howto": "Aliscafo Trapani–Favignana, poi bici o scooter (circa 4 km dal porto)",
       "beach_tip": "Niente servizi né ombra: porta acqua, cappello e scarpette da scoglio. Arriva presto: a metà mattina è già piena."

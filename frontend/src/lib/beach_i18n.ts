@@ -855,10 +855,10 @@ export const beachTextI18n: Record<string, Record<string, string>> = {
   "fr": "Criques préservées dans la réserve naturelle.",
   "de": "Unberührte Buchten im Naturschutzgebiet."
  },
- "Media/Alta (Ingressi a numero chiuso)": {
-  "es": "Media/Alta (entradas limitadas)",
-  "fr": "Moyenne/Forte (entrées limitées)",
-  "de": "Mittel/Hoch (begrenzter Einlass)"
+ "Media/Alta (in estate molto frequentata)": {
+  "es": "Media/Alta (muy concurrida en verano)",
+  "fr": "Moyenne/Forte (très fréquentée l'été)",
+  "de": "Mittel/Hoch (im Sommer sehr voll)"
  },
  "Niente servizi. Portare pranzo al sacco e molta acqua": {
   "es": "Ningún servicio. Lleva comida y mucha agua",
@@ -1410,10 +1410,10 @@ export const beachTextI18n: Record<string, Record<string, string>> = {
   "fr": "Payant, sur réservation",
   "de": "Kostenpflichtig, mit Reservierung"
  },
- "La tonnara storica davanti ai faraglioni: si fa il bagno tra gli scogli e le vecchie barche, in uno dei posti più fotografati della Sicilia.": {
-  "es": "La almadraba histórica frente a los farallones: te bañas entre las rocas y las barcas antiguas, en uno de los lugares más fotografiados de Sicilia.",
-  "fr": "La madrague historique face aux faraglioni : on se baigne entre les rochers et les vieilles barques, dans l'un des lieux les plus photographiés de Sicile.",
-  "de": "Die historische Thunfischanlage vor den Faraglioni: Man badet zwischen Felsen und alten Booten, an einem der meistfotografierten Orte Siziliens."
+ "La tonnara storica davanti ai faraglioni, uno dei posti più fotografati della Sicilia. Finché era aperta ci si faceva il bagno tra gli scogli e le vecchie barche; ora è chiusa al pubblico.": {
+  "es": "La almadraba histórica frente a los farallones, uno de los lugares más fotografiados de Sicilia. Mientras estaba abierta uno se bañaba entre las rocas y las barcas antiguas; ahora está cerrada al público.",
+  "fr": "La madrague historique face aux faraglioni, l'un des lieux les plus photographiés de Sicile. Tant qu'elle était ouverte, on s'y baignait entre les rochers et les vieilles barques ; elle est aujourd'hui fermée au public.",
+  "de": "Die historische Thunfischanlage vor den Faraglioni, einer der meistfotografierten Orte Siziliens. Solange sie geöffnet war, badete man zwischen Felsen und alten Booten; jetzt ist sie für Besucher geschlossen."
  },
  "Ingressi a numero chiuso": {
   "es": "Aforo limitado",

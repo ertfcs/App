@@ -105,7 +105,7 @@
   "map_cta": {
     "kicker": "Interaktive Karte",
     "title": "Entdecken Sie die Schönheiten von Palermo und Trapani",
-    "subtitle": "Über 50 ausgewählte Attraktionen: Kunst und Kultur, Traumstrände, Natur und unvergessliche Panoramen.",
+    "subtitle": "Ausgewählte Attraktionen: Kunst und Kultur, Traumstrände, Natur und unvergessliche Panoramen.",
     "open": "Karte öffnen →"
   },
   "map_page": {
@@ -289,7 +289,7 @@
     "title": "Services",
     "intro": "Alles, was ich vorbereitet habe, damit du deinen Urlaub voll genießt. Tippe auf einen Service, um ihn zu öffnen.",
     "places_title": "Orte und Sehenswürdigkeiten",
-    "places_sub": "96 Orte zwischen Palermo und Trapani, mit Öffnungszeiten, Preisen und offiziellen Ticket-Links",
+    "places_sub": "{{n}} Orte zwischen Palermo und Trapani, mit Öffnungszeiten, Preisen und offiziellen Ticket-Links",
     "beaches_title": "Strände und Wind",
     "beaches_sub": "Strände, empfohlen nach Wetter und Wind von heute",
     "food_title": "Kulinarik-Führer",
@@ -307,7 +307,8 @@
     "beaches_short": "Strände",
     "food_short": "Kulinarik-Führer",
     "festivals_short": "Feste und Volksfeste",
-    "places_tile": "96 Orte und Sehenswürdigkeiten, mit Öffnungszeiten und offiziellen Tickets",
+    "places_tile": "{{n}} Orte und Sehenswürdigkeiten, mit Öffnungszeiten und offiziellen Tickets",
+    "places_tile_plain": "Orte und Sehenswürdigkeiten, mit Öffnungszeiten und offiziellen Tickets",
     "beaches_tile": "Die richtigen Strände für den Wind von heute",
     "food_tile": "Die typischen Gerichte von Palermo und Trapani",
     "festivals_tile": "Dorffeste während deines Urlaubs",
@@ -421,7 +422,7 @@
       "cathedral_tip": "Geh gegen Sonnenuntergang auf die Dächer: Das Licht über der Stadt ist wunderschön. In der Kirche Schultern und Beine bedecken.",
       "segesta_desc": "Dorischer Tempel aus dem 5. Jh. v. Chr. mitten im Grünen, fast unversehrt. Einer der besterhaltenen griechischen Tempel der Welt.",
       "segesta_duration": "1–2 Stunden (mit dem Theater)",
-      "segesta_tip": "Etwa 30 Minuten von Trappeto: früh morgens oder am späten Nachmittag hinfahren.",
+      "segesta_tip": "Etwa 35 Minuten von Trappeto: früh morgens oder am späten Nachmittag hinfahren.",
       "beach_extra": "Die meistfotografierte Bucht der Ägadischen Inseln.",
       "beach_howto": "Tragflügelboot Trapani–Favignana, dann Rad oder Roller (etwa 4 km vom Hafen)",
       "beach_tip": "Keine Einrichtungen, kein Schatten: Wasser, Hut und Badeschuhe mitnehmen. Früh kommen: am Vormittag ist es schon voll."
