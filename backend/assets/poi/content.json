@@ -4325,7 +4325,7 @@
   "price": "Bosco gratis · Casina circa €5",
   "duration": "Mezza giornata",
   "how_to": "🚗 In auto da Trappeto circa 55 min (circa 55 km)",
-  "notes": "Visita la Casina e poi fai una passeggiata nel bosco: scarpe comode e acqua. D'estate è un'ottima fuga dal caldo.",
+  "notes": "Visita la Casina e poi fai una passeggiata nel bosco: scarpe comode e acqua. D'estate è un'ottima fuga dal caldo. A 15 km c'è Corleone, con il CIDMA, il museo della lotta alla mafia, e la Cascata delle Due Rocche.",
   "must_see": false,
   "maps_query": "Real Casina di Caccia di Ficuzza, Corleone, Sicilia",
   "to_verify": [
@@ -4339,7 +4339,7 @@
     "hours": "Wood always open · Lodge usually morning and early afternoon, varying opening times",
     "price": "Wood free · Lodge approx. €5",
     "duration": "Half a day",
-    "notes": "Visit the Lodge, then take a walk in the woods: comfortable shoes and water. In summer it's a great escape from the heat.",
+    "notes": "Visit the Lodge, then take a walk in the woods: comfortable shoes and water. In summer it's a great escape from the heat. 15 km away is Corleone, with CIDMA, the museum of the fight against the Mafia, and the Due Rocche waterfall.",
     "how_to": "🚗 By car from Trappeto approx. 55 min (approx. 55 km)"
    },
    "es": {
@@ -4347,7 +4347,7 @@
     "hours": "Bosque siempre accesible · Pabellón normalmente mañana y primera hora de la tarde, apertura variable",
     "price": "Bosque gratis · Pabellón aprox. 5 €",
     "duration": "Medio día",
-    "notes": "Visita el Pabellón y luego da un paseo por el bosque: calzado cómodo y agua. En verano es una gran escapada del calor.",
+    "notes": "Visita el Pabellón y luego da un paseo por el bosque: calzado cómodo y agua. En verano es una gran escapada del calor. A 15 km está Corleone, con el CIDMA, el museo de la lucha contra la mafia, y la cascada de las Due Rocche.",
     "how_to": "🚗 En coche desde Trappeto aprox. 55 min (aprox. 55 km)"
    },
    "fr": {
@@ -4355,7 +4355,7 @@
     "hours": "Bois toujours accessible · Pavillon en général le matin et en début d'après-midi, ouverture variable",
     "price": "Bois gratuit · Pavillon env. 5 €",
     "duration": "Une demi-journée",
-    "notes": "Visitez le Pavillon puis promenez-vous dans les bois : chaussures confortables et eau. L'été, c'est un excellent refuge contre la chaleur.",
+    "notes": "Visitez le Pavillon puis promenez-vous dans les bois : chaussures confortables et eau. L'été, c'est un excellent refuge contre la chaleur. À 15 km se trouve Corleone, avec le CIDMA, le musée de la lutte contre la mafia, et la cascade des Due Rocche.",
     "how_to": "🚗 En voiture depuis Trappeto env. 55 min (env. 55 km)"
    },
    "de": {
@@ -4363,7 +4363,7 @@
     "hours": "Wald immer zugänglich · Jagdschloss meist vormittags und am frühen Nachmittag, wechselnde Zeiten",
     "price": "Wald gratis · Jagdschloss ca. 5 €",
     "duration": "Ein halber Tag",
-    "notes": "Erst das Jagdschloss besichtigen, dann im Wald spazieren: bequeme Schuhe und Wasser. Im Sommer eine tolle Flucht vor der Hitze.",
+    "notes": "Erst das Jagdschloss besichtigen, dann im Wald spazieren: bequeme Schuhe und Wasser. Im Sommer eine tolle Flucht vor der Hitze. 15 km entfernt liegt Corleone mit dem CIDMA, dem Museum über den Kampf gegen die Mafia, und dem Wasserfall Due Rocche.",
     "how_to": "🚗 Mit dem Auto ab Trappeto ca. 55 min (ca. 55 km)"
    }
   },
@@ -4373,62 +4373,7 @@
    "price": "Bosco gratis · Casina circa €5",
    "duration": "Mezza giornata",
    "how_to": "🚗 In auto da Trappeto circa 55 min (circa 55 km)",
-   "notes": "Visita la Casina e poi fai una passeggiata nel bosco: scarpe comode e acqua. D'estate è un'ottima fuga dal caldo."
-  }
- },
- "Centro storico di Corleone": {
-  "description": "Borgo dell'entroterra tra chiese, cascate e torri saracene, oggi simbolo di riscatto. Il CIDMA racconta la storia della lotta alla mafia.",
-  "hours": "Sempre accessibile",
-  "price": "Gratis",
-  "duration": "Mezza giornata",
-  "how_to": "🚗 In auto da Trappeto circa 50 min (circa 55 km)",
-  "notes": "Non perdere la Cascata delle Due Rocche, a pochi passi dal centro.",
-  "must_see": false,
-  "maps_query": "Centro storico di Corleone, Corleone, Sicilia",
-  "to_verify": [
-   "how_to"
-  ],
-  "i18n": {
-   "en": {
-    "description": "An inland town of churches, waterfalls and Saracen towers, today a symbol of redemption. The CIDMA tells the story of the fight against the Mafia.",
-    "hours": "Always open",
-    "price": "Free",
-    "duration": "Half a day",
-    "notes": "Don't miss the Due Rocche waterfall, a few steps from the centre.",
-    "how_to": "🚗 By car from Trappeto approx. 50 min (approx. 55 km)"
-   },
-   "es": {
-    "description": "Pueblo del interior entre iglesias, cascadas y torres sarracenas, hoy símbolo de redención. El CIDMA cuenta la historia de la lucha contra la mafia.",
-    "hours": "Siempre accesible",
-    "price": "Gratis",
-    "duration": "Medio día",
-    "notes": "No te pierdas la cascada de las Due Rocche, a pocos pasos del centro.",
-    "how_to": "🚗 En coche desde Trappeto aprox. 50 min (aprox. 55 km)"
-   },
-   "fr": {
-    "description": "Bourg de l'arrière-pays entre églises, cascades et tours sarrasines, aujourd'hui symbole de rédemption. Le CIDMA raconte l'histoire de la lutte contre la mafia.",
-    "hours": "Toujours accessible",
-    "price": "Gratuit",
-    "duration": "Une demi-journée",
-    "notes": "Ne manquez pas la cascade des Due Rocche, à deux pas du centre.",
-    "how_to": "🚗 En voiture depuis Trappeto env. 50 min (env. 55 km)"
-   },
-   "de": {
-    "description": "Ort im Hinterland mit Kirchen, Wasserfällen und Sarazenentürmen, heute ein Symbol des Neuanfangs. Das CIDMA erzählt die Geschichte des Kampfes gegen die Mafia.",
-    "hours": "Immer zugänglich",
-    "price": "Gratis",
-    "duration": "Ein halber Tag",
-    "notes": "Den Wasserfall der Due Rocche nicht verpassen, wenige Schritte vom Zentrum.",
-    "how_to": "🚗 Mit dem Auto ab Trappeto ca. 50 min (ca. 55 km)"
-   }
-  },
-  "i18n_src": {
-   "description": "Borgo dell'entroterra tra chiese, cascate e torri saracene, oggi simbolo di riscatto. Il CIDMA racconta la storia della lotta alla mafia.",
-   "hours": "Sempre accessibile",
-   "price": "Gratis",
-   "duration": "Mezza giornata",
-   "notes": "Non perdere la Cascata delle Due Rocche, a pochi passi dal centro.",
-   "how_to": "🚗 In auto da Trappeto circa 50 min (circa 55 km)"
+   "notes": "Visita la Casina e poi fai una passeggiata nel bosco: scarpe comode e acqua. D'estate è un'ottima fuga dal caldo. A 15 km c'è Corleone, con il CIDMA, il museo della lotta alla mafia, e la Cascata delle Due Rocche."
   }
  },
  "Museo del Carretto Siciliano (Terrasini)": {
