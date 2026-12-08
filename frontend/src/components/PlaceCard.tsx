@@ -11,6 +11,7 @@ import { infoUpdatedLabel, poiText, TOURISM, type Poi } from "@/src/lib/queries"
 import { useItinerary } from "@/src/lib/itinerary";
 import { useBeaches } from "@/src/lib/beachData";
 import { router } from "expo-router";
+import { isUnesco } from "@/src/lib/themes";
 
 // Attraction card: photo with badges, description, practical info, tip, "add to itinerary" + map button.
 // `override` lets the free example cards use translated texts and a bundled photo.
@@ -78,13 +79,14 @@ export function PlaceCard({ poi, override, openable }: { poi: Poi; override?: Pl
           <Text style={[s.badge, s.badgeLight]}>
             {cat.emoji} {t(`map_page.categories.${poi.category}`)}
           </Text>
-          {poi.must_see || poi.tourism ? (
+          {poi.must_see || poi.tourism || isUnesco(poi.name) ? (
             <View style={s.right}>
               {poi.tourism ? (
                 <Text testID={`place-tourism-${poi.id}`} style={[s.badge, { backgroundColor: TOURISM[poi.tourism].color }]}>
                   {TOURISM[poi.tourism].label}
                 </Text>
               ) : null}
+              {isUnesco(poi.name) ? <Text testID={`place-unesco-${poi.id}`} style={[s.badge, s.badgeUnesco]}>UNESCO</Text> : null}
               {poi.must_see ? <Text style={[s.badge, s.badgeStar]}>{t("ui.ex.must")}</Text> : null}
             </View>
           ) : null}
@@ -192,6 +194,7 @@ const useStyles = makeStyles((c) => ({
   badge: { overflow: "hidden", fontSize: 12, fontWeight: "700", fontFamily: fonts.body, color: "#FFFFFF", backgroundColor: "rgba(28,26,24,0.82)", paddingHorizontal: 9, paddingVertical: 3, borderRadius: radius.pill },
   badgeLight: { backgroundColor: "rgba(255,255,255,0.93)", color: "#2C2A28" },
   badgeStar: { backgroundColor: "#9A5238" },
+  badgeUnesco: { backgroundColor: "#1D5FA8", color: "#FFFFFF" },
   right: { marginLeft: "auto", flexDirection: "row", flexWrap: "wrap", justifyContent: "flex-end", gap: 6 },
   credit: { position: "absolute", right: 6, bottom: 6, maxWidth: "92%", fontSize: 11, color: "#FFFFFF", backgroundColor: "rgba(0,0,0,0.55)", paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4, overflow: "hidden" },
   body: { padding: 14, gap: 8, flexGrow: 1 },

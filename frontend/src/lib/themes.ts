@@ -16,6 +16,34 @@ export const ARCHAEOLOGY = [
   "Museo del Satiro Danzante",
 ];
 
+/** "Arab-Norman Palermo and the Cathedral Churches of Cefalù and Monreale", UNESCO World Heritage since 2015. */
+export const UNESCO = [
+  "Palazzo dei Normanni e Cappella Palatina",
+  "Cattedrale di Palermo",
+  "Chiesa della Martorana",
+  "Chiesa di San Cataldo",
+  "San Giovanni degli Eremiti",
+  "Palazzo della Zisa",
+  "Ponte dell'Ammiraglio",
+  "Duomo di Monreale",
+  "Duomo di Cefalù",
+];
+
+export const THEMES = [
+  { key: "archaeology", names: ARCHAEOLOGY, title: "ui.zone.theme_archaeology", icon: "pillar" as const },
+  { key: "unesco", names: UNESCO, title: "ui.zone.theme_unesco", icon: "star-circle-outline" as const },
+];
+
+export const isUnesco = (name: string) => UNESCO.includes(name);
+
+const SAME_SQUARE: Note = {
+  it: "Una accanto all'altra in Piazza Bellini",
+  en: "Side by side on Piazza Bellini",
+  es: "Una junto a la otra en la Piazza Bellini",
+  fr: "Côte à côte sur la Piazza Bellini",
+  de: "Direkt nebeneinander an der Piazza Bellini",
+};
+
 const SAME_PARK: Note = {
   it: "Nello stesso parco archeologico",
   en: "In the same archaeological park",
@@ -26,6 +54,8 @@ const SAME_PARK: Note = {
 
 /** Why two sites belong together: "from|to" -> short line shown under the linked site. */
 const NOTES: Record<string, Note> = {
+  "Chiesa della Martorana|Chiesa di San Cataldo": SAME_SQUARE,
+  "Chiesa di San Cataldo|Chiesa della Martorana": SAME_SQUARE,
   "Tempio di Segesta|Teatro greco di Segesta": SAME_PARK,
   "Teatro greco di Segesta|Tempio di Segesta": SAME_PARK,
   "Parco archeologico di Selinunte|Cave di Cusa": {

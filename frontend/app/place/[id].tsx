@@ -15,6 +15,7 @@ import { useItinerary } from "@/src/lib/itinerary";
 import { imgUri } from "@/src/lib/api";
 import { useLayout } from "@/src/lib/layout";
 import { ThemePlaces, ZoneBeaches } from "@/src/components/BeachZone";
+import { isUnesco } from "@/src/lib/themes";
 
 export default function PlaceDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -78,6 +79,11 @@ export default function PlaceDetail() {
               {poi.tourism ? (
                 <View testID="place-tourism" style={[s.catBadge, { backgroundColor: TOURISM[poi.tourism].color }]}>
                   <Text style={[s.catTxt, { color: "#FFFFFF" }]}>{TOURISM[poi.tourism].label}</Text>
+                </View>
+              ) : null}
+              {isUnesco(poi.name) ? (
+                <View testID="place-unesco" style={[s.catBadge, { backgroundColor: "#1D5FA8" }]}>
+                  <Text style={[s.catTxt, { color: "#FFFFFF" }]}>UNESCO</Text>
                 </View>
               ) : null}
             </View>

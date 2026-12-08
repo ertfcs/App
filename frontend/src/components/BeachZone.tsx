@@ -12,7 +12,7 @@ import { api } from "@/src/lib/api";
 import { useBeaches, type MergedBeach } from "@/src/lib/beachData";
 import { usePois, type Poi } from "@/src/lib/queries";
 import { useHydrated } from "@/src/lib/layout";
-import { ARCHAEOLOGY, themeNote } from "@/src/lib/themes";
+import { THEMES, themeNote } from "@/src/lib/themes";
 
 /** Beaches and places within this distance are shown as "nearby". */
 export const NEAR_KM = 8;
@@ -27,7 +27,7 @@ function kmLabel(km: number, lang: string) {
   return km < 1 ? `${Math.max(100, Math.round(km * 10) * 100)} m` : `${km.toLocaleString(lang, { maximumFractionDigits: 1 })} km`;
 }
 
-type Row = { key: string; title: string; sub: string; note?: string; onPress: () => void; icon: "beach" | "map-marker" | "image-filter-hdr" | "pillar" };
+type Row = { key: string; title: string; sub: string; note?: string; onPress: () => void; icon: "beach" | "map-marker" | "image-filter-hdr" | "pillar" | "star-circle-outline" };
 
 function LinkRows({ title, rows, testID }: { title: string; rows: Row[]; testID: string }) {
   const s = useStyles();
@@ -86,26 +86,36 @@ export function ZoneBeaches({ poi }: { poi: Poi }) {
   );
 }
 
-/** On the page of an archaeological site: the other sites, nearest first, with why they belong together. */
+/** On the page of a site that belongs to a theme (archaeology, UNESCO): the other sites, nearest first, with why they belong together. */
 export function ThemePlaces({ poi }: { poi: Poi }) {
   const { t, i18n } = useTranslation();
   const pois = usePois();
-  const rows = useMemo(() => {
-    if (!ARCHAEOLOGY.includes(poi.name)) return [];
-    return (pois.data ?? [])
-      .filter((p) => p.id !== poi.id && ARCHAEOLOGY.includes(p.name) && p.lat && p.lng)
-      .map((p) => ({ p, km: kmBetween(poi, p) }))
-      .sort((a, b) => a.km - b.km)
-      .map(({ p, km }): Row => ({
-        key: p.id,
-        title: p.name,
-        sub: `${p.town ?? ""}${p.town ? " · " : ""}${kmLabel(km, i18n.language)}`,
-        note: themeNote(poi.name, p.name, i18n.language),
-        onPress: () => openPlace(p.id),
-        icon: "pillar",
-      }));
-  }, [pois.data, poi, i18n.language]);
-  return <LinkRows testID="theme-archaeology" title={t("ui.zone.theme_archaeology")} rows={rows} />;
+  const groups = useMemo(
+    () =>
+      THEMES.filter((th) => th.names.includes(poi.name)).map((th) => ({
+        th,
+        rows: (pois.data ?? [])
+          .filter((p) => p.id !== poi.id && th.names.includes(p.name) && p.lat && p.lng)
+          .map((p) => ({ p, km: kmBetween(poi, p) }))
+          .sort((a, b) => a.km - b.km)
+          .map(({ p, km }): Row => ({
+            key: p.id,
+            title: p.name,
+            sub: `${p.town ?? ""}${p.town ? " · " : ""}${kmLabel(km, i18n.language)}`,
+            note: themeNote(poi.name, p.name, i18n.language),
+            onPress: () => openPlace(p.id),
+            icon: th.icon,
+          })),
+      })),
+    [pois.data, poi, i18n.language],
+  );
+  return (
+    <>
+      {groups.map(({ th, rows }) => (
+        <LinkRows key={th.key} testID={`theme-${th.key}`} title={t(th.title)} rows={rows} />
+      ))}
+    </>
+  );
 }
 
 /** On a beach page: the reserve or island it is part of, then places worth seeing nearby. */
