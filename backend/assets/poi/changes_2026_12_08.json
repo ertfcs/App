@@ -1,0 +1,9 @@
+{
+ "date": "2026-12-08",
+ "note": "Decided with Matteo: \"Area archeologica di Solunto\" is called \"Scavi di Solunto\", the name guests know and search for. Same id, photo, itinerary entries and admin edits.",
+ "rename": {
+  "Area archeologica di Solunto": {
+   "new": "Scavi di Solunto"
+  }
+ }
+}

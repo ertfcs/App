@@ -9,7 +9,7 @@ export const ARCHAEOLOGY = [
   "Teatro greco di Segesta",
   "Parco archeologico di Selinunte",
   "Cave di Cusa",
-  "Area archeologica di Solunto",
+  "Scavi di Solunto",
   "Himera - Parco archeologico",
   "Isola di Mozia (Mothia)",
   "Museo Archeologico Salinas",
