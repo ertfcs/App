@@ -1049,41 +1049,41 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
  },
  "muffuletta": {
   "en": {
-   "description": "A soft, plain round loaf, the bread of the Day of the Dead: on the morning of 2 November Palermo has warm muffuletta for breakfast. For St Martin's Day it is also made with fennel seeds.",
+   "description": "A soft round loaf, often topped with sesame, the bread of the Day of the Dead: on the morning of 2 November Palermo has warm muffuletta for breakfast. For St Martin's Day it is also made with fennel seeds.",
    "ingredients": [
     "Flour and yeast",
     "Olive oil",
-    "Salt",
+    "Sesame",
     "Fennel seeds (for St Martin's Day)"
    ],
    "funFact": "It's eaten \"cunzata\": split open and dressed with oil, salt, pepper, oregano, anchovies and caciocavallo, or with fresh ricotta."
   },
   "es": {
-   "description": "Suave pan redondo y sencillo, el pan del Día de los Difuntos: la mañana del 2 de noviembre en Palermo se desayuna muffuletta caliente. Para San Martín también se prepara con semillas de hinojo.",
+   "description": "Suave pan redondo, a menudo cubierto de sésamo, el pan del Día de los Difuntos: la mañana del 2 de noviembre en Palermo se desayuna muffuletta caliente. Para San Martín también se prepara con semillas de hinojo.",
    "ingredients": [
     "Harina y levadura",
     "Aceite de oliva",
-    "Sal",
+    "Sésamo",
     "Semillas de hinojo (en San Martín)"
    ],
    "funFact": "Se come \"cunzata\": abierta y aliñada con aceite, sal, pimienta, orégano, anchoas y caciocavallo, o con ricotta fresca."
   },
   "fr": {
-   "description": "Pain rond, moelleux et nature, le pain de la fête des Morts : le matin du 2 novembre, à Palerme, on prend la muffuletta chaude au petit-déjeuner. Pour la Saint-Martin, on la prépare aussi aux graines de fenouil.",
+   "description": "Pain rond et moelleux, souvent couvert de sésame, le pain de la fête des Morts : le matin du 2 novembre, à Palerme, on prend la muffuletta chaude au petit-déjeuner. Pour la Saint-Martin, on la prépare aussi aux graines de fenouil.",
    "ingredients": [
     "Farine et levure",
     "Huile d'olive",
-    "Sel",
+    "Sésame",
     "Graines de fenouil (à la Saint-Martin)"
    ],
    "funFact": "Elle se mange « cunzata » : ouverte et garnie d'huile, sel, poivre, origan, anchois et caciocavallo, ou de ricotta fraîche."
   },
   "de": {
-   "description": "Weiches, schlichtes rundes Brot, das Brot zu Allerseelen: Am Morgen des 2. November frühstückt man in Palermo warme Muffuletta. Zum Martinstag wird sie auch mit Fenchelsamen gebacken.",
+   "description": "Weiches rundes Brot, oft mit Sesam bestreut, das Brot zu Allerseelen: Am Morgen des 2. November frühstückt man in Palermo warme Muffuletta. Zum Martinstag wird sie auch mit Fenchelsamen gebacken.",
    "ingredients": [
     "Mehl und Hefe",
     "Olivenöl",
-    "Salz",
+    "Sesam",
     "Fenchelsamen (zum Martinstag)"
    ],
    "funFact": "Man isst sie „cunzata“: aufgeschnitten und belegt mit Öl, Salz, Pfeffer, Oregano, Sardellen und Caciocavallo oder mit frischer Ricotta."

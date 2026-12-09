@@ -420,6 +420,11 @@
       "all": "Tutte",
       "none_title": "Nessun piatto",
       "none_fav": "Aggiungi i tuoi preferiti col cuore",
+      "diet_all": "Qualsiasi dieta",
+      "diet_gf": "Senza glutine",
+      "diet_lf": "Senza lattosio",
+      "diet_note": "In base alla ricetta tradizionale: ogni locale può prepararlo diversamente e ci può essere contaminazione. Se hai un'intolleranza chiedi sempre al locale.",
+      "diet_gf_note": "Molte specialità siciliane, come arancine, cannoli e panelle, si trovano anche in versione senza glutine nei locali specializzati. Per trovarli puoi usare l'app AIC Mobile dell'Associazione Italiana Celiachia, che segnala i locali del programma «Alimentazione Fuori Casa», formati per servire pasti senza glutine.",
       "none_results": "Nessun risultato",
       "lock_title": "Altri {{n}} piatti ti aspettano",
       "lock_text": "Inserisci il codice della prenotazione per sbloccare tutta la guida gastronomica."

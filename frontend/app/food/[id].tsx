@@ -65,7 +65,7 @@ export default function FoodDetail() {
           ) : (
             <LinearGradient colors={[colors.brandPrimary, colors.olive]} style={s.heroBg} />
           )}
-          <Text style={s.glyph}>{dish.icon}</Text>
+          {dishImageSource(dish.id, (dish as { image?: string }).image) ? null : <Text style={s.glyph}>{dish.icon}</Text>}
         </View>
 
         <View style={[s.body, layout.wide && { paddingHorizontal: 0, paddingTop: spacing.md }]}>

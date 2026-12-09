@@ -364,6 +364,11 @@
       "all": "All",
       "none_title": "No dishes",
       "none_fav": "Add your favourites with the heart",
+      "diet_all": "Any diet",
+      "diet_gf": "Gluten-free",
+      "diet_lf": "Lactose-free",
+      "diet_note": "Based on the traditional recipe: every place may prepare it differently and cross-contamination is possible. If you have an intolerance, always ask the restaurant.",
+      "diet_gf_note": "Many Sicilian specialities, such as arancine, cannoli and panelle, are also made gluten-free in specialised places. To find them you can use the AIC Mobile app of the Italian Coeliac Association, which lists the places in its \"Alimentazione Fuori Casa\" programme, trained to serve gluten-free meals.",
       "none_results": "No results",
       "lock_title": "{{n}} more dishes are waiting for you",
       "lock_text": "Enter your booking code to unlock the whole food guide."

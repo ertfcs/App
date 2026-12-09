@@ -364,6 +364,11 @@
       "all": "Alle",
       "none_title": "Keine Gerichte",
       "none_fav": "Füge Favoriten mit dem Herz hinzu",
+      "diet_all": "Jede Ernährung",
+      "diet_gf": "Glutenfrei",
+      "diet_lf": "Laktosefrei",
+      "diet_note": "Nach dem traditionellen Rezept: Jedes Lokal kann es anders zubereiten, Kontamination ist möglich. Bei einer Unverträglichkeit immer im Lokal nachfragen.",
+      "diet_gf_note": "Viele sizilianische Spezialitäten wie Arancine, Cannoli und Panelle gibt es in spezialisierten Lokalen auch glutenfrei. Finden kannst du sie mit der App AIC Mobile des Italienischen Zöliakie-Verbands, die die Lokale des Programms „Alimentazione Fuori Casa“ anzeigt, die für glutenfreie Mahlzeiten geschult sind.",
       "none_results": "Keine Ergebnisse",
       "lock_title": "{{n}} weitere Gerichte warten auf dich",
       "lock_text": "Gib den Buchungscode ein, um den ganzen Kulinarik-Führer freizuschalten."

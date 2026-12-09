@@ -16,6 +16,7 @@ import { culinaryData } from "@/src/lib/culinary";
 import { useDishes, foodCategories, MergedDish } from "@/src/lib/dishes";
 import { useFavorites } from "@/src/lib/favorites";
 import { useLayout, useScreenSize } from "@/src/lib/layout";
+import { Diet, matchesDiet } from "@/src/lib/diet";
 
 export default function FoodList() {
   const layout = useLayout();
@@ -26,18 +27,25 @@ export default function FoodList() {
   const dishes = useDishes();
   const [cat, setCat] = useState("All");
   const [favOnly, setFavOnly] = useState(false);
+  const [diet, setDiet] = useState<Diet>("all");
   const { unlocked } = useGuestAccess();
   const { width } = useScreenSize();
   const cols = width >= 1100 ? 3 : width >= 600 ? 2 : 1;
 
+  const dietChips = [
+    { key: "all", label: t("ui.food.diet_all") },
+    { key: "gf", label: t("ui.food.diet_gf") },
+    { key: "lf", label: t("ui.food.diet_lf") },
+  ];
   const chips = foodCategories.map((c) => ({ key: c, label: c === "All" ? t("ui.food.all") : c }));
 
   const filtered = useMemo(() => {
     let list = dishes.data ?? [];
     if (favOnly) list = list.filter((d) => favorites.includes(d.id));
     if (cat !== "All") list = list.filter((d) => d.category === cat);
+    if (diet !== "all") list = list.filter((d) => matchesDiet(d.id, diet));
     return list;
-  }, [cat, favOnly, favorites, dishes.data]);
+  }, [cat, diet, favOnly, favorites, dishes.data]);
 
   const renderItem = ({ item }: { item: MergedDish }) => (
     <View style={{ flex: 1, paddingHorizontal: cols > 1 ? 0 : spacing.md }}>
@@ -88,6 +96,16 @@ export default function FoodList() {
               <>
                 <UnlockedNote />
                 <ChipRow items={chips} selected={cat} onSelect={setCat} />
+                <ChipRow items={dietChips} selected={diet} onSelect={(k) => setDiet(k as Diet)} />
+                {diet !== "all" ? (
+                  <View style={s.dietNote} testID="diet-note">
+                    <Icon name="information-outline" size={18} color={colors.brand} />
+                    <View style={{ flex: 1, gap: 6 }}>
+                      <Text style={s.dietTxt}>{t("ui.food.diet_note")}</Text>
+                      {diet === "gf" ? <Text style={s.dietTxt}>{t("ui.food.diet_gf_note")}</Text> : null}
+                    </View>
+                  </View>
+                ) : null}
               </>
             ) : (
               <View style={{ gap: spacing.md, paddingTop: spacing.md }}>
@@ -123,6 +141,8 @@ export default function FoodList() {
 const useStyles = makeStyles((c) => ({
   freeLabel: { color: c.olive, fontSize: 12, fontWeight: "700", letterSpacing: 1, textTransform: "uppercase", fontFamily: fonts.body, paddingHorizontal: spacing.md, paddingTop: spacing.md },
   screen: { flex: 1, backgroundColor: c.surface },
+  dietNote: { flexDirection: "row", gap: 10, marginHorizontal: spacing.md, marginTop: spacing.sm, padding: spacing.md, borderRadius: radius.md, backgroundColor: c.surfaceTertiary, borderWidth: 1, borderColor: c.border },
+  dietTxt: { color: c.onSurfaceSecondary, fontSize: 14, lineHeight: 20, fontFamily: fonts.body },
   favFilter: { width: 40, height: 40, borderRadius: radius.pill, backgroundColor: c.surfaceTertiary, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: c.border },
   cover: { margin: spacing.md, borderRadius: radius.lg, overflow: "hidden", minHeight: 130 },
   coverBg: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 },

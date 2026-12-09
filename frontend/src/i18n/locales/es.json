@@ -364,6 +364,11 @@
       "all": "Todas",
       "none_title": "Ningún plato",
       "none_fav": "Añade tus favoritos con el corazón",
+      "diet_all": "Cualquier dieta",
+      "diet_gf": "Sin gluten",
+      "diet_lf": "Sin lactosa",
+      "diet_note": "Según la receta tradicional: cada local puede prepararlo de forma distinta y puede haber contaminación. Si tienes una intolerancia, pregunta siempre en el local.",
+      "diet_gf_note": "Muchas especialidades sicilianas, como arancine, cannoli y panelle, también se encuentran sin gluten en locales especializados. Para encontrarlos puedes usar la app AIC Mobile de la Asociación Italiana de Celiaquía, que indica los locales del programa «Alimentazione Fuori Casa», formados para servir comidas sin gluten.",
       "none_results": "Sin resultados",
       "lock_title": "Te esperan {{n}} platos más",
       "lock_text": "Introduce el código de la reserva para desbloquear toda la guía gastronómica."
