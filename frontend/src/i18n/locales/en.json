@@ -357,7 +357,15 @@
       "all_beaches": "All beaches"
     },
     "food": {
-      "title": "Sicilian cuisine",
+      "title": "Food guide",
+      "search_ph": "Search dish, ingredient, area…",
+      "filters": "Filters",
+      "zone": "Area",
+      "diet": "Diet",
+      "show_n_one": "Show 1 dish",
+      "show_n_other": "Show {{count}} dishes",
+      "count_one": "1 dish",
+      "count_other": "{{count}} dishes",
       "kicker": "Palermo & Trapani",
       "cover_title": "Culinary guide to the flavours of the provinces of Palermo and Trapani",
       "cover_sub": "Specialities from the provinces of Palermo and Trapani.",

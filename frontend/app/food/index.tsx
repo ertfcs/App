@@ -8,7 +8,7 @@ import { DishCard } from "@/src/components/GuideCards";
 import { LinearGradient } from "expo-linear-gradient";
 
 import { Header } from "@/src/components/Header";
-import { ChipRow, EmptyState } from "@/src/components/ui";
+import { EmptyState, Field } from "@/src/components/ui";
 import { Icon } from "@/src/components/Icon";
 import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
@@ -28,24 +28,40 @@ export default function FoodList() {
   const [cat, setCat] = useState("All");
   const [favOnly, setFavOnly] = useState(false);
   const [diet, setDiet] = useState<Diet>("all");
+  const [q, setQ] = useState("");
+  const [panel, setPanel] = useState(false);
   const { unlocked } = useGuestAccess();
   const { width } = useScreenSize();
   const cols = width >= 1100 ? 3 : width >= 600 ? 2 : 1;
 
-  const dietChips = [
-    { key: "all", label: t("ui.food.diet_all") },
+  const dietOpts: { key: Diet; label: string }[] = [
     { key: "gf", label: t("ui.food.diet_gf") },
     { key: "lf", label: t("ui.food.diet_lf") },
   ];
-  const chips = foodCategories.map((c) => ({ key: c, label: c === "All" ? t("ui.food.all") : c }));
+  const zones = foodCategories.filter((c) => c !== "All");
+  const norm = (x: string) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
   const filtered = useMemo(() => {
     let list = dishes.data ?? [];
     if (favOnly) list = list.filter((d) => favorites.includes(d.id));
     if (cat !== "All") list = list.filter((d) => d.category === cat);
     if (diet !== "all") list = list.filter((d) => matchesDiet(d.id, diet));
+    if (q.trim()) {
+      const needle = norm(q.trim());
+      list = list.filter((d) =>
+        norm([d.name, d.region, d.category, d.description, ...(d.ingredients ?? [])].join(" ")).includes(needle),
+      );
+    }
     return list;
-  }, [cat, diet, favOnly, favorites, dishes.data]);
+  }, [cat, diet, q, favOnly, favorites, dishes.data]);
+  const nFilters = (cat !== "All" ? 1 : 0) + (diet !== "all" ? 1 : 0);
+
+  const Pill = ({ label, active, onPress, testID, icon }: { label: string; active: boolean; onPress: () => void; testID: string; icon?: string }) => (
+    <Pressable testID={testID} onPress={onPress} style={[s.pill, active && s.pillOn]}>
+      {icon ? <Icon name={icon as any} size={16} color={active ? colors.onBrandPrimary : colors.onSurfaceTertiary} /> : null}
+      <Text style={[s.pillTxt, { color: active ? colors.onBrandPrimary : colors.onSurfaceTertiary }]}>{label}</Text>
+    </Pressable>
+  );
 
   const renderItem = ({ item }: { item: MergedDish }) => (
     <View style={{ flex: 1, paddingHorizontal: cols > 1 ? 0 : spacing.md }}>
@@ -57,7 +73,7 @@ export default function FoodList() {
     <View style={s.screen}>
       <Header
         title={t("ui.food.title")}
-        kicker={t("ui.food.kicker")}
+        kicker={t("services.kicker")}
         showBack
         right={
           <Pressable
@@ -70,6 +86,37 @@ export default function FoodList() {
           </Pressable>
         }
       />
+      {unlocked ? (
+        <View style={layout.content}>
+          <View style={s.searchWrap}>
+            <Field value={q} onChangeText={setQ} placeholder={t("ui.food.search_ph")} icon="magnify" testID="food-search" />
+          </View>
+          <View style={s.filterRow}>
+            <Pill testID="food-filters" label={nFilters ? `${t("ui.food.filters")} · ${nFilters}` : t("ui.food.filters")} icon="tune-variant" active={panel || nFilters > 0} onPress={() => setPanel((v) => !v)} />
+            {cat !== "All" ? <Pill testID="clear-zone" label={`${cat}  ✕`} active={false} onPress={() => setCat("All")} /> : null}
+            {diet !== "all" ? <Pill testID="clear-diet" label={`${t(`ui.food.diet_${diet}`)}  ✕`} active={false} onPress={() => setDiet("all")} /> : null}
+          </View>
+          {panel ? (
+            <View style={s.panel} testID="filter-panel">
+              <Text style={s.panelHead}>{t("ui.food.zone")}</Text>
+              <View style={s.wrap}>
+                {zones.map((z) => (
+                  <Pill key={z} testID={`zone-${z}`} label={z} active={cat === z} onPress={() => setCat(cat === z ? "All" : z)} />
+                ))}
+              </View>
+              <Text style={s.panelHead}>{t("ui.food.diet")}</Text>
+              <View style={s.wrap}>
+                {dietOpts.map((o) => (
+                  <Pill key={o.key} testID={`chip-${o.key}`} label={o.label} active={diet === o.key} onPress={() => setDiet(diet === o.key ? "all" : o.key)} />
+                ))}
+              </View>
+              <Pressable testID="filters-done" onPress={() => setPanel(false)} style={s.done}>
+                <Text style={s.doneTxt}>{t("ui.food.show_n", { count: filtered.length })}</Text>
+              </Pressable>
+            </View>
+          ) : null}
+        </View>
+      ) : null}
       <FlatList
         testID="food-list"
         data={unlocked ? filtered : []}
@@ -82,18 +129,19 @@ export default function FoodList() {
         showsVerticalScrollIndicator={false}
         ListHeaderComponent={
           <View>
-            <View style={s.cover}>
-              <LinearGradient colors={[colors.brandPrimary, colors.olive]} style={s.coverBg} />
-              <View style={s.coverContent}>
-                <Icon name="silverware-fork-knife" size={28} color="#fff" />
-                <Text style={s.coverTitle}>{t("ui.food.cover_title")}</Text>
+            {unlocked ? null : (
+              <View style={s.cover}>
+                <LinearGradient colors={[colors.brandPrimary, colors.olive]} style={s.coverBg} />
+                <View style={s.coverContent}>
+                  <Icon name="silverware-fork-knife" size={28} color="#fff" />
+                  <Text style={s.coverTitle}>{t("ui.food.cover_title")}</Text>
+                </View>
               </View>
-            </View>
+            )}
             {unlocked ? (
               <>
                 <UnlockedNote />
-                <ChipRow items={chips} selected={cat} onSelect={setCat} />
-                <ChipRow items={dietChips} selected={diet} onSelect={(k) => setDiet(k as Diet)} />
+                <Text style={s.count}>{t("ui.food.count", { count: filtered.length })}</Text>
                 {diet === "gf" ? (
                   <View style={s.dietNote} testID="diet-note">
                     <Icon name="information-outline" size={18} color={colors.brand} />
@@ -135,6 +183,17 @@ export default function FoodList() {
 const useStyles = makeStyles((c) => ({
   freeLabel: { color: c.olive, fontSize: 12, fontWeight: "700", letterSpacing: 1, textTransform: "uppercase", fontFamily: fonts.body, paddingHorizontal: spacing.md, paddingTop: spacing.md },
   screen: { flex: 1, backgroundColor: c.surface },
+  searchWrap: { paddingHorizontal: spacing.md, paddingTop: spacing.sm },
+  filterRow: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm, paddingHorizontal: spacing.md, paddingTop: spacing.sm },
+  pill: { height: 38, borderRadius: radius.pill, paddingHorizontal: spacing.md, flexDirection: "row", alignItems: "center", gap: 6, borderWidth: 1, borderColor: c.border, backgroundColor: c.surfaceTertiary },
+  pillOn: { backgroundColor: c.brandPrimary, borderColor: c.brandPrimary },
+  pillTxt: { fontSize: 14, fontWeight: "600", fontFamily: fonts.body },
+  panel: { margin: spacing.md, marginBottom: 0, padding: spacing.md, borderRadius: radius.lg, borderWidth: 1, borderColor: c.border, backgroundColor: c.surfaceSecondary, gap: spacing.sm },
+  panelHead: { color: c.muted, fontSize: 12, fontFamily: fonts.body, textTransform: "uppercase", letterSpacing: 1, marginTop: 4 },
+  wrap: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
+  done: { marginTop: spacing.sm, height: 44, borderRadius: radius.pill, backgroundColor: c.brandPrimary, alignItems: "center", justifyContent: "center" },
+  doneTxt: { color: c.onBrandPrimary, fontSize: 15, fontWeight: "700", fontFamily: fonts.body },
+  count: { color: c.muted, fontSize: 12, fontFamily: fonts.body, textTransform: "uppercase", letterSpacing: 1, paddingHorizontal: spacing.md, marginTop: spacing.sm },
   dietNote: { flexDirection: "row", gap: 10, marginHorizontal: spacing.md, marginTop: spacing.sm, padding: spacing.md, borderRadius: radius.md, backgroundColor: c.surfaceTertiary, borderWidth: 1, borderColor: c.border },
   dietTxt: { color: c.onSurfaceSecondary, fontSize: 14, lineHeight: 20, fontFamily: fonts.body },
   favFilter: { width: 40, height: 40, borderRadius: radius.pill, backgroundColor: c.surfaceTertiary, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: c.border },

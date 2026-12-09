@@ -357,7 +357,15 @@
       "all_beaches": "Alle Strände"
     },
     "food": {
-      "title": "Sizilianische Küche",
+      "title": "Kulinarischer Führer",
+      "search_ph": "Gericht, Zutat, Gegend suchen…",
+      "filters": "Filter",
+      "zone": "Gegend",
+      "diet": "Ernährung",
+      "show_n_one": "1 Gericht zeigen",
+      "show_n_other": "{{count}} Gerichte zeigen",
+      "count_one": "1 Gericht",
+      "count_other": "{{count}} Gerichte",
       "kicker": "Palermo & Trapani",
       "cover_title": "Kulinarischer Führer zu den Aromen der Provinzen Palermo und Trapani",
       "cover_sub": "Spezialitäten aus den Provinzen Palermo und Trapani.",

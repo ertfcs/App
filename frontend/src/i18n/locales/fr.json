@@ -357,7 +357,15 @@
       "all_beaches": "Toutes les plages"
     },
     "food": {
-      "title": "Cuisine sicilienne",
+      "title": "Guide culinaire",
+      "search_ph": "Chercher un plat, un ingrédient, une zone…",
+      "filters": "Filtres",
+      "zone": "Zone",
+      "diet": "Régime",
+      "show_n_one": "Voir 1 plat",
+      "show_n_other": "Voir {{count}} plats",
+      "count_one": "1 plat",
+      "count_other": "{{count}} plats",
       "kicker": "Palerme & Trapani",
       "cover_title": "Guide culinaire des saveurs des provinces de Palerme et de Trapani",
       "cover_sub": "Spécialités des provinces de Palerme et de Trapani.",

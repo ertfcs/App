@@ -413,7 +413,15 @@
       "all_beaches": "Tutte le spiagge"
     },
     "food": {
-      "title": "Cucina siciliana",
+      "title": "Guida culinaria",
+      "search_ph": "Cerca piatto, ingrediente, zona…",
+      "filters": "Filtri",
+      "zone": "Zona",
+      "diet": "Dieta",
+      "show_n_one": "Mostra 1 piatto",
+      "show_n_other": "Mostra {{count}} piatti",
+      "count_one": "1 piatto",
+      "count_other": "{{count}} piatti",
       "kicker": "Palermo & Trapani",
       "cover_title": "Guida culinaria ai sapori del territorio della provincia di Palermo e Trapani",
       "cover_sub": "Specialità del territorio della provincia di Palermo e di Trapani.",
