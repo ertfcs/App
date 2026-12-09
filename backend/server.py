@@ -1133,7 +1133,8 @@ DISH_PHOTOS = ROOT_DIR / "assets" / "dishes" / "photos"
 
 async def apply_dish_photos() -> int:
     """Attach the dish photos bundled in assets/dishes/photos (dish_photos.json: dish id -> file, credit).
-    Each is attached once, only to a dish without its own photo; an admin change is never overwritten."""
+    Each is attached once, only to a dish without its own photo; an admin change is never overwritten,
+    except by an entry with a version "v", which replaces the photo once (used to swap a bundled photo)."""
     index = DISH_PHOTOS / "dish_photos.json"
     if not index.exists():
         return 0
@@ -1141,10 +1142,12 @@ async def apply_dish_photos() -> int:
     done = set(done_doc.get("done", []))
     added = 0
     for dish_id, info in json.loads(index.read_text(encoding="utf-8")).items():
-        if dish_id in done:
+        # "v": a newer bundled photo that replaces an earlier bundled one (applied once per version)
+        key = f"{dish_id}@v{info['v']}" if info.get("v") else dish_id
+        if key in done:
             continue
         o = await db.dish_overrides.find_one({"id": dish_id}, {"_id": 0, "image": 1}) or {}
-        if not o.get("image"):
+        if not o.get("image") or info.get("v"):
             data = (DISH_PHOTOS / info["file"]).read_bytes()
             url = await store_photo_bytes(data, "image/jpeg", info["file"])
             patch = {"id": dish_id, "image": url}
@@ -1152,7 +1155,7 @@ async def apply_dish_photos() -> int:
                 patch["image_credit"] = info["credit"]
             await db.dish_overrides.update_one({"id": dish_id}, {"$set": patch}, upsert=True)
             added += 1
-        done.add(dish_id)
+        done.add(key)
         await db.app_meta.update_one({"_id": "dish_photos_seed"}, {"$set": {"done": sorted(done)}}, upsert=True)
     return added
 
