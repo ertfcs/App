@@ -588,6 +588,9 @@ async def startup_event():
         n_beach = await apply_beach_photos()
         if n_beach:
             logger.info("Attached %d bundled photos to beaches", n_beach)
+        n_dish = await apply_dish_photos()
+        if n_dish:
+            logger.info("Attached %d bundled photos to dishes", n_dish)
     except Exception as e:
         logger.warning("Bundled attraction photos not attached (will retry at next start): %s", e)
     await apply_poi_tourism()
@@ -1123,6 +1126,34 @@ async def apply_beach_photos() -> int:
             added += 1
         done.add(beach_id)
         await db.app_meta.update_one({"_id": "beach_photos_seed"}, {"$set": {"done": sorted(done)}}, upsert=True)
+    return added
+
+DISH_PHOTOS = ROOT_DIR / "assets" / "dishes" / "photos"
+
+
+async def apply_dish_photos() -> int:
+    """Attach the dish photos bundled in assets/dishes/photos (dish_photos.json: dish id -> file, credit).
+    Each is attached once, only to a dish without its own photo; an admin change is never overwritten."""
+    index = DISH_PHOTOS / "dish_photos.json"
+    if not index.exists():
+        return 0
+    done_doc = await db.app_meta.find_one({"_id": "dish_photos_seed"}) or {}
+    done = set(done_doc.get("done", []))
+    added = 0
+    for dish_id, info in json.loads(index.read_text(encoding="utf-8")).items():
+        if dish_id in done:
+            continue
+        o = await db.dish_overrides.find_one({"id": dish_id}, {"_id": 0, "image": 1}) or {}
+        if not o.get("image"):
+            data = (DISH_PHOTOS / info["file"]).read_bytes()
+            url = await store_photo_bytes(data, "image/jpeg", info["file"])
+            patch = {"id": dish_id, "image": url}
+            if info.get("credit"):
+                patch["image_credit"] = info["credit"]
+            await db.dish_overrides.update_one({"id": dish_id}, {"$set": patch}, upsert=True)
+            added += 1
+        done.add(dish_id)
+        await db.app_meta.update_one({"_id": "dish_photos_seed"}, {"$set": {"done": sorted(done)}}, upsert=True)
     return added
 
 
