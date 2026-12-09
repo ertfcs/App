@@ -361,6 +361,8 @@
       "search_ph": "Buscar plato, ingrediente, zona…",
       "filters": "Filtros",
       "zone": "Zona",
+      "prov_pa": "Provincia de Palermo",
+      "prov_tp": "Provincia de Trapani",
       "diet": "Dieta",
       "show_n_one": "Ver 1 plato",
       "show_n_other": "Ver {{count}} platos",

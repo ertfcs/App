@@ -361,6 +361,8 @@
       "search_ph": "Gericht, Zutat, Gegend suchen…",
       "filters": "Filter",
       "zone": "Gegend",
+      "prov_pa": "Provinz Palermo",
+      "prov_tp": "Provinz Trapani",
       "diet": "Ernährung",
       "show_n_one": "1 Gericht zeigen",
       "show_n_other": "{{count}} Gerichte zeigen",

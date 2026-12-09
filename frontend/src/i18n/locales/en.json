@@ -361,6 +361,8 @@
       "search_ph": "Search dish, ingredient, area…",
       "filters": "Filters",
       "zone": "Area",
+      "prov_pa": "Province of Palermo",
+      "prov_tp": "Province of Trapani",
       "diet": "Diet",
       "show_n_one": "Show 1 dish",
       "show_n_other": "Show {{count}} dishes",

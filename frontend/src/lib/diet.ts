@@ -18,3 +18,10 @@ export type Diet = "all" | "gf" | "lf";
 export function matchesDiet(id: string, diet: Diet) {
   return diet === "all" || (diet === "gf" ? GLUTEN_FREE : LACTOSE_FREE).has(id);
 }
+
+export type Province = "PA" | "TP";
+// Province of a dish from its region text: "(TP)" or "Trapani" -> Trapani, everything else -> Palermo.
+export function provinceOf(d: { region?: string; category?: string }): Province {
+  const txt = `${d.region ?? ""} ${d.category ?? ""}`;
+  return /\(TP\)|Trapani/.test(txt) ? "TP" : "PA";
+}

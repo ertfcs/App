@@ -361,6 +361,8 @@
       "search_ph": "Chercher un plat, un ingrédient, une zone…",
       "filters": "Filtres",
       "zone": "Zone",
+      "prov_pa": "Province de Palerme",
+      "prov_tp": "Province de Trapani",
       "diet": "Régime",
       "show_n_one": "Voir 1 plat",
       "show_n_other": "Voir {{count}} plats",
