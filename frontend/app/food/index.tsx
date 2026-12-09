@@ -88,7 +88,7 @@ export default function FoodList() {
                 <Icon name="silverware-fork-knife" size={28} color="#fff" />
                 <Text style={s.coverTitle}>{t("ui.food.cover_title")}</Text>
                 <Text style={s.coverSub}>
-                  {t("ui.food.cover_sub", { n: culinaryData.length })}
+                  {t("ui.food.cover_sub")}
                 </Text>
               </View>
             </View>
