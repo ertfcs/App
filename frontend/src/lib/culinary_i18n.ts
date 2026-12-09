@@ -1049,46 +1049,90 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
  },
  "muffuletta": {
   "en": {
-   "description": "A soft round loaf flavoured with wild fennel seeds, traditionally eaten on St Martin's Day.",
+   "description": "A soft, plain round loaf, the bread of the Day of the Dead: on the morning of 2 November Palermo has warm muffuletta for breakfast. For St Martin's Day it is also made with fennel seeds.",
    "ingredients": [
     "Flour and yeast",
-    "Fennel seeds",
     "Olive oil",
-    "Anchovies and caciocavallo"
+    "Salt",
+    "Fennel seeds (for St Martin's Day)"
    ],
-   "funFact": "It's eaten warm with oil, salt, pepper, anchovies and caciocavallo, or with fresh ricotta."
+   "funFact": "It's eaten \"cunzata\": split open and dressed with oil, salt, pepper, oregano, anchovies and caciocavallo, or with fresh ricotta."
   },
   "es": {
-   "description": "Suave pan redondo aromatizado con semillas de hinojo silvestre, tradicionalmente tomado el día de San Martín.",
+   "description": "Suave pan redondo y sencillo, el pan del Día de los Difuntos: la mañana del 2 de noviembre en Palermo se desayuna muffuletta caliente. Para San Martín también se prepara con semillas de hinojo.",
    "ingredients": [
     "Harina y levadura",
-    "Semillas de hinojo",
     "Aceite de oliva",
-    "Anchoas y caciocavallo"
+    "Sal",
+    "Semillas de hinojo (en San Martín)"
    ],
-   "funFact": "Se come caliente con aceite, sal, pimienta, anchoas y caciocavallo, o con ricotta fresca."
+   "funFact": "Se come \"cunzata\": abierta y aliñada con aceite, sal, pimienta, orégano, anchoas y caciocavallo, o con ricotta fresca."
   },
   "fr": {
-   "description": "Pain rond et moelleux parfumé aux graines de fenouil sauvage, traditionnellement dégusté à la Saint-Martin.",
+   "description": "Pain rond, moelleux et nature, le pain de la fête des Morts : le matin du 2 novembre, à Palerme, on prend la muffuletta chaude au petit-déjeuner. Pour la Saint-Martin, on la prépare aussi aux graines de fenouil.",
    "ingredients": [
     "Farine et levure",
-    "Graines de fenouil",
     "Huile d'olive",
-    "Anchois et caciocavallo"
+    "Sel",
+    "Graines de fenouil (à la Saint-Martin)"
    ],
-   "funFact": "On le mange chaud avec huile, sel, poivre, anchois et caciocavallo, ou avec de la ricotta fraîche."
+   "funFact": "Elle se mange « cunzata » : ouverte et garnie d'huile, sel, poivre, origan, anchois et caciocavallo, ou de ricotta fraîche."
   },
   "de": {
-   "description": "Weiches rundes Brot mit wilden Fenchelsamen, traditionell am Martinstag gegessen.",
+   "description": "Weiches, schlichtes rundes Brot, das Brot zu Allerseelen: Am Morgen des 2. November frühstückt man in Palermo warme Muffuletta. Zum Martinstag wird sie auch mit Fenchelsamen gebacken.",
    "ingredients": [
     "Mehl und Hefe",
-    "Fenchelsamen",
     "Olivenöl",
-    "Sardellen und Caciocavallo"
+    "Salz",
+    "Fenchelsamen (zum Martinstag)"
    ],
-   "funFact": "Man isst es warm mit Öl, Salz, Pfeffer, Sardellen und Caciocavallo oder mit frischem Ricotta."
+   "funFact": "Man isst sie „cunzata“: aufgeschnitten und belegt mit Öl, Salz, Pfeffer, Oregano, Sardellen und Caciocavallo oder mit frischer Ricotta."
   }
  },
+ "muffuletta-trapanese": {
+  "en": {
+   "description": "The Trapani version of the muffuletta: a soft round loaf scented with anise seeds, sometimes with raisins.",
+   "ingredients": [
+    "Flour and yeast",
+    "Anise seeds",
+    "Raisins (sometimes)",
+    "Olive oil"
+   ],
+   "funFact": "It's eaten \"cunzata\" with mortadella, or simply with new olive oil, salt and pepper."
+  },
+  "es": {
+   "description": "La versión trapanesa de la muffuletta: suave pan redondo perfumado con semillas de anís, a veces con pasas.",
+   "ingredients": [
+    "Harina y levadura",
+    "Semillas de anís",
+    "Pasas (a veces)",
+    "Aceite de oliva"
+   ],
+   "funFact": "Se come \"cunzata\" con mortadela, o simplemente con aceite nuevo, sal y pimienta."
+  },
+  "fr": {
+   "description": "La version de Trapani de la muffuletta : pain rond et moelleux parfumé aux graines d'anis, parfois aux raisins secs.",
+   "ingredients": [
+    "Farine et levure",
+    "Graines d'anis",
+    "Raisins secs (parfois)",
+    "Huile d'olive"
+   ],
+   "funFact": "Elle se mange « cunzata » avec de la mortadelle, ou simplement avec de l'huile nouvelle, du sel et du poivre."
+  },
+  "de": {
+   "description": "Die Trapaneser Variante der Muffuletta: weiches rundes Brot mit Anissamen, manchmal mit Rosinen.",
+   "ingredients": [
+    "Mehl und Hefe",
+    "Anissamen",
+    "Rosinen (manchmal)",
+    "Olivenöl"
+   ],
+   "funFact": "Man isst sie „cunzata“ mit Mortadella oder einfach mit neuem Olivenöl, Salz und Pfeffer."
+  }
+ },
+
+
  "purpu-vugghiutu": {
   "en": {
    "description": "Fresh octopus boiled to perfection at kiosks in the seaside villages (Mondello and Sferracavallo) and served in pieces with lemon.",
