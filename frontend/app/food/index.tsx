@@ -97,13 +97,10 @@ export default function FoodList() {
                 <UnlockedNote />
                 <ChipRow items={chips} selected={cat} onSelect={setCat} />
                 <ChipRow items={dietChips} selected={diet} onSelect={(k) => setDiet(k as Diet)} />
-                {diet !== "all" ? (
+                {diet === "gf" ? (
                   <View style={s.dietNote} testID="diet-note">
                     <Icon name="information-outline" size={18} color={colors.brand} />
-                    <View style={{ flex: 1, gap: 6 }}>
-                      <Text style={s.dietTxt}>{t("ui.food.diet_note")}</Text>
-                      {diet === "gf" ? <Text style={s.dietTxt}>{t("ui.food.diet_gf_note")}</Text> : null}
-                    </View>
+                    <Text style={[s.dietTxt, { flex: 1 }]}>{t("ui.food.diet_gf_note")}</Text>
                   </View>
                 ) : null}
               </>
