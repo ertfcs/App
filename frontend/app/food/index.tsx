@@ -87,9 +87,6 @@ export default function FoodList() {
               <View style={s.coverContent}>
                 <Icon name="silverware-fork-knife" size={28} color="#fff" />
                 <Text style={s.coverTitle}>{t("ui.food.cover_title")}</Text>
-                <Text style={s.coverSub}>
-                  {t("ui.food.cover_sub")}
-                </Text>
               </View>
             </View>
             {unlocked ? (
