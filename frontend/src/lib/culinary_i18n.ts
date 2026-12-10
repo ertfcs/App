@@ -1603,11 +1603,10 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
  },
  "sfincione-bagherese": {
   "en": {
-   "description": "The refined white version of sfincione. No tomato: the dough holds fresh tuma cheese, ricotta, stewed onion, anchovies and toasted breadcrumbs.",
+   "description": "The refined white version of sfincione. No tomato: the dough holds fresh tuma cheese or ricotta, stewed onion, anchovies and toasted breadcrumbs.",
    "ingredients": [
     "Focaccia dough",
-    "Fresh tuma cheese",
-    "Ricotta",
+    "Fresh tuma cheese or ricotta",
     "Stewed onion",
     "Anchovies",
     "Breadcrumbs"
@@ -1615,11 +1614,10 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
    "funFact": "It was the star dish of patron-saint and Christmas feasts in Bagheria families."
   },
   "es": {
-   "description": "La variante blanca y refinada del sfincione. Sin tomate: la masa lleva tuma fresca, ricotta, cebolla pochada, anchoas y miga tostada.",
+   "description": "La variante blanca y refinada del sfincione. Sin tomate: la masa lleva tuma fresca o ricotta, cebolla pochada, anchoas y miga tostada.",
    "ingredients": [
     "Masa de focaccia",
-    "Tuma fresca",
-    "Ricotta",
+    "Tuma fresca o ricotta",
     "Cebolla pochada",
     "Anchoas",
     "Miga"
@@ -1627,11 +1625,10 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
    "funFact": "Era el plato principal de las fiestas patronales y navideñas de las familias de Bagheria."
   },
   "fr": {
-   "description": "La version blanche et raffinée du sfincione. Pas de tomate : la pâte accueille tuma fraîche, ricotta, oignon fondu, anchois et chapelure grillée.",
+   "description": "La version blanche et raffinée du sfincione. Pas de tomate : la pâte accueille tuma fraîche ou ricotta, oignon fondu, anchois et chapelure grillée.",
    "ingredients": [
     "Pâte à focaccia",
-    "Tuma fraîche",
-    "Ricotta",
+    "Tuma fraîche ou ricotta",
     "Oignon fondu",
     "Anchois",
     "Mie de pain"
@@ -1639,11 +1636,10 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
    "funFact": "C'était le plat roi des fêtes patronales et de Noël dans les familles de Bagheria."
   },
   "de": {
-   "description": "Die feine weiße Variante des Sfincione. Ohne Tomate: Der Teig trägt frischen Tuma-Käse, Ricotta, geschmorte Zwiebel, Sardellen und geröstete Brösel.",
+   "description": "Die feine weiße Variante des Sfincione. Ohne Tomate: Der Teig trägt frischen Tuma-Käse oder Ricotta, geschmorte Zwiebel, Sardellen und geröstete Brösel.",
    "ingredients": [
     "Focacciateig",
-    "Frischer Tuma-Käse",
-    "Ricotta",
+    "Frischer Tuma-Käse oder Ricotta",
     "Geschmorte Zwiebel",
     "Sardellen",
     "Brösel"
