@@ -124,5 +124,45 @@
  "cuccia": {
   "file": "cuccia.jpg",
   "credit": null
+ },
+ "sfincione-bagherese": {
+  "file": "sfincione-bagherese.jpg",
+  "credit": null
+ },
+ "cannolo-piana": {
+  "file": "cannolo-piana.jpg",
+  "credit": null
+ },
+ "pasta-taianu": {
+  "file": "pasta-taianu.jpg",
+  "credit": null
+ },
+ "pane-monreale": {
+  "file": "pane-monreale.jpg",
+  "credit": null
+ },
+ "manna-madonie": {
+  "file": "manna-madonie.jpg",
+  "credit": null
+ },
+ "caciocavallo-palermitano": {
+  "file": "caciocavallo-palermitano.jpg",
+  "credit": null
+ },
+ "fagiolo-badda": {
+  "file": "fagiolo-badda.jpg",
+  "credit": null
+ },
+ "carciofi-spinosi": {
+  "file": "carciofi-spinosi.jpg",
+  "credit": null
+ },
+ "froscia": {
+  "file": "froscia.jpg",
+  "credit": null
+ },
+ "cous-cous-trapanese": {
+  "file": "cous-cous-trapanese.jpg",
+  "credit": null
  }
 }
