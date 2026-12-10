@@ -88,5 +88,41 @@
  "cassata": {
   "file": "cassata.jpg",
   "credit": null
+ },
+ "frutta-martorana": {
+  "file": "frutta-martorana.jpg",
+  "credit": null
+ },
+ "sfincia-san-giuseppe": {
+  "file": "sfincia-san-giuseppe.jpg",
+  "credit": null
+ },
+ "buccellato": {
+  "file": "buccellato.jpg",
+  "credit": null
+ },
+ "ossa-di-morto": {
+  "file": "ossa-di-morto.jpg",
+  "credit": null
+ },
+ "broccoli-arriminati": {
+  "file": "broccoli-arriminati.jpg",
+  "credit": null
+ },
+ "pasta-tenerumi": {
+  "file": "pasta-tenerumi.jpg",
+  "credit": null
+ },
+ "granita-brioche": {
+  "file": "granita-brioche.jpg",
+  "credit": null
+ },
+ "gelo-mellone": {
+  "file": "gelo-mellone.jpg",
+  "credit": null
+ },
+ "cuccia": {
+  "file": "cuccia.jpg",
+  "credit": null
  }
 }
