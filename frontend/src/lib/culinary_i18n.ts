@@ -1358,7 +1358,107 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
    ],
    "funFact": "Der Tradition nach bringen die Verstorbenen in der Nacht vom 1. auf den 2. November den Kindern Geschenke: Süßes, Zuckerfiguren und Martorana-Früchte."
   }
+ }, "tetu": {
+  "en": {
+   "description": "Round cocoa biscuits with chopped almonds and cinnamon, covered in white sugar icing or chocolate: they are made for the Day of the Dead (2 November).",
+   "ingredients": [
+    "Flour",
+    "Cocoa",
+    "Chopped almonds",
+    "Cinnamon",
+    "Lard",
+    "Sugar icing or chocolate"
+   ],
+   "funFact": "Today you find them all year round in Palermo's bakeries and pastry shops, often next to the taralli."
+  },
+  "es": {
+   "description": "Galletas redondas de cacao, con almendras picadas y canela, cubiertas de glaseado blanco de azúcar o de chocolate: se preparan para el Día de los Difuntos (2 de noviembre).",
+   "ingredients": [
+    "Harina",
+    "Cacao",
+    "Almendras picadas",
+    "Canela",
+    "Manteca de cerdo",
+    "Glaseado de azúcar o chocolate"
+   ],
+   "funFact": "Hoy se encuentran todo el año en las panaderías y pastelerías de Palermo, a menudo junto a los taralli."
+  },
+  "fr": {
+   "description": "Biscuits ronds au cacao, aux amandes hachées et à la cannelle, recouverts d'un glaçage blanc au sucre ou de chocolat : on les prépare pour la fête des Morts (2 novembre).",
+   "ingredients": [
+    "Farine",
+    "Cacao",
+    "Amandes hachées",
+    "Cannelle",
+    "Saindoux",
+    "Glaçage au sucre ou chocolat"
+   ],
+   "funFact": "Aujourd'hui on les trouve toute l'année dans les boulangeries et pâtisseries de Palerme, souvent à côté des taralli."
+  },
+  "de": {
+   "description": "Runde Kakaokekse mit gehackten Mandeln und Zimt, überzogen mit weißer Zuckerglasur oder Schokolade: Man backt sie zu Allerseelen (2. November).",
+   "ingredients": [
+    "Mehl",
+    "Kakao",
+    "Gehackte Mandeln",
+    "Zimt",
+    "Schmalz",
+    "Zuckerglasur oder Schokolade"
+   ],
+   "funFact": "Heute gibt es sie das ganze Jahr in den Bäckereien und Konditoreien Palermos, oft neben den Taralli."
+  }
  },
+ "taralli": {
+  "en": {
+   "description": "Soft lemon-scented rings covered in sugar and lemon icing: together with the tetù they are the biscuits of the Day of the Dead.",
+   "ingredients": [
+    "Flour",
+    "Lard",
+    "Eggs",
+    "Milk",
+    "Lemon zest",
+    "Sugar and lemon icing"
+   ],
+   "funFact": "Not the savoury taralli of Apulia: in Sicily a tarallo is a sweet, iced biscuit. Some recipes add anise."
+  },
+  "es": {
+   "description": "Rosquillas blandas perfumadas al limón, cubiertas de glaseado de azúcar y limón: junto a los tetù son las galletas del Día de los Difuntos.",
+   "ingredients": [
+    "Harina",
+    "Manteca de cerdo",
+    "Huevos",
+    "Leche",
+    "Ralladura de limón",
+    "Glaseado de azúcar y limón"
+   ],
+   "funFact": "No son los taralli salados de Apulia: en Sicilia el tarallo es una galleta dulce y glaseada. Algunas recetas añaden anís."
+  },
+  "fr": {
+   "description": "Petites couronnes moelleuses parfumées au citron, recouvertes d'un glaçage au sucre et au citron : avec les tetù, ce sont les biscuits de la fête des Morts.",
+   "ingredients": [
+    "Farine",
+    "Saindoux",
+    "Œufs",
+    "Lait",
+    "Zeste de citron",
+    "Glaçage au sucre et au citron"
+   ],
+   "funFact": "Rien à voir avec les taralli salés des Pouilles : en Sicile, le tarallo est un biscuit sucré et glacé. Certaines recettes ajoutent de l'anis."
+  },
+  "de": {
+   "description": "Weiche Zitronenkringel mit Zucker-Zitronen-Glasur: Zusammen mit den Tetù sind sie die Kekse zu Allerseelen.",
+   "ingredients": [
+    "Mehl",
+    "Schmalz",
+    "Eier",
+    "Milch",
+    "Zitronenschale",
+    "Zucker-Zitronen-Glasur"
+   ],
+   "funFact": "Nicht die herzhaften Taralli aus Apulien: In Sizilien ist der Tarallo ein süßer, glasierter Keks. Manche Rezepte geben Anis dazu."
+  }
+ },
+
  "broccoli-arriminati": {
   "en": {
    "description": "Pasta with green cauliflower (Palermo's \"broccolo\") slowly stewed with anchovies, raisins, pine nuts and saffron, finished with toasted breadcrumbs.",
