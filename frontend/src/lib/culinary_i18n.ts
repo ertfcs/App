@@ -1269,7 +1269,7 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
  },
  "buccellato": {
   "en": {
-   "description": "A large shortcrust ring filled with dried figs, raisins, almonds, walnuts, orange peel and chocolate, decorated with icing and sprinkles: Palermo's Christmas sweet.",
+   "description": "A large shortcrust ring filled with dried figs, raisins, almonds, walnuts, orange peel and chocolate, decorated with icing and sprinkles: Palermo's Christmas sweet. Around Trapani it is called \"cuddureddi\".",
    "ingredients": [
     "Shortcrust pastry",
     "Dried figs",
@@ -1280,7 +1280,7 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
    "funFact": "The name comes from the Latin \"buccellatum\", the ring-shaped bread of Roman soldiers."
   },
   "es": {
-   "description": "Gran rosca de masa quebrada rellena de higos secos, pasas, almendras, nueces, piel de naranja y chocolate, decorada con glaseado y fideos de colores: el dulce de la Navidad palermitana.",
+   "description": "Gran rosca de masa quebrada rellena de higos secos, pasas, almendras, nueces, piel de naranja y chocolate, decorada con glaseado y fideos de colores: el dulce de la Navidad palermitana. En la zona de Trapani se llama «cuddureddi».",
    "ingredients": [
     "Masa quebrada",
     "Higos secos",
@@ -1291,7 +1291,7 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
    "funFact": "El nombre viene del latín \"buccellatum\", el pan en forma de rosca de los soldados romanos."
   },
   "fr": {
-   "description": "Grande couronne de pâte sablée fourrée de figues sèches, raisins secs, amandes, noix, écorce d'orange et chocolat, décorée de glaçage et de vermicelles : le dessert du Noël palermitain.",
+   "description": "Grande couronne de pâte sablée fourrée de figues sèches, raisins secs, amandes, noix, écorce d'orange et chocolat, décorée de glaçage et de vermicelles : le dessert du Noël palermitain. Dans la région de Trapani, on l'appelle « cuddureddi ».",
    "ingredients": [
     "Pâte sablée",
     "Figues sèches",
@@ -1302,7 +1302,7 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
    "funFact": "Le nom vient du latin « buccellatum », le pain en couronne des soldats romains."
   },
   "de": {
-   "description": "Großer Mürbeteigkranz, gefüllt mit getrockneten Feigen, Rosinen, Mandeln, Walnüssen, Orangenschale und Schokolade, verziert mit Glasur und Streuseln: das Weihnachtsgebäck Palermos.",
+   "description": "Großer Mürbeteigkranz, gefüllt mit getrockneten Feigen, Rosinen, Mandeln, Walnüssen, Orangenschale und Schokolade, verziert mit Glasur und Streuseln: das Weihnachtsgebäck Palermos. In der Gegend von Trapani heißt er „cuddureddi“.",
    "ingredients": [
     "Mürbeteig",
     "Getrocknete Feigen",
