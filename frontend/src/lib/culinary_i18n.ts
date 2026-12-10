@@ -1737,38 +1737,42 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
  },
  "pane-monreale": {
   "en": {
-   "description": "A large durum-wheat loaf baked in wood-fired ovens, with a crunchy golden crust and a soft, airy crumb.",
+   "description": "A large durum-wheat loaf baked in wood-fired ovens, with a crunchy golden crust covered in sesame seeds and a soft, airy crumb.",
    "ingredients": [
     "Sicilian durum wheat flour",
     "Sourdough starter",
-    "Water and salt"
+    "Water and salt",
+    "Sesame seeds"
    ],
    "funFact": "It stays fresh for several days thanks to the superior quality of the local flours."
   },
   "es": {
-   "description": "Gran pan de trigo duro cocido en horno de leña, con corteza crujiente y dorada y miga suave y alveolada.",
+   "description": "Gran pan de trigo duro cocido en horno de leña, con corteza crujiente y dorada cubierta de semillas de sésamo y miga suave y alveolada.",
    "ingredients": [
     "Harina de trigo duro siciliano",
     "Masa madre",
-    "Agua y sal"
+    "Agua y sal",
+    "Semillas de sésamo"
    ],
    "funFact": "Se mantiene fresco varios días gracias a la calidad superior de las harinas locales."
   },
   "fr": {
-   "description": "Grand pain de blé dur cuit au feu de bois, à la croûte croustillante et dorée et à la mie moelleuse et alvéolée.",
+   "description": "Grand pain de blé dur cuit au feu de bois, à la croûte croustillante et dorée couverte de graines de sésame et à la mie moelleuse et alvéolée.",
    "ingredients": [
     "Farine de blé dur sicilien",
     "Levain",
-    "Eau et sel"
+    "Eau et sel",
+    "Graines de sésame"
    ],
    "funFact": "Il reste frais plusieurs jours grâce à la qualité supérieure des farines locales."
   },
   "de": {
-   "description": "Großes Hartweizenbrot aus dem Holzofen mit knuspriger goldener Kruste und weicher, luftiger Krume.",
+   "description": "Großes Hartweizenbrot aus dem Holzofen mit knuspriger goldener Kruste voller Sesamsamen und weicher, luftiger Krume.",
    "ingredients": [
     "Sizilianisches Hartweizenmehl",
     "Sauerteig",
-    "Wasser und Salz"
+    "Wasser und Salz",
+    "Sesamsamen"
    ],
    "funFact": "Dank der hervorragenden lokalen Mehle bleibt es mehrere Tage frisch."
   }
