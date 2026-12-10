@@ -1223,7 +1223,7 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
  },
  "cuccia": {
   "en": {
-   "description": "Boiled durum wheat served with sheep's ricotta cream, chocolate and candied fruit: the sweet of 13 December, St Lucy's Day.",
+   "description": "Boiled durum wheat served with sheep's ricotta cream, chocolate and candied fruit: the sweet of 13 December, St Lucy's Day. It is also made savoury, for example with chickpeas.",
    "ingredients": [
     "Durum wheat",
     "Sheep's ricotta",
@@ -1234,7 +1234,7 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
    "funFact": "It recalls the ship full of wheat that ended a famine in 1646: that is why on 13 December Palermo eats no bread or pasta."
   },
   "es": {
-   "description": "Trigo duro hervido servido con crema de ricotta de oveja, chocolate y fruta confitada: el dulce del 13 de diciembre, día de Santa Lucía.",
+   "description": "Trigo duro hervido servido con crema de ricotta de oveja, chocolate y fruta confitada: el dulce del 13 de diciembre, día de Santa Lucía. También se prepara salada, por ejemplo con garbanzos.",
    "ingredients": [
     "Trigo duro",
     "Ricotta de oveja",
@@ -1245,7 +1245,7 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
    "funFact": "Recuerda el barco cargado de trigo que en 1646 acabó con una hambruna: por eso el 13 de diciembre en Palermo no se come pan ni pasta."
   },
   "fr": {
-   "description": "Blé dur bouilli servi avec une crème de ricotta de brebis, du chocolat et des fruits confits : le dessert du 13 décembre, jour de la Sainte-Lucie.",
+   "description": "Blé dur bouilli servi avec une crème de ricotta de brebis, du chocolat et des fruits confits : le dessert du 13 décembre, jour de la Sainte-Lucie. Elle se prépare aussi salée, par exemple avec des pois chiches.",
    "ingredients": [
     "Blé dur",
     "Ricotta de brebis",
@@ -1256,7 +1256,7 @@ export const dishI18n: Record<string, Partial<Record<string, DishText>>> = {
    "funFact": "Elle rappelle le navire chargé de blé qui mit fin à une famine en 1646 : c'est pourquoi le 13 décembre, Palerme ne mange ni pain ni pâtes."
   },
   "de": {
-   "description": "Gekochter Hartweizen mit Schafsricotta-Creme, Schokolade und kandierten Früchten: die Süßspeise des 13. Dezember, des Tages der hl. Lucia.",
+   "description": "Gekochter Hartweizen mit Schafsricotta-Creme, Schokolade und kandierten Früchten: die Süßspeise des 13. Dezember, des Tages der hl. Lucia. Es gibt sie auch herzhaft, zum Beispiel mit Kichererbsen.",
    "ingredients": [
     "Hartweizen",
     "Schafsricotta",
