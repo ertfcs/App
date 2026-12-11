@@ -33,7 +33,7 @@ export const EXAMPLE_DISHES: Record<string, { image: number; credit: string }> =
   arancina: { image: require("../../assets/images/examples/arancina.jpg"), credit: "Gmelfi, pubblico dominio (Wikimedia Commons)" },
   "pane-ca-meusa": {
     image: require("../../assets/images/examples/pane-ca-meusa.jpg"),
-    credit: "Stephen Woolverton, CC BY-SA 3.0 (Wikimedia Commons)",
+    credit: "",
   },
 };
 
