@@ -583,6 +583,7 @@ async def startup_event():
     try:
         n_photos = await apply_poi_photos()
         n_photos += await apply_poi_photo_replacements()
+        n_photos += await apply_house_photo_replacements()
         if n_photos:
             logger.info("Attached %d bundled photos to attractions", n_photos)
         n_beach = await apply_beach_photos()
@@ -1100,6 +1101,31 @@ async def apply_poi_photo_replacements() -> int:
             changed += 1
             logger.info("Replaced the photo of %s", name)
         await db.app_meta.update_one({"_id": marker}, {"$set": {"done": True}}, upsert=True)
+    return changed
+
+
+HOUSE_PHOTO_REPLACE = ROOT_DIR / "assets" / "seed" / "house_photo_replace.json"
+
+
+async def apply_house_photo_replacements() -> int:
+    """Once per entry: swap a photo of the house for a new one chosen by Matteo, keeping its place in the
+    order, only while the old photo (exact file) is still there; a photo changed in the admin is kept."""
+    if not HOUSE_PHOTO_REPLACE.exists():
+        return 0
+    done_doc = await db.app_meta.find_one({"_id": "house_photo_replace"}) or {}
+    done = set(done_doc.get("done", []))
+    changed = 0
+    for old_url, info in json.loads(HOUSE_PHOTO_REPLACE.read_text(encoding="utf-8")).items():
+        if old_url in done:
+            continue
+        if await db.photos.find_one({"data_url": old_url}, {"_id": 0, "id": 1}):
+            data = (ROOT_DIR / "assets" / "seed" / info["file"]).read_bytes()
+            url = await store_photo_bytes(data, "image/jpeg", info["file"])
+            await db.photos.update_one({"data_url": old_url}, {"$set": {"data_url": url, "filename": info["file"]}})
+            changed += 1
+            logger.info("Replaced house photo %s", old_url)
+        done.add(old_url)
+        await db.app_meta.update_one({"_id": "house_photo_replace"}, {"$set": {"done": sorted(done)}}, upsert=True)
     return changed
 
 
