@@ -3357,7 +3357,7 @@ DEFAULT_POIS = [
     {"name": "Parco archeologico di Selinunte", "category": "art", "lat": 37.5839, "lng": 12.8252, "description": "Il più grande parco archeologico d'Europa.", "town": "Castelvetrano", "province": "TP"},
     {"name": "Borgo medievale di Erice", "category": "art", "lat": 38.0382, "lng": 12.5887, "description": "Borgo storico in cima al monte, panorami infiniti.", "town": "Erice", "province": "TP"},
     {"name": "Castello di Venere (Erice)", "category": "art", "lat": 38.0364, "lng": 12.5919, "description": "Castello normanno sulla vetta del Monte San Giuliano.", "town": "Erice", "province": "TP"},
-    {"name": "Saline e Mulini di Trapani", "category": "art", "lat": 37.9544, "lng": 12.5070, "description": "Saline storiche con mulini a vento, sito Ramsar.", "town": "Trapani", "province": "TP"},
+    {"name": "Saline e Mulini di Trapani", "category": "art", "lat": 37.9544, "lng": 12.5070, "description": "Saline storiche con mulini a vento, sito Ramsar.", "town": "Trapani / Paceco", "province": "TP"},
     {"name": "Centro storico di Trapani", "category": "art", "lat": 38.0176, "lng": 12.5365, "description": "Vicoli barocchi e Torre di Ligny sulla punta.", "town": "Trapani", "province": "TP"},
     {"name": "Cattedrale di Marsala", "category": "art", "lat": 37.7993, "lng": 12.4368, "description": "Cattedrale barocca dedicata a San Tommaso.", "town": "Marsala", "province": "TP"},
     {"name": "Cantine storiche di Marsala", "category": "art", "lat": 37.7959, "lng": 12.4378, "description": "Florio, Pellegrino, Donnafugata: tradizione vinicola.", "town": "Marsala", "province": "TP"},
@@ -3367,11 +3367,11 @@ DEFAULT_POIS = [
     {"name": "Castello arabo-normanno di Salemi", "category": "art", "lat": 37.8156, "lng": 12.8050, "description": "Borgo arroccato con castello del XII secolo.", "town": "Salemi", "province": "TP"},
 
     # ===== SPIAGGE (Provincia Palermo) =====
-    {"name": "Mondello", "category": "art", "lat": 38.2049, "lng": 13.3252, "description": "Sabbia bianca a mezzaluna a 11 km da Palermo.", "town": "Palermo", "province": "PA"},
+    {"name": "Mondello", "category": "art", "lat": 38.2049, "lng": 13.3252, "description": "Sabbia bianca a mezzaluna a 11 km da Palermo.", "town": "Mondello", "province": "PA"},
     {"name": "Spiaggia di Cefalù", "category": "beach", "lat": 38.0405, "lng": 14.0177, "description": "Sabbia dorata sotto la Rocca, ideale per famiglie.", "town": "Cefalù", "province": "PA"},
     {"name": "Spiaggia di Trappeto", "category": "beach", "lat": 38.0815, "lng": 13.0431, "description": "Sabbia fine e mare turchese, perfetta a due passi da casa.", "town": "Trappeto", "province": "PA"},
     {"name": "Spiaggia di Balestrate", "category": "beach", "lat": 38.0506, "lng": 13.0024, "description": "Lunga spiaggia di sabbia, ottimi stabilimenti.", "town": "Balestrate", "province": "PA"},
-    {"name": "Spiaggia di Aspra", "category": "beach", "lat": 38.0935, "lng": 13.5283, "description": "Borgo marinaro autentico e calette caratteristiche.", "town": "Bagheria", "province": "PA"},
+    {"name": "Spiaggia di Aspra", "category": "beach", "lat": 38.0935, "lng": 13.5283, "description": "Borgo marinaro autentico e calette caratteristiche.", "town": "Aspra", "province": "PA"},
     {"name": "Riserva di Capo Gallo e Cala Rossa", "category": "nature", "lat": 38.2200, "lng": 13.2870, "description": "Promontorio tra Mondello e Sferracavallo con sentieri sul mare e calette rocciose come Cala Rossa.", "town": "Palermo", "province": "PA"},
     {"name": "Pollina - Finale", "category": "beach", "lat": 38.0220, "lng": 14.1660, "description": "Lunghe spiagge di sabbia a est di Cefalù.", "town": "Pollina", "province": "PA"},
 
@@ -3380,7 +3380,7 @@ DEFAULT_POIS = [
     {"name": "Macari - Baia Santa Margherita", "category": "beach", "lat": 38.1648, "lng": 12.7137, "description": "Caletta selvaggia con scogli e fondali cristallini.", "town": "San Vito Lo Capo", "province": "TP"},
     {"name": "Cala dell'Uzzo (Zingaro)", "category": "beach", "lat": 38.1085, "lng": 12.7902, "description": "Caletta della Riserva dello Zingaro, accesso a piedi.", "town": "San Vito Lo Capo", "province": "TP"},
     {"name": "Cala Bianca (Zingaro)", "category": "beach", "lat": 38.1011, "lng": 12.7929, "description": "Acque turchesi nel cuore della riserva.", "town": "Castellammare del Golfo", "province": "TP"},
-    {"name": "Faraglioni di Scopello", "category": "nature", "lat": 38.0689, "lng": 12.8281, "description": "La cartolina della Sicilia: tonnara e faraglioni.", "town": "Castellammare del Golfo", "province": "TP"},
+    {"name": "Faraglioni di Scopello", "category": "nature", "lat": 38.0689, "lng": 12.8281, "description": "La cartolina della Sicilia: tonnara e faraglioni.", "town": "Scopello", "province": "TP"},
     {"name": "Spiaggia di Cornino", "category": "beach", "lat": 38.1187, "lng": 12.6649, "description": "Sabbia chiara ai piedi di Monte Cofano.", "town": "Custonaci", "province": "TP"},
     {"name": "Lido Marausa", "category": "beach", "lat": 37.8866, "lng": 12.4775, "description": "Sabbia bianca a sud di Trapani, fondale basso.", "town": "Misiliscemi", "province": "TP"},
     {"name": "Spiaggia di Tre Fontane", "category": "beach", "lat": 37.5660, "lng": 12.7224, "description": "Lunga spiaggia di sabbia dorata, ideale per surf.", "town": "Campobello di Mazara", "province": "TP"},
@@ -3394,13 +3394,13 @@ DEFAULT_POIS = [
     {"name": "Gole del Pollina", "category": "nature", "lat": 37.9967, "lng": 14.1581, "description": "Trekking tra canyon nei pressi dei Nebrodi.", "town": "Pollina", "province": "PA"},
 
     # ===== NATURA & PANORAMI (Provincia Trapani) =====
-    {"name": "Riserva dello Zingaro", "category": "nature", "lat": 38.0856, "lng": 12.7916, "description": "Prima riserva naturale della Sicilia, sentiero costiero.", "town": "San Vito Lo Capo", "province": "TP"},
+    {"name": "Riserva dello Zingaro", "category": "nature", "lat": 38.0856, "lng": 12.7916, "description": "Prima riserva naturale della Sicilia, sentiero costiero.", "town": "Scopello / San Vito Lo Capo", "province": "TP"},
     {"name": "Riserva di Monte Cofano", "category": "nature", "lat": 38.1322, "lng": 12.6739, "description": "Promontorio calcareo a picco sul mare turchese.", "town": "Custonaci", "province": "TP"},
     {"name": "Stagnone di Marsala", "category": "nature", "lat": 37.8800, "lng": 12.4650, "description": "Laguna salata con tramonti leggendari e kitesurf.", "town": "Marsala", "province": "TP"},
     {"name": "Belvedere di Erice", "category": "nature", "lat": 38.0395, "lng": 12.5905, "description": "Vista che spazia dalle Egadi fino a Cofano.", "town": "Erice", "province": "TP"},
     {"name": "Riserva Bosco di Scorace", "category": "nature", "lat": 37.9868, "lng": 12.7679, "description": "Sughereta secolare, ideale per passeggiate.", "town": "Buseto Palizzolo", "province": "TP"},
     {"name": "Isole Egadi - Favignana", "category": "nature", "lat": 37.9325, "lng": 12.3267, "description": "Calette turchesi raggiungibili in traghetto da Trapani.", "town": "Favignana", "province": "TP"},
-    {"name": "Isole Egadi - Levanzo", "category": "nature", "lat": 38.0029, "lng": 12.3358, "description": "Piccola isola con la Grotta del Genovese.", "town": "Favignana", "province": "TP"},
+    {"name": "Isole Egadi - Levanzo", "category": "nature", "lat": 38.0029, "lng": 12.3358, "description": "Piccola isola con la Grotta del Genovese.", "town": "Levanzo", "province": "TP"},
 
     # ===== NUOVI POI · ARTE (Palermo città + provincia) =====
     {"name": "Palazzo della Zisa", "category": "art", "lat": 38.1188, "lng": 13.3399, "description": "Palazzo d'estate arabo-normanno, gioiello UNESCO immerso nel Genoardo.", "town": "Palermo", "province": "PA"},
@@ -3425,7 +3425,7 @@ DEFAULT_POIS = [
     {"name": "Gangi (borgo)", "category": "art", "lat": 37.7960, "lng": 14.2062, "description": "Borgo medievale abbarbicato sul Monte Marone, 'borgo dei borghi'.", "town": "Gangi", "province": "PA"},
     {"name": "Polizzi Generosa", "category": "art", "lat": 37.8127, "lng": 14.0195, "description": "Cittadina delle Madonie con chiese barocche e la nocciola gentile.", "town": "Polizzi Generosa", "province": "PA"},
     {"name": "Piana degli Albanesi", "category": "art", "lat": 37.9947, "lng": 13.2820, "description": "Comunità arbëreshë con rito bizantino, celebre la Pasqua in costume.", "town": "Piana degli Albanesi", "province": "PA"},
-    {"name": "Real Casina di Caccia e Bosco della Ficuzza", "category": "nature", "lat": 37.8720, "lng": 13.4093, "description": "Palazzina di caccia borbonica circondata dal grande Bosco della Ficuzza, con sentieri e cascate.", "town": "Corleone", "province": "PA"},
+    {"name": "Real Casina di Caccia e Bosco della Ficuzza", "category": "nature", "lat": 37.8720, "lng": 13.4093, "description": "Palazzina di caccia borbonica circondata dal grande Bosco della Ficuzza, con sentieri e cascate.", "town": "Ficuzza", "province": "PA"},
     {"name": "Museo del Carretto Siciliano (Terrasini)", "category": "art", "lat": 38.1531, "lng": 13.0788, "description": "Palazzo D'Aumale con la più ricca collezione di carretti siciliani.", "town": "Terrasini", "province": "PA"},
     {"name": "Centro storico di Cinisi", "category": "art", "lat": 38.1585, "lng": 13.1051, "description": "Borgo di Peppino Impastato, chiesa madre e strade in pietra.", "town": "Cinisi", "province": "PA"},
     {"name": "Duomo di Termini Imerese", "category": "art", "lat": 37.9860, "lng": 13.6970, "description": "Cattedrale barocca affacciata sul mare, centro termale sin dall'antichità.", "town": "Termini Imerese", "province": "PA"},
@@ -3451,7 +3451,7 @@ DEFAULT_POIS = [
     {"name": "Spiaggia di Terrasini (Praia)", "category": "beach", "lat": 38.1520, "lng": 13.0800, "description": "Cala Rossa e Praiola, scogli e piccole calette a pochi km da Trappeto.", "town": "Terrasini", "province": "PA"},
 
     # ===== NUOVI POI · SPIAGGE (Trapani) =====
-    {"name": "Marettimo (Isole Egadi)", "category": "nature", "lat": 37.9636, "lng": 12.0728, "description": "L'isola più selvaggia delle Egadi, grotte marine e sentieri montani.", "town": "Favignana", "province": "TP"},
+    {"name": "Marettimo (Isole Egadi)", "category": "nature", "lat": 37.9636, "lng": 12.0728, "description": "L'isola più selvaggia delle Egadi, grotte marine e sentieri montani.", "town": "Marettimo", "province": "TP"},
     {"name": "Alcamo Marina", "category": "beach", "lat": 38.0430, "lng": 12.9412, "description": "Lunga spiaggia di sabbia sul Golfo di Castellammare.", "town": "Alcamo", "province": "TP"},
     {"name": "Spiaggia di Bonagia (Valderice)", "category": "beach", "lat": 38.0640, "lng": 12.5665, "description": "Borgo di pescatori con tonnara storica e mare turchese.", "town": "Valderice", "province": "TP"},
     {"name": "Spiaggia di Selinunte (Marinella)", "category": "beach", "lat": 37.5822, "lng": 12.8228, "description": "Ampia spiaggia accanto al parco archeologico, sabbia dorata.", "town": "Castelvetrano", "province": "TP"},
@@ -3459,8 +3459,8 @@ DEFAULT_POIS = [
     # ===== NUOVI POI · NATURA & PANORAMI =====
     {"name": "Riserva marina di Ustica", "category": "nature", "lat": 38.7060, "lng": 13.1830, "description": "Prima riserva marina d'Italia, paradiso per snorkeling e diving.", "town": "Ustica", "province": "PA"},
     {"name": "Piano Zucchi (Madonie)", "category": "nature", "lat": 37.9014, "lng": 14.0088, "description": "Altopiano di boschi e pascoli, escursioni estive e sci d'inverno.", "town": "Isnello", "province": "PA"},
-    {"name": "Riserva Foce del Belice", "category": "nature", "lat": 37.5820, "lng": 12.8698, "description": "Dune e stagni salmastri, area di sosta per uccelli migratori.", "town": "Menfi", "province": "TP"},
-    {"name": "Grotta del Genovese (Levanzo)", "category": "nature", "lat": 38.0026, "lng": 12.3320, "description": "Grotta con graffiti preistorici raggiungibile in barca o a piedi.", "town": "Favignana", "province": "TP"},
+    {"name": "Riserva Foce del Belice", "category": "nature", "lat": 37.5820, "lng": 12.8698, "description": "Dune e stagni salmastri, area di sosta per uccelli migratori.", "town": "Castelvetrano / Menfi", "province": "TP"},
+    {"name": "Grotta del Genovese (Levanzo)", "category": "nature", "lat": 38.0026, "lng": 12.3320, "description": "Grotta con graffiti preistorici raggiungibile in barca o a piedi.", "town": "Levanzo", "province": "TP"},
     {"name": "Museo del Sale (Nubia)", "category": "nature", "lat": 37.9691, "lng": 12.4970, "description": "Mulino a vento nelle saline di Trapani, laboratori e vendita di sale.", "town": "Paceco", "province": "TP"},
 ]
 

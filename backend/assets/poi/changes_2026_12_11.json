@@ -1,0 +1,130 @@
+{
+ "date": "2026-12-11",
+ "note": "Towns checked with Matteo (December 2026): important borghi under their own name (Mondello, Scopello, Aspra, Levanzo, Marettimo, Ficuzza; search by comune still finds them), full comune names, places on a border list both comuni. The Zingaro reserve lists both entrances (Scopello and San Vito Lo Capo).",
+ "update": {
+  "Riserva dello Zingaro": {
+   "old": {
+    "how_to": "🚗 In auto da Trappeto circa 45 min (circa 35 km). 🥾 Dall'ingresso sud (Scopello) si prosegue solo a piedi",
+    "maps_query": "Riserva dello Zingaro, San Vito Lo Capo, Sicilia"
+   },
+   "set": {
+    "town": [
+     "San Vito Lo Capo",
+     "Scopello / San Vito Lo Capo"
+    ]
+   }
+  },
+  "Mondello": {
+   "set": {
+    "town": [
+     "Palermo",
+     "Mondello"
+    ]
+   }
+  },
+  "La Playa": {
+   "set": {
+    "town": [
+     "Castellammare",
+     "Castellammare del Golfo"
+    ]
+   }
+  },
+  "Cala Petrolo": {
+   "set": {
+    "town": [
+     "Castellammare",
+     "Castellammare del Golfo"
+    ]
+   }
+  },
+  "Campofelice di Roccella": {
+   "set": {
+    "town": [
+     "Campofelice",
+     "Campofelice di Roccella"
+    ]
+   }
+  },
+  "Faraglioni di Scopello": {
+   "set": {
+    "town": [
+     "Castellammare del Golfo",
+     "Scopello"
+    ]
+   }
+  },
+  "Spiaggia di Aspra": {
+   "set": {
+    "town": [
+     "Bagheria",
+     "Aspra"
+    ]
+   }
+  },
+  "Isole Egadi - Levanzo": {
+   "set": {
+    "town": [
+     "Favignana",
+     "Levanzo"
+    ]
+   }
+  },
+  "Grotta del Genovese (Levanzo)": {
+   "set": {
+    "town": [
+     "Favignana",
+     "Levanzo"
+    ]
+   }
+  },
+  "Marettimo (Isole Egadi)": {
+   "set": {
+    "town": [
+     "Favignana",
+     "Marettimo"
+    ]
+   }
+  },
+  "Riserva Foce del Belice": {
+   "set": {
+    "town": [
+     "Menfi",
+     "Castelvetrano / Menfi"
+    ]
+   }
+  },
+  "Saline e Mulini di Trapani": {
+   "set": {
+    "town": [
+     "Trapani",
+     "Trapani / Paceco"
+    ]
+   }
+  },
+  "Real Casina di Caccia e Bosco della Ficuzza": {
+   "set": {
+    "town": [
+     "Corleone",
+     "Ficuzza"
+    ]
+   }
+  },
+  "Cala Muletti": {
+   "set": {
+    "town": [
+     "Terrasini",
+     "Trappeto / Terrasini"
+    ]
+   }
+  },
+  "San Cataldo": {
+   "set": {
+    "town": [
+     "Trappeto/Terrasini",
+     "Trappeto / Terrasini"
+    ]
+   }
+  }
+ }
+}

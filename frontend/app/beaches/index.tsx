@@ -4,6 +4,7 @@ import { CARD_PHOTO_WIDTH, imgUri } from "@/src/lib/api";
 import { usePrefetchAhead } from "@/src/lib/prefetchAhead";
 import { LinearGradient } from "expo-linear-gradient";
 import { useQuery } from "@tanstack/react-query";
+import { townHaystack } from "@/src/lib/townSearch";
 
 import { Header } from "@/src/components/Header";
 import { ChipRow, Field, Loading } from "@/src/components/ui";
@@ -78,7 +79,7 @@ export default function BeachesScreen() {
     if (q.trim()) {
       const needle = q.toLowerCase();
       list = list.filter(
-        (b) => b.name.toLowerCase().includes(needle) || b.location.toLowerCase().includes(needle) || b.prov.toLowerCase().includes(needle),
+        (b) => b.name.toLowerCase().includes(needle) || townHaystack(b.location).includes(needle) || b.prov.toLowerCase().includes(needle),
       );
     }
     if (windName) {

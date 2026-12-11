@@ -2671,10 +2671,10 @@
   "hours": "Tutti i giorni, circa 8:00–16:00 in inverno e 7:00–19:30 in estate · dopo l'incendio del 2025 alcuni sentieri possono restare chiusi",
   "price": "€5 (ridotto €3) · solo pagamento con carta",
   "duration": "Una giornata",
-  "how_to": "🚗 In auto da Trappeto circa 45 min (circa 35 km). 🥾 Dall'ingresso sud (Scopello) si prosegue solo a piedi",
+  "how_to": "🚗 Due ingressi: sud a Scopello (Castellammare del Golfo), in auto da Trappeto circa 45 min (circa 35 km); nord vicino a San Vito Lo Capo, circa 1 h 10 min (circa 75 km). 🥾 Dentro la riserva si va solo a piedi",
   "notes": "Solo pagamento elettronico, niente contanti.",
   "must_see": true,
-  "maps_query": "Riserva dello Zingaro, San Vito Lo Capo, Sicilia",
+  "maps_query": "Riserva dello Zingaro ingresso sud, Scopello, Sicilia",
   "to_verify": [
    "how_to",
    "notes",
@@ -2687,7 +2687,7 @@
     "price": "€5 (reduced €3) · card payment only",
     "duration": "A full day",
     "notes": "Electronic payment only, no cash.",
-    "how_to": "🚗 By car from Trappeto approx. 45 min (approx. 35 km). 🥾 From the south entrance (Scopello) you continue on foot only"
+    "how_to": "🚗 Two entrances: south at Scopello (Castellammare del Golfo), by car from Trappeto approx. 45 min (approx. 35 km); north near San Vito Lo Capo, approx. 1 h 10 min (approx. 75 km). 🥾 Inside the reserve you go on foot only"
    },
    "es": {
     "description": "La primera reserva natural de Sicilia: 7 km de costa intacta con calas turquesa y senderos entre palmitos. Sin carreteras, solo naturaleza.",
@@ -2695,7 +2695,7 @@
     "price": "5 € (reducida 3 €) · solo pago con tarjeta",
     "duration": "Un día entero",
     "notes": "Solo pago electrónico, sin efectivo.",
-    "how_to": "🚗 En coche desde Trappeto aprox. 45 min (aprox. 35 km). 🥾 Desde la entrada sur (Scopello) se sigue solo a pie"
+    "how_to": "🚗 Dos entradas: sur en Scopello (Castellammare del Golfo), en coche desde Trappeto aprox. 45 min (aprox. 35 km); norte cerca de San Vito Lo Capo, aprox. 1 h 10 min (aprox. 75 km). 🥾 Dentro de la reserva solo se va a pie"
    },
    "fr": {
     "description": "La première réserve naturelle de Sicile : 7 km de côte intacte avec des criques turquoise et des sentiers parmi les palmiers nains. Pas de routes, seulement la nature.",
@@ -2703,7 +2703,7 @@
     "price": "5 € (réduit 3 €) · paiement par carte uniquement",
     "duration": "Une journée",
     "notes": "Paiement électronique uniquement, pas d'espèces.",
-    "how_to": "🚗 En voiture depuis Trappeto env. 45 min (env. 35 km). 🥾 Depuis l'entrée sud (Scopello), on continue uniquement à pied"
+    "how_to": "🚗 Deux entrées : sud à Scopello (Castellammare del Golfo), en voiture depuis Trappeto env. 45 min (env. 35 km) ; nord près de San Vito Lo Capo, env. 1 h 10 min (env. 75 km). 🥾 Dans la réserve, on circule uniquement à pied"
    },
    "de": {
     "description": "Siziliens erstes Naturreservat: 7 km unberührte Küste mit türkisen Buchten und Pfaden zwischen Zwergpalmen. Keine Straßen, nur Natur.",
@@ -2711,7 +2711,7 @@
     "price": "5 € (ermäßigt 3 €) · nur Kartenzahlung",
     "duration": "Ein ganzer Tag",
     "notes": "Nur Kartenzahlung, kein Bargeld.",
-    "how_to": "🚗 Mit dem Auto ab Trappeto ca. 45 min (ca. 35 km). 🥾 Ab dem Südeingang (Scopello) geht es nur zu Fuß weiter"
+    "how_to": "🚗 Zwei Eingänge: Süd in Scopello (Castellammare del Golfo), mit dem Auto ab Trappeto ca. 45 min (ca. 35 km); Nord bei San Vito Lo Capo, ca. 1 h 10 min (ca. 75 km). 🥾 Im Reservat geht es nur zu Fuß weiter"
    }
   },
   "i18n_src": {

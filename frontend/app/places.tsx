@@ -3,6 +3,7 @@ import { View, Text, FlatList } from "react-native";
 import { CARD_PHOTO_WIDTH, imgUri } from "@/src/lib/api";
 import { usePrefetchAhead } from "@/src/lib/prefetchAhead";
 import { useTranslation } from "react-i18next";
+import { townHaystack } from "@/src/lib/townSearch";
 
 import { Header } from "@/src/components/Header";
 import { ChipRow, EmptyState, Loading, Field } from "@/src/components/ui";
@@ -61,7 +62,7 @@ export default function PlacesScreen() {
     if (q.trim()) {
       const needle = q.toLowerCase();
       list = list.filter(
-        (p) => p.name.toLowerCase().includes(needle) || (p.town ?? "").toLowerCase().includes(needle),
+        (p) => p.name.toLowerCase().includes(needle) || townHaystack(p.town).includes(needle),
       );
     }
     return list;
