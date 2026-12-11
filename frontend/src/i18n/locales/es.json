@@ -544,7 +544,8 @@
     "home_code_title": "Tu código personal",
     "home_unlocked_title": "Código activo",
     "logout": "Salir",
-    "logged_out": "Código eliminado de este dispositivo"
+    "logged_out": "Código eliminado de este dispositivo",
+    "home_hint": "Con tu código desbloqueas todas las fichas completas."
   },
   "itin": {
     "suggested_kicker": "Listos para seguir",

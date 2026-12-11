@@ -544,7 +544,8 @@
     "home_code_title": "Dein persönlicher Code",
     "home_unlocked_title": "Code aktiv",
     "logout": "Abmelden",
-    "logged_out": "Code von diesem Gerät entfernt"
+    "logged_out": "Code von diesem Gerät entfernt",
+    "home_hint": "Mit deinem Code schaltest du alle vollständigen Seiten frei."
   },
   "itin": {
     "suggested_kicker": "Fertig zum Nachfahren",

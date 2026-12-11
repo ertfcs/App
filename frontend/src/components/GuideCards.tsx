@@ -152,13 +152,14 @@ export function DishCard({ dish: raw, image, credit }: { dish: MergedDish; image
       image={image}
       credit={credit}
       placeholderEmoji={dish.icon}
-      badges={[{ text: dish.region }, { text: `🍽️ ${t("ui.dish.typical")}`, kind: "light" }]}
+      badges={[]}
       title={dish.name}
+      sub={dish.region}
       desc={dish.description}
       extra={
         dish.ingredients?.length ? (
           <View style={{ gap: 6 }}>
-            <Text style={s.rowLabel}>🧺 {t("ui.ex.ingredients")}</Text>
+            <Text style={s.rowLabel}>{t("ui.ex.ingredients")}</Text>
             <View style={s.chips}>
               {dish.ingredients.map((i) => (
                 <Text key={i} style={s.chip}>
@@ -347,7 +348,7 @@ const useStyles = makeStyles((c) => ({
   row: { color: c.onSurfaceSecondary, fontSize: 13, lineHeight: 18, fontFamily: fonts.body },
   rowLabel: { color: c.onSurface, fontWeight: "700", fontSize: 13, fontFamily: fonts.body },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
-  chip: { overflow: "hidden", color: "#4E5E40", backgroundColor: c.olive + "1F", fontSize: 12, fontWeight: "600", fontFamily: fonts.body, paddingHorizontal: 9, paddingVertical: 4, borderRadius: radius.pill },
+  chip: { overflow: "hidden", color: "#4E5E40", backgroundColor: c.olive + "14", fontSize: 12, fontWeight: "500", fontFamily: fonts.body, paddingHorizontal: 8, paddingVertical: 3, borderRadius: radius.pill },
   tip: { color: c.onSurface, fontSize: 13, lineHeight: 18, fontFamily: fonts.body, backgroundColor: c.terracottaSoft, padding: 10, borderRadius: radius.md, overflow: "hidden" },
   tipTitle: { color: c.brandText, fontWeight: "700" },
   actions: { flexDirection: "row", gap: spacing.sm, marginTop: "auto", paddingTop: 4 },

@@ -353,7 +353,8 @@
     "home_code_title": "Il tuo codice personale",
     "home_unlocked_title": "Codice attivo",
     "logout": "Esci",
-    "logged_out": "Codice rimosso da questo dispositivo"
+    "logged_out": "Codice rimosso da questo dispositivo",
+    "home_hint": "Con il codice sblocchi tutte le schede complete."
   },
   "itin": {
     "suggested_kicker": "Pronti da seguire",

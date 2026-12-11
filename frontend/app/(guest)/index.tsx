@@ -56,6 +56,7 @@ function PerkRow({ perk, label, onPress }: { perk: Perk; label: string; onPress?
       <Text style={s.perkTxt}>{label}</Text>
       {perk.locked && !unlocked ? (
         <View style={s.pastelPill}>
+          <Icon name="lock-outline" size={12} color={colors.brandText} />
           <Text style={s.pastelTxt}>{t("lock.see_preview")}</Text>
         </View>
       ) : (
@@ -90,6 +91,11 @@ export default function HomeScreen() {
   const seeAvailability = () =>
     range.start && range.end
       ? router.push({ pathname: "/booking", params: { start: range.start, end: range.end } })
+      : router.push("/booking");
+  // The calendar sits further down the same card: scroll to it (web); the app opens the booking page.
+  const goToCalendar = () =>
+    Platform.OS === "web"
+      ? document.getElementById("home-calendar-wrap")?.scrollIntoView({ behavior: "smooth", block: "start" })
       : router.push("/booking");
   const amenities = showAllAmenities
     ? property.data?.amenities ?? []
@@ -131,13 +137,13 @@ export default function HomeScreen() {
   const perksBlock = (
     <>
               <Text style={s.perksTitle}>{t("home_new.perks_title")}</Text>
-              <View style={[s.codeHero, unlocked && { backgroundColor: colors.success }]} testID="home-code-note">
+              <View style={[s.codeHero, unlocked && s.codeHeroOn]} testID="home-code-note">
                 <View style={s.codeHeroIcon}>
                   <Icon name={unlocked ? "lock-open-variant" : "key-variant"} size={22} color={unlocked ? colors.success : colors.brandPrimary} />
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text style={s.codeHeroTitle}>{unlocked ? t("lock.home_unlocked_title") : t("lock.home_code_title")}</Text>
-                  <Text style={s.codeHeroTxt}>{unlocked ? t("lock.home_unlocked") : t("lock.home_note")}</Text>
+                  <Text style={[s.codeHeroTitle, unlocked && s.onGreen]}>{unlocked ? t("lock.home_unlocked_title") : t("lock.home_code_title")}</Text>
+                  <Text style={[s.codeHeroTxt, unlocked && s.onGreenSoft]}>{unlocked ? t("lock.home_unlocked") : t("lock.home_note")}</Text>
                 </View>
                 {unlocked ? (
                   <Pressable testID="home-lock-logout" onPress={lock} hitSlop={8} accessibilityRole="button" style={s.codeLogout}>
@@ -152,6 +158,7 @@ export default function HomeScreen() {
                     <Icon name="compass-outline" size={18} color={colors.olive} />
                     <Text style={s.guideTitle}>{t("home_new.guide_title")}</Text>
                   </View>
+                  {unlocked ? null : <Text style={s.guideHint}>{t("lock.home_hint")}</Text>}
                   {GUIDE.map((p) => (
                     <PerkRow key={p.key} perk={p} label={t(`home_new.perk_${p.key}`)} />
                   ))}
@@ -162,7 +169,7 @@ export default function HomeScreen() {
   );
   const calendarBlock = (
     <>
-              <View style={s.calWrap}>
+              <View style={s.calWrap} nativeID="home-calendar-wrap">
                 <Text style={s.perksTitle}>{t("home_new.pick_dates")}</Text>
                 <DateRangeCalendar blocked={blocked} value={range} onChange={setRange} testID="home-calendar" />
                 <RangeHint value={range} onClear={() => setRange({ start: null, end: null })} />
@@ -173,7 +180,7 @@ export default function HomeScreen() {
 
   return (
     <View style={s.screen}>
-      <Header hideTitleOnWide title={property.data?.name ?? "Appartamento Matteo"} kicker={t("hero.kicker")} />
+      <Header hideTitleOnWide title={property.data?.name ?? "Appartamento Matteo"} />
       <ScrollView
         testID="home-scroll"
         contentContainerStyle={{ paddingBottom: spacing.xxl }}
@@ -214,6 +221,8 @@ export default function HomeScreen() {
           <Animated.View entering={Platform.OS === "web" ? undefined : FadeInDown.delay(80)}>
             <Card style={{ marginTop: -spacing.xl }}>
               {priceBlock}
+              <Button testID="home-dates-cta" label={t("home_new.pick_dates")} icon="calendar-range" onPress={goToCalendar} />
+              <View style={{ height: spacing.md }} />
               {perksBlock}
               {calendarBlock}
             </Card>
@@ -379,7 +388,7 @@ const useStyles = makeStyles((c) => ({
   heroTitle: { color: "#FFFFFF", fontSize: 42, fontFamily: fonts.heading, lineHeight: 44 },
   body: { paddingHorizontal: spacing.md },
   priceRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: spacing.md },
-  priceKicker: { color: c.muted, fontSize: 12, letterSpacing: 1, fontFamily: fonts.body, textTransform: "uppercase" },
+  priceKicker: { color: c.muted, fontSize: 13, fontFamily: fonts.body },
   price: { color: c.onSurface, fontSize: 30, fontFamily: fonts.heading },
   perNight: { fontSize: 14, color: c.muted, fontFamily: fonts.body },
   badge: { flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: c.olive, paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.pill },
@@ -440,15 +449,19 @@ const useStyles = makeStyles((c) => ({
   mapCtaBtnTxt: { color: c.onSurface, fontWeight: "600", fontFamily: fonts.body },
   previewPill: { flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: c.success, paddingHorizontal: 9, paddingVertical: 5, borderRadius: radius.pill },
   previewTxt: { color: "#FFFFFF", fontSize: 12, fontWeight: "700", fontFamily: fonts.body },
-  pastelPill: { backgroundColor: "#DCE6D2", paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill },
-  pastelTxt: { color: "#4E5E40", fontSize: 12, fontWeight: "700", fontFamily: fonts.body, letterSpacing: 0.2 },
+  pastelPill: { flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: c.terracottaSoft, paddingHorizontal: 9, paddingVertical: 4, borderRadius: radius.pill },
+  pastelTxt: { color: c.brandText, fontSize: 12, fontWeight: "700", fontFamily: fonts.body },
   calWrap: { borderTopWidth: 1, borderTopColor: c.border, paddingTop: spacing.md, marginBottom: spacing.md },
-  codeHero: { flexDirection: "row", gap: spacing.sm, alignItems: "center", backgroundColor: c.brandPrimary, borderRadius: radius.lg, padding: spacing.md, marginBottom: spacing.md },
+  codeHero: { flexDirection: "row", gap: spacing.sm, alignItems: "center", backgroundColor: c.terracottaSoft, borderWidth: 1.5, borderColor: c.brandPrimary, borderRadius: radius.lg, padding: spacing.md, marginBottom: spacing.md },
+  codeHeroOn: { backgroundColor: c.success, borderColor: c.success },
+  onGreen: { color: "#FFFFFF" },
+  onGreenSoft: { color: "rgba(255,255,255,0.92)" },
+  guideHint: { color: c.onSurfaceSecondary, fontSize: 13, lineHeight: 18, fontFamily: fonts.body },
   codeLogout: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill, borderWidth: 1, borderColor: "rgba(255,255,255,0.7)" },
   codeLogoutTxt: { color: "#FFFFFF", fontSize: 12, fontWeight: "700", fontFamily: fonts.body },
   codeHeroIcon: { width: 42, height: 42, borderRadius: 21, backgroundColor: "#FFFFFF", alignItems: "center", justifyContent: "center" },
-  codeHeroTitle: { color: "#FFFFFF", fontSize: 17, fontFamily: fonts.heading },
-  codeHeroTxt: { color: "rgba(255,255,255,0.92)", fontSize: 13, lineHeight: 18, fontFamily: fonts.body, marginTop: 2 },
+  codeHeroTitle: { color: c.brandText, fontSize: 17, fontFamily: fonts.heading },
+  codeHeroTxt: { color: c.onSurface, fontSize: 13, lineHeight: 18, fontFamily: fonts.body, marginTop: 2 },
   kBackdrop: { flex: 1, backgroundColor: "rgba(28,26,24,0.6)", justifyContent: "center", padding: spacing.lg },
   kSheet: { backgroundColor: c.surfaceSecondary, borderRadius: radius.lg, overflow: "hidden", maxWidth: 480, width: "100%", alignSelf: "center" },
   kPhoto: { width: "100%", aspectRatio: 4 / 3 },

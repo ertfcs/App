@@ -544,7 +544,8 @@
     "home_code_title": "Votre code personnel",
     "home_unlocked_title": "Code actif",
     "logout": "Se déconnecter",
-    "logged_out": "Code supprimé de cet appareil"
+    "logged_out": "Code supprimé de cet appareil",
+    "home_hint": "Avec votre code, vous débloquez toutes les fiches complètes."
   },
   "itin": {
     "suggested_kicker": "Prêts à suivre",

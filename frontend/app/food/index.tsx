@@ -76,7 +76,6 @@ export default function FoodList() {
     <View style={s.screen}>
       <Header
         title={t("ui.food.title")}
-        kicker={t("services.kicker")}
         showBack
         right={
           <Pressable

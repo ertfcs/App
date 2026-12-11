@@ -544,7 +544,8 @@
     "home_code_title": "Your personal code",
     "home_unlocked_title": "Code active",
     "logout": "Log out",
-    "logged_out": "Code removed from this device"
+    "logged_out": "Code removed from this device",
+    "home_hint": "With your code you unlock all the full guides."
   },
   "itin": {
     "suggested_kicker": "Ready to follow",
