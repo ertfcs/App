@@ -21,6 +21,11 @@ export default function PhotosScreen() {
   const photos = useAllPhotos();
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
   const cols = width >= 760 ? 3 : 2;
+  // exact cell width, so a last row with fewer photos keeps the same size instead of stretching
+  const [gridW, setGridW] = useState(0);
+  const cellW = gridW ? (gridW - spacing.sm * (cols - 1)) / cols : undefined;
+  // the first photo goes full width only when that leaves every row full (15 photos: 3 columns of 5 rows)
+  const wideFirst = (photos.data.length - 1) % cols === 0;
 
   return (
     <View style={s.screen}>
@@ -29,16 +34,16 @@ export default function PhotosScreen() {
         <Loading />
       ) : (
         <ScrollView contentContainerStyle={[s.content, layout.content]} showsVerticalScrollIndicator={false}>
-          <View style={s.grid}>
+          <View style={s.grid} onLayout={(e) => setGridW(e.nativeEvent.layout.width)}>
             {photos.data.map((p, i) => (
               <Pressable
                 key={p.id}
                 testID={`all-photo-${i}`}
                 onPress={() => setViewerIndex(i)}
                 accessibilityRole="imagebutton"
-                style={[s.cell, { flexBasis: cols === 3 ? "31%" : "47%" }, i === 0 && s.first]}
+                style={[s.cell, cellW ? { width: cellW } : { flexBasis: cols === 3 ? "31%" : "47%", flexGrow: 1 }, i === 0 && wideFirst && s.first]}
               >
-                <Photo source={{ uri: imgUri(p.data_url, i === 0 ? Math.min(width, 1200) : Math.min(width, 1200) / cols) }} accessibilityLabel={t("ui.photo_alt", { n: i + 1 })} style={s.img} contentFit="cover" />
+                <Photo source={{ uri: imgUri(p.data_url, i === 0 && wideFirst ? Math.min(width, 1200) : Math.min(width, 1200) / cols) }} accessibilityLabel={t("ui.photo_alt", { n: i + 1 })} style={s.img} contentFit="cover" />
               </Pressable>
             ))}
           </View>
@@ -54,8 +59,8 @@ const useStyles = makeStyles((c) => ({
   screen: { flex: 1, backgroundColor: c.surface },
   content: { padding: spacing.md, paddingBottom: spacing.xxl },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
-  cell: { flexGrow: 1, aspectRatio: 4 / 3, borderRadius: radius.md, overflow: "hidden", backgroundColor: c.surfaceTertiary },
-  first: { flexBasis: "100%" },
+  cell: { aspectRatio: 4 / 3, borderRadius: radius.md, overflow: "hidden", backgroundColor: c.surfaceTertiary },
+  first: { width: "100%" },
   img: { width: "100%", height: "100%" },
   empty: { color: c.muted, fontFamily: fonts.body, textAlign: "center", marginTop: spacing.xl },
 }));
