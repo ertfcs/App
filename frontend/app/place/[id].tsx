@@ -10,7 +10,7 @@ import { Button, Card, EmptyState, useToast } from "@/src/components/ui";
 import { Icon, IconName } from "@/src/components/Icon";
 import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
-import { usePois, poiText, infoUpdatedLabel, TOURISM } from "@/src/lib/queries";
+import { usePois, poiText, infoUpdatedLabel } from "@/src/lib/queries";
 import { useItinerary } from "@/src/lib/itinerary";
 import { imgUri } from "@/src/lib/api";
 import { useLayout } from "@/src/lib/layout";
@@ -71,11 +71,6 @@ export default function PlaceDetail() {
               <View style={s.catBadge}>
                 <Text style={s.catTxt}>{t(`map_page.categories.${poi.category}`)}</Text>
               </View>
-              {poi.tourism ? (
-                <View testID="place-tourism" style={[s.catBadge, { backgroundColor: TOURISM[poi.tourism].color }]}>
-                  <Text style={[s.catTxt, { color: "#FFFFFF" }]}>{TOURISM[poi.tourism].label}</Text>
-                </View>
-              ) : null}
               {isUnesco(poi.name) ? (
                 <View testID="place-unesco" style={[s.catBadge, { backgroundColor: "#1D5FA8" }]}>
                   <Text style={[s.catTxt, { color: "#FFFFFF" }]}>UNESCO</Text>

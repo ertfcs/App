@@ -11,7 +11,7 @@ import { IconName } from "@/src/components/Icon";
 import { makeStyles } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
 import { fillRows } from "@/src/lib/gridFill";
-import { usePois, Poi, isAttraction, TOURISM, TourismLevel } from "@/src/lib/queries";
+import { usePois, Poi, isAttraction } from "@/src/lib/queries";
 import { useAuth } from "@/src/lib/auth";
 import { ItineraryFab } from "@/src/components/ItineraryFab";
 import { useGuestAccess } from "@/src/lib/guestAccess";
@@ -32,15 +32,13 @@ export default function PlacesScreen() {
   const all = useMemo(() => (pois.data ?? []).filter(isAttraction), [pois.data]);
   const [cat, setCat] = useState("all");
   const [q, setQ] = useState("");
-  const [level, setLevel] = useState("all"); // host only: filter by how touristy a place is
+  const [level, setLevel] = useState("all"); // host only: show only the must-see places
   const { unlocked } = useGuestAccess();
   const { token } = useAuth();
   const isHost = !!token;
   const levelChips = [
-    { key: "all", label: "Tutti i livelli" },
+    { key: "all", label: "Tutti" },
     { key: "must", label: "⭐ Imperdibili" },
-    ...(Object.keys(TOURISM) as TourismLevel[]).map((k) => ({ key: k, label: TOURISM[k].label })),
-    { key: "none", label: "Senza livello" },
   ];
 
   const chips = [
@@ -54,11 +52,7 @@ export default function PlacesScreen() {
   const filtered = useMemo(() => {
     let list = all;
     if (cat !== "all") list = list.filter((p) => p.category === cat);
-    if (isHost && level !== "all") {
-      list = list.filter((p) =>
-        level === "must" ? p.must_see : level === "none" ? !p.must_see && !p.tourism : p.tourism === level,
-      );
-    }
+    if (isHost && level === "must") list = list.filter((p) => p.must_see);
     if (q.trim()) {
       const needle = q.toLowerCase();
       list = list.filter(
@@ -97,7 +91,6 @@ export default function PlacesScreen() {
           <ChipRow items={chips} selected={cat} onSelect={setCat} />
           {isHost ? (
             <View testID="tourism-filter">
-              <Text style={s.hostNote}>Livello turistico · lo vedi solo tu</Text>
               <ChipRow items={levelChips} selected={level} onSelect={setLevel} />
             </View>
           ) : null}
@@ -158,7 +151,6 @@ const useStyles = makeStyles((c) => ({
   addBtn: { alignItems: "center", justifyContent: "center", gap: 2, minWidth: 64, paddingHorizontal: 8, paddingVertical: 6, borderRadius: radius.md, borderWidth: 1, borderColor: c.brandPrimary },
   addTxt: { color: c.brandText, fontSize: 12, fontWeight: "700", fontFamily: fonts.body },
   screen: { flex: 1, backgroundColor: c.surface },
-  hostNote: { color: c.muted, fontSize: 12, fontFamily: fonts.body, paddingHorizontal: spacing.md, marginTop: spacing.xs },
   searchWrap: { paddingHorizontal: spacing.md, paddingTop: spacing.sm },
   count: { color: c.muted, fontSize: 12, fontFamily: fonts.body, marginBottom: spacing.sm, textTransform: "uppercase", letterSpacing: 1 },
   card: {

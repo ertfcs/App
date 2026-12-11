@@ -7,7 +7,7 @@ import { Icon, IconName } from "@/src/components/Icon";
 import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
 import { CARD_PHOTO_WIDTH, imgUri } from "@/src/lib/api";
-import { infoUpdatedLabel, poiText, TOURISM, type Poi } from "@/src/lib/queries";
+import { infoUpdatedLabel, poiText, type Poi } from "@/src/lib/queries";
 import { useItinerary } from "@/src/lib/itinerary";
 import { useBeaches } from "@/src/lib/beachData";
 import { router } from "expo-router";
@@ -85,15 +85,10 @@ export function PlaceCard({ poi, override, openable }: { poi: Poi; override?: Pl
           <Text style={s.title}>{poi.name}</Text>
         )}
         <Text style={s.sub}>{poi.town ? `${poi.town} · ` : ""}{t("ui.ex.km", { km: kmFromHome(poi.lat, poi.lng) })}</Text>
-        {poi.must_see || poi.tourism || isUnesco(poi.name) ? (
+        {poi.must_see || isUnesco(poi.name) ? (
           <View style={s.tags}>
             {poi.must_see ? <Text style={[s.tag, s.tagStar]}>{t("ui.ex.must")}</Text> : null}
             {isUnesco(poi.name) ? <Text testID={`place-unesco-${poi.id}`} style={s.tag}>UNESCO</Text> : null}
-            {poi.tourism ? (
-              <Text testID={`place-tourism-${poi.id}`} style={[s.tag, { color: TOURISM[poi.tourism].color, borderColor: TOURISM[poi.tourism].color }]}>
-                {TOURISM[poi.tourism].label}
-              </Text>
-            ) : null}
           </View>
         ) : null}
         {override?.description ?? L("description") ? <Text style={s.desc}>{override?.description ?? L("description")}</Text> : null}
