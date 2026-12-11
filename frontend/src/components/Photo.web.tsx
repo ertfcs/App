@@ -8,7 +8,7 @@ import type { PhotoProps } from "./Photo";
  * page arrives (even before the app has started), shows it the moment it is there (no fade, no
  * JavaScript in between) and skips photos far below the screen until they get close.
  */
-export function Photo({ source, style, contentFit = "cover", accessibilityLabel, priority }: PhotoProps) {
+export function Photo({ source, style, contentFit = "cover", accessibilityLabel, priority, position = "center" }: PhotoProps) {
   const src = typeof source === "number" ? Asset.fromModule(source).uri : source.uri;
   const high = priority === "high";
   return (
@@ -20,7 +20,7 @@ export function Photo({ source, style, contentFit = "cover", accessibilityLabel,
         decoding: "async",
         fetchpriority: high ? "high" : undefined,
         draggable: false,
-        style: { width: "100%", height: "100%", objectFit: contentFit, display: "block" },
+        style: { width: "100%", height: "100%", objectFit: contentFit, objectPosition: `center ${position}`, display: "block" },
       })}
     </View>
   );

@@ -7,9 +7,11 @@ export type PhotoProps = {
   contentFit?: "cover" | "contain";
   accessibilityLabel?: string;
   priority?: "high" | "normal" | "low";
+  /** which part of the photo stays in view when it is cropped */
+  position?: "top" | "center" | "bottom";
 };
 
 /** A photo. On phones and tablets (apps) it is drawn by expo-image; see Photo.web.tsx for the website. */
-export function Photo({ source, style, contentFit = "cover", accessibilityLabel, priority }: PhotoProps) {
-  return <Image source={source} style={style} contentFit={contentFit} accessibilityLabel={accessibilityLabel} priority={priority} transition={200} />;
+export function Photo({ source, style, contentFit = "cover", accessibilityLabel, priority, position = "center" }: PhotoProps) {
+  return <Image source={source} style={style} contentFit={contentFit} contentPosition={position} accessibilityLabel={accessibilityLabel} priority={priority} transition={200} />;
 }
