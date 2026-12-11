@@ -87,7 +87,7 @@ export default function PlacesScreen() {
 
   return (
     <View style={s.screen}>
-      <Header title={t("services.places_title")} kicker={t("services.kicker")} showBack />
+      <Header title={t("services.places_title")} showBack />
       {unlocked ? (
         <View style={layout.content}>
           <View style={s.searchWrap}>

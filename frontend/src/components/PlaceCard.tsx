@@ -74,23 +74,6 @@ export function PlaceCard({ poi, override, openable }: { poi: Poi; override?: Pl
             <Icon name={cat.icon} size={44} color={colors.muted} />
           </View>
         )}
-        <View style={s.badges}>
-          {poi.town ? <Text style={s.badge}>{poi.town}</Text> : null}
-          <Text style={[s.badge, s.badgeLight]}>
-            {cat.emoji} {t(`map_page.categories.${poi.category}`)}
-          </Text>
-          {poi.must_see || poi.tourism || isUnesco(poi.name) ? (
-            <View style={s.right}>
-              {poi.tourism ? (
-                <Text testID={`place-tourism-${poi.id}`} style={[s.badge, { backgroundColor: TOURISM[poi.tourism].color }]}>
-                  {TOURISM[poi.tourism].label}
-                </Text>
-              ) : null}
-              {isUnesco(poi.name) ? <Text testID={`place-unesco-${poi.id}`} style={[s.badge, s.badgeUnesco]}>UNESCO</Text> : null}
-              {poi.must_see ? <Text style={[s.badge, s.badgeStar]}>{t("ui.ex.must")}</Text> : null}
-            </View>
-          ) : null}
-        </View>
       </PhotoBox>
 
       <View style={s.body}>
@@ -101,7 +84,18 @@ export function PlaceCard({ poi, override, openable }: { poi: Poi; override?: Pl
         ) : (
           <Text style={s.title}>{poi.name}</Text>
         )}
-        <Text style={s.sub}>{t("ui.ex.km", { km: kmFromHome(poi.lat, poi.lng) })}</Text>
+        <Text style={s.sub}>{poi.town ? `${poi.town} · ` : ""}{t("ui.ex.km", { km: kmFromHome(poi.lat, poi.lng) })}</Text>
+        {poi.must_see || poi.tourism || isUnesco(poi.name) ? (
+          <View style={s.tags}>
+            {poi.must_see ? <Text style={[s.tag, s.tagStar]}>{t("ui.ex.must")}</Text> : null}
+            {isUnesco(poi.name) ? <Text testID={`place-unesco-${poi.id}`} style={s.tag}>UNESCO</Text> : null}
+            {poi.tourism ? (
+              <Text testID={`place-tourism-${poi.id}`} style={[s.tag, { color: TOURISM[poi.tourism].color, borderColor: TOURISM[poi.tourism].color }]}>
+                {TOURISM[poi.tourism].label}
+              </Text>
+            ) : null}
+          </View>
+        ) : null}
         {override?.description ?? L("description") ? <Text style={s.desc}>{override?.description ?? L("description")}</Text> : null}
 
         {shownRows.length || poi.ticket_url ? (
@@ -181,16 +175,13 @@ export function PlaceCard({ poi, override, openable }: { poi: Poi; override?: Pl
 }
 
 const useStyles = makeStyles((c) => ({
+  tags: { flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 6 },
+  tag: { overflow: "hidden", color: c.onSurfaceSecondary, borderWidth: 1, borderColor: c.border, fontSize: 12, fontWeight: "600", fontFamily: fonts.body, paddingHorizontal: 8, paddingVertical: 2, borderRadius: radius.pill },
+  tagStar: { color: c.brandText, borderColor: c.brandPrimary, backgroundColor: c.terracottaSoft },
   card: { flex: 1, backgroundColor: c.surfaceSecondary, borderRadius: radius.lg, borderWidth: 1, borderColor: c.border, overflow: "hidden" },
   photo: { width: "100%", aspectRatio: 16 / 9, backgroundColor: c.surfaceTertiary },
   photoImg: { width: "100%", height: "100%" },
   noPhoto: { alignItems: "center", justifyContent: "center", backgroundColor: c.surfaceTertiary },
-  badges: { position: "absolute", top: 10, left: 10, right: 10, flexDirection: "row", flexWrap: "wrap", gap: 6 },
-  badge: { overflow: "hidden", fontSize: 12, fontWeight: "700", fontFamily: fonts.body, color: "#FFFFFF", backgroundColor: "rgba(28,26,24,0.82)", paddingHorizontal: 9, paddingVertical: 3, borderRadius: radius.pill },
-  badgeLight: { backgroundColor: "rgba(255,255,255,0.93)", color: "#2C2A28" },
-  badgeStar: { backgroundColor: "#9A5238" },
-  badgeUnesco: { backgroundColor: "#1D5FA8", color: "#FFFFFF" },
-  right: { marginLeft: "auto", flexDirection: "row", flexWrap: "wrap", justifyContent: "flex-end", gap: 6 },
   body: { padding: 14, gap: 8, flexGrow: 1 },
   title: { color: c.onSurface, fontSize: 18, lineHeight: 22, fontFamily: fonts.heading },
   titleLink: { textDecorationLine: "underline", textDecorationColor: c.border },
