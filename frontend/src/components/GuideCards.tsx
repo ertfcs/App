@@ -93,11 +93,6 @@ function GuideCard(props: {
             </Text>
           ))}
         </View>
-        {props.credit ? (
-          <Text style={s.credit} numberOfLines={1}>
-            Foto: {props.credit}
-          </Text>
-        ) : null}
       </Photo_>
       <View style={s.body}>
         {props.status ? (
@@ -338,7 +333,6 @@ const useStyles = makeStyles((c) => ({
   badge: { overflow: "hidden", fontSize: 12, fontWeight: "700", fontFamily: fonts.body, color: "#FFFFFF", backgroundColor: "rgba(28,26,24,0.82)", paddingHorizontal: 9, paddingVertical: 3, borderRadius: radius.pill },
   badgeLight: { backgroundColor: "rgba(255,255,255,0.93)", color: "#2C2A28" },
   badgeStar: { backgroundColor: "#9A5238", marginLeft: "auto" },
-  credit: { position: "absolute", right: 6, bottom: 6, maxWidth: "92%", fontSize: 11, color: "#FFFFFF", backgroundColor: "rgba(0,0,0,0.55)", paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4, overflow: "hidden" },
   body: { padding: 14, gap: 8, flexGrow: 1 },
   status: { alignSelf: "flex-start", overflow: "hidden", fontSize: 12, fontWeight: "700", fontFamily: fonts.body, paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill },
   title: { color: c.onSurface, fontSize: 18, lineHeight: 22, fontFamily: fonts.heading },

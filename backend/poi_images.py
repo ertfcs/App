@@ -116,6 +116,8 @@ async def resolve_image(client: httpx.AsyncClient, name: str, category: str = ""
     """Restituisce l'URL immagine migliore per un'attrazione."""
     if existing and existing.strip():
         return existing.strip()
+    # Wikipedia lookups switched off: photos without a source credit only (owner's choice).
+    return category_fallback(category, seed)
     # 1) prova i titoli diretti
     for title in _title_variants(name):
         for lang in ("it", "en"):

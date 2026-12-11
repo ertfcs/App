@@ -504,7 +504,8 @@
     },
     "info": {
       "cin": "CIN · Codice Identificativo Nazionale",
-      "cir": "CIR · Codice Identificativo Regionale"
+      "cir": "CIR · Codice Identificativo Regionale",
+      "photo_credits": "Crediti fotografici"
     },
     "lang": {
       "change": "Cambia lingua"

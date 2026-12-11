@@ -91,11 +91,6 @@ export function PlaceCard({ poi, override, openable }: { poi: Poi; override?: Pl
             </View>
           ) : null}
         </View>
-        {image && (override?.credit ?? poi.image_credit) ? (
-          <Text style={s.credit} numberOfLines={1}>
-            Foto: {override?.credit ?? poi.image_credit}
-          </Text>
-        ) : null}
       </PhotoBox>
 
       <View style={s.body}>
@@ -196,7 +191,6 @@ const useStyles = makeStyles((c) => ({
   badgeStar: { backgroundColor: "#9A5238" },
   badgeUnesco: { backgroundColor: "#1D5FA8", color: "#FFFFFF" },
   right: { marginLeft: "auto", flexDirection: "row", flexWrap: "wrap", justifyContent: "flex-end", gap: 6 },
-  credit: { position: "absolute", right: 6, bottom: 6, maxWidth: "92%", fontSize: 11, color: "#FFFFFF", backgroundColor: "rgba(0,0,0,0.55)", paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4, overflow: "hidden" },
   body: { padding: 14, gap: 8, flexGrow: 1 },
   title: { color: c.onSurface, fontSize: 18, lineHeight: 22, fontFamily: fonts.heading },
   titleLink: { textDecorationLine: "underline", textDecorationColor: c.border },

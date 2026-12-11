@@ -189,10 +189,24 @@ export default function InfoScreen() {
             <Icon name="certificate-outline" size={20} color={colors.olive} />
           </View>
         </Card>
+
+        {/* Photos under CC licences need their author named somewhere: here, not on the photo. */}
+        <Text style={s.creditsTitle}>{t("ui.info.photo_credits")}</Text>
+        {PHOTO_CREDITS.map((c) => (
+          <Text key={c} style={s.creditLine}>{c}</Text>
+        ))}
       </ScrollView>
     </View>
   );
 }
+
+const PHOTO_CREDITS = [
+  "Tempio di Segesta: Ludvig14, CC BY-SA 4.0",
+  "Spiaggia La Praiola: Ciccio20t, CC BY-SA 4.0",
+  "Cala Rossa, Favignana: Arcona B&B, CC BY 3.0",
+  "Villa Malfitano Whitaker: Vincenzo Russo, Terradamare",
+  "Piana degli Albanesi: pianadeglialbanesi.info",
+];
 
 const useStyles = makeStyles((c) => ({
   screen: { flex: 1, backgroundColor: c.surface },
@@ -209,5 +223,7 @@ const useStyles = makeStyles((c) => ({
   codeLabel: { color: c.muted, fontSize: 12, fontFamily: fonts.body, letterSpacing: 0.5 },
   codeVal: { color: c.onSurface, fontSize: 16, fontFamily: fonts.heading, marginTop: 2, letterSpacing: 0.5 },
   divider: { height: 1, backgroundColor: c.divider },
+  creditsTitle: { color: c.muted, fontSize: 13, fontWeight: "600", fontFamily: fonts.body, marginTop: spacing.xl, marginBottom: 4 },
+  creditLine: { color: c.muted, fontSize: 12, lineHeight: 18, fontFamily: fonts.body },
   copyright: { color: c.muted, fontSize: 12, fontFamily: fonts.body, marginTop: spacing.sm },
 }));

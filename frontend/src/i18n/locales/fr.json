@@ -447,7 +447,8 @@
     },
     "info": {
       "cin": "CIN · Code d'identification national",
-      "cir": "CIR · Code d'identification régional"
+      "cir": "CIR · Code d'identification régional",
+      "photo_credits": "Crédits photo"
     },
     "lang": {
       "change": "Changer de langue"

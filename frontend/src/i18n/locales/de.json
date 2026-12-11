@@ -447,7 +447,8 @@
     },
     "info": {
       "cin": "CIN · Nationale Kennnummer",
-      "cir": "CIR · Regionale Kennnummer"
+      "cir": "CIR · Regionale Kennnummer",
+      "photo_credits": "Bildnachweise"
     },
     "lang": {
       "change": "Sprache ändern"
