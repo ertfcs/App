@@ -2056,64 +2056,6 @@
    "how_to": "🚗 In auto da Trappeto circa 1 h 10 min (circa 75 km) fino all'ingresso nord della riserva, vicino a San Vito Lo Capo. 🥾 Poi circa 2 km a piedi (30 minuti)"
   }
  },
- "Cala Bianca (Zingaro)": {
-  "description": "Caletta di ciottoli bianchi dentro la Riserva dello Zingaro, con acqua turchese. Si raggiunge solo a piedi lungo il sentiero costiero.",
-  "hours": "Riserva dello Zingaro: tutti i giorni, circa 8:00–16:00 in inverno e 7:00–19:30 in estate",
-  "price": "Biglietto della riserva circa €5",
-  "duration": "Mezza giornata",
-  "how_to": "🚗 In auto da Trappeto circa 45 min (circa 35 km). 🥾 Dall'ingresso sud (Scopello) si prosegue solo a piedi",
-  "notes": "Nessun servizio: porta acqua, cibo e scarpe da trekking. Ingresso alla riserva a pagamento.",
-  "must_see": false,
-  "maps_query": "Cala Bianca, Riserva dello Zingaro, Castellammare del Golfo, Sicilia",
-  "to_verify": [
-   "hours",
-   "how_to",
-   "notes",
-   "price"
-  ],
-  "i18n": {
-   "en": {
-    "description": "A white-pebble cove inside the Zingaro Reserve, with turquoise water. Reachable only on foot along the coastal path.",
-    "hours": "Zingaro Reserve: daily, approx. 8:00–16:00 in winter and 7:00–19:30 in summer",
-    "price": "Reserve ticket approx. €5",
-    "duration": "Half a day",
-    "notes": "No facilities: bring water, food and hiking shoes. Paid entry to the reserve.",
-    "how_to": "🚗 By car from Trappeto approx. 45 min (approx. 35 km). 🥾 From the south entrance (Scopello) you continue on foot only"
-   },
-   "es": {
-    "description": "Cala de guijarros blancos dentro de la Reserva del Zingaro, con agua turquesa. Solo se llega a pie por el sendero costero.",
-    "hours": "Reserva del Zingaro: todos los días, aprox. 8:00–16:00 en invierno y 7:00–19:30 en verano",
-    "price": "Entrada de la reserva aprox. 5 €",
-    "duration": "Medio día",
-    "notes": "Sin servicios: lleva agua, comida y calzado de trekking. Entrada a la reserva de pago.",
-    "how_to": "🚗 En coche desde Trappeto aprox. 45 min (aprox. 35 km). 🥾 Desde la entrada sur (Scopello) se sigue solo a pie"
-   },
-   "fr": {
-    "description": "Crique de galets blancs dans la réserve du Zingaro, à l'eau turquoise. Accessible uniquement à pied par le sentier côtier.",
-    "hours": "Réserve du Zingaro : tous les jours, env. 8h00–16h00 en hiver et 7h00–19h30 en été",
-    "price": "Billet de la réserve env. 5 €",
-    "duration": "Une demi-journée",
-    "notes": "Aucun service : apportez eau, nourriture et chaussures de randonnée. Entrée de la réserve payante.",
-    "how_to": "🚗 En voiture depuis Trappeto env. 45 min (env. 35 km). 🥾 Depuis l'entrée sud (Scopello), on continue uniquement à pied"
-   },
-   "de": {
-    "description": "Bucht mit weißen Kieseln im Zingaro-Reservat und türkisem Wasser. Nur zu Fuß über den Küstenpfad erreichbar.",
-    "hours": "Zingaro-Reservat: täglich, ca. 8:00–16:00 im Winter und 7:00–19:30 im Sommer",
-    "price": "Ticket für das Reservat ca. 5 €",
-    "duration": "Ein halber Tag",
-    "notes": "Kein Service: Wasser, Essen und Wanderschuhe mitbringen. Eintritt ins Reservat kostenpflichtig.",
-    "how_to": "🚗 Mit dem Auto ab Trappeto ca. 45 min (ca. 35 km). 🥾 Ab dem Südeingang (Scopello) geht es nur zu Fuß weiter"
-   }
-  },
-  "i18n_src": {
-   "description": "Caletta di ciottoli bianchi dentro la Riserva dello Zingaro, con acqua turchese. Si raggiunge solo a piedi lungo il sentiero costiero.",
-   "hours": "Riserva dello Zingaro: tutti i giorni, circa 8:00–16:00 in inverno e 7:00–19:30 in estate",
-   "price": "Biglietto della riserva circa €5",
-   "duration": "Mezza giornata",
-   "notes": "Nessun servizio: porta acqua, cibo e scarpe da trekking. Ingresso alla riserva a pagamento.",
-   "how_to": "🚗 In auto da Trappeto circa 45 min (circa 35 km). 🥾 Dall'ingresso sud (Scopello) si prosegue solo a piedi"
-  }
- },
  "Faraglioni di Scopello": {
   "description": "La cartolina della Sicilia: i faraglioni davanti all'antica tonnara di Scopello, acqua cristallina e scogli. Il borgo è minuscolo e incantevole.",
   "hours": "Accesso regolato da ordinanze: verificare prima di andare",

@@ -3379,7 +3379,7 @@ DEFAULT_POIS = [
     {"name": "San Vito Lo Capo", "category": "art", "lat": 38.1832, "lng": 12.7320, "description": "Iconica spiaggia bianca tra mare caraibico e Monte Monaco.", "town": "San Vito Lo Capo", "province": "TP"},
     {"name": "Macari - Baia Santa Margherita", "category": "beach", "lat": 38.1648, "lng": 12.7137, "description": "Caletta selvaggia con scogli e fondali cristallini.", "town": "San Vito Lo Capo", "province": "TP"},
     {"name": "Cala dell'Uzzo (Zingaro)", "category": "beach", "lat": 38.1085, "lng": 12.7902, "description": "Caletta della Riserva dello Zingaro, accesso a piedi.", "town": "San Vito Lo Capo", "province": "TP"},
-    {"name": "Cala Bianca (Zingaro)", "category": "beach", "lat": 38.1011, "lng": 12.7929, "description": "Acque turchesi nel cuore della riserva.", "town": "Castellammare del Golfo", "province": "TP"},
+    {"name": "Cala Bianca", "category": "beach", "lat": 38.0483, "lng": 12.8595, "description": "Piccola cala di ciottoli chiari sotto una scogliera di roccia rossastra, con acqua turchese.", "town": "Castellammare del Golfo", "province": "TP"},
     {"name": "Faraglioni di Scopello", "category": "nature", "lat": 38.0689, "lng": 12.8281, "description": "La cartolina della Sicilia: tonnara e faraglioni.", "town": "Scopello", "province": "TP"},
     {"name": "Spiaggia di Cornino", "category": "beach", "lat": 38.1187, "lng": 12.6649, "description": "Sabbia chiara ai piedi di Monte Cofano.", "town": "Custonaci", "province": "TP"},
     {"name": "Lido Marausa", "category": "beach", "lat": 37.8866, "lng": 12.4775, "description": "Sabbia bianca a sud di Trapani, fondale basso.", "town": "Misiliscemi", "province": "TP"},

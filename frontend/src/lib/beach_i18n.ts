@@ -1,5 +1,30 @@
 // Generated: Italian beach text -> es/fr/de (English is in beaches.ts).
 export const beachTextI18n: Record<string, Record<string, string>> = {
+ "Scarpe chiuse per il sentiero e scarpette da scoglio; porta acqua e pranzo al sacco.": {
+  "es": "Calzado cerrado para el sendero y escarpines; lleva agua y comida.",
+  "fr": "Chaussures fermées pour le sentier et chaussons d'eau ; emportez de l'eau et un pique-nique.",
+  "de": "Feste Schuhe für den Pfad und Badeschuhe; Wasser und Proviant mitnehmen."
+ },
+ "Piccola cala di ciottoli chiari sotto una scogliera di roccia rossastra, con acqua turchese.": {
+  "es": "Pequeña cala de guijarros claros bajo un acantilado de roca rojiza, con agua turquesa.",
+  "fr": "Petite crique de galets clairs sous une falaise de roche rougeâtre, à l'eau turquoise.",
+  "de": "Kleine Bucht mit hellen Kieseln unter einer rötlichen Felsklippe, mit türkisem Wasser."
+ },
+ "Nessun servizio: spiaggia libera senza bar né lidi": {
+  "es": "Sin servicios: playa libre sin bares ni lidos",
+  "fr": "Aucun service : plage libre sans bar ni établissement",
+  "de": "Keine Einrichtungen: freier Strand ohne Bar oder Strandbad"
+ },
+ "Ciottoli e roccia, digrada lentamente; ricco di pesci": {
+  "es": "Guijarros y roca, baja poco a poco; muchos peces",
+  "fr": "Galets et roche, descend doucement ; riche en poissons",
+  "de": "Kiesel und Fels, fällt sanft ab; viele Fische"
+ },
+ "Vicino alla discesa, in fondo a circa 700 m di sterrato; pochi posti in alta stagione.": {
+  "es": "Junto a la bajada, al final de unos 700 m de camino de tierra; pocas plazas en temporada alta.",
+  "fr": "Près de la descente, au bout d'environ 700 m de piste ; peu de places en haute saison.",
+  "de": "Nahe dem Abstieg, am Ende von etwa 700 m Schotterweg; in der Hochsaison wenige Plätze."
+ },
  "Scogli/Grotta": {
   "es": "Rocas/Cueva",
   "fr": "Rochers/Grotte",
