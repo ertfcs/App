@@ -16,7 +16,7 @@ export type Routes = {
 };
 export type Leg = { kind: Mode; sec: number; m: number; approx: boolean; tooFar: boolean };
 
-export const HOME_FALLBACK: [number, number] = [38.069, 13.038];
+export const HOME_FALLBACK: [number, number] = [38.067737, 13.036429]; // Via G. Rossini 40, Trappeto
 export const SLOTS: Slot[] = ["m", "p", "s"];
 const WALK_ALWAYS_M = 1000; // shorter than this, nobody takes the car
 const WALK_MAX_M = 3500; // longer than this, walking is not a sensible plan

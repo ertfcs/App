@@ -20,8 +20,9 @@ DOC_ID = "route_matrix"
 # api.openrouteservice.org was switched off on 2026-11-24 (HTTP 410): same key, new address
 ORS = "https://api.heigit.org"
 PROFILES = {"car": "driving-car", "foot": "foot-walking"}
-HOME_ADDRESS = "Via Gioacchino Rossini 40, 90040 Trappeto PA, Italia"
-HOME_FALLBACK = (38.0690, 13.0380)  # centre of Trappeto, until the exact address is found
+# Via Gioacchino Rossini 40, Trappeto: the point the host took from Google Maps
+# (address search put it 2-3 km away, so it is fixed here)
+HOME = (38.067737, 13.036429)
 MAX_CELLS = 3500  # openrouteservice: sources x destinations per request (standard plan)
 REFRESH_DAYS = 30
 
@@ -34,25 +35,11 @@ def build_router(db, get_current_admin, now_iso: Callable[[], str]) -> APIRouter
     r = APIRouter()
     state: dict = {"task": None, "again": False, "error": None}
 
-    async def home(client: httpx.AsyncClient) -> tuple:
-        doc = await db.settings.find_one({"_id": DOC_ID}, {"home": 1, "home_exact": 1}) or {}
-        if doc.get("home_exact") and doc.get("home"):
-            return tuple(doc["home"])
-        try:
-            res = await client.get(f"{ORS}/pelias/v1/search", params={"text": HOME_ADDRESS, "size": 1, "boundary.country": "IT"},
-                                   headers={"Authorization": _key()})
-            lng, lat = res.json()["features"][0]["geometry"]["coordinates"]
-            if abs(lat - HOME_FALLBACK[0]) < 0.05 and abs(lng - HOME_FALLBACK[1]) < 0.05:  # must really be in Trappeto
-                return (lat, lng)
-        except Exception as e:
-            logger.warning("Apartment address not found: %s", e)
-        return HOME_FALLBACK
-
     async def build() -> dict:
         pois = await db.pois.find({}, {"_id": 0, "id": 1, "lat": 1, "lng": 1}).to_list(2000)
         pois = [p for p in pois if isinstance(p.get("lat"), (int, float)) and isinstance(p.get("lng"), (int, float))]
         async with httpx.AsyncClient(timeout=60) as client:
-            h = await home(client)
+            h = HOME
             ids = ["home"] + [p["id"] for p in pois]
             locs = [[h[1], h[0]]] + [[p["lng"], p["lat"]] for p in pois]
             n = len(locs)
@@ -78,7 +65,7 @@ def build_router(db, get_current_admin, now_iso: Callable[[], str]) -> APIRouter
                         metres[i] = [None if v is None else round(v) for v in j["distances"][k]]
                     await asyncio.sleep(2)
                 out[name] = {"s": secs, "m": metres}
-        doc = {"ids": ids, "home": list(h), "home_exact": h != HOME_FALLBACK, "car": out["car"], "foot": out["foot"],
+        doc = {"ids": ids, "home": list(h), "home_exact": True, "car": out["car"], "foot": out["foot"],
                "updated_at": now_iso(), "error": None}
         await db.settings.update_one({"_id": DOC_ID}, {"$set": doc}, upsert=True)
         return doc
@@ -127,7 +114,7 @@ def build_router(db, get_current_admin, now_iso: Callable[[], str]) -> APIRouter
         want = ["home"] + [x for x in dict.fromkeys(ids.split(",")) if x and x != "home"][:60]
         doc = await db.settings.find_one({"_id": DOC_ID}, {"_id": 0}) or {}
         if not doc.get("ids"):
-            return {"ids": [], "home": doc.get("home") or list(HOME_FALLBACK), "updated_at": None}
+            return {"ids": [], "home": doc.get("home") or list(HOME), "updated_at": None}
         return pick(doc, want)
 
     @r.get("/admin/routes")
@@ -148,11 +135,12 @@ def build_router(db, get_current_admin, now_iso: Callable[[], str]) -> APIRouter
         state["start"] = asyncio.current_task()
         await asyncio.sleep(45)
         try:
-            doc = await db.settings.find_one({"_id": DOC_ID}, {"updated_at": 1, "ids": 1}) or {}
+            doc = await db.settings.find_one({"_id": DOC_ID}, {"updated_at": 1, "ids": 1, "home": 1}) or {}
             old = doc.get("updated_at")
             n = await db.pois.count_documents({})
             stale = not old or datetime.fromisoformat(old) < datetime.now(timezone.utc) - timedelta(days=REFRESH_DAYS)
-            if stale or len(doc.get("ids") or []) != n + 1:
+            moved = doc.get("home") and list(doc["home"]) != list(HOME)
+            if stale or moved or len(doc.get("ids") or []) != n + 1:
                 spawn()
         except Exception as e:
             logger.warning("Route table check failed: %s", e)
