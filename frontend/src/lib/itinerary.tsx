@@ -1,14 +1,32 @@
-import React, { createContext, useContext, useEffect, useState, useCallback, useRef } from "react";
+import React, { createContext, useContext, useEffect, useState, useCallback, useRef, useMemo } from "react";
 import { storage } from "@/src/utils/storage";
 import type { At, Mode } from "./planner";
 
 const KEY = "my_itinerary"; // the chosen places, in order (kept as before)
 const PLAN_KEY = "my_itinerary_plan"; // days, time of day of each place, walking or car, smart on/off
+// The guest's other itineraries. The open one always lives in KEY / PLAN_KEY, as before.
+const LIST_KEY = "my_itineraries";
+export const MAX_ITINERARIES = 10;
 
 export type Plan = Record<string, At | undefined>;
 type Saved = { days: number; mode: Mode; smart: boolean; plan: Plan; before?: { ids: string[]; plan: Plan } | null };
 
+type Stored = { id: string; name: string; ids?: string[]; saved?: Saved };
+type ListState = { active: string; items: Stored[] };
+export type ItinSummary = { id: string; name: string; count: number };
+
 type ItinCtx = {
+  /** All the guest's itineraries (the open one included) and the open one. */
+  itineraries: ItinSummary[];
+  activeId: string;
+  select: (id: string) => void;
+  /** New empty itinerary, opened at once; false when there are already MAX_ITINERARIES. */
+  create: (name: string) => boolean;
+  /** Copy of an itinerary, opened at once. */
+  duplicate: (id: string, name: string) => boolean;
+  rename: (id: string, name: string) => void;
+  /** Deletes an itinerary; the last one left is emptied instead. */
+  removeItinerary: (id: string) => void;
   ids: string[];
   toggle: (id: string) => void;
   remove: (id: string) => void;
@@ -31,6 +49,7 @@ type ItinCtx = {
 };
 const noop = () => {};
 const Ctx = createContext<ItinCtx>({
+  itineraries: [], activeId: "1", select: noop, create: () => false, duplicate: () => false, rename: noop, removeItinerary: noop,
   ids: [], toggle: noop, remove: noop, clear: noop, has: () => false, plan: {}, days: 1, mode: "car", smart: false,
   setDays: noop, setMode: noop, place: noop, move: noop, setSmart: noop, apply: noop,
 });
@@ -38,17 +57,23 @@ const Ctx = createContext<ItinCtx>({
 export function ItineraryProvider({ children }: { children: React.ReactNode }) {
   const [ids, setIds] = useState<string[]>([]);
   const [saved, setSaved] = useState<Saved>({ days: 1, mode: "car", smart: false, plan: {}, before: null });
+  const [list, setList] = useState<ListState>({ active: "1", items: [{ id: "1", name: "" }] });
   const loaded = useRef(false);
 
   useEffect(() => {
     (async () => {
-      const list = (await storage.getItem<any>(KEY, [])) as string[] | null;
+      const ids0 = (await storage.getItem<any>(KEY, [])) as string[] | null;
       const p = (await storage.getItem<any>(PLAN_KEY, null)) as Partial<Saved> | null;
-      setIds(Array.isArray(list) ? list : []);
+      const l = (await storage.getItem<any>(LIST_KEY, null)) as ListState | null;
+      setIds(Array.isArray(ids0) ? ids0 : []);
       if (p && typeof p === "object") setSaved((d) => ({ ...d, ...p }));
+      if (l && Array.isArray(l.items) && l.items.some((x) => x.id === l.active)) setList(l);
       loaded.current = true;
     })();
   }, []);
+  useEffect(() => {
+    if (loaded.current) storage.setItem(LIST_KEY, list as any);
+  }, [list]);
 
   useEffect(() => {
     if (loaded.current) storage.setItem(KEY, ids as any);
@@ -107,9 +132,55 @@ export function ItineraryProvider({ children }: { children: React.ReactNode }) {
     [ids, saved.before],
   );
 
+  const fresh = useMemo<Saved>(() => ({ days: 1, mode: saved.mode, smart: false, plan: {}, before: null }), [saved.mode]);
+  // stores the open itinerary in the list and opens `next` (or a new one made from `data`)
+  const open = useCallback(
+    (items: Stored[], next: Stored) => {
+      const kept = items.map((x) => (x.id === list.active ? { ...x, ids, saved } : x));
+      const target = kept.find((x) => x.id === next.id) ?? next;
+      setIds(target.ids ?? []);
+      setSaved(target.saved ?? fresh);
+      setList({ active: next.id, items: (kept.some((x) => x.id === next.id) ? kept : [...kept, next]).map((x) => (x.id === next.id ? { id: x.id, name: x.name } : x)) });
+    },
+    [list.active, ids, saved, fresh],
+  );
+  const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+  const select = useCallback((id: string) => {
+    if (id !== list.active) open(list.items, list.items.find((x) => x.id === id) ?? { id, name: "" });
+  }, [list, open]);
+  const create = useCallback((name: string) => {
+    if (list.items.length >= MAX_ITINERARIES) return false;
+    open(list.items, { id: newId(), name: name.trim(), ids: [], saved: fresh });
+    return true;
+  }, [list, open, fresh]);
+  const duplicate = useCallback((id: string, name: string) => {
+    if (list.items.length >= MAX_ITINERARIES) return false;
+    const src = id === list.active ? { ids, saved } : list.items.find((x) => x.id === id);
+    open(list.items, { id: newId(), name: name.trim(), ids: [...(src?.ids ?? [])], saved: JSON.parse(JSON.stringify(src?.saved ?? fresh)) });
+    return true;
+  }, [list, open, ids, saved, fresh]);
+  const rename = useCallback((id: string, name: string) => {
+    setList((l) => ({ ...l, items: l.items.map((x) => (x.id === id ? { ...x, name: name.trim() } : x)) }));
+  }, []);
+  const removeItinerary = useCallback((id: string) => {
+    if (list.items.length <= 1) {
+      setIds([]);
+      setSaved(fresh);
+      setList((l) => ({ ...l, items: l.items.map((x) => ({ ...x, name: "" })) }));
+      return;
+    }
+    const rest = list.items.filter((x) => x.id !== id);
+    if (id !== list.active) return setList({ ...list, items: rest });
+    const next = rest[rest.length - 1];
+    setIds(next.ids ?? []);
+    setSaved(next.saved ?? fresh);
+    setList({ active: next.id, items: rest.map((x) => (x.id === next.id ? { id: x.id, name: x.name } : x)) });
+  }, [list, fresh]);
+  const itineraries: ItinSummary[] = list.items.map((x) => ({ id: x.id, name: x.name, count: x.id === list.active ? ids.length : (x.ids ?? []).length }));
+
   return (
     <Ctx.Provider
-      value={{ ids, toggle, remove, clear, has, plan: saved.plan, days: saved.days, mode: saved.mode, smart: saved.smart, setDays, setMode, place, move, setSmart, apply }}
+      value={{ itineraries, activeId: list.active, select, create, duplicate, rename, removeItinerary, ids, toggle, remove, clear, has, plan: saved.plan, days: saved.days, mode: saved.mode, smart: saved.smart, setDays, setMode, place, move, setSmart, apply }}
     >
       {children}
     </Ctx.Provider>

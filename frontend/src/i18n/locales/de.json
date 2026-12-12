@@ -677,5 +677,20 @@
     "from_home": "Ab der Wohnung",
     "too_far": "zu weit zu Fuß",
     "estimate_note": "Zeiten und Entfernungen sind Richtwerte, auf den Straßen berechnet. Zum Fahren „Route“ nutzen: Google Maps mit Verkehr."
+  },
+  "itins": {
+    "title": "Meine Routen",
+    "default": "Route {{n}}",
+    "new": "Neu",
+    "new_title": "Neue Route",
+    "rename": "Umbenennen",
+    "duplicate": "Duplizieren",
+    "delete": "Löschen",
+    "copy_of": "{{name}} (Kopie)",
+    "name_ph": "z. B. Palermo, Strand, Bei Regen",
+    "ok": "Fertig",
+    "full": "Du kannst höchstens {{n}} Routen haben: lösche eine, um eine neue anzulegen.",
+    "delete_q": "Route „{{name}}“ löschen?",
+    "clear_q": "Route „{{name}}“ leeren?"
   }
 }

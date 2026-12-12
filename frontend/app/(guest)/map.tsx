@@ -10,6 +10,7 @@ import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
 import { usePois, Poi , poiText, useItineraries } from "@/src/lib/queries";
 import { useItinerary } from "@/src/lib/itinerary";
+import { ItinerarySwitcher } from "@/src/components/ItinerarySwitcher";
 import { ItineraryPlanner } from "@/src/components/ItineraryPlanner";
 import { SuggestedItineraries } from "@/src/components/SuggestedItineraries";
 import { router } from "expo-router";
@@ -30,7 +31,7 @@ export default function MapScreen() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const pois = usePois();
-  const { ids: selected, toggle, clear, has } = useItinerary();
+  const { toggle, has } = useItinerary();
 
   const access = useGuestAccess();
   const unlocked = access.unlocked;
@@ -67,15 +68,7 @@ export default function MapScreen() {
           <Text style={s.hint}>{t("itin.create_hint")}</Text>
           <Button testID="pick-places" label={t("itin.pick_places")} icon="plus" variant="outline" onPress={() => router.push("/places")} />
 
-          <View style={s.sel}>
-            <Icon name="playlist-check" size={18} color={colors.brandPrimary} />
-            <Text style={s.selTitle}>{t("map_page.my_itinerary")} · {selected.length}</Text>
-            {selected.length > 0 ? (
-              <Pressable testID="clear-itinerary" onPress={clear} hitSlop={6}>
-                <Text style={s.clear}>{t("map_page.clear")}</Text>
-              </Pressable>
-            ) : null}
-          </View>
+          <ItinerarySwitcher />
 
           <ItineraryPlanner pois={all} unlocked={unlocked} code={access.code} onDetail={setDetail} onDirections={openDirections} />
         </View>
@@ -156,9 +149,6 @@ const useStyles = makeStyles((c) => ({
   lockOverlay: { ...({ position: "absolute" } as const), left: 0, right: 0, bottom: 10, alignItems: "center" },
   lockPill: { flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: c.brandPrimary, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 6 },
   lockPillTxt: { color: c.onBrandPrimary, fontSize: 12, fontFamily: fonts.body },
-  sel: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
-  selTitle: { flex: 1, color: c.onSurface, fontSize: 17, fontFamily: fonts.heading },
-  clear: { color: c.error, fontSize: 13, fontFamily: fonts.body, fontWeight: "600" },
   hint: { color: c.muted, fontSize: 13, fontFamily: fonts.body, lineHeight: 19 },
   selRow: { flexDirection: "row", alignItems: "center", gap: spacing.sm, backgroundColor: c.surfaceSecondary, borderRadius: radius.md, padding: spacing.sm, borderWidth: 1, borderColor: c.border },
   num: { width: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center" },

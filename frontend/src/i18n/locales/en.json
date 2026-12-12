@@ -677,5 +677,20 @@
     "from_home": "From the apartment",
     "too_far": "too far to walk",
     "estimate_note": "Times and distances are approximate, calculated on the roads. To drive, use \"Directions\": it opens Google Maps with live traffic."
+  },
+  "itins": {
+    "title": "My itineraries",
+    "default": "Itinerary {{n}}",
+    "new": "New",
+    "new_title": "New itinerary",
+    "rename": "Rename",
+    "duplicate": "Duplicate",
+    "delete": "Delete",
+    "copy_of": "{{name}} (copy)",
+    "name_ph": "E.g. Palermo, Beach, If it rains",
+    "ok": "Done",
+    "full": "You can have up to {{n}} itineraries: delete one to make another.",
+    "delete_q": "Delete the itinerary “{{name}}”?",
+    "clear_q": "Empty the itinerary “{{name}}”?"
   }
 }

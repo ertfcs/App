@@ -677,5 +677,20 @@
     "from_home": "Depuis l'appartement",
     "too_far": "trop loin à pied",
     "estimate_note": "Temps et distances indicatifs, calculés sur les routes. Pour conduire, utilisez « Itinéraire » : Google Maps s'ouvre avec le trafic."
+  },
+  "itins": {
+    "title": "Mes itinéraires",
+    "default": "Itinéraire {{n}}",
+    "new": "Nouveau",
+    "new_title": "Nouvel itinéraire",
+    "rename": "Renommer",
+    "duplicate": "Dupliquer",
+    "delete": "Supprimer",
+    "copy_of": "{{name}} (copie)",
+    "name_ph": "Ex. Palerme, Plage, S’il pleut",
+    "ok": "OK",
+    "full": "Vous pouvez avoir au maximum {{n}} itinéraires : supprimez-en un pour en créer un autre.",
+    "delete_q": "Supprimer l’itinéraire « {{name}} » ?",
+    "clear_q": "Vider l’itinéraire « {{name}} » ?"
   }
 }

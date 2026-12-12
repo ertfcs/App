@@ -677,5 +677,20 @@
     "from_home": "Da casa",
     "too_far": "troppo lontano a piedi",
     "estimate_note": "Tempi e distanze sono indicativi, calcolati sulle strade. Per guidare usa \"Indicazioni\": apre Google Maps con il traffico."
+  },
+  "itins": {
+    "title": "I miei itinerari",
+    "default": "Itinerario {{n}}",
+    "new": "Nuovo",
+    "new_title": "Nuovo itinerario",
+    "rename": "Rinomina",
+    "duplicate": "Duplica",
+    "delete": "Elimina",
+    "copy_of": "{{name}} (copia)",
+    "name_ph": "Es. Palermo, Mare, Se piove",
+    "ok": "Fatto",
+    "full": "Puoi avere al massimo {{n}} itinerari: eliminane uno per crearne un altro.",
+    "delete_q": "Eliminare l’itinerario «{{name}}»?",
+    "clear_q": "Svuotare l’itinerario «{{name}}»?"
   }
 }

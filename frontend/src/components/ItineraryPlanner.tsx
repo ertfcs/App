@@ -29,6 +29,9 @@ import {
   visitOrder,
 } from "@/src/lib/planner";
 
+// Google Maps finds the apartment by its address (listed there as "Appartamento Matteo")
+const HOME_ADDRESS = "Via Gioacchino Rossini 40, 90040 Trappeto PA";
+
 const SLOT_ICON: Record<
   Slot,
   "weather-sunny" | "weather-partly-cloudy" | "weather-night"
@@ -113,9 +116,14 @@ export function ItineraryPlanner({
     const day = dayIds(a.d);
     const k = day.indexOf(id);
     const from = k > 0 ? day[k - 1] : "home";
-    const ll = (x: string) => travel.pos(x).join(",");
+    // by name, so Google Maps finds the real place (entrance, name, opening hours) rather than a bare pin
+    const where = (x: string) => {
+      if (x === "home") return HOME_ADDRESS;
+      const q = byId[x]?.maps_query?.trim();
+      return q || [byId[x]?.name, byId[x]?.town].filter(Boolean).join(", ") || travel.pos(x).join(",");
+    };
     const mode = travel.leg(from, id, it.mode).kind === "foot" ? "walking" : "driving";
-    const url = `https://www.google.com/maps/dir/?api=1&origin=${ll(from)}&destination=${ll(id)}&travelmode=${mode}`;
+    const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(where(from))}&destination=${encodeURIComponent(where(id))}&travelmode=${mode}`;
     Linking.openURL(url).catch(() => {});
   };
 
