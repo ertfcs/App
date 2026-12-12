@@ -691,6 +691,7 @@
     "ok": "Fertig",
     "full": "Du kannst höchstens {{n}} Routen haben: lösche eine, um eine neue anzulegen.",
     "delete_q": "Route „{{name}}“ löschen?",
-    "clear_q": "Route „{{name}}“ leeren?"
+    "clear_q": "Route „{{name}}“ leeren?",
+    "saved_note": "Mit dem Code werden deine Routen auch auf unserem Server gespeichert, damit du sie auf anderen Geräten wiederfindest. Sie werden 5 Tage nach Ende des Aufenthalts gelöscht; wir behalten nur anonyme Zählungen der gewählten Orte."
   }
 }

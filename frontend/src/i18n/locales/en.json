@@ -691,6 +691,7 @@
     "ok": "Done",
     "full": "You can have up to {{n}} itineraries: delete one to make another.",
     "delete_q": "Delete the itinerary “{{name}}”?",
-    "clear_q": "Empty the itinerary “{{name}}”?"
+    "clear_q": "Empty the itinerary “{{name}}”?",
+    "saved_note": "With your code, your itineraries are also saved on our server so you can find them on other devices. They are deleted 5 days after your stay ends; we only keep anonymous counts of the places chosen."
   }
 }

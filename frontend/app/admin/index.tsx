@@ -45,6 +45,7 @@ export default function AdminDashboard() {
         { icon: "calendar-multiple-check", label: "Prenotazioni", desc: "Approva o rifiuta richieste", route: "/admin/bookings" },
         { icon: "plus-box-outline", label: "Prenotazione manuale", desc: "Inserisci una prenotazione a mano", route: "/admin/manual-booking" },
         { icon: "chart-box-outline", label: "Statistiche", desc: "Visite, conversioni, sorgenti", route: "/admin/stats" },
+        { icon: "map-search-outline", label: "Itinerari degli ospiti", desc: "Luoghi più scelti e itinerari per soggiorno", route: "/admin/guest-itineraries" },
         { icon: "calculator-variant-outline", label: "Contabilità", desc: "Lordo, netto e trattenute", route: "/admin/accounting" },
       ],
     },

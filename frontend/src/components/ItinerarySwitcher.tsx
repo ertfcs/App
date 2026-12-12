@@ -7,6 +7,7 @@ import { Icon } from "@/src/components/Icon";
 import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
 import { useItinerary, MAX_ITINERARIES } from "@/src/lib/itinerary";
+import { useGuestAccess } from "@/src/lib/guestAccess";
 
 type Ask = { kind: "new" | "copy" | "rename"; name: string } | null;
 
@@ -17,6 +18,7 @@ export function ItinerarySwitcher() {
   const { colors } = useTheme();
   const toast = useToast();
   const it = useItinerary();
+  const { unlocked } = useGuestAccess();
   const [ask, setAsk] = useState<Ask>(null);
   const [confirmDel, setConfirmDel] = useState(false);
 
@@ -86,6 +88,12 @@ export function ItinerarySwitcher() {
         />
         <Action testID="itin-delete" icon={single ? "broom" : "trash-can-outline"} label={single ? t("map_page.clear") : t("itins.delete")} onPress={() => setConfirmDel(true)} danger />
       </View>
+
+      {unlocked ? (
+        <Text style={s.note} testID="itin-saved-note">
+          {t("itins.saved_note")}
+        </Text>
+      ) : null}
 
       <Modal visible={!!ask} transparent animationType="fade" onRequestClose={() => setAsk(null)}>
         <Pressable style={s.backdrop} onPress={() => setAsk(null)}>
@@ -158,6 +166,7 @@ const useStyles = makeStyles((c) => ({
   actions: { flexDirection: "row", flexWrap: "wrap", gap: spacing.md },
   action: { flexDirection: "row", alignItems: "center", gap: 4, paddingVertical: 4 },
   actionTxt: { color: c.brandText, fontSize: 13.5, fontWeight: "600", fontFamily: fonts.body },
+  note: { color: c.muted, fontSize: 12.5, lineHeight: 17, fontFamily: fonts.body },
   backdrop: { flex: 1, backgroundColor: "rgba(0,0,0,0.45)", justifyContent: "center", padding: spacing.lg },
   box: { backgroundColor: c.surface, borderRadius: radius.lg, padding: spacing.lg, gap: spacing.md, maxWidth: 480, width: "100%", alignSelf: "center" },
   boxTitle: { color: c.onSurface, fontSize: 18, fontFamily: fonts.heading },

@@ -3927,6 +3927,10 @@ async def itinerary_pdf(body: ItineraryPdfIn):
     pdf_bytes = await asyncio.to_thread(
         _build_itinerary_pdf_sync, docs, images, (body.traveler_name or "").strip(), plan, days
     )
+    try:
+        await _guest_itins.pdf_downloaded(body.code or "")
+    except Exception as e:
+        logger.warning("PDF download not counted: %s", e)
     return Response(
         content=pdf_bytes,
         media_type="application/pdf",
@@ -6276,12 +6280,16 @@ api.include_router(_manual)
 from route_matrix import build_router as _routes_router  # noqa: E402
 _routes = _routes_router(db, get_current_admin, lambda: now_utc().isoformat())
 api.include_router(_routes)
+from guest_itineraries import build_router as _guest_itins_router  # noqa: E402
+_guest_itins = _guest_itins_router(db, get_current_admin, guest_code_access, now_utc)
+api.include_router(_guest_itins)
 
 
 @app.on_event("startup")
 async def _manual_on_start():
     _startup_tasks.append(asyncio.create_task(_manual.on_start()))
     _startup_tasks.append(asyncio.create_task(_routes.on_start()))
+    _startup_tasks.append(asyncio.create_task(_guest_itins.on_start()))
 
 
 _startup_tasks: list = []  # kept referenced so they are not dropped while waiting

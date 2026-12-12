@@ -691,6 +691,7 @@
     "ok": "OK",
     "full": "Vous pouvez avoir au maximum {{n}} itinéraires : supprimez-en un pour en créer un autre.",
     "delete_q": "Supprimer l’itinéraire « {{name}} » ?",
-    "clear_q": "Vider l’itinéraire « {{name}} » ?"
+    "clear_q": "Vider l’itinéraire « {{name}} » ?",
+    "saved_note": "Avec le code, vos itinéraires sont aussi enregistrés sur notre serveur pour les retrouver sur d’autres appareils. Ils sont supprimés 5 jours après la fin du séjour ; nous ne gardons que des comptages anonymes des lieux choisis."
   }
 }

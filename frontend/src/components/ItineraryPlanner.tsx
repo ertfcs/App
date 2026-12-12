@@ -125,6 +125,7 @@ export function ItineraryPlanner({
     const mode = travel.leg(from, id, it.mode).kind === "foot" ? "walking" : "driving";
     const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(where(from))}&destination=${encodeURIComponent(where(id))}&travelmode=${mode}`;
     Linking.openURL(url).catch(() => {});
+    if (unlocked && code) api.post("/guest/event", { code, kind: "dir" }).catch(() => {});
   };
 
   // With the smart itinerary on, new places, a different number of days or a change of transport are

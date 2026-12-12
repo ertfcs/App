@@ -1,6 +1,8 @@
 import React, { createContext, useContext, useEffect, useState, useCallback, useRef, useMemo } from "react";
 import { storage } from "@/src/utils/storage";
 import type { At, Mode } from "./planner";
+import { api } from "./api";
+import { useGuestAccess } from "./guestAccess";
 
 const KEY = "my_itinerary"; // the chosen places, in order (kept as before)
 const PLAN_KEY = "my_itinerary_plan"; // days, time of day of each place, walking or car, smart on/off
@@ -59,6 +61,7 @@ export function ItineraryProvider({ children }: { children: React.ReactNode }) {
   const [saved, setSaved] = useState<Saved>({ days: 1, mode: "car", smart: false, plan: {}, before: null });
   const [list, setList] = useState<ListState>({ active: "1", items: [{ id: "1", name: "" }] });
   const loaded = useRef(false);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -69,6 +72,7 @@ export function ItineraryProvider({ children }: { children: React.ReactNode }) {
       if (p && typeof p === "object") setSaved((d) => ({ ...d, ...p }));
       if (l && Array.isArray(l.items) && l.items.some((x) => x.id === l.active)) setList(l);
       loaded.current = true;
+      setIsLoaded(true);
     })();
   }, []);
   useEffect(() => {
@@ -176,6 +180,48 @@ export function ItineraryProvider({ children }: { children: React.ReactNode }) {
     setSaved(next.saved ?? fresh);
     setList({ active: next.id, items: rest.map((x) => (x.id === next.id ? { id: x.id, name: x.name } : x)) });
   }, [list, fresh]);
+  // With a valid code the itineraries are also kept on the server (for 5 days after the stay):
+  // a phone with none of its own gets them back; otherwise every change is sent, a moment later.
+  const { code, unlocked } = useGuestAccess();
+  const synced = useRef("");
+  const ready = useRef(""); // the code whose server copy has been checked: from then on changes are sent
+  const [readyTick, setReadyTick] = useState(0);
+  useEffect(() => {
+    if (!isLoaded || !unlocked || !code || synced.current === code) return;
+    synced.current = code;
+    const done = () => {
+      ready.current = code;
+      setReadyTick((n) => n + 1);
+    };
+    const empty = list.items.length === 1 && ids.length === 0;
+    if (!empty) return done();
+    api
+      .get("/guest/itineraries", { params: { code } })
+      .then(({ data }) => {
+        const got = (data?.itineraries ?? []) as { id: string; name: string; ids: string[]; days: number; mode: Mode; plan: Plan }[];
+        if (!got.length) return;
+        if (synced.current !== code) return;
+        const items: Stored[] = got.map((x) => ({ id: x.id, name: x.name, ids: x.ids, saved: { days: x.days, mode: x.mode, smart: false, plan: x.plan, before: null } }));
+        const act = items.find((x) => x.id === data.active) ?? items[0];
+        setIds(act.ids ?? []);
+        setSaved(act.saved ?? fresh);
+        setList({ active: act.id, items: items.map((x) => (x.id === act.id ? { id: x.id, name: x.name } : x)) });
+      })
+      .catch(() => {})
+      .finally(done);
+  }, [isLoaded, unlocked, code, list.items.length, ids.length, fresh]);
+  useEffect(() => {
+    if (!isLoaded || !unlocked || !code || ready.current !== code) return;
+    const all = list.items.map((x) => {
+      const d = x.id === list.active ? { ids, saved } : { ids: x.ids ?? [], saved: x.saved ?? fresh };
+      return { id: x.id, name: x.name, ids: d.ids, days: d.saved.days, mode: d.saved.mode, plan: d.saved.plan };
+    });
+    const t = setTimeout(() => {
+      api.put("/guest/itineraries", { code, active: list.active, itineraries: all }).catch(() => {});
+    }, 2500);
+    return () => clearTimeout(t);
+  }, [isLoaded, unlocked, code, list, ids, saved, fresh, readyTick]);
+
   const itineraries: ItinSummary[] = list.items.map((x) => ({ id: x.id, name: x.name, count: x.id === list.active ? ids.length : (x.ids ?? []).length }));
 
   return (

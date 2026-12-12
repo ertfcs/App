@@ -691,6 +691,7 @@
     "ok": "Fatto",
     "full": "Puoi avere al massimo {{n}} itinerari: eliminane uno per crearne un altro.",
     "delete_q": "Eliminare l’itinerario «{{name}}»?",
-    "clear_q": "Svuotare l’itinerario «{{name}}»?"
+    "clear_q": "Svuotare l’itinerario «{{name}}»?",
+    "saved_note": "Con il codice i tuoi itinerari sono salvati anche sul nostro server, così li ritrovi su altri dispositivi. Vengono cancellati 5 giorni dopo la fine del soggiorno; teniamo solo conteggi anonimi dei luoghi scelti."
   }
 }
