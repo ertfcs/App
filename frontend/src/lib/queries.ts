@@ -37,6 +37,7 @@ export type Poi = {
   price?: string;
   hours?: string;
   duration?: string;
+  best_time?: "" | "morning" | "afternoon" | "evening"; // best time of day for the visit (smart itinerary)
   discount?: string;
   notes?: string;
   ticket_url?: string;

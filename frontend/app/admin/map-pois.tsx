@@ -99,6 +99,7 @@ export default function AdminMapPois() {
       price: editing.price || null,
       hours: editing.hours || null,
       duration: editing.duration || null,
+      best_time: editing.best_time || "",
       discount: editing.discount || null,
       notes: editing.notes || null,
       ticket_url: editing.ticket_url || null,
@@ -223,6 +224,10 @@ export default function AdminMapPois() {
             </View>
             {io ? <Text style={s.ioBusy}>Operazione in corso…</Text> : null}
           </Card>
+        </View>
+
+        <View style={{ paddingHorizontal: spacing.md, paddingBottom: spacing.md }}>
+          <RoutesCard />
         </View>
 
         <ChipRow items={chips} selected={cat} onSelect={setCat} />
@@ -376,6 +381,12 @@ export default function AdminMapPois() {
               <Field value={editing?.hours || ""} onChangeText={(v) => setEditing((e) => ({ ...e, hours: v }))} placeholder="es. 9:00–19:00, chiuso lunedì" testID="f-hours" />
               {vlabel("Durata consigliata", "duration")}
               <Field value={editing?.duration || ""} onChangeText={(v) => setEditing((e) => ({ ...e, duration: v }))} placeholder="es. 2–3 ore" testID="f-duration" />
+              <Text style={s.hint}>Momento migliore per la visita (lo usa l’itinerario intelligente)</Text>
+              <ChipRow
+                items={[{ key: "", label: "Qualsiasi" }, { key: "morning", label: "Mattina" }, { key: "afternoon", label: "Pomeriggio" }, { key: "evening", label: "Sera" }]}
+                selected={editing?.best_time || ""}
+                onSelect={(k) => setEditing((e) => ({ ...e, best_time: k as Poi["best_time"] }))}
+              />
               {vlabel("Prezzo / Biglietti", "price")}
               <Field value={editing?.price || ""} onChangeText={(v) => setEditing((e) => ({ ...e, price: v }))} placeholder="es. €6 (ridotto €3)" testID="f-price" />
               {vlabel("Sconti", "discount")}
@@ -477,3 +488,50 @@ const useStyles = makeStyles((c) => ({
   cancel: { color: c.muted, fontSize: 15, fontWeight: "600", fontFamily: fonts.body },
   preview: { width: "100%", height: 160, borderRadius: radius.md, backgroundColor: c.surfaceTertiary },
 }));
+
+/** Road times between the places (openrouteservice): state of the table and a button to rebuild it. */
+function RoutesCard() {
+  const s = useStyles();
+  const toast = useToast();
+  const { colors } = useTheme();
+  const q = useQuery({
+    queryKey: ["admin-routes"],
+    queryFn: async () => (await api.get("/admin/routes")).data as { key: boolean; places: number; updated_at?: string; error?: string; running: boolean; home_exact: boolean },
+    refetchInterval: (query) => (query.state.data?.running ? 5000 : false),
+  });
+  const d = q.data;
+  const refresh = async () => {
+    try {
+      await api.post("/admin/routes/refresh");
+      toast.show("Ricalcolo avviato: ci vuole circa un minuto", "success");
+      q.refetch();
+    } catch (e: any) {
+      toast.show(e?.response?.data?.detail || "Ricalcolo non riuscito", "error");
+    }
+  };
+  return (
+    <Card style={{ gap: spacing.sm }} testID="routes-card">
+      <SectionTitle title="Percorsi per l'itinerario" />
+      {!d ? (
+        <Text style={s.hint}>Carico…</Text>
+      ) : !d.key ? (
+        <Text style={s.hint}>
+          Manca la chiave di openrouteservice (ORS_API_KEY su Render). Finché non c’è, gli ospiti vedono tempi stimati in linea d’aria.
+        </Text>
+      ) : (
+        <>
+          <Text style={s.hint}>
+            {d.running
+              ? "Calcolo dei percorsi in corso…"
+              : d.updated_at
+                ? `Tempi in auto e a piedi su strada per ${d.places} luoghi, aggiornati il ${new Date(d.updated_at).toLocaleString("it-IT", { dateStyle: "short", timeStyle: "short" })}. Si aggiornano da soli quando aggiungi o sposti un luogo, e una volta al mese.`
+                : "Percorsi non ancora calcolati."}
+            {d.updated_at && !d.home_exact ? " La posizione della casa è approssimativa (centro di Trappeto)." : ""}
+          </Text>
+          {d.error ? <Text style={[s.hint, { color: colors.error }]} selectable>Ultimo errore: {d.error}</Text> : null}
+          <Button small label="Ricalcola ora" icon="refresh" variant="outline" onPress={refresh} loading={d.running} testID="routes-refresh" />
+        </>
+      )}
+    </Card>
+  );
+}

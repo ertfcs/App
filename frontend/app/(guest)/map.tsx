@@ -4,15 +4,14 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 
 import { Header } from "@/src/components/Header";
-import { Field, Button, useToast } from "@/src/components/ui";
+import { Button } from "@/src/components/ui";
 import { Icon, IconName } from "@/src/components/Icon";
 import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
 import { usePois, Poi , poiText, useItineraries } from "@/src/lib/queries";
 import { useItinerary } from "@/src/lib/itinerary";
-import { downloadItineraryPdf } from "@/src/lib/pdf";
+import { ItineraryPlanner } from "@/src/components/ItineraryPlanner";
 import { SuggestedItineraries } from "@/src/components/SuggestedItineraries";
-import { LockedSection } from "@/src/components/LockedSection";
 import { router } from "expo-router";
 import { useGuestAccess } from "@/src/lib/guestAccess";
 import { useLayout } from "@/src/lib/layout";
@@ -30,38 +29,20 @@ export default function MapScreen() {
   const s = useStyles();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-  const toast = useToast();
   const pois = usePois();
-  const { ids: selected, toggle, remove, clear, has } = useItinerary();
+  const { ids: selected, toggle, clear, has } = useItinerary();
 
   const access = useGuestAccess();
   const unlocked = access.unlocked;
-  const [name, setName] = useState("");
-  const [downloading, setDownloading] = useState(false);
   const [detail, setDetail] = useState<Poi | null>(null);
 
   const all = useMemo(() => pois.data ?? [], [pois.data]);
-  const selectedPois = useMemo(() => all.filter((p) => selected.includes(p.id)), [all, selected]);
 
   const tintFor = useCallback((category: string) => (CAT_TINT[category] ?? CAT_TINT.art)(colors), [colors]);
 
   const openDirections = (p: Poi) => {
     const url = p.maps_url || `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
     Linking.openURL(url).catch(() => {});
-  };
-
-  const download = async () => {
-    if (selected.length === 0) return toast.show(t("guest.select_one"), "error");
-    if (!unlocked) return toast.show(t("guest.unlock_first"), "error");
-    setDownloading(true);
-    try {
-      await downloadItineraryPdf({ code: access.code, poiIds: selected, travelerName: name.trim() });
-      toast.show(t("guest.itinerary_ready"), "success");
-    } catch (e: any) {
-      toast.show(e?.message || t("map_page.pdf_error"), "error");
-    } finally {
-      setDownloading(false);
-    }
   };
 
   return (
@@ -96,37 +77,7 @@ export default function MapScreen() {
             ) : null}
           </View>
 
-          {selectedPois.length === 0 ? (
-            <Text style={s.hint}>{t("itin.empty")}</Text>
-          ) : (
-            <View style={{ gap: 6 }}>
-              {selectedPois.map((p, i) => (
-                <View key={p.id} style={s.selRow} testID={`sel-${p.id}`}>
-                  <View style={[s.num, { backgroundColor: colors.brandPrimary }]}>
-                    <Text style={s.numTxt}>{i + 1}</Text>
-                  </View>
-                  <Pressable style={{ flex: 1 }} onPress={() => setDetail(p)}>
-                    <Text style={s.selName} numberOfLines={1}>{p.name}</Text>
-                  </Pressable>
-                  <Pressable testID={`sel-dir-${p.id}`} onPress={() => openDirections(p)} hitSlop={8} style={{ padding: 4 }}>
-                    <Icon name="directions" size={18} color={colors.olive} />
-                  </Pressable>
-                  <Pressable testID={`sel-remove-${p.id}`} onPress={() => remove(p.id)} hitSlop={8} style={{ padding: 4 }}>
-                    <Icon name="close" size={18} color={colors.muted} />
-                  </Pressable>
-                </View>
-              ))}
-            </View>
-          )}
-
-          {unlocked ? (
-            <>
-              <Field value={name} onChangeText={setName} placeholder={t("map_page.traveler_name_ph")} icon="account-outline" testID="traveler-name" />
-              <Button testID="download-pdf" label={t("map_page.download_pdf")} icon="file-pdf-box" onPress={download} loading={downloading} disabled={selected.length === 0} />
-            </>
-          ) : (
-            <LockedSection compact title={t("itin.pdf_locked_title")} text={t("itin.pdf_locked_text")} />
-          )}
+          <ItineraryPlanner pois={all} unlocked={unlocked} code={access.code} onDetail={setDetail} onDirections={openDirections} />
         </View>
       </ScrollView>
 
