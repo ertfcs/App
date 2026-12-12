@@ -17,7 +17,8 @@ from fastapi import APIRouter, Depends, HTTPException
 logger = logging.getLogger(__name__)
 
 DOC_ID = "route_matrix"
-ORS = "https://api.openrouteservice.org"
+# api.openrouteservice.org was switched off on 2026-11-24 (HTTP 410): same key, new address
+ORS = "https://api.heigit.org"
 PROFILES = {"car": "driving-car", "foot": "foot-walking"}
 HOME_ADDRESS = "Via Gioacchino Rossini 40, 90040 Trappeto PA, Italia"
 HOME_FALLBACK = (38.0690, 13.0380)  # centre of Trappeto, until the exact address is found
@@ -38,7 +39,7 @@ def build_router(db, get_current_admin, now_iso: Callable[[], str]) -> APIRouter
         if doc.get("home_exact") and doc.get("home"):
             return tuple(doc["home"])
         try:
-            res = await client.get(f"{ORS}/geocode/search", params={"text": HOME_ADDRESS, "size": 1, "boundary.country": "IT"},
+            res = await client.get(f"{ORS}/pelias/v1/search", params={"text": HOME_ADDRESS, "size": 1, "boundary.country": "IT"},
                                    headers={"Authorization": _key()})
             lng, lat = res.json()["features"][0]["geometry"]["coordinates"]
             if abs(lat - HOME_FALLBACK[0]) < 0.05 and abs(lng - HOME_FALLBACK[1]) < 0.05:  # must really be in Trappeto
@@ -63,7 +64,7 @@ def build_router(db, get_current_admin, now_iso: Callable[[], str]) -> APIRouter
                 for start in range(0, n, step):
                     src = list(range(start, min(n, start + step)))
                     for attempt in range(4):
-                        res = await client.post(f"{ORS}/v2/matrix/{profile}", headers={"Authorization": _key()},
+                        res = await client.post(f"{ORS}/openrouteservice/v2/matrix/{profile}", headers={"Authorization": _key()},
                                                 json={"locations": locs, "sources": src, "metrics": ["duration", "distance"]})
                         if res.status_code == 429 and attempt < 3:  # 40 requests a minute at most
                             await asyncio.sleep(20)
