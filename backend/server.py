@@ -16,6 +16,7 @@ import base64
 import collections
 import csv
 import io
+import html
 import re
 import time
 import unicodedata
@@ -373,6 +374,7 @@ class PoiIn(BaseModel):
     price: Optional[str] = None        # es. "€6 (ridotto €3)"
     hours: Optional[str] = None        # es. "09:00–19:30"
     duration: Optional[str] = None     # es. "2–3 ore"
+    best_time: Optional[str] = None    # momento migliore per la visita: "" (qualsiasi) | "morning" | "afternoon" | "evening"
     discount: Optional[str] = None     # es. "Gratis 1ª domenica del mese"
     notes: Optional[str] = None        # info utili: es. "Ingresso gratis, ma tetti a pagamento"
     ticket_url: Optional[str] = None   # sito per i biglietti
@@ -3588,6 +3590,7 @@ async def create_poi(body: PoiIn, _: str = Depends(get_current_admin)):
         raise HTTPException(status_code=400, detail="Categoria non valida")
     _check_beach_role(body.beach_role)
     _check_tourism(body.tourism)
+    _check_best_time(body.best_time)
     doc = {
         "id": str(uuid.uuid4()),
         **body.model_dump(),
@@ -3597,6 +3600,7 @@ async def create_poi(body: PoiIn, _: str = Depends(get_current_admin)):
     doc["beach_id"] = await _ensure_beach_link(doc)
     await db.pois.insert_one(doc)
     doc.pop("_id", None)
+    _routes.places_changed()
     return doc
 
 
@@ -3606,6 +3610,7 @@ async def update_poi(poi_id: str, body: PoiIn, _: str = Depends(get_current_admi
         raise HTTPException(status_code=400, detail="Categoria non valida")
     _check_beach_role(body.beach_role)
     _check_tourism(body.tourism)
+    _check_best_time(body.best_time)
     data = body.model_dump()
     for k in ("i18n", "i18n_src", "image_credit", "beach_role", "beach_id", "tourism"):  # never cleared by a save without them
         if data.get(k) is None:
@@ -3617,6 +3622,8 @@ async def update_poi(poi_id: str, body: PoiIn, _: str = Depends(get_current_admi
     if "beach_role" in data or "beach_id" in data:
         data["beach_id"] = await _ensure_beach_link({**current, **data})
     await db.pois.update_one({"id": poi_id}, {"$set": data})
+    if (current.get("lat"), current.get("lng")) != (data.get("lat"), data.get("lng")):
+        _routes.places_changed()
     return {"ok": True, "beach_id": data.get("beach_id", current.get("beach_id"))}
 
 
@@ -3626,6 +3633,11 @@ BEACH_ROLES = ("attraction", "both", "beach")
 def _check_beach_role(role: Optional[str]) -> None:
     if role is not None and role not in BEACH_ROLES:
         raise HTTPException(status_code=400, detail="Tipo non valido")
+
+
+def _check_best_time(v: Optional[str]) -> None:
+    if v not in (None, "", "morning", "afternoon", "evening"):
+        raise HTTPException(status_code=400, detail="Momento migliore non valido")
 
 
 def _check_tourism(level: Optional[str]) -> None:
@@ -3666,6 +3678,7 @@ async def delete_poi(poi_id: str, _: str = Depends(get_current_admin)):
     res = await db.pois.delete_one({"id": poi_id})
     if res.deleted_count == 0:
         raise HTTPException(status_code=404, detail="POI non trovato")
+    _routes.places_changed()
     return {"ok": True}
 
 
@@ -3812,6 +3825,7 @@ async def import_pois(file: UploadFile = File(...), _: str = Depends(get_current
             await db.pois.insert_one(doc)
             created += 1
 
+    _routes.places_changed()
     return {"ok": True, "created": created, "updated": updated, "errors": errors}
 
 
@@ -3930,10 +3944,19 @@ async def import_pois_docx(file: UploadFile = File(...), _: str = Depends(get_cu
 # ============================================================
 # Itinerary builder — branded PDF export
 # ============================================================
+class ItineraryStopIn(BaseModel):
+    poi_id: str
+    day: Optional[int] = None    # 1.. ; None = not placed in a day yet
+    slot: Optional[str] = None   # "m" | "p" | "s" (morning, afternoon, evening)
+    move: Optional[str] = None   # how to get there from the previous stop, e.g. "In auto · circa 35 min · 30 km"
+
+
 class ItineraryPdfIn(BaseModel):
     poi_ids: List[str]
     traveler_name: Optional[str] = None
     code: Optional[str] = None
+    plan: Optional[List[ItineraryStopIn]] = None  # same order as poi_ids, with day / time of day / transfer
+    days: Optional[int] = None
 
 
 CATEGORY_LABELS_IT = {
@@ -3975,7 +3998,10 @@ async def _fetch_image_bytes(src: Optional[str]) -> Optional[bytes]:
     return None
 
 
-def _build_itinerary_pdf_sync(pois, images, traveler_name):
+SLOT_LABELS_IT = {"m": "Mattina", "p": "Pomeriggio", "s": "Sera"}
+
+
+def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None):
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.units import mm
     from reportlab.lib import colors
@@ -4013,16 +4039,45 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name):
     who = f"Preparato per {traveler_name}" if traveler_name else "Le meraviglie scelte da te"
     story.append(Paragraph(who, small))
     story.append(Spacer(1, 6))
+    plan = plan or {}
+    by_day = bool(plan) and any(x.get("day") for x in plan.values())
+    span = f"{days} {'giorno' if days == 1 else 'giorni'} · " if by_day and days else ""
     story.append(Paragraph(
-        f"{len(pois)} attrazioni selezionate · Prezzi e orari indicativi: verifica sempre sui siti ufficiali.",
+        f"{span}{len(pois)} {'tappa' if len(pois) == 1 else 'tappe'} · Prezzi e orari indicativi: verifica sempre sui siti ufficiali.",
         small,
     ))
+    h_day = ParagraphStyle("d", parent=styles["Heading1"], textColor=INK, fontSize=19, leading=23, spaceBefore=4, spaceAfter=2)
+    h_slot = ParagraphStyle("sl", parent=styles["Normal"], textColor=TERRA, fontSize=10.5, leading=14, spaceBefore=2)
+    move_st = ParagraphStyle("mv", parent=styles["Normal"], textColor=GREY, fontSize=9.5, leading=13, leftIndent=4)
+
+    if by_day:  # the whole plan at a glance, before the place cards
+        story.append(Spacer(1, 8))
+        last = None
+        for p in pois:
+            x = plan.get(p["id"]) or {}
+            key = (x.get("day"), x.get("slot"))
+            if key[0] != (last or (None,))[0]:
+                story.append(Paragraph(f"<b>Giorno {key[0]}</b>" if key[0] else "<b>Altre tappe</b>", body))
+            if key != last and key[0] and key[1]:
+                story.append(Paragraph(SLOT_LABELS_IT.get(key[1], ""), small))
+            story.append(Paragraph(f"&nbsp;&nbsp;• {html.escape(p.get('name', ''))}", body))
+            last = key
     story.append(Spacer(1, 8))
     story.append(HRFlowable(width="100%", color=SAND, thickness=2))
     story.append(Spacer(1, 10))
 
+    last = None
     for i, p in enumerate(pois):
         block = []
+        x = plan.get(p["id"]) or {}
+        key = (x.get("day"), x.get("slot"))
+        if by_day and key[0] != (last or (None,))[0]:
+            block.append(Paragraph(f"Giorno {key[0]}" if key[0] else "Altre tappe", h_day))
+        if by_day and key != last and key[0] and key[1]:
+            block.append(Paragraph(SLOT_LABELS_IT.get(key[1], "").upper(), h_slot))
+        last = key
+        if x.get("move"):
+            block.append(Paragraph(f"→ {html.escape(x['move'])}", move_st))
         cat = CATEGORY_LABELS_IT.get(p.get("category"), "")
         loc = p.get("town") or ""
         prov = p.get("province") or ""
@@ -4126,8 +4181,11 @@ async def itinerary_pdf(body: ItineraryPdfIn):
         b = await _fetch_image_bytes(p.get("image_url"))
         if b:
             images[p["id"]] = b
+    plan = {x.poi_id: {"day": x.day, "slot": x.slot if x.slot in SLOT_LABELS_IT else None, "move": (x.move or "")[:120]}
+            for x in (body.plan or [])}
+    days = max(1, min(int(body.days or 1), 14))
     pdf_bytes = await asyncio.to_thread(
-        _build_itinerary_pdf_sync, docs, images, (body.traveler_name or "").strip()
+        _build_itinerary_pdf_sync, docs, images, (body.traveler_name or "").strip(), plan, days
     )
     return Response(
         content=pdf_bytes,
@@ -6237,6 +6295,7 @@ async def set_beach_attraction(beach_id: str, body: BeachAttractionIn, _: str = 
         "info_updated": now_utc().date().isoformat(), "created_at": now_utc().isoformat(),
     }
     await db.pois.insert_one(doc)
+    _routes.places_changed()
     return {"ok": True, "poi_id": doc["id"]}
 
 
@@ -6474,10 +6533,18 @@ from house_manual import build_router as _manual_router  # noqa: E402
 _manual = _manual_router(db, get_current_admin, guest_code_access, LlmChat, UserMessage, lambda: now_utc().isoformat())
 api.include_router(_manual)
 
+from route_matrix import build_router as _routes_router  # noqa: E402
+_routes = _routes_router(db, get_current_admin, lambda: now_utc().isoformat())
+api.include_router(_routes)
+
 
 @app.on_event("startup")
 async def _manual_on_start():
-    asyncio.create_task(_manual.on_start())
+    _startup_tasks.append(asyncio.create_task(_manual.on_start()))
+    _startup_tasks.append(asyncio.create_task(_routes.on_start()))
+
+
+_startup_tasks: list = []  # kept referenced so they are not dropped while waiting
 
 
 app.include_router(api)
