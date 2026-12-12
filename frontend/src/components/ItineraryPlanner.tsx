@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { View, Text, Pressable, Modal, Switch, ScrollView } from "react-native";
+import { View, Text, Pressable, Modal, Switch, ScrollView, Linking } from "react-native";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 
@@ -103,6 +103,21 @@ export function ItineraryPlanner({
     ids.filter((id) => at(id)?.d === d && at(id)?.s === sl);
   const dayIds = (d: number) => SLOTS.flatMap((sl) => inSlot(d, sl));
   const todo = ids.filter((id) => !at(id));
+
+  // Directions from the stop before (the apartment for the first stop of a day) to this stop, on foot or by
+  // car as in the itinerary: Google Maps then shows the live traffic for that stretch. Stops not placed
+  // in a day keep the usual directions from where the phone is.
+  const directions = (id: string) => {
+    const a = at(id);
+    if (!a) return onDirections(byId[id]);
+    const day = dayIds(a.d);
+    const k = day.indexOf(id);
+    const from = k > 0 ? day[k - 1] : "home";
+    const ll = (x: string) => travel.pos(x).join(",");
+    const mode = travel.leg(from, id, it.mode).kind === "foot" ? "walking" : "driving";
+    const url = `https://www.google.com/maps/dir/?api=1&origin=${ll(from)}&destination=${ll(id)}&travelmode=${mode}`;
+    Linking.openURL(url).catch(() => {});
+  };
 
   // With the smart itinerary on, new places, a different number of days or a change of transport are
   // arranged again straight away.
@@ -248,7 +263,7 @@ export function ItineraryPlanner({
             </Pressable>
             <Pressable
               testID={`dir-${id}`}
-              onPress={() => onDirections(p)}
+              onPress={() => directions(id)}
               hitSlop={4}
               style={s.ib}
               accessibilityLabel={t("map_page.directions")}
