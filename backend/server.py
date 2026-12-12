@@ -3943,6 +3943,19 @@ CATEGORY_LABELS_IT = {
 }
 
 
+def _pdf_photo(data: bytes) -> bytes:
+    """A photo made small enough for the PDF (900 px wide JPEG), so ten places stay a light file."""
+    from PIL import Image as PILImage
+    try:
+        im = PILImage.open(BytesIO(data))
+        im.thumbnail((900, 900))
+        out = BytesIO()
+        im.convert("RGB").save(out, "JPEG", quality=80)
+        return out.getvalue()
+    except Exception:
+        return data
+
+
 async def _fetch_image_bytes(src: Optional[str]) -> Optional[bytes]:
     if not src:
         return None
@@ -3950,6 +3963,9 @@ async def _fetch_image_bytes(src: Optional[str]) -> Optional[bytes]:
         if src.startswith("data:"):
             _, b64 = src.split(",", 1)
             return base64.b64decode(b64)
+        if src.startswith("/api/files/"):  # photos kept in the site's own storage
+            data, _ = await asyncio.to_thread(object_storage.get_object, src[len("/api/files/"):].split("?")[0])
+            return await asyncio.to_thread(_pdf_photo, data)
         async with httpx.AsyncClient(timeout=15.0, follow_redirects=True) as client:
             r = await client.get(src)
             if r.status_code == 200:
