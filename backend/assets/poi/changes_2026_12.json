@@ -1,0 +1,28 @@
+{
+ "date": "2026-12-02",
+ "rename": {
+  "Oratori del Serpotta (Santa Cita e San Domenico)": {
+   "new": "Piazza San Domenico",
+   "lat": 38.1203,
+   "lng": 13.3628,
+   "old": {
+    "description": "Due oratori decorati da Giacomo Serpotta con stucchi bianchissimi che sembrano marmo: putti, allegorie e la scena della battaglia di Lepanto. Nell'oratorio del Rosario di San Domenico c'è anche una pala di Van Dyck.",
+    "hours": "Tutti i giorni tranne martedì 10:00–13:30 e 14:00–18:00 (marzo–ottobre) · 9:00–13:30 e 14:00–17:00 (novembre–febbraio)",
+    "price": "€6 biglietto unico per i due oratori",
+    "duration": "1 ora",
+    "notes": "Poco conosciuti ma tra le cose più belle di Palermo: c'è quasi sempre poca gente.",
+    "how_to": "🚗 In auto da Trappeto circa 40 min (circa 45 km). 🚆 In alternativa treno dalla stazione di Balestrate a Palermo Centrale (circa 1 ora). In centro si gira bene a piedi.",
+    "maps_query": "Oratorio di Santa Cita, Via Valverde, Palermo",
+    "to_verify": [
+     "how_to"
+    ],
+    "must_see": false
+   },
+   "old_default": "Due oratori decorati da Giacomo Serpotta con stucchi bianchissimi che sembrano marmo"
+  }
+ },
+ "remove": [
+  "Cantieri Culturali alla Zisa",
+  "Stand Florio all'Arenella"
+ ]
+}

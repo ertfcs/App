@@ -1,0 +1,846 @@
+{
+ "_source": "Portale Acque - Ministero della Salute, https://www.portaleacque.salute.gov.it/PortaleAcquePubblico/mappa",
+ "_built": "2026-12-07",
+ "beaches": {
+  "cala-muletti": {
+   "match": "near",
+   "areas": [
+    {
+     "code": 2417,
+     "name": "CITTA' DEL MARE",
+     "comune": "Terrasini",
+     "comune_code": "082071",
+     "dist_m": 1130
+    }
+   ]
+  },
+  "san-cataldo": {
+   "match": "near",
+   "areas": [
+    {
+     "code": 2431,
+     "name": "LOCALITA' CIAMMARITA",
+     "comune": "Trappeto",
+     "comune_code": "082074",
+     "dist_m": 1030
+    },
+    {
+     "code": 2430,
+     "name": "300 MT. OVEST TORRENTE PINTO",
+     "comune": "Trappeto",
+     "comune_code": "082074",
+     "dist_m": 1400
+    }
+   ]
+  },
+  "cala-rossa-terrasini": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2418,
+     "name": "CALA ROSSA",
+     "comune": "Terrasini",
+     "comune_code": "082071",
+     "dist_m": 30
+    }
+   ]
+  },
+  "aspra": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2336,
+     "name": "EST SPIAGGIA SARELLO",
+     "comune": "Bagheria",
+     "comune_code": "082006",
+     "dist_m": 190
+    }
+   ]
+  },
+  "sant-elia": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2410,
+     "name": "S. ELIA",
+     "comune": "Santa Flavia",
+     "comune_code": "082067",
+     "dist_m": 600
+    }
+   ]
+  },
+  "salinelle": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2376,
+     "name": "SPIAGGIA SALINELLE",
+     "comune": "Lascari",
+     "comune_code": "082044",
+     "dist_m": 0
+    }
+   ]
+  },
+  "san-teodoro": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2287,
+     "name": "SPIAGGIA S.TEODORO - 150 MT DALLA TORRE",
+     "comune": "Marsala",
+     "comune_code": "081011",
+     "dist_m": 0
+    }
+   ]
+  },
+  "trabia": {
+   "match": "near",
+   "areas": [
+    {
+     "code": 2427,
+     "name": "400 M EST 083 (ANTISTANTE PESCATORE)",
+     "comune": "Trabia",
+     "comune_code": "082073",
+     "dist_m": 350
+    },
+    {
+     "code": 2424,
+     "name": "ANTI GIARDINI N. 10",
+     "comune": "Trabia",
+     "comune_code": "082073",
+     "dist_m": 500
+    }
+   ]
+  },
+  "alcamo-marina": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2244,
+     "name": "ZONA MAGAZZINAZZI",
+     "comune": "Alcamo",
+     "comune_code": "081001",
+     "dist_m": 1390
+    },
+    {
+     "code": 2243,
+     "name": "EX CASELLO FERROVIARIO",
+     "comune": "Alcamo",
+     "comune_code": "081001",
+     "dist_m": 550
+    },
+    {
+     "code": 5720,
+     "name": "PASSAGGIO A LIVELLO - CANALOTTO",
+     "comune": "Alcamo",
+     "comune_code": "081001",
+     "dist_m": 860
+    },
+    {
+     "code": 5719,
+     "name": "PONTE FERROVIARIO - TORRENTE KALATUBO",
+     "comune": "Alcamo",
+     "comune_code": "081001",
+     "dist_m": 1690
+    }
+   ]
+  },
+  "cala-petrolo": {
+   "match": "near",
+   "areas": [
+    {
+     "code": 2253,
+     "name": "SPIAGGIA PLAIA LATO OVEST",
+     "comune": "Castellammare del Golfo",
+     "comune_code": "081005",
+     "dist_m": 180
+    }
+   ]
+  },
+  "mura-tramontana": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 6040,
+     "name": "MURA DI TRAMONTANA LATO OVEST",
+     "comune": "Trapani",
+     "comune_code": "081021",
+     "dist_m": 60
+    }
+   ]
+  },
+  "ciammarita": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2431,
+     "name": "LOCALITA' CIAMMARITA",
+     "comune": "Trappeto",
+     "comune_code": "082074",
+     "dist_m": 130
+    },
+    {
+     "code": 2430,
+     "name": "300 MT. OVEST TORRENTE PINTO",
+     "comune": "Trappeto",
+     "comune_code": "082074",
+     "dist_m": 570
+    }
+   ]
+  },
+  "balestrate": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2337,
+     "name": "EST TORRENTE CALATUBO",
+     "comune": "Balestrate",
+     "comune_code": "082007",
+     "dist_m": 410
+    },
+    {
+     "code": 2338,
+     "name": "LUNGOMARE  VIA FELICE D'ANNA OVEST",
+     "comune": "Balestrate",
+     "comune_code": "082007",
+     "dist_m": 300
+    },
+    {
+     "code": 2339,
+     "name": "LUNGOMARE  VIA FELICE D'ANNA EST",
+     "comune": "Balestrate",
+     "comune_code": "082007",
+     "dist_m": 960
+    }
+   ]
+  },
+  "la-praiola": {
+   "match": "near",
+   "areas": [
+    {
+     "code": 2419,
+     "name": "MAIDDUZZA",
+     "comune": "Terrasini",
+     "comune_code": "082071",
+     "dist_m": 0
+    }
+   ]
+  },
+  "magaggiari": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2365,
+     "name": "SPIAGGIA MAGAGGIARI LATO EST",
+     "comune": "Cinisi",
+     "comune_code": "082031",
+     "dist_m": 1040
+    }
+   ]
+  },
+  "isola-femmine": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2372,
+     "name": "COSTA CORSARA",
+     "comune": "Isola delle Femmine",
+     "comune_code": "082043",
+     "dist_m": 110
+    },
+    {
+     "code": 2370,
+     "name": "ANTISTANTE VIALE MARINO",
+     "comune": "Isola delle Femmine",
+     "comune_code": "082043",
+     "dist_m": 120
+    }
+   ]
+  },
+  "sferracavallo": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2377,
+     "name": "SFERRACAVALLO - BAIA DEL CORALLO",
+     "comune": "Palermo",
+     "comune_code": "082053",
+     "dist_m": 300
+    },
+    {
+     "code": 2387,
+     "name": "SFERRACAVALLO LOC. LA CALA",
+     "comune": "Palermo",
+     "comune_code": "082053",
+     "dist_m": 680
+    },
+    {
+     "code": 2378,
+     "name": "STABILIMENTO BAGNI",
+     "comune": "Palermo",
+     "comune_code": "082053",
+     "dist_m": 0
+    }
+   ]
+  },
+  "mondello": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2381,
+     "name": "TORRE MONDELLO",
+     "comune": "Palermo",
+     "comune_code": "082053",
+     "dist_m": 570
+    },
+    {
+     "code": 2382,
+     "name": "MONDELLO - SPIAGGIA LIBERA",
+     "comune": "Palermo",
+     "comune_code": "082053",
+     "dist_m": 170
+    },
+    {
+     "code": 2383,
+     "name": "MONDELLO ANTI VIA ANADIOMENE",
+     "comune": "Palermo",
+     "comune_code": "082053",
+     "dist_m": 10
+    },
+    {
+     "code": 2384,
+     "name": "ANTI PIAZZA VALDESI",
+     "comune": "Palermo",
+     "comune_code": "082053",
+     "dist_m": 330
+    }
+   ]
+  },
+  "addaura": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2385,
+     "name": "ADDAURA - COMPLESSO LA MARSA",
+     "comune": "Palermo",
+     "comune_code": "082053",
+     "dist_m": 380
+    },
+    {
+     "code": 2391,
+     "name": "SCIVOLI A MARE VIA COLA PESCE",
+     "comune": "Palermo",
+     "comune_code": "082053",
+     "dist_m": 700
+    },
+    {
+     "code": 2389,
+     "name": "ADDAURA: VARCO 100 MT. EST PUNTA PRIOLA",
+     "comune": "Palermo",
+     "comune_code": "082053",
+     "dist_m": 520
+    }
+   ]
+  },
+  "torre-normanna": {
+   "match": "near",
+   "areas": [
+    {
+     "code": 2331,
+     "name": "INIZIO LITORALE DELLA BRUCA",
+     "comune": "Altavilla Milicia",
+     "comune_code": "082004",
+     "dist_m": 740
+    },
+    {
+     "code": 2329,
+     "name": "PONTE S. MICHELE",
+     "comune": "Altavilla Milicia",
+     "comune_code": "082004",
+     "dist_m": 940
+    }
+   ]
+  },
+  "campofelice": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2344,
+     "name": "ANTI CASELLO FERROVIARIO KM. 53",
+     "comune": "Campofelice di Roccella",
+     "comune_code": "082017",
+     "dist_m": 170
+    },
+    {
+     "code": 2345,
+     "name": "200 MT OVEST TORR. ROCCELLA",
+     "comune": "Campofelice di Roccella",
+     "comune_code": "082017",
+     "dist_m": 360
+    },
+    {
+     "code": 2348,
+     "name": "ANTI CASELLO FERROVIARIO KM. 51",
+     "comune": "Campofelice di Roccella",
+     "comune_code": "082017",
+     "dist_m": 1240
+    }
+   ]
+  },
+  "mazzaforno": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2357,
+     "name": "BAIA MAZZAFORNO LATO OVEST",
+     "comune": "Cefalu'",
+     "comune_code": "082027",
+     "dist_m": 0
+    },
+    {
+     "code": 2364,
+     "name": "BAIA DEI SETTE FRATI",
+     "comune": "Cefalu'",
+     "comune_code": "082027",
+     "dist_m": 0
+    }
+   ]
+  },
+  "cefalu": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2360,
+     "name": "OVEST P.ZZA C.COLOMBO-SECONDA PIAZ.LA",
+     "comune": "Cefalu'",
+     "comune_code": "082027",
+     "dist_m": 0
+    },
+    {
+     "code": 3061,
+     "name": "50 M OVEST INIZIO LUNGOMARE PIAZZA COLOM",
+     "comune": "Cefalu'",
+     "comune_code": "082027",
+     "dist_m": 210
+    },
+    {
+     "code": 2359,
+     "name": "FINE LUNGOMARE S. LUCIA",
+     "comune": "Cefalu'",
+     "comune_code": "082027",
+     "dist_m": 980
+    }
+   ]
+  },
+  "torre-conca": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2399,
+     "name": "SPIAGGIA TORRE CONCA",
+     "comune": "Pollina",
+     "comune_code": "082059",
+     "dist_m": 600
+    }
+   ]
+  },
+  "la-playa": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2252,
+     "name": "MT 200 A OVEST FIUME S.BARTOLOMEO N.53",
+     "comune": "Castellammare del Golfo",
+     "comune_code": "081005",
+     "dist_m": 10
+    },
+    {
+     "code": 2253,
+     "name": "SPIAGGIA PLAIA LATO OVEST",
+     "comune": "Castellammare del Golfo",
+     "comune_code": "081005",
+     "dist_m": 500
+    }
+   ]
+  },
+  "guidaloca": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2254,
+     "name": "BAIA GUIDA LOCA",
+     "comune": "Castellammare del Golfo",
+     "comune_code": "081005",
+     "dist_m": 170
+    }
+   ]
+  },
+  "zingaro": {
+   "match": "near",
+   "areas": [
+    {
+     "code": 2257,
+     "name": "CALA MAZZO DI SCIACCA CASTELLAMMARE DEL GOLFO",
+     "comune": "Castellammare del Golfo",
+     "comune_code": "081005",
+     "dist_m": 830
+    }
+   ]
+  },
+  "san-vito-lo-capo": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2310,
+     "name": "SPIAGGIA SAN VITO LO CAPO - LATO OVEST",
+     "comune": "San Vito Lo Capo",
+     "comune_code": "081020",
+     "dist_m": 30
+    },
+    {
+     "code": 2309,
+     "name": "SPIAGGIA SAN VITO LO CAPO - LATO EST",
+     "comune": "San Vito Lo Capo",
+     "comune_code": "081020",
+     "dist_m": 530
+    }
+   ]
+  },
+  "santa-margherita": {
+   "match": "near",
+   "areas": [
+    {
+     "code": 2312,
+     "name": "SPIAGGIA CASTELLUZZO - SENO DELL'ARENA",
+     "comune": "San Vito Lo Capo",
+     "comune_code": "081020",
+     "dist_m": 0
+    },
+    {
+     "code": 2311,
+     "name": "ZONA ISOLOTTO-MAKARI",
+     "comune": "San Vito Lo Capo",
+     "comune_code": "081020",
+     "dist_m": 1140
+    }
+   ]
+  },
+  "cornino": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2264,
+     "name": "CORNINO PORTICCIUOLO - LA CHIESETTA",
+     "comune": "Custonaci",
+     "comune_code": "081007",
+     "dist_m": 540
+    },
+    {
+     "code": 2263,
+     "name": "CALA BUGUTO",
+     "comune": "Custonaci",
+     "comune_code": "081007",
+     "dist_m": 0
+    }
+   ]
+  },
+  "pizzolungo": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2267,
+     "name": "PIZZOLUNGO",
+     "comune": "Erice",
+     "comune_code": "081008",
+     "dist_m": 940
+    }
+   ]
+  },
+  "san-giuliano": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2269,
+     "name": "SPIAGGIA SAN GIULIANO LATO OVEST",
+     "comune": "Erice",
+     "comune_code": "081008",
+     "dist_m": 350
+    },
+    {
+     "code": 2268,
+     "name": "SPIAGGIA SAN GIULIANO LATO EST",
+     "comune": "Erice",
+     "comune_code": "081008",
+     "dist_m": 740
+    },
+    {
+     "code": 6020,
+     "name": "TONNARA TIPA",
+     "comune": "Trapani",
+     "comune_code": "081021",
+     "dist_m": 0
+    }
+   ]
+  },
+  "lido-signorino": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2293,
+     "name": "SPIAGGIA SIGNORINO",
+     "comune": "Marsala",
+     "comune_code": "081011",
+     "dist_m": 750
+    }
+   ]
+  },
+  "tonnarella": {
+   "match": "near",
+   "areas": [
+    {
+     "code": 2295,
+     "name": "ANTISTANTE VIA DEL PORTALETTERE",
+     "comune": "Mazara del Vallo",
+     "comune_code": "081012",
+     "dist_m": 870
+    }
+   ]
+  },
+  "tre-fontane": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2248,
+     "name": "TORRE SARACENA - TRE FONTANE",
+     "comune": "Campobello di Mazara",
+     "comune_code": "081004",
+     "dist_m": 0
+    },
+    {
+     "code": 2249,
+     "name": "ANTISTANTE VIA 153 - TRE FONTANE",
+     "comune": "Campobello di Mazara",
+     "comune_code": "081004",
+     "dist_m": 1010
+    },
+    {
+     "code": 2251,
+     "name": "ANTISTANTE VIA CILE - TRE FONTANE",
+     "comune": "Campobello di Mazara",
+     "comune_code": "081004",
+     "dist_m": 940
+    }
+   ]
+  },
+  "marinella-selinunte": {
+   "match": "near",
+   "areas": [
+    {
+     "code": 2260,
+     "name": "ROCCA DI CALANNINO",
+     "comune": "Castelvetrano",
+     "comune_code": "081006",
+     "dist_m": 0
+    },
+    {
+     "code": 2261,
+     "name": "PINETA DI SELINUNTE",
+     "comune": "Castelvetrano",
+     "comune_code": "081006",
+     "dist_m": 1430
+    }
+   ]
+  },
+  "cala-rossa-favignana": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2272,
+     "name": "CALAROSSA",
+     "comune": "Favignana",
+     "comune_code": "081009",
+     "dist_m": 290
+    }
+   ]
+  },
+  "cala-azzurra": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 5974,
+     "name": "CALA AZZURRA",
+     "comune": "Favignana",
+     "comune_code": "081009",
+     "dist_m": 1320
+    }
+   ]
+  },
+  "lido-burrone": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2274,
+     "name": "PUNTA BURRONE",
+     "comune": "Favignana",
+     "comune_code": "081009",
+     "dist_m": 20
+    }
+   ]
+  },
+  "bue-marino": {
+   "match": "near",
+   "areas": [
+    {
+     "code": 2272,
+     "name": "CALAROSSA",
+     "comune": "Favignana",
+     "comune_code": "081009",
+     "dist_m": 400
+    }
+   ]
+  },
+  "cala-rotonda": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 5973,
+     "name": "CALA ROTONDA FAVIGNANA",
+     "comune": "Favignana",
+     "comune_code": "081009",
+     "dist_m": 410
+    }
+   ]
+  },
+  "bonagia": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2320,
+     "name": "SANT'ANGELO -  BONAGIA",
+     "comune": "Valderice",
+     "comune_code": "081022",
+     "dist_m": 230
+    }
+   ]
+  },
+  "arenella": {
+   "match": "near",
+   "areas": [
+    {
+     "code": 2394,
+     "name": "SPIAGGIA VERGINE MARIA",
+     "comune": "Palermo",
+     "comune_code": "082053",
+     "dist_m": 1610
+    }
+   ]
+  },
+  "olivella": {
+   "match": "near",
+   "areas": [
+    {
+     "code": 2405,
+     "name": "CAPO ZAFFERANO",
+     "comune": "Santa Flavia",
+     "comune_code": "082067",
+     "dist_m": 830
+    },
+    {
+     "code": 2404,
+     "name": "GROTTA AGNONE",
+     "comune": "Santa Flavia",
+     "comune_code": "082067",
+     "dist_m": 900
+    }
+   ]
+  },
+  "marausa": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2318,
+     "name": "SPIAGGIA MARAUSA - VECCHIO MULINO",
+     "comune": "Trapani",
+     "comune_code": "081021",
+     "dist_m": 0
+    },
+    {
+     "code": 2317,
+     "name": "150 MT SUD TORRE MARAUSA - S.FRANCESCO",
+     "comune": "Trapani",
+     "comune_code": "081021",
+     "dist_m": 590
+    }
+   ]
+  },
+  "tonnara-scopello": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2255,
+     "name": "BAIA SCOPELLO - SCOGLI FARAGLIONI",
+     "comune": "Castellammare del Golfo",
+     "comune_code": "081005",
+     "dist_m": 0
+    }
+   ]
+  },
+  "capo-gallo": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2379,
+     "name": "250 MT. EST VIA DEL TRITONE",
+     "comune": "Palermo",
+     "comune_code": "082053",
+     "dist_m": 0
+    },
+    {
+     "code": 2392,
+     "name": "VIA BARCARELLO",
+     "comune": "Palermo",
+     "comune_code": "082053",
+     "dist_m": 410
+    }
+   ]
+  },
+  "finale-pollina": {
+   "match": "near",
+   "areas": [
+    {
+     "code": 2400,
+     "name": "OVEST COSTA TURCHINA",
+     "comune": "Pollina",
+     "comune_code": "082059",
+     "dist_m": 0
+    },
+    {
+     "code": 2403,
+     "name": "200 MT. OVEST FOCE FIUME POLLINA",
+     "comune": "Pollina",
+     "comune_code": "082059",
+     "dist_m": 500
+    }
+   ]
+  },
+  "marettimo": {
+   "match": "same",
+   "areas": [
+    {
+     "code": 2282,
+     "name": "MARETTIMO - CALA FINOCCHIO MARINO",
+     "comune": "Favignana",
+     "comune_code": "081009",
+     "dist_m": 0
+    },
+    {
+     "code": 2283,
+     "name": "MARETTIMO - SCALO VECCHIO",
+     "comune": "Favignana",
+     "comune_code": "081009",
+     "dist_m": 450
+    }
+   ]
+  }
+ }
+}

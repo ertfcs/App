@@ -1,83 +1,71 @@
 import React, { useMemo, useState } from "react";
 import { View, Text, Pressable, FlatList } from "react-native";
-import { Image } from "expo-image";
+import { useTranslation } from "react-i18next";
+import { useGuestAccess } from "@/src/lib/guestAccess";
+import { LockedSection, UnlockedNote } from "@/src/components/LockedSection";
+import { ExampleDishCard, FreeLabel, dishPhoto } from "@/src/components/GuestExamples";
+import { DishCard } from "@/src/components/GuideCards";
 import { LinearGradient } from "expo-linear-gradient";
-import { router } from "expo-router";
-import Animated, { FadeInDown } from "react-native-reanimated";
 
 import { Header } from "@/src/components/Header";
-import { ChipRow, EmptyState } from "@/src/components/ui";
+import { EmptyState, Field } from "@/src/components/ui";
 import { Icon } from "@/src/components/Icon";
 import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
 import { culinaryData } from "@/src/lib/culinary";
-import { useDishes, foodCategories, MergedDish } from "@/src/lib/dishes";
+import { useDishes, MergedDish } from "@/src/lib/dishes";
 import { useFavorites } from "@/src/lib/favorites";
+import { useLayout, useScreenSize } from "@/src/lib/layout";
+import { matchesDiet } from "@/src/lib/diet";
 
 export default function FoodList() {
+  const layout = useLayout();
+  const { t } = useTranslation();
   const s = useStyles();
   const { colors } = useTheme();
-  const { favorites, toggle, isFav } = useFavorites();
+  const { favorites } = useFavorites();
   const dishes = useDishes();
-  const [cat, setCat] = useState("All");
   const [favOnly, setFavOnly] = useState(false);
+  const [gf, setGf] = useState(false);
+  const [lf, setLf] = useState(false);
+  const [q, setQ] = useState("");
+  const { unlocked } = useGuestAccess();
+  const { width } = useScreenSize();
+  const cols = width >= 1100 ? 3 : width >= 600 ? 2 : 1;
 
-  const chips = foodCategories.map((c) => ({ key: c, label: c === "All" ? "Tutte" : c }));
+  const norm = (x: string) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
   const filtered = useMemo(() => {
     let list = dishes.data ?? [];
     if (favOnly) list = list.filter((d) => favorites.includes(d.id));
-    if (cat !== "All") list = list.filter((d) => d.category === cat);
+    if (gf) list = list.filter((d) => matchesDiet(d.id, "gf"));
+    if (lf) list = list.filter((d) => matchesDiet(d.id, "lf"));
+    if (q.trim()) {
+      const needle = norm(q.trim());
+      list = list.filter((d) =>
+        norm([d.name, d.region, d.category, d.description, ...(d.ingredients ?? [])].join(" ")).includes(needle),
+      );
+    }
     return list;
-  }, [cat, favOnly, favorites, dishes.data]);
+  }, [gf, lf, q, favOnly, favorites, dishes.data]);
 
-  const renderItem = ({ item, index }: { item: MergedDish; index: number }) => {
-    const fav = isFav(item.id);
-    return (
-      <Animated.View entering={FadeInDown.delay((index % 8) * 40)} style={s.cell}>
-        <Pressable
-          testID={`dish-${item.id}`}
-          style={s.card}
-          onPress={() => router.push({ pathname: "/food/[id]", params: { id: item.id } })}
-        >
-          <View style={s.glyphWrap}>
-            {item.image ? (
-              <>
-                <Image source={{ uri: item.image }} style={s.thumbImg} contentFit="cover" transition={200} />
-                <LinearGradient colors={["transparent", "rgba(44,42,40,0.35)"]} style={s.thumbShade} />
-                <Text style={s.glyphBadge}>{item.icon}</Text>
-              </>
-            ) : (
-              <Text style={s.glyph}>{item.icon}</Text>
-            )}
-            <Pressable
-              testID={`fav-${item.id}`}
-              onPress={() => toggle(item.id)}
-              hitSlop={10}
-              style={[s.heart, fav && { backgroundColor: colors.error + "22" }]}
-            >
-              <Icon name={fav ? "heart" : "heart-outline"} size={16} color={fav ? colors.error : colors.muted} />
-            </Pressable>
-          </View>
-          <Text style={s.name} numberOfLines={2}>
-            {item.name}
-          </Text>
-          <View style={s.regionRow}>
-            <Icon name="map-marker" size={12} color={colors.olive} />
-            <Text style={s.region} numberOfLines={1}>
-              {item.region}
-            </Text>
-          </View>
-        </Pressable>
-      </Animated.View>
-    );
-  };
+  const pill = ({ label, active, onPress, testID, icon }: { label: string; active: boolean; onPress: () => void; testID: string; icon?: string }) => (
+    <Pressable key={testID} testID={testID} onPress={onPress} style={({ pressed }) => [s.pill, active && s.pillOn, pressed && { opacity: 0.7 }]}>
+      {icon ? <Icon name={icon as any} size={16} color={active ? colors.onBrandPrimary : colors.onSurfaceTertiary} /> : null}
+      <Text style={[s.pillTxt, { color: active ? colors.onBrandPrimary : colors.onSurfaceTertiary }]}>{label}</Text>
+    </Pressable>
+  );
+
+  const renderItem = ({ item }: { item: MergedDish }) => (
+    <View style={{ flex: 1, paddingHorizontal: cols > 1 ? 0 : spacing.md }}>
+      <DishCard dish={item} {...dishPhoto(item)} />
+    </View>
+  );
 
   return (
     <View style={s.screen}>
       <Header
-        title="Cucina Siciliana"
-        kicker="Palermo & Trapani"
+        title={t("ui.food.title")}
         showBack
         right={
           <Pressable
@@ -92,30 +80,73 @@ export default function FoodList() {
       />
       <FlatList
         testID="food-list"
-        data={filtered}
+        data={unlocked ? filtered : []}
         keyExtractor={(d) => d.id}
         renderItem={renderItem}
-        numColumns={2}
-        columnWrapperStyle={{ gap: spacing.sm, paddingHorizontal: spacing.md }}
-        contentContainerStyle={{ paddingBottom: spacing.xxl, gap: spacing.sm }}
+        key={cols}
+        numColumns={cols}
+        columnWrapperStyle={cols > 1 ? { gap: spacing.md, paddingHorizontal: spacing.md } : undefined}
+        contentContainerStyle={[{ paddingBottom: spacing.xxl, gap: spacing.md }, layout.content]}
         showsVerticalScrollIndicator={false}
         ListHeaderComponent={
           <View>
-            <View style={s.cover}>
-              <LinearGradient colors={[colors.brandPrimary, colors.olive]} style={s.coverBg} />
-              <View style={s.coverContent}>
-                <Icon name="silverware-fork-knife" size={28} color="#fff" />
-                <Text style={s.coverTitle}>Guida ai sapori del territorio</Text>
-                <Text style={s.coverSub}>
-                  {culinaryData.length} specialità tradizionali, dai mercati di Palermo alle coste di Trapani, Erice e Pantelleria.
-                </Text>
+            {unlocked ? (
+              <>
+                <View style={s.searchWrap}>
+                  <Field value={q} onChangeText={setQ} placeholder={t("ui.food.search_ph")} icon="magnify" testID="food-search" />
+                </View>
+                <View style={s.filterRow}>
+                  {pill({ testID: "chip-all", label: t("ui.food.diet_all"), active: !gf && !lf, onPress: () => { setGf(false); setLf(false); } })}
+                  {pill({ testID: "chip-gf", label: t("ui.food.diet_gf"), active: gf, onPress: () => setGf((v) => !v) })}
+                  {pill({ testID: "chip-lf", label: t("ui.food.diet_lf"), active: lf, onPress: () => setLf((v) => !v) })}
+                </View>
+              </>
+            ) : null}
+            {unlocked ? null : (
+              <View style={s.cover}>
+                <LinearGradient colors={[colors.brandPrimary, colors.olive]} style={s.coverBg} />
+                <View style={s.coverContent}>
+                  <Icon name="silverware-fork-knife" size={28} color="#fff" />
+                  <Text style={s.coverTitle}>{t("ui.food.cover_title")}</Text>
+                </View>
               </View>
-            </View>
-            <ChipRow items={chips} selected={cat} onSelect={setCat} />
+            )}
+            {unlocked ? (
+              <>
+                <UnlockedNote />
+                <Text style={s.count}>{t("ui.food.count", { count: filtered.length })}</Text>
+                {gf ? (
+                  <View style={s.dietNote} testID="diet-note">
+                    <Icon name="information-outline" size={18} color={colors.brand} />
+                    <Text style={[s.dietTxt, { flex: 1 }]}>{t("ui.food.diet_gf_note")}</Text>
+                  </View>
+                ) : null}
+              </>
+            ) : (
+              <View style={{ gap: spacing.md, paddingTop: spacing.md }}>
+                <View style={{ paddingHorizontal: spacing.md }}>
+                  <FreeLabel />
+                </View>
+                <View style={{ flexDirection: cols > 1 ? "row" : "column", gap: spacing.md, paddingHorizontal: cols > 1 ? spacing.md : 0 }}>
+                  {(dishes.data ?? [])
+                    .filter((d) => d.id === "arancina" || d.id === "pane-ca-meusa")
+                    .map((d) => (
+                      <ExampleDishCard key={d.id} dish={d} style={cols > 1 ? { flex: 1, marginHorizontal: 0 } : undefined} />
+                    ))}
+                </View>
+              </View>
+            )}
           </View>
         }
+        ListFooterComponent={
+          unlocked ? null : (
+            <LockedSection
+              names={(dishes.data ?? []).filter((d) => d.id !== "arancina" && d.id !== "pane-ca-meusa").slice(0, 6).map((d) => d.name)}
+              title={t("ui.food.lock_title", { n: (dishes.data?.length ?? culinaryData.length) - 2 })} text={t("ui.food.lock_text")} />
+          )
+        }
         ListEmptyComponent={
-          <EmptyState icon="heart-off-outline" title="Nessun piatto" subtitle={favOnly ? "Aggiungi i tuoi preferiti col cuore" : "Nessun risultato"} />
+          !unlocked ? null : <EmptyState icon="heart-off-outline" title={t("ui.food.none_title")} subtitle={favOnly ? t("ui.food.none_fav") : t("ui.food.none_results")} />
         }
       />
     </View>
@@ -123,7 +154,16 @@ export default function FoodList() {
 }
 
 const useStyles = makeStyles((c) => ({
+  freeLabel: { color: c.olive, fontSize: 12, fontWeight: "700", letterSpacing: 1, textTransform: "uppercase", fontFamily: fonts.body, paddingHorizontal: spacing.md, paddingTop: spacing.md },
   screen: { flex: 1, backgroundColor: c.surface },
+  searchWrap: { paddingHorizontal: spacing.md, paddingTop: spacing.sm },
+  filterRow: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm, paddingHorizontal: spacing.md, paddingTop: spacing.sm },
+  pill: { height: 38, borderRadius: radius.pill, paddingHorizontal: spacing.md, flexDirection: "row", alignItems: "center", gap: 6, borderWidth: 1, borderColor: c.border, backgroundColor: c.surfaceTertiary },
+  pillOn: { backgroundColor: c.brandPrimary, borderColor: c.brandPrimary },
+  pillTxt: { fontSize: 14, fontWeight: "600", fontFamily: fonts.body },
+  count: { color: c.muted, fontSize: 12, fontFamily: fonts.body, textTransform: "uppercase", letterSpacing: 1, paddingHorizontal: spacing.md, marginTop: spacing.sm },
+  dietNote: { flexDirection: "row", gap: 10, marginHorizontal: spacing.md, marginTop: spacing.sm, padding: spacing.md, borderRadius: radius.md, backgroundColor: c.surfaceTertiary, borderWidth: 1, borderColor: c.border },
+  dietTxt: { color: c.onSurfaceSecondary, fontSize: 14, lineHeight: 20, fontFamily: fonts.body },
   favFilter: { width: 40, height: 40, borderRadius: radius.pill, backgroundColor: c.surfaceTertiary, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: c.border },
   cover: { margin: spacing.md, borderRadius: radius.lg, overflow: "hidden", minHeight: 130 },
   coverBg: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 },
@@ -140,5 +180,5 @@ const useStyles = makeStyles((c) => ({
   heart: { position: "absolute", top: 6, right: 6, width: 30, height: 30, borderRadius: radius.pill, backgroundColor: c.surfaceSecondary, alignItems: "center", justifyContent: "center" },
   name: { color: c.onSurface, fontSize: 15, fontFamily: fonts.heading, lineHeight: 18, marginTop: 2 },
   regionRow: { flexDirection: "row", alignItems: "center", gap: 3 },
-  region: { color: c.muted, fontSize: 11, fontFamily: fonts.body, flexShrink: 1 },
+  region: { color: c.muted, fontSize: 12, fontFamily: fonts.body, flexShrink: 1 },
 }));

@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-08",
+ "note": "Decided with Matteo: \"Area archeologica di Solunto\" and \"Himera - Parco archeologico\" are called \"Scavi di Solunto\" and \"Scavi di Himera\", the names guests know and search for. Same id, photo, itinerary entries and admin edits. \"Centro storico di Corleone\" is removed: it is mentioned in the Ficuzza note instead (15 km away).",
+ "rename": {
+  "Area archeologica di Solunto": {
+   "new": "Scavi di Solunto"
+  },
+  "Himera - Parco archeologico": {
+   "new": "Scavi di Himera"
+  }
+ },
+ "remove": [
+  "Centro storico di Corleone"
+ ],
+ "update": {
+  "Real Casina di Caccia e Bosco della Ficuzza": {
+   "old": {
+    "notes": "Visita la Casina e poi fai una passeggiata nel bosco: scarpe comode e acqua. D'estate è un'ottima fuga dal caldo."
+   }
+  }
+ }
+}

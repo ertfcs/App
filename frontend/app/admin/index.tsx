@@ -53,10 +53,12 @@ export default function AdminDashboard() {
       tiles: [
         { icon: "cash-multiple", label: "Prezzi & Calendario", desc: "Tariffe e disponibilità", route: "/admin/prices" },
         { icon: "percent-outline", label: "Costi & tariffe", desc: "Commissioni Booking.com", route: "/admin/commissions" },
-        { icon: "ticket-percent-outline", label: "Codici sconto", desc: "Sconti e sblocco mappa/IA", route: "/admin/discounts" },
+        { icon: "book-open-variant", label: "Manuale ospiti", desc: "Testi della casa, link e QR per gli ospiti", route: "/admin/manual" },
+        { icon: "ticket-percent-outline", label: "Codici sconto e accesso", desc: "Sconti e accesso ospiti con data e ora", route: "/admin/discounts" },
         { icon: "image-multiple-outline", label: "Foto", desc: "Galleria pubblica e privata", route: "/admin/photos" },
-        { icon: "silverware-fork-knife", label: "Cucina Siciliana", desc: "Foto, ingredienti, curiosità", route: "/admin/food" },
-        { icon: "map-marker-multiple", label: "Mappa Interattiva", desc: "POI, coordinate, import/export", route: "/admin/map-pois" },
+        { icon: "silverware-fork-knife", label: "Guida culinaria", desc: "Piatti: foto, descrizione, ingredienti, curiosità", route: "/admin/food" },
+        { icon: "beach", label: "Spiagge", desc: "Foto, descrizione, servizi, parcheggio, venti", route: "/admin/beaches" },
+        { icon: "map-marker-multiple", label: "Attrazioni", desc: "Schede, foto, informazioni da verificare", route: "/admin/map-pois" },
       ],
     },
     {
@@ -73,7 +75,7 @@ export default function AdminDashboard() {
       tiles: [
         { icon: "bullhorn-outline", label: "Marketing AI", desc: "Genera post e contenuti", route: "/admin/marketing" },
         { icon: "google", label: "Google Business", desc: "Recensioni e post GBP", route: "/admin/google-business" },
-        { icon: "star-circle-outline", label: "Recensioni Booking", desc: "Vetrina recensioni in Home", route: "/admin/booking-reviews" },
+        { icon: "star-circle-outline", label: "Recensioni Booking e Google", desc: "Vetrina recensioni in Home", route: "/admin/booking-reviews" },
         { icon: "whatsapp", label: "WhatsApp", desc: "Notifiche prenotazioni", route: "/admin/whatsapp" },
       ],
     },
@@ -83,7 +85,6 @@ export default function AdminDashboard() {
     <View style={s.screen}>
       <Header
         title="Dashboard"
-        kicker="Admin"
         showLang={false}
         right={
           <Pressable
@@ -107,38 +108,48 @@ export default function AdminDashboard() {
         {stats.isLoading ? (
           <Loading />
         ) : (
-          <View style={s.kpiGrid}>
-            {kpis.map((k) => (
-              <Card key={k.label} style={s.kpiCard}>
-                <View style={[s.kpiIcon, { backgroundColor: k.tint + "22" }]}>
-                  <Icon name={k.icon} size={22} color={k.tint} />
-                </View>
+          <Card style={s.kpiStrip}>
+            {kpis.map((k, i) => (
+              <View key={k.label} style={[s.kpiCell, i > 0 && s.kpiDivider]}>
+                <Text style={s.kpiLabel} numberOfLines={1}>{k.label}</Text>
                 <Text style={s.kpiVal}>{k.value}</Text>
-                <Text style={s.kpiLabel}>{k.label}</Text>
-              </Card>
+              </View>
             ))}
-          </View>
+          </Card>
         )}
+        {(st?.pending_bookings ?? 0) > 0 ? (
+          <Pressable testID="admin-pending-cta" onPress={() => router.push("/admin/bookings")} style={({ pressed }) => [s.pendingBtn, pressed && { opacity: 0.85 }]} accessibilityRole="button">
+            <Icon name="bell-ring-outline" size={18} color={colors.onBrand} />
+            <Text style={s.pendingTxt}>{st.pending_bookings === 1 ? "1 richiesta da approvare" : `${st.pending_bookings} richieste da approvare`}</Text>
+            <Icon name="chevron-right" size={20} color={colors.onBrand} />
+          </Pressable>
+        ) : stats.data ? (
+          <View style={s.noPending}>
+            <Icon name="bell-outline" size={16} color={colors.success} />
+            <Text style={s.noPendingTxt}>Nessuna richiesta da approvare</Text>
+          </View>
+        ) : null}
 
         {sections.map((section) => (
           <View key={section.title}>
             <Text style={s.sectionTitle}>{section.title}</Text>
-            <View style={{ gap: spacing.sm }}>
-              {section.tiles.map((tile) => (
-                <Pressable key={tile.label} testID={`tile-${tile.label}`} onPress={() => router.push(tile.route as any)}>
-                  <Card style={s.tile}>
-                    <View style={s.tileIcon}>
-                      <Icon name={tile.icon} size={24} color={colors.brandPrimary} />
-                    </View>
-                    <View style={{ flex: 1 }}>
-                      <Text style={s.tileLabel}>{tile.label}</Text>
-                      <Text style={s.tileDesc}>{tile.desc}</Text>
-                    </View>
-                    <Icon name="chevron-right" size={24} color={colors.muted} />
-                  </Card>
+            <Card style={s.list}>
+              {section.tiles.map((tile, i) => (
+                <Pressable
+                  key={tile.label}
+                  testID={`tile-${tile.label}`}
+                  onPress={() => router.push(tile.route as any)}
+                  style={({ pressed }) => [s.row, i > 0 && s.rowDivider, pressed && { backgroundColor: colors.surfaceTertiary }]}
+                >
+                  <Icon name={tile.icon} size={20} color={colors.brandPrimary} />
+                  <View style={{ flex: 1 }}>
+                    <Text style={s.tileLabel}>{tile.label}</Text>
+                    <Text style={s.tileDesc}>{tile.desc}</Text>
+                  </View>
+                  <Icon name="chevron-right" size={20} color={colors.muted} />
                 </Pressable>
               ))}
-            </View>
+            </Card>
           </View>
         ))}
       </ScrollView>
@@ -149,14 +160,19 @@ export default function AdminDashboard() {
 const useStyles = makeStyles((c) => ({
   screen: { flex: 1, backgroundColor: c.surface },
   logoutBtn: { width: 40, height: 40, borderRadius: radius.pill, backgroundColor: c.surfaceTertiary, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: c.border },
-  kpiGrid: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
-  kpiCard: { flexGrow: 1, minWidth: "45%", alignItems: "flex-start", gap: 6 },
-  kpiIcon: { width: 40, height: 40, borderRadius: radius.md, alignItems: "center", justifyContent: "center" },
-  kpiVal: { color: c.onSurface, fontSize: 26, fontFamily: fonts.heading, marginTop: 4 },
-  kpiLabel: { color: c.muted, fontSize: 12, fontFamily: fonts.body },
-  sectionTitle: { color: c.onSurface, fontSize: 22, fontFamily: fonts.heading, marginTop: spacing.xl, marginBottom: spacing.md },
-  tile: { flexDirection: "row", alignItems: "center", gap: spacing.md },
-  tileIcon: { width: 48, height: 48, borderRadius: radius.md, backgroundColor: c.surfaceTertiary, alignItems: "center", justifyContent: "center" },
-  tileLabel: { color: c.onSurface, fontSize: 16, fontFamily: fonts.heading },
-  tileDesc: { color: c.muted, fontSize: 13, fontFamily: fonts.body, marginTop: 2 },
+  kpiStrip: { flexDirection: "row", padding: 0, overflow: "hidden" },
+  kpiCell: { flex: 1, minWidth: 0, paddingVertical: spacing.sm, paddingHorizontal: 8, gap: 2 },
+  kpiDivider: { borderLeftWidth: 1, borderLeftColor: c.border },
+  kpiVal: { color: c.onSurface, fontSize: 20, fontFamily: fonts.heading, fontVariant: ["tabular-nums"] },
+  kpiLabel: { color: c.muted, fontSize: 11.5, fontFamily: fonts.body },
+  pendingBtn: { flexDirection: "row", alignItems: "center", gap: spacing.sm, backgroundColor: c.brandPrimary, borderRadius: radius.md, paddingVertical: 12, paddingHorizontal: spacing.md, marginTop: spacing.sm },
+  pendingTxt: { flex: 1, color: c.onBrand, fontSize: 15, fontWeight: "600", fontFamily: fonts.body },
+  noPending: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: spacing.sm },
+  noPendingTxt: { color: c.success, fontSize: 14, fontWeight: "500", fontFamily: fonts.body },
+  sectionTitle: { color: c.onSurface, fontSize: 19, fontFamily: fonts.heading, marginTop: spacing.lg, marginBottom: spacing.sm },
+  list: { padding: 0, overflow: "hidden" },
+  row: { flexDirection: "row", alignItems: "center", gap: spacing.md, paddingVertical: 12, paddingHorizontal: spacing.md },
+  rowDivider: { borderTopWidth: 1, borderTopColor: c.border },
+  tileLabel: { color: c.onSurface, fontSize: 15, fontWeight: "600", fontFamily: fonts.body },
+  tileDesc: { color: c.muted, fontSize: 13, fontFamily: fonts.body, marginTop: 1 },
 }));
