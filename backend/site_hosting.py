@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 
 import seo
 
@@ -168,6 +168,40 @@ def find_prebuilt(pages: Path):
     return find
 
 
+# Keeps the guest's house manual (/manual) usable without internet: the page, its scripts and photos are
+# saved on the phone while it is open, and shown from there when the network is missing.
+# Only requests made for the manual are touched; the rest of the site works as before.
+MANUAL_SW = """
+const CACHE = "manual-v1";
+const isManual = (u) => { try { return new URL(u).pathname.startsWith("/manual"); } catch (e) { return false; } };
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener("fetch", (e) => {
+  const r = e.request;
+  if (r.method !== "GET" || new URL(r.url).origin !== self.location.origin) return;
+  const url = new URL(r.url);
+  const forManual = r.mode === "navigate" ? url.pathname.startsWith("/manual") : isManual(r.referrer);
+  if (!forManual || url.pathname.startsWith("/api/") && !url.pathname.startsWith("/api/files/")) return;
+  const immutable = url.pathname.startsWith("/_expo/static/") || url.pathname.startsWith("/assets/");
+  e.respondWith(caches.open(CACHE).then(async (c) => {
+    if (immutable) {
+      const hit = await c.match(r);
+      if (hit) return hit;
+    }
+    try {
+      const res = await fetch(r);
+      if (res.ok) c.put(r.mode === "navigate" ? "/manual" : r, res.clone());
+      return res;
+    } catch (err) {
+      const hit = await c.match(r.mode === "navigate" ? "/manual" : r);
+      if (hit) return hit;
+      throw err;
+    }
+  }));
+});
+"""
+
+
 def prebuilt_pages(app: FastAPI, db, dist: Path) -> None:
     """Serve the web app built with pages already drawn (web "static" output), one set per screen
     (phone, tablet, desktop) and language."""
@@ -190,6 +224,10 @@ def prebuilt_pages(app: FastAPI, db, dist: Path) -> None:
     @app.api_route("/llms.txt", methods=["GET", "HEAD"], include_in_schema=False)
     async def llms(request: Request):
         return await seo.llms_txt(db, request)
+
+    @app.api_route("/manual-sw.js", methods=["GET", "HEAD"], include_in_schema=False)
+    async def manual_sw():
+        return Response(MANUAL_SW, media_type="text/javascript", headers={"Cache-Control": "no-cache"})
 
     @app.api_route("/robots.txt", methods=["GET", "HEAD"], include_in_schema=False)
     async def robots(request: Request):

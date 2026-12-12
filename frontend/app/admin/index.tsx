@@ -53,7 +53,8 @@ export default function AdminDashboard() {
       tiles: [
         { icon: "cash-multiple", label: "Prezzi & Calendario", desc: "Tariffe e disponibilità", route: "/admin/prices" },
         { icon: "percent-outline", label: "Costi & tariffe", desc: "Commissioni Booking.com", route: "/admin/commissions" },
-        { icon: "ticket-percent-outline", label: "Codici sconto", desc: "Sconti e sblocco mappa/IA", route: "/admin/discounts" },
+        { icon: "book-open-variant", label: "Manuale ospiti", desc: "Testi della casa, link e QR per gli ospiti", route: "/admin/manual" },
+        { icon: "ticket-percent-outline", label: "Codici sconto e accesso", desc: "Sconti e accesso ospiti con data e ora", route: "/admin/discounts" },
         { icon: "image-multiple-outline", label: "Foto", desc: "Galleria pubblica e privata", route: "/admin/photos" },
         { icon: "silverware-fork-knife", label: "Guida culinaria", desc: "Piatti: foto, descrizione, ingredienti, curiosità", route: "/admin/food" },
         { icon: "beach", label: "Spiagge", desc: "Foto, descrizione, servizi, parcheggio, venti", route: "/admin/beaches" },

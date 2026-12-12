@@ -576,5 +576,73 @@
     "nights_range": "Ein Aufenthalt kann 1 bis {{max}} Nächte dauern.",
     "dates_range": "Das Anreisedatum muss zwischen heute und den nächsten 2 Jahren liegen.",
     "too_long": "Text zu lang (maximal {{max}} Zeichen)."
+  },
+  "manual": {
+    "title": "Hausbuch",
+    "welcome": "Willkommen",
+    "home": "Start",
+    "sec": {
+      "arrivo": "Ankunft",
+      "casa": "Das Haus",
+      "regole": "Regeln",
+      "rifiuti": "Müll",
+      "dintorni": "Umgebung",
+      "servizi": "Angebote",
+      "itinerari": "Routen",
+      "faq": "FAQ",
+      "partenza": "Abreise",
+      "wifi": "WLAN"
+    },
+    "checkin": "Check-in ab",
+    "checkout": "Check-out bis",
+    "address": "Adresse",
+    "open_maps": "In Maps öffnen",
+    "how_in": "So kommst du rein",
+    "parking": "Parken",
+    "pay": "Bei Ankunft zu zahlen",
+    "wifi_network": "Netzwerk",
+    "wifi_tap": "tippen für das Passwort",
+    "wifi_password": "Passwort",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "locked_title": "WLAN und Zugang",
+    "locked_text": "Gib den Buchungscode ein, um das WLAN und den Zugang zum Haus zu sehen.",
+    "wifi_locked": "Code eingeben, um es zu sehen",
+    "tonight": "Heute Abend vor die Tür",
+    "no_collection": "Keine Abholung",
+    "bins_where": "Wo die Mülltonnen sind",
+    "calendar": "Wochenkalender",
+    "bins": {
+      "Organico": "Bio",
+      "Plastica": "Plastik",
+      "Carta": "Papier",
+      "Vetro": "Glas",
+      "Indifferenziato": "Restmüll"
+    },
+    "net_title": "Internetverbindung nötig",
+    "net_text": "Diese Bereiche der Website öffnen sich nur mit Internet. Der Rest des Hausbuchs funktioniert auch offline.",
+    "svc": {
+      "places": "Orte und Sehenswürdigkeiten",
+      "beaches": "Strände und Wind",
+      "food": "Kulinarischer Führer",
+      "festivals": "Feste und Märkte"
+    },
+    "itin": {
+      "suggested": "Empfohlene Routen",
+      "create": "Erstelle deine Route",
+      "pdf": "Als PDF herunterladen"
+    },
+    "itin_note": "Wähle die Orte, die dir gefallen, und lade deine Route herunter",
+    "faq_all": "Alle Fragen auf der Website",
+    "before_leaving": "Vor der Abreise",
+    "goodbye": "Auf Wiedersehen",
+    "offline": "Du bist offline: Das ist das auf diesem Handy gespeicherte Hausbuch.",
+    "unlocked_until": "Freigeschaltet bis {{when}}",
+    "info_card_text": "Ankunft, WLAN, Hausregeln, Müll und Tipps: alles, was du während des Aufenthalts brauchst, auch ohne Internet.",
+    "open": "Hausbuch öffnen",
+    "error": "Das Hausbuch konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.",
+    "retry": "Erneut versuchen",
+    "bad_code": "Der Code im Link ist ungültig oder abgelaufen.",
+    "code_later": "Der Code im Link gilt ab {{when}} (italienische Zeit). Bis dahin bleiben WLAN und Zugang verborgen."
   }
 }

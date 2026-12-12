@@ -92,6 +92,20 @@ export default function InfoScreen() {
         }
       />
       <ScrollView contentContainerStyle={[{ padding: spacing.md, paddingBottom: spacing.xxl }, layout.content]} showsVerticalScrollIndicator={false}>
+        {/* House manual for guests */}
+        <Pressable testID="info-manual" onPress={() => router.push("/manual")} accessibilityRole="link" style={{ marginBottom: spacing.md }}>
+          <Card style={s.manualCard}>
+            <View style={s.manualIc}>
+              <Icon name="book-open-page-variant-outline" size={26} color={colors.brandPrimary} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={s.manualTitle}>{t("manual.title")}</Text>
+              <Text style={s.manualText}>{t("manual.info_card_text")}</Text>
+              <Text style={s.manualOpen}>{t("manual.open")} ›</Text>
+            </View>
+          </Card>
+        </Pressable>
+
         {/* Guest question CTA */}
         <Card style={{ backgroundColor: colors.brandPrimary, borderColor: colors.brandPrimary }}>
           <Text style={s.ctaTitle}>{t("map_tutorial.badge")}</Text>
@@ -209,6 +223,11 @@ const PHOTO_CREDITS = [
 ];
 
 const useStyles = makeStyles((c) => ({
+  manualCard: { flexDirection: "row", gap: spacing.md, alignItems: "flex-start" },
+  manualIc: { width: 48, height: 48, borderRadius: 14, backgroundColor: c.terracottaSoft, alignItems: "center", justifyContent: "center" },
+  manualTitle: { fontSize: 20, fontFamily: fonts.heading, color: c.onSurface },
+  manualText: { fontSize: 14.5, lineHeight: 21, color: c.onSurfaceSecondary, fontFamily: fonts.body, marginTop: 2 },
+  manualOpen: { fontSize: 15, fontWeight: "700", color: c.brandText, fontFamily: fonts.body, marginTop: 6 },
   screen: { flex: 1, backgroundColor: c.surface },
   adminBtn: { width: 40, height: 40, borderRadius: radius.pill, backgroundColor: c.surfaceTertiary, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: c.border },
   ctaTitle: { color: c.onBrandPrimary, fontSize: 12, fontWeight: "700", letterSpacing: 1.5, fontFamily: fonts.body },

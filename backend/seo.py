@@ -617,6 +617,10 @@ async def render_prebuilt(db, request: Request, path: str, find_page) -> HTMLRes
         headers["X-Robots-Tag"] = "noindex, nofollow"
         html_text = (file or find_page(lang, "+not-found")).read_text(encoding="utf-8")
         return HTMLResponse(inject(html_text, "<title>Admin · Appartamento Matteo</title>", "", lang, noindex=True), headers=headers)
+    if path == "manual":  # the guests' house manual: private, not for search engines
+        headers["X-Robots-Tag"] = "noindex, nofollow"
+        html_text = (file or find_page(lang, "+not-found")).read_text(encoding="utf-8")
+        return HTMLResponse(inject(html_text, "<title>Manuale della casa · Appartamento Matteo</title>", "", lang, noindex=True), headers=headers)
     page = await resolve(db, path, lang)
     status = 200
     if page is None or file is None:

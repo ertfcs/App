@@ -186,7 +186,7 @@ export default function AdminDiscounts() {
                   <Icon name={it.type === "ai_access" ? "key-variant" : "sale"} size={20} color={it.type === "ai_access" ? colors.olive : colors.brandPrimary} />
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text style={s.code}>{it.code}</Text>
+                  <Text style={s.code}>{it.code}{it.note ? <Text style={s.meta}>  · {it.note}</Text> : null}</Text>
                   <Text style={s.meta}>
                     {it.type === "ai_access" ? "Accesso ospite" : `Sconto ${it.percent}%`} ·{" "}
                     {it.type === "ai_access" && it.starts_at ? `${fmtWhen(it.starts_at)} → ${fmtWhen(it.ends_at)}` : `${it.valid_from} → ${it.valid_to}`}

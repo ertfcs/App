@@ -576,5 +576,73 @@
     "nights_range": "Il soggiorno può durare da 1 a {{max}} notti.",
     "dates_range": "La data di arrivo deve essere tra oggi e i prossimi 2 anni.",
     "too_long": "Testo troppo lungo (massimo {{max}} caratteri)."
+  },
+  "manual": {
+    "title": "Manuale della casa",
+    "welcome": "Benvenuti",
+    "home": "Home",
+    "sec": {
+      "arrivo": "Arrivo",
+      "casa": "La casa",
+      "regole": "Regole",
+      "rifiuti": "Rifiuti",
+      "dintorni": "Dintorni",
+      "servizi": "Servizi",
+      "itinerari": "Itinerari",
+      "faq": "FAQ",
+      "partenza": "Partenza",
+      "wifi": "Wi-Fi"
+    },
+    "checkin": "Check-in dalle",
+    "checkout": "Check-out entro le",
+    "address": "Indirizzo",
+    "open_maps": "Apri in Maps",
+    "how_in": "Come entrare",
+    "parking": "Parcheggio",
+    "pay": "Da pagare all'arrivo",
+    "wifi_network": "Rete",
+    "wifi_tap": "tocca per la password",
+    "wifi_password": "Password",
+    "copy": "Copia",
+    "copied": "Copiata",
+    "locked_title": "Wi-Fi e ingresso",
+    "locked_text": "Inserisci il codice della prenotazione per vedere il Wi-Fi e come entrare in casa.",
+    "wifi_locked": "inserisci il codice per vederlo",
+    "tonight": "Stasera fuori la porta",
+    "no_collection": "Nessuna raccolta",
+    "bins_where": "Dove sono i bidoni",
+    "calendar": "Calendario della settimana",
+    "bins": {
+      "Organico": "Organico",
+      "Plastica": "Plastica",
+      "Carta": "Carta",
+      "Vetro": "Vetro",
+      "Indifferenziato": "Indifferenziato"
+    },
+    "net_title": "Serve la connessione internet",
+    "net_text": "Queste sezioni del sito si aprono solo con internet attivo. Il resto del manuale funziona anche offline.",
+    "svc": {
+      "places": "Luoghi e attrazioni",
+      "beaches": "Spiagge e vento",
+      "food": "Guida culinaria",
+      "festivals": "Sagre e feste"
+    },
+    "itin": {
+      "suggested": "Itinerari consigliati",
+      "create": "Crea il tuo itinerario",
+      "pdf": "Scarica in PDF"
+    },
+    "itin_note": "Scegli i luoghi che ti piacciono e scarica il tuo itinerario",
+    "faq_all": "Tutte le domande sul sito",
+    "before_leaving": "Prima di partire",
+    "goodbye": "Un saluto",
+    "offline": "Sei offline: stai vedendo il manuale salvato su questo telefono.",
+    "unlocked_until": "Sbloccato fino al {{when}}",
+    "info_card_text": "Arrivo, Wi-Fi, regole della casa, rifiuti e consigli: tutto quello che serve durante il soggiorno, anche senza internet.",
+    "open": "Apri il manuale",
+    "error": "Non riesco a caricare il manuale. Controlla la connessione e riprova.",
+    "retry": "Riprova",
+    "bad_code": "Il codice del link non è valido o è scaduto.",
+    "code_later": "Il codice del link sarà valido dal {{when}} (ora italiana). Fino ad allora Wi-Fi e accesso restano nascosti."
   }
 }

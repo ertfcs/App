@@ -576,5 +576,73 @@
     "nights_range": "Le séjour peut durer de 1 à {{max}} nuits.",
     "dates_range": "La date d'arrivée doit être comprise entre aujourd'hui et les 2 prochaines années.",
     "too_long": "Texte trop long ({{max}} caractères maximum)."
+  },
+  "manual": {
+    "title": "Manuel de la maison",
+    "welcome": "Bienvenue",
+    "home": "Accueil",
+    "sec": {
+      "arrivo": "Arrivée",
+      "casa": "La maison",
+      "regole": "Règles",
+      "rifiuti": "Déchets",
+      "dintorni": "Alentours",
+      "servizi": "Services",
+      "itinerari": "Itinéraires",
+      "faq": "FAQ",
+      "partenza": "Départ",
+      "wifi": "Wi-Fi"
+    },
+    "checkin": "Arrivée à partir de",
+    "checkout": "Départ avant",
+    "address": "Adresse",
+    "open_maps": "Ouvrir dans Maps",
+    "how_in": "Comment entrer",
+    "parking": "Stationnement",
+    "pay": "À payer à l'arrivée",
+    "wifi_network": "Réseau",
+    "wifi_tap": "touchez pour le mot de passe",
+    "wifi_password": "Mot de passe",
+    "copy": "Copier",
+    "copied": "Copié",
+    "locked_title": "Wi-Fi et entrée",
+    "locked_text": "Saisissez le code de réservation pour voir le Wi-Fi et comment entrer dans la maison.",
+    "wifi_locked": "saisissez le code pour le voir",
+    "tonight": "Ce soir devant la porte",
+    "no_collection": "Pas de collecte",
+    "bins_where": "Où sont les poubelles",
+    "calendar": "Calendrier de la semaine",
+    "bins": {
+      "Organico": "Organique",
+      "Plastica": "Plastique",
+      "Carta": "Papier",
+      "Vetro": "Verre",
+      "Indifferenziato": "Non recyclable"
+    },
+    "net_title": "Connexion internet nécessaire",
+    "net_text": "Ces parties du site ne s'ouvrent qu'avec internet. Le reste du manuel fonctionne aussi hors ligne.",
+    "svc": {
+      "places": "Lieux et visites",
+      "beaches": "Plages et vent",
+      "food": "Guide culinaire",
+      "festivals": "Fêtes et foires"
+    },
+    "itin": {
+      "suggested": "Itinéraires conseillés",
+      "create": "Créez votre itinéraire",
+      "pdf": "Télécharger en PDF"
+    },
+    "itin_note": "Choisissez les lieux qui vous plaisent et téléchargez votre itinéraire",
+    "faq_all": "Toutes les questions sur le site",
+    "before_leaving": "Avant de partir",
+    "goodbye": "Au revoir",
+    "offline": "Vous êtes hors ligne : voici le manuel enregistré sur ce téléphone.",
+    "unlocked_until": "Débloqué jusqu'au {{when}}",
+    "info_card_text": "Arrivée, Wi-Fi, règles de la maison, déchets et conseils : tout ce qu'il faut pendant le séjour, même sans internet.",
+    "open": "Ouvrir le manuel",
+    "error": "Impossible de charger le manuel. Vérifiez la connexion et réessayez.",
+    "retry": "Réessayer",
+    "bad_code": "Le code du lien n'est pas valide ou a expiré.",
+    "code_later": "Le code du lien sera valable à partir du {{when}} (heure italienne). D'ici là, le Wi-Fi et l'accès restent masqués."
   }
 }

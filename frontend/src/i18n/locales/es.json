@@ -576,5 +576,73 @@
     "nights_range": "La estancia puede durar de 1 a {{max}} noches.",
     "dates_range": "La fecha de llegada debe estar entre hoy y los próximos 2 años.",
     "too_long": "Texto demasiado largo (máximo {{max}} caracteres)."
+  },
+  "manual": {
+    "title": "Manual de la casa",
+    "welcome": "Bienvenidos",
+    "home": "Inicio",
+    "sec": {
+      "arrivo": "Llegada",
+      "casa": "La casa",
+      "regole": "Normas",
+      "rifiuti": "Basura",
+      "dintorni": "Alrededores",
+      "servizi": "Servicios",
+      "itinerari": "Itinerarios",
+      "faq": "FAQ",
+      "partenza": "Salida",
+      "wifi": "Wi-Fi"
+    },
+    "checkin": "Check-in desde las",
+    "checkout": "Check-out antes de las",
+    "address": "Dirección",
+    "open_maps": "Abrir en Maps",
+    "how_in": "Cómo entrar",
+    "parking": "Aparcamiento",
+    "pay": "A pagar a la llegada",
+    "wifi_network": "Red",
+    "wifi_tap": "toca para ver la contraseña",
+    "wifi_password": "Contraseña",
+    "copy": "Copiar",
+    "copied": "Copiada",
+    "locked_title": "Wi-Fi y entrada",
+    "locked_text": "Introduce el código de la reserva para ver el Wi-Fi y cómo entrar en casa.",
+    "wifi_locked": "introduce el código para verlo",
+    "tonight": "Esta noche fuera de la puerta",
+    "no_collection": "Sin recogida",
+    "bins_where": "Dónde están los cubos",
+    "calendar": "Calendario semanal",
+    "bins": {
+      "Organico": "Orgánico",
+      "Plastica": "Plástico",
+      "Carta": "Papel",
+      "Vetro": "Vidrio",
+      "Indifferenziato": "Resto"
+    },
+    "net_title": "Se necesita conexión a internet",
+    "net_text": "Estas secciones del sitio solo se abren con internet. El resto del manual funciona también sin conexión.",
+    "svc": {
+      "places": "Lugares y atracciones",
+      "beaches": "Playas y viento",
+      "food": "Guía gastronómica",
+      "festivals": "Fiestas y ferias"
+    },
+    "itin": {
+      "suggested": "Itinerarios recomendados",
+      "create": "Crea tu itinerario",
+      "pdf": "Descargar en PDF"
+    },
+    "itin_note": "Elige los lugares que te gustan y descarga tu itinerario",
+    "faq_all": "Todas las preguntas en el sitio",
+    "before_leaving": "Antes de irte",
+    "goodbye": "Hasta pronto",
+    "offline": "Estás sin conexión: ves el manual guardado en este teléfono.",
+    "unlocked_until": "Desbloqueado hasta el {{when}}",
+    "info_card_text": "Llegada, Wi-Fi, normas de la casa, basura y consejos: todo lo que necesitas durante la estancia, incluso sin internet.",
+    "open": "Abrir el manual",
+    "error": "No se pudo cargar el manual. Comprueba la conexión e inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "bad_code": "El código del enlace no es válido o ha caducado.",
+    "code_later": "El código del enlace será válido desde el {{when}} (hora italiana). Hasta entonces, el Wi-Fi y la entrada siguen ocultos."
   }
 }

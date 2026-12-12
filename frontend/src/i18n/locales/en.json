@@ -576,5 +576,73 @@
     "nights_range": "A stay can last from 1 to {{max}} nights.",
     "dates_range": "The arrival date must be between today and the next 2 years.",
     "too_long": "Text too long (maximum {{max}} characters)."
+  },
+  "manual": {
+    "title": "House manual",
+    "welcome": "Welcome",
+    "home": "Home",
+    "sec": {
+      "arrivo": "Arrival",
+      "casa": "The house",
+      "regole": "Rules",
+      "rifiuti": "Rubbish",
+      "dintorni": "Nearby",
+      "servizi": "Services",
+      "itinerari": "Itineraries",
+      "faq": "FAQ",
+      "partenza": "Departure",
+      "wifi": "Wi-Fi"
+    },
+    "checkin": "Check-in from",
+    "checkout": "Check-out by",
+    "address": "Address",
+    "open_maps": "Open in Maps",
+    "how_in": "How to get in",
+    "parking": "Parking",
+    "pay": "To pay on arrival",
+    "wifi_network": "Network",
+    "wifi_tap": "tap for the password",
+    "wifi_password": "Password",
+    "copy": "Copy",
+    "copied": "Copied",
+    "locked_title": "Wi-Fi and entry",
+    "locked_text": "Enter your booking code to see the Wi-Fi and how to get into the house.",
+    "wifi_locked": "enter your code to see it",
+    "tonight": "Tonight outside the door",
+    "no_collection": "No collection",
+    "bins_where": "Where the bins are",
+    "calendar": "Weekly calendar",
+    "bins": {
+      "Organico": "Organic",
+      "Plastica": "Plastic",
+      "Carta": "Paper",
+      "Vetro": "Glass",
+      "Indifferenziato": "General waste"
+    },
+    "net_title": "Internet connection needed",
+    "net_text": "These parts of the site open only with an internet connection. The rest of the manual works offline too.",
+    "svc": {
+      "places": "Places and sights",
+      "beaches": "Beaches and wind",
+      "food": "Food guide",
+      "festivals": "Festivals and fairs"
+    },
+    "itin": {
+      "suggested": "Suggested itineraries",
+      "create": "Create your itinerary",
+      "pdf": "Download as PDF"
+    },
+    "itin_note": "Pick the places you like and download your itinerary",
+    "faq_all": "All questions on the site",
+    "before_leaving": "Before you leave",
+    "goodbye": "Goodbye",
+    "offline": "You are offline: this is the manual saved on this phone.",
+    "unlocked_until": "Unlocked until {{when}}",
+    "info_card_text": "Arrival, Wi-Fi, house rules, rubbish and tips: everything you need during your stay, even without internet.",
+    "open": "Open the manual",
+    "error": "The manual could not be loaded. Check your connection and try again.",
+    "retry": "Try again",
+    "bad_code": "The code in the link is not valid or has expired.",
+    "code_later": "The code in the link will work from {{when}} (Italian time). Until then Wi-Fi and entry details stay hidden."
   }
 }

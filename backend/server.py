@@ -402,6 +402,7 @@ class DiscountCodeIn(BaseModel):
     # Guest access codes only: start and end with the time, Italian time ("YYYY-MM-DDTHH:MM[:SS]").
     starts_at: Optional[str] = None
     ends_at: Optional[str] = None
+    note: Optional[str] = None  # e.g. the guest's name
 
 
 class BookingIn(BaseModel):
@@ -1504,6 +1505,7 @@ async def create_code(body: DiscountCodeIn, _: str = Depends(get_current_admin))
         "valid_to": body.valid_to,
         "starts_at": starts_at,
         "ends_at": ends_at,
+        "note": (body.note or "").strip()[:80] or None,
         "active": body.active,
         "created_at": now_utc().isoformat(),
     }
@@ -6451,6 +6453,17 @@ async def admin_reply(qid: str, body: ThreadReplyIn, _: str = Depends(get_curren
 # ============================================================
 # Mount router + CORS
 # ============================================================
+# House manual for guests (Info → "Manuale della casa"; admin → "Manuale ospiti")
+from house_manual import build_router as _manual_router  # noqa: E402
+_manual = _manual_router(db, get_current_admin, guest_code_access, LlmChat, UserMessage, lambda: now_utc().isoformat())
+api.include_router(_manual)
+
+
+@app.on_event("startup")
+async def _manual_on_start():
+    asyncio.create_task(_manual.on_start())
+
+
 app.include_router(api)
 
 _cors_origins = [o.strip() for o in os.environ.get('CORS_ORIGINS', '*').split(',') if o.strip()]
