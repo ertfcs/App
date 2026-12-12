@@ -47,6 +47,8 @@ export default function AdminManual() {
   const [c, setC] = useState<C | null>(null);
   const [examples, setExamples] = useState<string[]>([]);
   const [tr, setTr] = useState<Record<string, boolean>>({});
+  const [trError, setTrError] = useState<Record<string, string> | null>(null);
+  const [translating, setTranslating] = useState(false);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
 
@@ -58,6 +60,19 @@ export default function AdminManual() {
     setC(d.content);
     setExamples(d.examples ?? []);
     setTr(d.translations ?? {});
+    setTrError(d.translation_error ?? null);
+  };
+  const translateNow = async () => {
+    setTranslating(true);
+    try {
+      const r = await api.post("/admin/manual/translate", {}, { timeout: 300000 });
+      setTr(r.data.translations ?? {});
+      setTrError(r.data.translation_error ?? null);
+    } catch {
+      toast.show("Traduzione non riuscita", "error");
+    } finally {
+      setTranslating(false);
+    }
   };
   useEffect(() => {
     if (!token) return;
@@ -73,6 +88,7 @@ export default function AdminManual() {
       try {
         const r = await api.get("/admin/manual");
         setTr(r.data.translations ?? {});
+        setTrError(r.data.translation_error ?? null);
       } catch {}
     }, 6000);
     return () => clearInterval(id);
@@ -182,6 +198,14 @@ export default function AdminManual() {
             ))}
             <Text style={s.hint}>{pending ? "Traduzioni in corso" : "Traduzioni aggiornate"}</Text>
           </View>
+          {trError ? (
+            <Text style={[s.hint, { color: colors.error }]} selectable testID="m-tr-error">
+              Ultimo errore di traduzione: {Object.entries(trError).map(([l, e]) => `${LANG_LABEL[l] ?? l}: ${e}`).join(" · ")}
+            </Text>
+          ) : null}
+          {pending ? (
+            <Button label="Traduci adesso" icon="translate" variant="outline" small onPress={translateNow} loading={translating} disabled={dirty} testID="m-translate" />
+          ) : null}
           <Button label="Apri il manuale come lo vede l'ospite" icon="open-in-new" variant="outline" small onPress={() => router.push("/manual")} />
         </Card>
 

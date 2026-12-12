@@ -219,16 +219,23 @@ def build_router(db, get_current_admin, guest_code_access: Callable[[str], Await
             ),
         )
         raw = (await chat.send_message(UserMessage(text=json.dumps(flat, ensure_ascii=False))) or "").strip()
+        if "{" not in raw:
+            raise ValueError(f"no JSON in the reply: {raw[:120]!r}")
         out = json.loads(raw[raw.find("{"): raw.rfind("}") + 1])
-        if not isinstance(out, dict) or set(out) != set(flat) or not all(isinstance(x, str) and x.strip() for x in out.values()):
-            raise ValueError("incomplete translation")
-        return out
+        if not isinstance(out, dict):
+            raise ValueError("the reply is not a JSON object")
+        good = {k: out[k].strip() for k in flat if isinstance(out.get(k), str) and out[k].strip()}
+        if len(good) < len(flat) * 0.8:
+            raise ValueError(f"only {len(good)} of {len(flat)} texts translated")
+        # A text the model skipped stays in Italian rather than losing the whole language.
+        return {k: good.get(k, v) for k, v in flat.items()}
 
     async def translate_pending() -> int:
         doc = await load()
         flat = flatten(guest_view(doc["content"]))
         h = src_hash(flat)
         done = 0
+        errors: dict = {}
         for lang in LANGS:
             cur = (doc.get("i18n") or {}).get(lang) or {}
             if cur.get("src") == h:
@@ -237,11 +244,14 @@ def build_router(db, get_current_admin, guest_code_access: Callable[[str], Await
                 tr = await translate_one(lang, flat) if flat else {}
             except Exception as e:
                 logger.warning("Manual translation %s failed: %s", lang, e)
+                errors[lang] = f"{type(e).__name__}: {e}"[:300]
                 continue
             # Save only if the Italian text did not change meanwhile.
             res = await db.settings.update_one({"_id": DOC_ID, "content": doc["content"]},
                                                {"$set": {f"i18n.{lang}": {"src": h, "flat": tr, "at": now_iso()}}})
             done += res.modified_count
+        # The last problem is shown to the host in the admin page.
+        await db.settings.update_one({"_id": DOC_ID}, {"$set": {"i18n_error": errors or None}})
         return done
 
     def spawn():
@@ -303,7 +313,7 @@ def build_router(db, get_current_admin, guest_code_access: Callable[[str], Await
         c = doc["content"]
         return {"content": c, "defaults": DEFAULTS,
                 "examples": examples_left(c),
-                "translations": status(doc), "updated_at": doc.get("updated_at")}
+                "translations": status(doc), "translation_error": doc.get("i18n_error"), "updated_at": doc.get("updated_at")}
 
     class ManualIn(BaseModel):
         content: dict
@@ -318,9 +328,11 @@ def build_router(db, get_current_admin, guest_code_access: Callable[[str], Await
     @r.post("/admin/manual/translate")
     async def admin_translate(_: str = Depends(get_current_admin)):
         n = await translate_pending()
-        return {"translated": n, "translations": status(await load())}
+        doc = await load()
+        return {"translated": n, "translations": status(doc), "translation_error": doc.get("i18n_error")}
 
     async def on_start():
+        state["start"] = asyncio.current_task()  # kept referenced so it is not dropped while waiting
         await asyncio.sleep(30)
         try:
             await load()
