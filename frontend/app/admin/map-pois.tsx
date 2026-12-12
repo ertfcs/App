@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { View, Text, ScrollView, Pressable, Modal, RefreshControl } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { router } from "expo-router";
@@ -7,7 +7,6 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Header } from "@/src/components/Header";
 import { Card, Field, Button, Loading, EmptyState, ChipRow, SectionTitle, useToast } from "@/src/components/ui";
 import { Icon } from "@/src/components/Icon";
-import { PoiMap } from "@/src/components/PoiMap";
 import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
 import { useAuth } from "@/src/lib/auth";
@@ -16,12 +15,6 @@ import { pickAndUploadImage } from "@/src/lib/upload";
 import { Image } from "expo-image";
 import { Poi } from "@/src/lib/queries";
 import { useBeaches } from "@/src/lib/beachData";
-import { downloadAuthedFile, uploadAuthedFile } from "@/src/lib/adminFiles";
-
-const WORD = ["application/vnd.openxmlformats-officedocument.wordprocessingml.document"];
-const PDF = ["application/pdf"];
-const CSV = ["text/csv", "text/comma-separated-values", "application/csv", "*/*"];
-
 export default function AdminMapPois() {
   const s = useStyles();
   const { colors } = useTheme();
@@ -32,7 +25,7 @@ export default function AdminMapPois() {
   const [cat, setCat] = useState("all");
   const [editing, setEditing] = useState<Partial<Poi> | null>(null);
   const [busy, setBusy] = useState(false);
-  const [io, setIo] = useState(false);
+  const [q, setQ] = useState("");
   const [uploading, setUploading] = useState(false);
   const beaches = useBeaches(true);
   const [beachQ, setBeachQ] = useState("");
@@ -64,9 +57,12 @@ export default function AdminMapPois() {
 
   const list = useMemo(() => {
     const all = pois.data ?? [];
-    if (cat === "verify") return all.filter((p) => (p.to_verify ?? []).length > 0);
-    return cat === "all" ? all : all.filter((p) => p.category === cat);
-  }, [pois.data, cat]);
+    const byCat = cat === "verify" ? all.filter((p) => (p.to_verify ?? []).length > 0) : cat === "all" ? all : all.filter((p) => p.category === cat);
+    // search by name or town, ignoring accents and capitals
+    const norm = (t?: string) => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const words = norm(q).split(/\s+/).filter(Boolean);
+    return words.length ? byCat.filter((p) => words.every((w) => norm(`${p.name} ${p.town ?? ""}`).includes(w))) : byCat;
+  }, [pois.data, cat, q]);
   const toVerify = (pois.data ?? []).filter((p) => (p.to_verify ?? []).length > 0).length;
 
   const chips = [
@@ -76,11 +72,6 @@ export default function AdminMapPois() {
     { key: "nature", label: "Natura", icon: "pine-tree" as const },
     { key: "verify", label: `Da verificare (${toVerify})`, icon: "alert-circle-outline" as const },
   ];
-
-  const tintFor = useCallback(
-    (category: string) => (category === "beach" ? colors.info : category === "nature" ? colors.olive : colors.brandPrimary),
-    [colors],
-  );
 
   const save = async () => {
     if (!editing?.name?.trim()) return toast.show("Nome obbligatorio", "error");
@@ -137,35 +128,6 @@ export default function AdminMapPois() {
     }
   };
 
-  const exportFile = async (path: string, filename: string) => {
-    if (!token) return;
-    setIo(true);
-    try {
-      await downloadAuthedFile(path, filename, token);
-      toast.show("File esportato", "success");
-    } catch (e: any) {
-      toast.show(e?.message || "Errore export", "error");
-    } finally {
-      setIo(false);
-    }
-  };
-
-  const importFile = async (path: string, accept: string[]) => {
-    if (!token) return;
-    setIo(true);
-    try {
-      const res = await uploadAuthedFile(path, token, accept);
-      if (res) {
-        qc.invalidateQueries({ queryKey: ["pois"] });
-        toast.show(`Importate: ${res.created ?? 0} nuove, ${res.updated ?? 0} aggiornate`, "success");
-      }
-    } catch (e: any) {
-      toast.show(e?.message || "Errore import", "error");
-    } finally {
-      setIo(false);
-    }
-  };
-
   const label = (text: string) => <Text style={s.label}>{text}</Text>;
   const vlabel = (text: string, field: string) => {
     const pending = (editing?.to_verify ?? []).includes(field);
@@ -208,34 +170,15 @@ export default function AdminMapPois() {
         refreshControl={<RefreshControl refreshing={false} onRefresh={() => qc.invalidateQueries({ queryKey: ["pois"] })} tintColor={colors.brandPrimary} />}
       >
         <View style={{ padding: spacing.md }}>
-          <Card style={{ gap: spacing.sm }}>
-            <SectionTitle title="Compila offline · Import / Export" />
-            <Text style={s.hint}>Scarica le schede (Word/PDF con nome e coordinate già inseriti), compilale e reimportale. I campi vuoti non sovrascrivono i dati esistenti.</Text>
-            <View style={s.ioRow}>
-              <IoBtn testID="exp-word" icon="file-word-box" label="Word" onPress={() => exportFile("/pois/export-docx", "schede_attrazioni.docx")} c={colors} s={s} />
-              <IoBtn testID="exp-pdf" icon="file-pdf-box" label="PDF" onPress={() => exportFile("/pois/export-pdf", "schede_attrazioni.pdf")} c={colors} s={s} />
-              <IoBtn testID="exp-csv" icon="file-delimited-outline" label="CSV" onPress={() => exportFile("/pois/export", "attrazioni.csv")} c={colors} s={s} />
-              <IoBtn testID="exp-tpl" icon="file-outline" label="Template" onPress={() => exportFile("/pois/template", "template_attrazioni.csv")} c={colors} s={s} />
-            </View>
-            <View style={s.ioRow}>
-              <IoBtn testID="imp-word" icon="upload" label="Imp. Word" onPress={() => importFile("/pois/import-docx", WORD)} c={colors} s={s} />
-              <IoBtn testID="imp-pdf" icon="upload" label="Imp. PDF" onPress={() => importFile("/pois/import-pdf", PDF)} c={colors} s={s} />
-              <IoBtn testID="imp-csv" icon="upload" label="Imp. CSV" onPress={() => importFile("/pois/import", CSV)} c={colors} s={s} />
-            </View>
-            {io ? <Text style={s.ioBusy}>Operazione in corso…</Text> : null}
-          </Card>
-        </View>
-
-        <View style={{ paddingHorizontal: spacing.md, paddingBottom: spacing.md }}>
           <RoutesCard />
         </View>
 
         <ChipRow items={chips} selected={cat} onSelect={setCat} />
 
-        <View style={s.mapBox} testID="admin-poi-map">
-          {pois.isLoading ? <Loading /> : <PoiMap pois={list} selectedIds={[]} onPressPoi={(p) => setEditing(p)} tintFor={tintFor} />}
+        <View style={{ paddingHorizontal: spacing.md, paddingTop: spacing.sm }}>
+          <Field value={q} onChangeText={setQ} placeholder="Cerca attrazione o paese" icon="magnify" testID="poi-search" autoCapitalize="none" />
+          {q ? <Text style={[s.hint, { marginTop: spacing.xs }]}>{list.length} {list.length === 1 ? "risultato" : "risultati"}</Text> : null}
         </View>
-        <Text style={[s.hint, { paddingHorizontal: spacing.md, marginTop: spacing.xs }]}>Tocca un punto sulla mappa per modificarlo.</Text>
 
         <View style={{ padding: spacing.md, gap: spacing.sm }}>
           {pois.isLoading ? (
@@ -439,15 +382,6 @@ function suggestBeach(name: string, list: { id: string; name: string; location: 
   return scored[0]?.id;
 }
 
-function IoBtn({ icon, label, onPress, c, s, testID }: any) {
-  return (
-    <Pressable testID={testID} onPress={onPress} style={s.ioBtn}>
-      <Icon name={icon} size={20} color={c.brandPrimary} />
-      <Text style={s.ioBtnTxt}>{label}</Text>
-    </Pressable>
-  );
-}
-
 const useStyles = makeStyles((c) => ({
   screen: { flex: 1, backgroundColor: c.surface },
   roleTag: { color: c.info, fontSize: 12, fontWeight: "700", fontFamily: fonts.body, marginTop: 2 },
@@ -457,13 +391,8 @@ const useStyles = makeStyles((c) => ({
   beachChip: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: radius.pill, borderWidth: 1, borderColor: c.border, backgroundColor: c.surfaceSecondary },
   beachChipOn: { backgroundColor: c.brandPrimary, borderColor: c.brandPrimary },
   beachChipTxt: { color: c.onSurface, fontSize: 13, fontFamily: fonts.body },
-  mapBox: { height: 340, marginHorizontal: spacing.md, borderRadius: radius.lg, overflow: "hidden", backgroundColor: c.surfaceTertiary, borderWidth: 1, borderColor: c.border },
   addBtn: { width: 40, height: 40, borderRadius: radius.pill, backgroundColor: c.brandPrimary, alignItems: "center", justifyContent: "center" },
   hint: { color: c.muted, fontSize: 12, fontFamily: fonts.body, lineHeight: 17 },
-  ioRow: { flexDirection: "row", gap: spacing.sm },
-  ioBtn: { flex: 1, alignItems: "center", gap: 4, backgroundColor: c.surfaceTertiary, borderRadius: radius.md, paddingVertical: spacing.sm },
-  ioBtnTxt: { color: c.onSurface, fontSize: 11, fontFamily: fonts.body },
-  ioBusy: { color: c.brand, fontSize: 12, fontFamily: fonts.body, textAlign: "center" },
   item: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
   itemName: { color: c.onSurface, fontSize: 15, fontFamily: fonts.heading },
   itemMeta: { color: c.muted, fontSize: 11, fontFamily: fonts.body, marginTop: 2 },
