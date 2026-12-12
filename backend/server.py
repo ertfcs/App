@@ -21,6 +21,7 @@ import time
 import unicodedata
 from io import BytesIO, StringIO
 from datetime import datetime, timezone, timedelta, date
+from zoneinfo import ZoneInfo
 from typing import Dict, List, Optional
 
 import jwt
@@ -106,6 +107,46 @@ logger = logging.getLogger("appmatteo")
 # ============================================================
 # Helpers
 # ============================================================
+ROME = ZoneInfo("Europe/Rome")
+
+
+def _rome_dt(v: str) -> datetime:
+    """Parse "YYYY-MM-DDTHH:MM[:SS]" as Italian time (an offset in the string wins)."""
+    d = datetime.fromisoformat(v.strip())
+    return d if d.tzinfo else d.replace(tzinfo=ROME)
+
+
+async def guest_code_access(code: str) -> Optional[dict]:
+    """Who a guest code belongs to, if it is valid right now; None otherwise.
+    - booking code: from the host's approval until 23:59:59 (Italian time) of the check-out day;
+    - guest access code (discount_codes type "ai_access"): between starts_at and ends_at
+      (older codes without a time: from valid_from 00:00 to valid_to 23:59:59)."""
+    c = (code or "").strip().upper()[:40]
+    if not c:
+        return None
+    now = now_utc()
+    b = await db.bookings.find_one({"confirmation_code": c, "status": "approved"}, {"_id": 0})
+    if b:
+        try:
+            end = datetime.combine(date.fromisoformat(b["check_out"]), datetime.max.time().replace(microsecond=0), ROME)
+        except Exception:
+            return None
+        if now > end:
+            return None
+        return {"kind": "booking", "booking": b, "expires_at": end.astimezone(timezone.utc).isoformat()}
+    ai = await db.discount_codes.find_one({"code": c, "active": True, "type": "ai_access"}, {"_id": 0})
+    if not ai:
+        return None
+    try:
+        start = _rome_dt(ai["starts_at"]) if ai.get("starts_at") else datetime.combine(date.fromisoformat(ai["valid_from"]), datetime.min.time(), ROME)
+        end = _rome_dt(ai["ends_at"]) if ai.get("ends_at") else datetime.combine(date.fromisoformat(ai["valid_to"]), datetime.max.time().replace(microsecond=0), ROME)
+    except Exception:
+        return None
+    if not (start <= now <= end):
+        return None
+    return {"kind": "ai_access", "code_doc": ai, "expires_at": end.astimezone(timezone.utc).isoformat()}
+
+
 def now_utc() -> datetime:
     return datetime.now(timezone.utc)
 
@@ -358,6 +399,9 @@ class DiscountCodeIn(BaseModel):
     valid_from: str  # YYYY-MM-DD
     valid_to: str    # YYYY-MM-DD
     active: bool = True
+    # Guest access codes only: start and end with the time, Italian time ("YYYY-MM-DDTHH:MM[:SS]").
+    starts_at: Optional[str] = None
+    ends_at: Optional[str] = None
 
 
 class BookingIn(BaseModel):
@@ -1438,6 +1482,17 @@ async def create_code(body: DiscountCodeIn, _: str = Depends(get_current_admin))
         raise HTTPException(status_code=400, detail="Tipo non valido")
     if body.type == "discount" and (body.percent is None or body.percent <= 0):
         raise HTTPException(status_code=400, detail="Percentuale obbligatoria per i codici sconto")
+    starts_at = ends_at = None
+    if body.type == "ai_access" and (body.starts_at or body.ends_at):
+        try:
+            sa = _rome_dt(body.starts_at or f"{body.valid_from}T00:00")
+            ea = _rome_dt(body.ends_at or f"{body.valid_to}T23:59:59")
+        except Exception:
+            raise HTTPException(status_code=400, detail="Data o ora non valida")
+        if ea <= sa:
+            raise HTTPException(status_code=400, detail="La fine deve essere dopo l'inizio")
+        starts_at, ends_at = sa.isoformat(), ea.isoformat()
+        body.valid_from, body.valid_to = sa.astimezone(ROME).date().isoformat(), ea.astimezone(ROME).date().isoformat()
     if body.valid_from > body.valid_to:
         raise HTTPException(status_code=400, detail="Date non valide")
     doc = {
@@ -1447,6 +1502,8 @@ async def create_code(body: DiscountCodeIn, _: str = Depends(get_current_admin))
         "percent": body.percent if body.type == "discount" else None,
         "valid_from": body.valid_from,
         "valid_to": body.valid_to,
+        "starts_at": starts_at,
+        "ends_at": ends_at,
         "active": body.active,
         "created_at": now_utc().isoformat(),
     }
@@ -1662,6 +1719,8 @@ async def create_booking(body: BookingIn, request: Request):
     # Phone number is required to submit a request
     if not body.guest_phone or not body.guest_phone.strip():
         raise HTTPException(status_code=400, detail="Il numero di telefono è obbligatorio")
+    if not body.guest_email or "@" not in body.guest_email or "." not in body.guest_email.split("@")[-1]:
+        raise HTTPException(status_code=400, detail="L'email è obbligatoria")
     # Validate availability
     blocked = await get_blocked_dates()
     ci = date.fromisoformat(body.check_in)
@@ -1774,10 +1833,8 @@ async def delete_booking(booking_id: str, _: str = Depends(get_current_admin)):
 async def ai_itinerary(body: ItineraryIn, request: Request):
     rl_key = rate_check(request, "code", CODE_MAX_FAILS, 3600, record=False)
     code_clean = body.confirmation_code.strip().upper()[:40]
-    booking = await db.bookings.find_one(
-        {"confirmation_code": code_clean, "status": "approved"},
-        {"_id": 0},
-    )
+    acc = await guest_code_access(code_clean)
+    booking = acc["booking"] if acc and acc["kind"] == "booking" else None
     guest_name = booking["guest_name"] if booking else "Ospite"
     nights = 0
     check_in = check_out = guests = None
@@ -1788,12 +1845,8 @@ async def ai_itinerary(body: ItineraryIn, request: Request):
         check_out = booking["check_out"]
         guests = booking["guests"]
     else:
-        # Try AI access code from codes collection
-        today = now_utc().date().isoformat()
-        ai_code = await db.discount_codes.find_one(
-            {"code": code_clean, "active": True, "type": "ai_access"}, {"_id": 0}
-        )
-        if not ai_code or ai_code["valid_from"] > today or ai_code["valid_to"] < today:
+        # Guest access code created by the host
+        if not acc:
             rate_record(rl_key)
             raise HTTPException(
                 status_code=403,
@@ -2729,26 +2782,19 @@ async def verify_code(body: VerifyCodeIn, request: Request):
         raise HTTPException(status_code=400, detail="Codice mancante")
     rl_key = rate_check(request, "code", CODE_MAX_FAILS, 3600, record=False)
 
-    booking = await db.bookings.find_one(
-        {"confirmation_code": code_clean, "status": "approved"},
-        {"_id": 0},
-    )
-    if booking:
+    acc = await guest_code_access(code_clean)
+    if acc and acc["kind"] == "booking":
+        booking = acc["booking"]
         return {
             "valid": True,
             "kind": "booking",
             "guest_name": booking.get("guest_name"),
             "check_in": booking.get("check_in"),
             "check_out": booking.get("check_out"),
+            "expires_at": acc["expires_at"],
         }
-
-    # Master / AI-access unlock code (from discount_codes, type "ai_access")
-    today = now_utc().date().isoformat()
-    ai = await db.discount_codes.find_one(
-        {"code": code_clean, "active": True, "type": "ai_access"}, {"_id": 0}
-    )
-    if ai and ai.get("valid_from", "") <= today <= ai.get("valid_to", ""):
-        return {"valid": True, "kind": "ai_access"}
+    if acc:
+        return {"valid": True, "kind": "ai_access", "expires_at": acc["expires_at"]}
 
     rate_record(rl_key)
     raise HTTPException(status_code=403, detail="Codice non valido o scaduto.")
@@ -2805,18 +2851,7 @@ async def _is_valid_unlock_code(code: str) -> bool:
     """True se code è una booking confermata o un ai_access code attivo."""
     if not code:
         return False
-    c = code.strip().upper()
-    if not c:
-        return False
-    if await db.bookings.find_one({"confirmation_code": c, "status": "approved"}):
-        return True
-    today = now_utc().date().isoformat()
-    ai = await db.discount_codes.find_one(
-        {"code": c, "active": True, "type": "ai_access"}, {"_id": 0}
-    )
-    if ai and ai.get("valid_from", "") <= today <= ai.get("valid_to", ""):
-        return True
-    return False
+    return bool(await guest_code_access(code))
 
 
 # ============================================================

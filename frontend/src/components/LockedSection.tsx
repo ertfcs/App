@@ -16,7 +16,7 @@ export function LockedSection({ title, text, compact, names }: { title: string; 
   const s = useStyles();
   const { colors } = useTheme();
   const toast = useToast();
-  const { unlock } = useGuestAccess();
+  const { unlock, expired } = useGuestAccess();
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -56,6 +56,11 @@ export function LockedSection({ title, text, compact, names }: { title: string; 
           <Text style={s.text}>{text}</Text>
         </View>
       </View>
+      {expired ? (
+        <Text style={s.expired} testID="lock-expired">
+          {t("lock.expired")}
+        </Text>
+      ) : null}
       <Field value={code} onChangeText={setCode} placeholder={t("guest.code_ph")} icon="key-variant" autoCapitalize="characters" testID="lock-code" />
       <Button testID="lock-unlock" label={t("lock.unlock")} icon="lock-open-variant" onPress={submit} loading={busy} />
       <Pressable testID="lock-book" onPress={() => router.push("/booking")} style={s.bookLink} accessibilityRole="link">
@@ -98,6 +103,7 @@ export function UnlockedNote() {
 }
 
 const useStyles = makeStyles((c) => ({
+  expired: { color: c.error, fontSize: 14, lineHeight: 20, fontFamily: fonts.body, fontWeight: "600" },
   box: {
     marginHorizontal: spacing.md,
     marginTop: spacing.sm,

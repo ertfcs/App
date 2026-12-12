@@ -546,7 +546,8 @@
     "home_unlocked_title": "Code actif",
     "logout": "Se déconnecter",
     "logged_out": "Code supprimé de cet appareil",
-    "home_hint": "Avec votre code, vous débloquez toutes les fiches complètes."
+    "home_hint": "Avec votre code, vous débloquez toutes les fiches complètes.",
+    "expired": "Votre code a expiré. Si vous en avez encore besoin, demandez un nouveau code à l'hôte."
   },
   "itin": {
     "suggested_kicker": "Prêts à suivre",

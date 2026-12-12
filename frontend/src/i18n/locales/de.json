@@ -546,7 +546,8 @@
     "home_unlocked_title": "Code aktiv",
     "logout": "Abmelden",
     "logged_out": "Code von diesem Gerät entfernt",
-    "home_hint": "Mit deinem Code schaltest du alle vollständigen Seiten frei."
+    "home_hint": "Mit deinem Code schaltest du alle vollständigen Seiten frei.",
+    "expired": "Dein Code ist abgelaufen. Wenn du ihn noch brauchst, bitte den Gastgeber um einen neuen Code."
   },
   "itin": {
     "suggested_kicker": "Fertig zum Nachfahren",
