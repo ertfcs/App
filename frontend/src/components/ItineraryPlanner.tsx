@@ -14,11 +14,28 @@ import { Poi } from "@/src/lib/queries";
 import { useItinerary } from "@/src/lib/itinerary";
 import { downloadItineraryPdf } from "@/src/lib/pdf";
 import {
-  At, Leg, Mode, Place, Routes, Slot, SLOTS, dayStats, fmtDistance, fmtMinutes, makeTravel, smartPlan, visitOrder,
+  At,
+  Leg,
+  Mode,
+  Place,
+  Routes,
+  Slot,
+  SLOTS,
+  dayStats,
+  fmtDistance,
+  fmtMinutes,
+  makeTravel,
+  smartPlan,
+  visitOrder,
 } from "@/src/lib/planner";
 
-const SLOT_ICON: Record<Slot, "weather-sunny" | "weather-partly-cloudy" | "weather-night"> = {
-  m: "weather-sunny", p: "weather-partly-cloudy", s: "weather-night",
+const SLOT_ICON: Record<
+  Slot,
+  "weather-sunny" | "weather-partly-cloudy" | "weather-night"
+> = {
+  m: "weather-sunny",
+  p: "weather-partly-cloudy",
+  s: "weather-night",
 };
 
 /** Road times between the chosen places (server table), kept on the phone for use without internet. */
@@ -35,14 +52,21 @@ function useRoutes(ids: string[]) {
         storage.setItem(cacheKey, r.data as any);
         return r.data;
       } catch {
-        return ((await storage.getItem<any>(cacheKey, null)) as Routes | null) ?? null;
+        return (
+          ((await storage.getItem<any>(cacheKey, null)) as Routes | null) ??
+          null
+        );
       }
     },
   });
 }
 
 export function ItineraryPlanner({
-  pois, unlocked, code, onDetail, onDirections,
+  pois,
+  unlocked,
+  code,
+  onDetail,
+  onDirections,
 }: {
   pois: Poi[];
   unlocked: boolean;
@@ -59,17 +83,24 @@ export function ItineraryPlanner({
   const [name, setName] = useState("");
   const [downloading, setDownloading] = useState(false);
 
-  const byId = useMemo(() => Object.fromEntries(pois.map((p) => [p.id, p])), [pois]);
+  const byId = useMemo(
+    () => Object.fromEntries(pois.map((p) => [p.id, p])),
+    [pois],
+  );
   const ids = useMemo(() => it.ids.filter((id) => byId[id]), [it.ids, byId]);
   const places = byId as unknown as Record<string, Place>;
   const routes = useRoutes(ids);
-  const travel = useMemo(() => makeTravel(routes.data, places), [routes.data, places]);
+  const travel = useMemo(
+    () => makeTravel(routes.data, places),
+    [routes.data, places],
+  );
   const plan = it.plan;
   const at = (id: string): At | undefined => {
     const a = plan[id];
     return a && a.d <= it.days ? a : undefined;
   };
-  const inSlot = (d: number, sl: Slot) => ids.filter((id) => at(id)?.d === d && at(id)?.s === sl);
+  const inSlot = (d: number, sl: Slot) =>
+    ids.filter((id) => at(id)?.d === d && at(id)?.s === sl);
   const dayIds = (d: number) => SLOTS.flatMap((sl) => inSlot(d, sl));
   const todo = ids.filter((id) => !at(id));
 
@@ -81,7 +112,11 @@ export function ItineraryPlanner({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [it.smart, todo.length, ids.length]);
   const recompute = () => {
-    if (it.smart && ids.length) setTimeout(() => it.apply(smartPlan(ids, it.days, places, travel, it.mode)), 0);
+    if (it.smart && ids.length)
+      setTimeout(
+        () => it.apply(smartPlan(ids, it.days, places, travel, it.mode)),
+        0,
+      );
   };
   useEffect(recompute, [it.days, it.mode, routes.data]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -94,7 +129,11 @@ export function ItineraryPlanner({
     if (!ids.length) return toast.show(t("guest.select_one"), "error");
     setDownloading(true);
     try {
-      const order = visitOrder(ids, Object.fromEntries(ids.map((id) => [id, at(id)])), it.days);
+      const order = visitOrder(
+        ids,
+        Object.fromEntries(ids.map((id) => [id, at(id)])),
+        it.days,
+      );
       const stops = order.map((id) => {
         const a = at(id);
         let move: string | undefined;
@@ -106,7 +145,13 @@ export function ItineraryPlanner({
         }
         return { poi_id: id, day: a?.d, slot: a?.s, move };
       });
-      await downloadItineraryPdf({ code, poiIds: order, travelerName: name.trim(), plan: stops, days: it.days });
+      await downloadItineraryPdf({
+        code,
+        poiIds: order,
+        travelerName: name.trim(),
+        plan: stops,
+        days: it.days,
+      });
       toast.show(t("guest.itinerary_ready"), "success");
     } catch (e: any) {
       toast.show(e?.message || t("map_page.pdf_error"), "error");
@@ -115,41 +160,111 @@ export function ItineraryPlanner({
     }
   };
 
-  const stopRow = (id: string, list: string[] | null, k: number, leg?: Leg, fromHome = false) => {
+  const stopRow = (
+    id: string,
+    list: string[] | null,
+    k: number,
+    leg?: Leg,
+    fromHome = false,
+  ) => {
     const p = byId[id];
     return (
       <View key={id} style={{ gap: 4 }}>
         {leg ? (
           <View style={s.leg}>
-            <Icon name={leg.kind === "foot" ? "walk" : "car"} size={14} color={leg.tooFar ? colors.error : colors.muted} />
-            <Text style={[s.legTxt, leg.tooFar && { color: colors.error }]} testID={`leg-${id}`}>
-              {fromHome ? `${t("plan.from_home")}: ` : ""}{legText(leg)}{leg.tooFar ? ` · ${t("plan.too_far")}` : ""}
+            <Icon
+              name={leg.kind === "foot" ? "walk" : "car"}
+              size={14}
+              color={leg.tooFar ? colors.error : colors.muted}
+            />
+            <Text
+              style={[s.legTxt, leg.tooFar && { color: colors.error }]}
+              testID={`leg-${id}`}
+            >
+              {fromHome ? `${t("plan.from_home")}: ` : ""}
+              {legText(leg)}
+              {leg.tooFar ? ` · ${t("plan.too_far")}` : ""}
             </Text>
           </View>
         ) : null}
         <View style={s.stop} testID={`stop-${id}`}>
-          <Pressable style={{ flex: 1 }} onPress={() => onDetail(p)} accessibilityRole="button">
-            <Text style={s.stopName} numberOfLines={2}>{p.name}</Text>
+          <Pressable
+            style={s.nameBox}
+            onPress={() => onDetail(p)}
+            accessibilityRole="button"
+          >
+            <Text style={s.stopName} numberOfLines={2}>
+              {p.name}
+            </Text>
           </Pressable>
-          {list ? (
-            <>
-              <Pressable testID={`up-${id}`} onPress={() => it.move(id, -1)} disabled={k === 0} hitSlop={4} style={s.ib} accessibilityLabel={t("plan.move_up")}>
-                <Icon name="arrow-up" size={19} color={k === 0 ? colors.border : colors.onSurfaceSecondary} />
-              </Pressable>
-              <Pressable testID={`down-${id}`} onPress={() => it.move(id, 1)} disabled={k === list.length - 1} hitSlop={4} style={s.ib} accessibilityLabel={t("plan.move_down")}>
-                <Icon name="arrow-down" size={19} color={k === list.length - 1 ? colors.border : colors.onSurfaceSecondary} />
-              </Pressable>
-            </>
-          ) : null}
-          <Pressable testID={`when-${id}`} onPress={() => setPicking(id)} style={[s.when, !at(id) && s.whenTodo]} accessibilityRole="button">
-            <Text style={[s.whenTxt, !at(id) && { color: colors.onBrandPrimary }]}>{at(id) ? t("plan.move") : t("plan.choose_when")}</Text>
-          </Pressable>
-          <Pressable testID={`dir-${id}`} onPress={() => onDirections(p)} hitSlop={4} style={s.ib} accessibilityLabel={t("map_page.directions")}>
-            <Icon name="directions" size={19} color={colors.olive} />
-          </Pressable>
-          <Pressable testID={`rm-${id}`} onPress={() => it.remove(id)} hitSlop={4} style={s.ib} accessibilityLabel={t("map_page.remove")}>
-            <Icon name="close" size={19} color={colors.muted} />
-          </Pressable>
+          <View style={s.tools}>
+            {list ? (
+              <>
+                <Pressable
+                  testID={`up-${id}`}
+                  onPress={() => it.move(id, -1)}
+                  disabled={k === 0}
+                  hitSlop={4}
+                  style={s.ib}
+                  accessibilityLabel={t("plan.move_up")}
+                >
+                  <Icon
+                    name="arrow-up"
+                    size={19}
+                    color={k === 0 ? colors.border : colors.onSurfaceSecondary}
+                  />
+                </Pressable>
+                <Pressable
+                  testID={`down-${id}`}
+                  onPress={() => it.move(id, 1)}
+                  disabled={k === list.length - 1}
+                  hitSlop={4}
+                  style={s.ib}
+                  accessibilityLabel={t("plan.move_down")}
+                >
+                  <Icon
+                    name="arrow-down"
+                    size={19}
+                    color={
+                      k === list.length - 1
+                        ? colors.border
+                        : colors.onSurfaceSecondary
+                    }
+                  />
+                </Pressable>
+              </>
+            ) : null}
+            <Pressable
+              testID={`when-${id}`}
+              onPress={() => setPicking(id)}
+              style={[s.when, !at(id) && s.whenTodo]}
+              accessibilityRole="button"
+            >
+              <Text
+                style={[s.whenTxt, !at(id) && { color: colors.onBrandPrimary }]}
+              >
+                {at(id) ? t("plan.move") : t("plan.choose_when")}
+              </Text>
+            </Pressable>
+            <Pressable
+              testID={`dir-${id}`}
+              onPress={() => onDirections(p)}
+              hitSlop={4}
+              style={s.ib}
+              accessibilityLabel={t("map_page.directions")}
+            >
+              <Icon name="directions" size={19} color={colors.olive} />
+            </Pressable>
+            <Pressable
+              testID={`rm-${id}`}
+              onPress={() => it.remove(id)}
+              hitSlop={4}
+              style={s.ib}
+              accessibilityLabel={t("map_page.remove")}
+            >
+              <Icon name="close" size={19} color={colors.muted} />
+            </Pressable>
+          </View>
         </View>
       </View>
     );
@@ -163,18 +278,56 @@ export function ItineraryPlanner({
       <View style={s.row}>
         <Text style={s.label}>{t("plan.days_q")}</Text>
         <View style={s.stepper}>
-          <Pressable testID="days-minus" onPress={() => it.setDays(it.days - 1)} style={s.stepBtn} accessibilityLabel="-1"><Text style={s.stepTxt}>−</Text></Pressable>
-          <Text style={s.stepVal} testID="days-value">{t("plan.days_count", { count: it.days })}</Text>
-          <Pressable testID="days-plus" onPress={() => it.setDays(it.days + 1)} style={s.stepBtn} accessibilityLabel="+1"><Text style={s.stepTxt}>+</Text></Pressable>
+          <Pressable
+            testID="days-minus"
+            onPress={() => it.setDays(it.days - 1)}
+            style={s.stepBtn}
+            accessibilityLabel="-1"
+          >
+            <Text style={s.stepTxt}>−</Text>
+          </Pressable>
+          <Text style={s.stepVal} testID="days-value">
+            {t("plan.days_count", { count: it.days })}
+          </Text>
+          <Pressable
+            testID="days-plus"
+            onPress={() => it.setDays(it.days + 1)}
+            style={s.stepBtn}
+            accessibilityLabel="+1"
+          >
+            <Text style={s.stepTxt}>+</Text>
+          </Pressable>
         </View>
       </View>
       <View style={s.row}>
         <Text style={s.label}>{t("plan.how")}</Text>
         <View style={s.seg}>
           {(["foot", "car"] as Mode[]).map((m) => (
-            <Pressable key={m} testID={`mode-${m}`} onPress={() => it.setMode(m)} style={[s.segBtn, it.mode === m && s.segOn]} accessibilityRole="button" accessibilityState={{ selected: it.mode === m }}>
-              <Icon name={m === "foot" ? "walk" : "car"} size={16} color={it.mode === m ? colors.onBrandPrimary : colors.onSurfaceSecondary} />
-              <Text style={[s.segTxt, it.mode === m && { color: colors.onBrandPrimary }]}>{m === "foot" ? t("plan.foot") : t("plan.car")}</Text>
+            <Pressable
+              key={m}
+              testID={`mode-${m}`}
+              onPress={() => it.setMode(m)}
+              style={[s.segBtn, it.mode === m && s.segOn]}
+              accessibilityRole="button"
+              accessibilityState={{ selected: it.mode === m }}
+            >
+              <Icon
+                name={m === "foot" ? "walk" : "car"}
+                size={16}
+                color={
+                  it.mode === m
+                    ? colors.onBrandPrimary
+                    : colors.onSurfaceSecondary
+                }
+              />
+              <Text
+                style={[
+                  s.segTxt,
+                  it.mode === m && { color: colors.onBrandPrimary },
+                ]}
+              >
+                {m === "foot" ? t("plan.foot") : t("plan.car")}
+              </Text>
             </Pressable>
           ))}
         </View>
@@ -184,7 +337,11 @@ export function ItineraryPlanner({
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={s.smartTitle}>{t("plan.smart")}</Text>
           <Text style={s.hint}>{t("plan.smart_hint")}</Text>
-          {it.smart ? <Text style={[s.hint, { color: colors.olive }]}>{t("plan.smart_done")}</Text> : null}
+          {it.smart ? (
+            <Text style={[s.hint, { color: colors.olive }]}>
+              {t("plan.smart_done")}
+            </Text>
+          ) : null}
         </View>
         <Switch
           testID="smart-switch"
@@ -201,18 +358,45 @@ export function ItineraryPlanner({
           <View key={d} style={s.day} testID={`day-${d}`}>
             <View style={s.dayHead}>
               <Text style={s.dayTitle}>{t("plan.day", { n: d })}</Text>
-              {list.length ? <Text style={s.dayMeta}>{t("plan.about")} {st.km} km · {Math.round(st.hours)} h</Text> : null}
+              {list.length ? (
+                <Text style={s.dayMeta}>
+                  {t("plan.about")} {st.km} km · {Math.round(st.hours)} h
+                </Text>
+              ) : null}
             </View>
-            {st.hours > 9 ? <Text style={s.warn}>{t("plan.full_day")}</Text> : null}
+            {st.hours > 9 ? (
+              <Text style={s.warn}>{t("plan.full_day")}</Text>
+            ) : null}
             {SLOTS.map((sl) => {
               const L = inSlot(d, sl);
               return (
-                <View key={sl} style={[s.slot, { backgroundColor: slotBg(sl, colors) }]}>
+                <View
+                  key={sl}
+                  style={[s.slot, { backgroundColor: slotBg(sl, colors) }]}
+                >
                   <View style={s.slotHead}>
-                    <Icon name={SLOT_ICON[sl]} size={15} color={slotInk(sl, colors)} />
-                    <Text style={[s.slotTitle, { color: slotInk(sl, colors) }]}>{t(`plan.slot_${sl}`)}</Text>
+                    <Icon
+                      name={SLOT_ICON[sl]}
+                      size={15}
+                      color={slotInk(sl, colors)}
+                    />
+                    <Text style={[s.slotTitle, { color: slotInk(sl, colors) }]}>
+                      {t(`plan.slot_${sl}`)}
+                    </Text>
                   </View>
-                  {L.length ? L.map((id, k) => stopRow(id, L, k, st.legs[list.indexOf(id)], list.indexOf(id) === 0)) : <Text style={s.empty}>{t("plan.no_stops")}</Text>}
+                  {L.length ? (
+                    L.map((id, k) =>
+                      stopRow(
+                        id,
+                        L,
+                        k,
+                        st.legs[list.indexOf(id)],
+                        list.indexOf(id) === 0,
+                      ),
+                    )
+                  ) : (
+                    <Text style={s.empty}>{t("plan.no_stops")}</Text>
+                  )}
                 </View>
               );
             })}
@@ -221,8 +405,14 @@ export function ItineraryPlanner({
       })}
 
       <View style={s.todo} testID="todo">
-        <Text style={s.todoTitle}>{t("plan.todo")} · {todo.length}</Text>
-        {todo.length ? todo.map((id, k) => stopRow(id, todo, k)) : <Text style={s.empty}>{t("plan.todo_empty")}</Text>}
+        <Text style={s.todoTitle}>
+          {t("plan.todo")} · {todo.length}
+        </Text>
+        {todo.length ? (
+          todo.map((id, k) => stopRow(id, todo, k))
+        ) : (
+          <Text style={s.empty}>{t("plan.todo_empty")}</Text>
+        )}
         <Text style={s.hint}>{t("plan.todo_hint")}</Text>
       </View>
 
@@ -230,22 +420,51 @@ export function ItineraryPlanner({
 
       {unlocked ? (
         <>
-          <Field value={name} onChangeText={setName} placeholder={t("map_page.traveler_name_ph")} icon="account-outline" testID="traveler-name" />
-          <Button testID="download-pdf" label={t("map_page.download_pdf")} icon="file-pdf-box" onPress={download} loading={downloading} />
+          <Field
+            value={name}
+            onChangeText={setName}
+            placeholder={t("map_page.traveler_name_ph")}
+            icon="account-outline"
+            testID="traveler-name"
+          />
+          <Button
+            testID="download-pdf"
+            label={t("map_page.download_pdf")}
+            icon="file-pdf-box"
+            onPress={download}
+            loading={downloading}
+          />
         </>
       ) : (
-        <LockedSection compact title={t("itin.pdf_locked_title")} text={t("itin.pdf_locked_text")} />
+        <LockedSection
+          compact
+          title={t("itin.pdf_locked_title")}
+          text={t("itin.pdf_locked_text")}
+        />
       )}
 
-      <Modal visible={!!picking} transparent animationType="slide" onRequestClose={() => setPicking(null)}>
+      <Modal
+        visible={!!picking}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setPicking(null)}
+      >
         <Pressable style={s.backdrop} onPress={() => setPicking(null)}>
           <Pressable style={s.sheet} onPress={(e) => e.stopPropagation()}>
             <ScrollView>
-              <Text style={s.sheetTitle}>{picking ? byId[picking]?.name : ""}</Text>
-              <Text style={[s.hint, { marginBottom: spacing.sm }]}>{t("plan.pick_hint")}</Text>
+              <Text style={s.sheetTitle}>
+                {picking ? byId[picking]?.name : ""}
+              </Text>
+              <Text style={[s.hint, { marginBottom: spacing.sm }]}>
+                {t("plan.pick_hint")}
+              </Text>
               <View style={s.gridRow}>
                 <View style={s.gridLabel} />
-                {SLOTS.map((sl) => <Text key={sl} style={s.gridHead}>{t(`plan.slot_${sl}`)}</Text>)}
+                {SLOTS.map((sl) => (
+                  <Text key={sl} style={s.gridHead}>
+                    {t(`plan.slot_${sl}`)}
+                  </Text>
+                ))}
               </View>
               {Array.from({ length: it.days }, (_, i) => i + 1).map((d) => (
                 <View key={d} style={s.gridRow}>
@@ -263,7 +482,14 @@ export function ItineraryPlanner({
                           setPicking(null);
                         }}
                       >
-                        <Text style={[s.gridBtnTxt, on && { color: colors.onBrandPrimary }]}>{on ? "✓" : "+"}</Text>
+                        <Text
+                          style={[
+                            s.gridBtnTxt,
+                            on && { color: colors.onBrandPrimary },
+                          ]}
+                        >
+                          {on ? "✓" : "+"}
+                        </Text>
                       </Pressable>
                     );
                   })}
@@ -288,25 +514,105 @@ export function ItineraryPlanner({
 }
 
 const EVENING = "#5A58A6"; // the theme has no blue: a dusk violet for the evening
-const slotBg = (sl: Slot, c: any) => (sl === "m" ? c.warning + "1a" : sl === "p" ? c.brandPrimary + "1a" : EVENING + "1f");
-const slotInk = (sl: Slot, c: any) => (sl === "m" ? c.warning : sl === "p" ? c.brandText : EVENING);
+const slotBg = (sl: Slot, c: any) =>
+  sl === "m"
+    ? c.warning + "1a"
+    : sl === "p"
+      ? c.brandPrimary + "1a"
+      : EVENING + "1f";
+const slotInk = (sl: Slot, c: any) =>
+  sl === "m" ? c.warning : sl === "p" ? c.brandText : EVENING;
 
 const useStyles = makeStyles((c) => ({
-  row: { flexDirection: "row", alignItems: "center", gap: spacing.sm, flexWrap: "wrap" },
-  label: { color: c.onSurface, fontSize: 15, fontFamily: fonts.body, fontWeight: "600" },
-  hint: { color: c.muted, fontSize: 13, fontFamily: fonts.body, lineHeight: 19 },
-  stepper: { flexDirection: "row", alignItems: "center", borderWidth: 1.5, borderColor: c.border, borderRadius: radius.pill },
-  stepBtn: { width: 44, height: 40, alignItems: "center", justifyContent: "center" },
-  stepTxt: { color: c.brandText, fontSize: 20, fontWeight: "700", fontFamily: fonts.body },
-  stepVal: { minWidth: 76, textAlign: "center", color: c.onSurface, fontWeight: "700", fontSize: 15, fontFamily: fonts.body },
-  seg: { flexDirection: "row", borderWidth: 1.5, borderColor: c.border, borderRadius: radius.pill, overflow: "hidden" },
-  segBtn: { flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 14, height: 40 },
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.sm,
+    flexWrap: "wrap",
+  },
+  label: {
+    color: c.onSurface,
+    fontSize: 15,
+    fontFamily: fonts.body,
+    fontWeight: "600",
+  },
+  hint: {
+    color: c.muted,
+    fontSize: 13,
+    fontFamily: fonts.body,
+    lineHeight: 19,
+  },
+  stepper: {
+    flexDirection: "row",
+    alignItems: "center",
+    borderWidth: 1.5,
+    borderColor: c.border,
+    borderRadius: radius.pill,
+  },
+  stepBtn: {
+    width: 44,
+    height: 40,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  stepTxt: {
+    color: c.brandText,
+    fontSize: 20,
+    fontWeight: "700",
+    fontFamily: fonts.body,
+  },
+  stepVal: {
+    minWidth: 76,
+    textAlign: "center",
+    color: c.onSurface,
+    fontWeight: "700",
+    fontSize: 15,
+    fontFamily: fonts.body,
+  },
+  seg: {
+    flexDirection: "row",
+    borderWidth: 1.5,
+    borderColor: c.border,
+    borderRadius: radius.pill,
+    overflow: "hidden",
+  },
+  segBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    paddingHorizontal: 14,
+    height: 40,
+  },
   segOn: { backgroundColor: c.brandPrimary },
-  segTxt: { color: c.onSurfaceSecondary, fontSize: 14, fontWeight: "600", fontFamily: fonts.body },
-  smart: { flexDirection: "row", alignItems: "center", gap: spacing.sm, padding: spacing.sm, borderRadius: radius.md, borderWidth: 1, borderColor: c.olive + "55", backgroundColor: c.olive + "14" },
+  segTxt: {
+    color: c.onSurfaceSecondary,
+    fontSize: 14,
+    fontWeight: "600",
+    fontFamily: fonts.body,
+  },
+  smart: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.sm,
+    padding: spacing.sm,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: c.olive + "55",
+    backgroundColor: c.olive + "14",
+  },
   smartTitle: { color: c.onSurface, fontSize: 16, fontFamily: fonts.heading },
-  day: { borderTopWidth: 1, borderTopColor: c.divider, paddingTop: spacing.sm, gap: 6 },
-  dayHead: { flexDirection: "row", alignItems: "baseline", gap: spacing.sm, flexWrap: "wrap" },
+  day: {
+    borderTopWidth: 1,
+    borderTopColor: c.divider,
+    paddingTop: spacing.sm,
+    gap: 6,
+  },
+  dayHead: {
+    flexDirection: "row",
+    alignItems: "baseline",
+    gap: spacing.sm,
+    flexWrap: "wrap",
+  },
   dayTitle: { color: c.onSurface, fontSize: 19, fontFamily: fonts.heading },
   dayMeta: { color: c.muted, fontSize: 13, fontFamily: fonts.body },
   warn: { color: c.error, fontSize: 13, fontFamily: fonts.body },
@@ -315,22 +621,127 @@ const useStyles = makeStyles((c) => ({
   slotTitle: { fontSize: 13, fontWeight: "700", fontFamily: fonts.body },
   empty: { color: c.muted, fontSize: 13, fontFamily: fonts.body },
   leg: { flexDirection: "row", alignItems: "center", gap: 6, paddingLeft: 4 },
-  legTxt: { color: c.muted, fontSize: 12.5, fontFamily: fonts.body, flexShrink: 1 },
-  stop: { flexDirection: "row", alignItems: "center", gap: 2, backgroundColor: c.surfaceSecondary, borderWidth: 1, borderColor: c.border, borderRadius: radius.md, paddingLeft: spacing.sm, paddingVertical: 4, paddingRight: 2 },
-  stopName: { color: c.onSurface, fontSize: 14.5, fontFamily: fonts.body, lineHeight: 19 },
+  legTxt: {
+    color: c.muted,
+    fontSize: 12.5,
+    fontFamily: fonts.body,
+    flexShrink: 1,
+  },
+  // the buttons go under the name when the name would be squeezed (long names, "Choose when")
+  nameBox: { flexGrow: 1, flexShrink: 1, flexBasis: 130, paddingVertical: 4 },
+  tools: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 2,
+    marginLeft: "auto",
+  },
+  stop: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: 2,
+    backgroundColor: c.surfaceSecondary,
+    borderWidth: 1,
+    borderColor: c.border,
+    borderRadius: radius.md,
+    paddingLeft: spacing.sm,
+    paddingVertical: 4,
+    paddingRight: 2,
+  },
+  stopName: {
+    color: c.onSurface,
+    fontSize: 14.5,
+    fontFamily: fonts.body,
+    lineHeight: 19,
+  },
   ib: { width: 34, height: 38, alignItems: "center", justifyContent: "center" },
-  when: { borderWidth: 1.5, borderColor: c.brandPrimary, borderRadius: radius.pill, paddingHorizontal: 9, paddingVertical: 5, marginHorizontal: 2 },
+  when: {
+    borderWidth: 1.5,
+    borderColor: c.brandPrimary,
+    borderRadius: radius.pill,
+    paddingHorizontal: 9,
+    paddingVertical: 5,
+    marginHorizontal: 2,
+  },
   whenTodo: { backgroundColor: c.brandPrimary },
-  whenTxt: { color: c.brandText, fontSize: 12.5, fontWeight: "600", fontFamily: fonts.body },
-  todo: { borderWidth: 1.5, borderStyle: "dashed", borderColor: c.brandPrimary + "77", borderRadius: radius.md, padding: spacing.sm, gap: 6, marginTop: 4 },
-  todoTitle: { color: c.brandText, fontSize: 13, fontWeight: "700", fontFamily: fonts.body },
-  backdrop: { flex: 1, backgroundColor: "rgba(44,42,40,0.45)", justifyContent: "flex-end" },
-  sheet: { backgroundColor: c.surfaceSecondary, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, padding: spacing.lg, maxHeight: "80%", width: "100%", maxWidth: 560, alignSelf: "center" },
-  sheetTitle: { color: c.onSurface, fontSize: 19, fontFamily: fonts.heading, marginBottom: 4 },
-  gridRow: { flexDirection: "row", alignItems: "center", gap: 6, marginBottom: 6 },
-  gridLabel: { width: 76, color: c.onSurface, fontSize: 13, fontWeight: "700", fontFamily: fonts.body },
-  gridHead: { flex: 1, textAlign: "center", color: c.muted, fontSize: 12.5, fontWeight: "700", fontFamily: fonts.body },
-  gridBtn: { flex: 1, height: 42, borderRadius: radius.md, borderWidth: 1.5, borderColor: c.border, alignItems: "center", justifyContent: "center", backgroundColor: c.surface },
+  whenTxt: {
+    color: c.brandText,
+    fontSize: 12.5,
+    fontWeight: "600",
+    fontFamily: fonts.body,
+  },
+  todo: {
+    borderWidth: 1.5,
+    borderStyle: "dashed",
+    borderColor: c.brandPrimary + "77",
+    borderRadius: radius.md,
+    padding: spacing.sm,
+    gap: 6,
+    marginTop: 4,
+  },
+  todoTitle: {
+    color: c.brandText,
+    fontSize: 13,
+    fontWeight: "700",
+    fontFamily: fonts.body,
+  },
+  backdrop: {
+    flex: 1,
+    backgroundColor: "rgba(44,42,40,0.45)",
+    justifyContent: "flex-end",
+  },
+  sheet: {
+    backgroundColor: c.surfaceSecondary,
+    borderTopLeftRadius: radius.lg,
+    borderTopRightRadius: radius.lg,
+    padding: spacing.lg,
+    maxHeight: "80%",
+    width: "100%",
+    maxWidth: 560,
+    alignSelf: "center",
+  },
+  sheetTitle: {
+    color: c.onSurface,
+    fontSize: 19,
+    fontFamily: fonts.heading,
+    marginBottom: 4,
+  },
+  gridRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    marginBottom: 6,
+  },
+  gridLabel: {
+    width: 76,
+    color: c.onSurface,
+    fontSize: 13,
+    fontWeight: "700",
+    fontFamily: fonts.body,
+  },
+  gridHead: {
+    flex: 1,
+    textAlign: "center",
+    color: c.muted,
+    fontSize: 12.5,
+    fontWeight: "700",
+    fontFamily: fonts.body,
+  },
+  gridBtn: {
+    flex: 1,
+    height: 42,
+    borderRadius: radius.md,
+    borderWidth: 1.5,
+    borderColor: c.border,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: c.surface,
+  },
   gridOn: { backgroundColor: c.brandPrimary, borderColor: c.brandPrimary },
-  gridBtnTxt: { color: c.onSurface, fontSize: 15, fontWeight: "700", fontFamily: fonts.body },
+  gridBtnTxt: {
+    color: c.onSurface,
+    fontSize: 15,
+    fontWeight: "700",
+    fontFamily: fonts.body,
+  },
 }));
