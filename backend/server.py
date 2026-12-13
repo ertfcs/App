@@ -3742,6 +3742,15 @@ async def _fetch_image_bytes(src: Optional[str]) -> Optional[bytes]:
 SLOT_LABELS_IT = {"m": "Mattina", "p": "Pomeriggio", "s": "Sera"}
 
 
+# Contacts printed at the foot of every page of the guest's itinerary PDF
+PDF_CONTACTS = {
+    "phone": "+39 388 161 1514",
+    "email": "info@appartamentomatteo.it",
+    "cin": "IT082074C2NA6HPQMB",
+    "cir": "19082074C252260",
+}
+
+
 def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None):
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.units import mm
@@ -3757,87 +3766,154 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None)
     INK = colors.HexColor("#2C2A28")
     GREY = colors.HexColor("#6B6661")
     SAND = colors.HexColor("#E6E2DB")
+    CREAM = colors.HexColor("#EBDECB")   # the logo's background
+    CARD = colors.HexColor("#FBF8F3")
+    LINK = "#1E70B7"
 
     buf = BytesIO()
     doc = SimpleDocTemplate(
         buf, pagesize=A4,
         leftMargin=16 * mm, rightMargin=16 * mm,
-        topMargin=16 * mm, bottomMargin=16 * mm,
+        topMargin=14 * mm, bottomMargin=30 * mm,   # room for the contacts at the foot of every page
         title="Itinerario - Appartamento Matteo",
     )
+    page_w = A4[0] - 32 * mm
     styles = getSampleStyleSheet()
-    h_title = ParagraphStyle("t", parent=styles["Title"], textColor=INK, fontSize=26, leading=30, alignment=0)
-    h_sub = ParagraphStyle("s", parent=styles["Normal"], textColor=TERRA, fontSize=12, leading=16)
-    h_poi = ParagraphStyle("p", parent=styles["Heading2"], textColor=TERRA, fontSize=15, leading=19, spaceBefore=2, spaceAfter=2)
-    body = ParagraphStyle("b", parent=styles["Normal"], textColor=INK, fontSize=10.5, leading=15)
+    h_kick = ParagraphStyle("k", parent=styles["Normal"], textColor=TERRA, fontName="Helvetica-Bold", fontSize=9, leading=12)
+    h_title = ParagraphStyle("t", parent=styles["Title"], textColor=INK, fontSize=24, leading=28, alignment=0, spaceBefore=2, spaceAfter=4)
+    h_poi = ParagraphStyle("p", parent=styles["Heading2"], textColor=INK, fontSize=14, leading=18, spaceBefore=0, spaceAfter=1)
+    body = ParagraphStyle("b", parent=styles["Normal"], textColor=INK, fontSize=10, leading=14.5)
     small = ParagraphStyle("sm", parent=styles["Normal"], textColor=GREY, fontSize=9, leading=12)
-    label = ParagraphStyle("lb", parent=styles["Normal"], textColor=GREY, fontSize=9, leading=13)
-    val = ParagraphStyle("vl", parent=styles["Normal"], textColor=INK, fontSize=9.5, leading=13)
+    label = ParagraphStyle("lb", parent=styles["Normal"], textColor=GREY, fontSize=8.5, leading=12.5)
+    val = ParagraphStyle("vl", parent=styles["Normal"], textColor=INK, fontSize=9.5, leading=12.5)
+    h_day = ParagraphStyle("d", parent=styles["Normal"], textColor=colors.white, fontName="Helvetica-Bold", fontSize=12, leading=15)
+    h_slot = ParagraphStyle("sl", parent=styles["Normal"], textColor=TERRA, fontName="Helvetica-Bold", fontSize=9.5, leading=13, spaceBefore=2, spaceAfter=3)
+    move_st = ParagraphStyle("mv", parent=styles["Normal"], textColor=GREY, fontSize=9, leading=12)
+    ov_day = ParagraphStyle("od", parent=styles["Normal"], textColor=TERRA, fontName="Helvetica-Bold", fontSize=10, leading=13)
+    ov_item = ParagraphStyle("oi", parent=styles["Normal"], textColor=INK, fontSize=9.5, leading=13)
 
-    story = []
-    story.append(Paragraph("APPARTAMENTO MATTEO · TRAPPETO, SICILIA", h_sub))
-    story.append(Paragraph("Il tuo itinerario in Sicilia", h_title))
-    who = f"Preparato per {traveler_name}" if traveler_name else "Le meraviglie scelte da te"
-    story.append(Paragraph(who, small))
-    story.append(Spacer(1, 6))
+    # Header: the illustration from the logo next to the title, on the logo's cream background
     plan = plan or {}
     by_day = bool(plan) and any(x.get("day") for x in plan.values())
     span = f"{days} {'giorno' if days == 1 else 'giorni'} · " if by_day and days else ""
-    story.append(Paragraph(
-        f"{span}{len(pois)} {'tappa' if len(pois) == 1 else 'tappe'} · Prezzi e orari indicativi: verifica sempre sui siti ufficiali.",
-        small,
-    ))
-    h_day = ParagraphStyle("d", parent=styles["Heading1"], textColor=INK, fontSize=19, leading=23, spaceBefore=4, spaceAfter=2)
-    h_slot = ParagraphStyle("sl", parent=styles["Normal"], textColor=TERRA, fontSize=10.5, leading=14, spaceBefore=2)
-    move_st = ParagraphStyle("mv", parent=styles["Normal"], textColor=GREY, fontSize=9.5, leading=13, leftIndent=4)
+    who = f"Preparato per {html.escape(traveler_name)}" if traveler_name else "Le meraviglie scelte da te"
+    head_txt = [
+        Paragraph("APPARTAMENTO MATTEO · TRAPPETO, SICILIA", h_kick),
+        Paragraph("Il tuo itinerario in Sicilia", h_title),
+        Paragraph(who, body),
+        Spacer(1, 3),
+        Paragraph(f"{span}{len(pois)} {'tappa' if len(pois) == 1 else 'tappe'} · Prezzi e orari indicativi: verifica sempre sui siti ufficiali.", small),
+    ]
+    art = None
+    try:
+        from PIL import Image as PILImage
+        logo = PILImage.open(os.path.join(ROOT_DIR, "assets", "matteo-logo.jpg")).convert("RGB")
+        ab = BytesIO()
+        logo.crop((140, 370, 500, 705)).save(ab, "JPEG", quality=88)
+        ab.seek(0)
+        art = RLImage(ab, width=36 * mm, height=36 * mm * 335 / 360)
+    except Exception:
+        art = None
+    header = Table([[art, head_txt]] if art else [[head_txt]],
+                   colWidths=[42 * mm, page_w - 42 * mm] if art else [page_w])
+    header.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), CREAM),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 10),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 10),
+        ("TOPPADDING", (0, 0), (-1, -1), 10),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 10),
+        ("ROUNDEDCORNERS", [8, 8, 8, 8]),
+    ]))
+    story = [header, Spacer(1, 10)]
 
-    if by_day:  # the whole plan at a glance, before the place cards
-        story.append(Spacer(1, 8))
-        last = None
+    def card(content, bg=CARD, pad=10, border=SAND):
+        t = Table([[content]], colWidths=[page_w])
+        t.setStyle(TableStyle([
+            ("BACKGROUND", (0, 0), (-1, -1), bg),
+            ("BOX", (0, 0), (-1, -1), 0.8, border),
+            ("ROUNDEDCORNERS", [7, 7, 7, 7]),
+            ("LEFTPADDING", (0, 0), (-1, -1), pad),
+            ("RIGHTPADDING", (0, 0), (-1, -1), pad),
+            ("TOPPADDING", (0, 0), (-1, -1), pad - 2),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), pad - 2),
+        ]))
+        return t
+
+    def day_band(text):
+        t = Table([[Paragraph(text, h_day)]], colWidths=[page_w])
+        t.setStyle(TableStyle([
+            ("BACKGROUND", (0, 0), (-1, -1), TERRA),
+            ("ROUNDEDCORNERS", [6, 6, 6, 6]),
+            ("LEFTPADDING", (0, 0), (-1, -1), 10),
+            ("TOPPADDING", (0, 0), (-1, -1), 5),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+        ]))
+        return t
+
+    if by_day:  # the whole plan at a glance, one column per day (up to 3 a row)
+        cols: dict = {}
+        order_days: list = []
         for p in pois:
             x = plan.get(p["id"]) or {}
-            key = (x.get("day"), x.get("slot"))
-            if key[0] != (last or (None,))[0]:
-                story.append(Paragraph(f"<b>Giorno {key[0]}</b>" if key[0] else "<b>Altre tappe</b>", body))
-            if key != last and key[0] and key[1]:
-                story.append(Paragraph(SLOT_LABELS_IT.get(key[1], ""), small))
-            story.append(Paragraph(f"&nbsp;&nbsp;• {html.escape(p.get('name', ''))}", body))
-            last = key
-    story.append(Spacer(1, 8))
-    story.append(HRFlowable(width="100%", color=SAND, thickness=2))
-    story.append(Spacer(1, 10))
+            d = x.get("day") or 0
+            if d not in cols:
+                cols[d] = []
+                order_days.append(d)
+            if x.get("slot") and (not cols[d] or cols[d][-1][0] != x["slot"]):
+                cols[d].append((x["slot"], Paragraph(SLOT_LABELS_IT.get(x["slot"], ""), small)))
+            cols[d].append((x.get("slot"), Paragraph(f"• {html.escape(p.get('name', ''))}", ov_item)))
+        cells = [[Paragraph(f"Giorno {d}" if d else "Altre tappe", ov_day)] + [c for _, c in cols[d]] for d in order_days]
+        per_row = min(3, len(cells))
+        rows = [cells[i:i + per_row] for i in range(0, len(cells), per_row)]
+        rows[-1] += [[""]] * (per_row - len(rows[-1]))
+        ov = Table(rows, colWidths=[page_w / per_row] * per_row)
+        ov.setStyle(TableStyle([
+            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ("LEFTPADDING", (0, 0), (-1, -1), 8),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 8),
+            ("TOPPADDING", (0, 0), (-1, -1), 6),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
+            ("BACKGROUND", (0, 0), (-1, -1), CARD),
+            ("INNERGRID", (0, 0), (-1, -1), 0.6, SAND),
+            ("BOX", (0, 0), (-1, -1), 0.8, SAND),
+            ("ROUNDEDCORNERS", [7, 7, 7, 7]),
+        ]))
+        story += [Paragraph("IL TUO PROGRAMMA", h_kick), Spacer(1, 4), ov, Spacer(1, 12)]
 
     last = None
     for i, p in enumerate(pois):
-        block = []
+        head = []
         x = plan.get(p["id"]) or {}
         key = (x.get("day"), x.get("slot"))
         if by_day and key[0] != (last or (None,))[0]:
-            block.append(Paragraph(f"Giorno {key[0]}" if key[0] else "Altre tappe", h_day))
+            head += [Spacer(1, 4), day_band(f"Giorno {key[0]}" if key[0] else "Altre tappe"), Spacer(1, 6)]
         if by_day and key != last and key[0] and key[1]:
-            block.append(Paragraph(SLOT_LABELS_IT.get(key[1], "").upper(), h_slot))
+            head.append(Paragraph(SLOT_LABELS_IT.get(key[1], "").upper(), h_slot))
         last = key
         if x.get("move"):
-            block.append(Paragraph(f"→ {html.escape(x['move'])}", move_st))
+            head.append(Paragraph(f"→ {html.escape(x['move'])}", move_st))
+            head.append(Spacer(1, 3))
+
+        inside = []
         cat = CATEGORY_LABELS_IT.get(p.get("category"), "")
         loc = p.get("town") or ""
         prov = p.get("province") or ""
         loc_str = f"{loc} ({prov})" if loc and prov else loc
-        block.append(Paragraph(f"{i + 1}. {p.get('name', '')}", h_poi))
-        meta = " · ".join([x for x in [cat, loc_str] if x])
+        inside.append(Paragraph(f'<font color="#A6634A">{i + 1}.</font> {html.escape(p.get("name", ""))}', h_poi))
+        meta = " · ".join([m for m in [cat, loc_str] if m])
         if meta:
-            block.append(Paragraph(meta, small))
-        block.append(Spacer(1, 4))
-
+            inside.append(Paragraph(meta, small))
+        inside.append(Spacer(1, 4))
         if p.get("description"):
-            block.append(Paragraph(p["description"], body))
-            block.append(Spacer(1, 4))
+            inside.append(Paragraph(p["description"], body))
+            inside.append(Spacer(1, 5))
 
         info_rows = []
 
         def add_row(lbl, value):
             if value:
-                info_rows.append([Paragraph(lbl, label), Paragraph(str(value), val)])
+                info_rows.append([Paragraph(lbl.upper(), label), Paragraph(str(value), val)])
 
         add_row("Prezzo", p.get("price"))
         add_row("Orari", p.get("hours"))
@@ -3846,18 +3922,19 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None)
         gmaps = x.get("url") or \
             f'https://www.google.com/maps/dir/?api=1&destination={p.get("lat")},{p.get("lng")}'
         gmaps = html.escape(gmaps, quote=True)
-        add_row("Indicazioni", f'<a href="{gmaps}"><font color="#1E70B7">Apri in Google Maps</font></a>')
+        add_row("Indicazioni", f'<a href="{gmaps}"><font color="{LINK}"><u>Apri in Google Maps</u></font></a>')
         if p.get("ticket_url"):
-            add_row("Biglietti", f'<a href="{p["ticket_url"]}"><font color="#1E70B7">Acquista biglietti</font></a>')
+            add_row("Biglietti", f'<a href="{html.escape(p["ticket_url"], quote=True)}"><font color="{LINK}"><u>Acquista biglietti</u></font></a>')
 
         info_table = None
         if info_rows:
-            info_table = Table(info_rows, colWidths=[24 * mm, None])
+            info_table = Table(info_rows, colWidths=[22 * mm, None])
             info_table.setStyle(TableStyle([
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
                 ("TOPPADDING", (0, 0), (-1, -1), 2),
                 ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
                 ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                ("LINEBELOW", (0, 0), (-1, -2), 0.4, SAND),
             ]))
 
         img_flowable = None
@@ -3867,10 +3944,10 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None)
             try:
                 ir = ImageReader(BytesIO(img_bytes))
                 iw, ih = ir.getSize()
-                w = 58 * mm
+                w = 56 * mm
                 h = w * ih / iw
-                if h > 44 * mm:
-                    h = 44 * mm
+                if h > 42 * mm:
+                    h = 42 * mm
                     w = h * iw / ih
                 img_w = w
                 img_flowable = RLImage(BytesIO(img_bytes), width=w, height=h)
@@ -3885,28 +3962,47 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None)
             inner.setStyle(TableStyle([
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
                 ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                ("RIGHTPADDING", (0, 0), (0, 0), 6),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
             ]))
-            block.append(inner)
+            inside.append(inner)
         elif info_table:
-            block.append(info_table)
+            inside.append(info_table)
 
-        story.append(KeepTogether(block))
-        story.append(Spacer(1, 10))
-        story.append(HRFlowable(width="100%", color=SAND, thickness=1))
-        story.append(Spacer(1, 10))
+        story.append(KeepTogether(head + [card(inside)]))
+        story.append(Spacer(1, 9))
 
     story.append(Spacer(1, 4))
-    story.append(Paragraph(
-        "Prenota il tuo soggiorno direttamente dal nostro sito: miglior prezzo garantito e nessuna commissione.",
-        small,
-    ))
-    story.append(Paragraph(
-        "Appartamento Matteo · Via Gioacchino Rossini 40, Trappeto (PA) · +39 388 1611514",
-        small,
-    ))
+    story.append(card([
+        Paragraph("<b>Prenota il tuo prossimo soggiorno direttamente da noi</b>", body),
+        Paragraph("Miglior prezzo garantito e nessuna commissione.", small),
+    ], bg=CREAM, border=CREAM))
 
-    doc.build(story)
+    # Contacts at the foot of every page
+    contacts = [
+        "Appartamento Matteo · Via Gioacchino Rossini 40, 90040 Trappeto (PA)",
+        f"Tel. e WhatsApp {PDF_CONTACTS['phone']}  ·  {PDF_CONTACTS['email']}",
+        f"CIN {PDF_CONTACTS['cin']}  ·  CIR {PDF_CONTACTS['cir']}",
+    ]
+
+    def foot(canv, d):
+        canv.saveState()
+        x0, x1 = d.leftMargin, A4[0] - d.rightMargin
+        y = 22 * mm
+        canv.setStrokeColor(TERRA)
+        canv.setLineWidth(0.8)
+        canv.line(x0, y, x1, y)
+        canv.setFillColor(GREY)
+        canv.setFont("Helvetica-Bold", 8)
+        canv.drawString(x0, y - 4.5 * mm, contacts[0])
+        canv.setFont("Helvetica", 8)
+        canv.drawString(x0, y - 8.5 * mm, contacts[1])
+        canv.drawString(x0, y - 12.5 * mm, contacts[2])
+        canv.setFillColor(TERRA)
+        canv.setFont("Helvetica-Bold", 8)
+        canv.drawRightString(x1, y - 4.5 * mm, f"Pagina {canv.getPageNumber()}")
+        canv.restoreState()
+
+    doc.build(story, onFirstPage=foot, onLaterPages=foot)
     return buf.getvalue()
 
 
