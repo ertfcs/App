@@ -102,21 +102,48 @@ export function ItineraryProvider({ children }: { children: React.ReactNode }) {
     setSaved((s) => ({ ...s, plan: { ...s.plan, [id]: at ?? undefined } }));
     setIds((prev) => [...prev.filter((x) => x !== id), id]); // last in its new day and time of day
   }, []);
+  // Arrows: swap with the stop before/after in the same time of day. The last stop of a time of day goes
+  // down to be the first of the next one (morning → afternoon → evening → next morning), and back up the
+  // same way.
   const move = useCallback(
     (id: string, dir: -1 | 1) => {
+      const plan = saved.plan;
+      const at = plan[id] && plan[id]!.d <= saved.days ? plan[id] : undefined;
+      const group = (prev: string[], d?: number, sl?: string) =>
+        prev.filter((x) => {
+          const a = plan[x] && plan[x]!.d <= saved.days ? plan[x] : undefined;
+          return d === undefined ? !a : a?.d === d && a?.s === sl;
+        });
+      const same = group(ids, at?.d, at?.s);
+      if (same[same.indexOf(id) + dir] || !at) {
+        setIds((prev) => {
+          const g = group(prev, at?.d, at?.s);
+          const other = g[g.indexOf(id) + dir];
+          if (!other) return prev;
+          const next = prev.slice();
+          const a = next.indexOf(id), b = next.indexOf(other);
+          [next[a], next[b]] = [next[b], next[a]];
+          return next;
+        });
+        return;
+      }
+      const SL = ["m", "p", "s"] as const;
+      let i = SL.indexOf(at.s as (typeof SL)[number]) + dir;
+      let d = at.d;
+      if (i < 0) { d--; i = 2; } else if (i > 2) { d++; i = 0; }
+      if (d < 1 || d > saved.days) return;
+      const to = { d, s: SL[i] } as At;
+      setSaved((s) => ({ ...s, plan: { ...s.plan, [id]: to } }));
       setIds((prev) => {
-        const at = saved.plan[id];
-        const same = prev.filter((x) => (at ? saved.plan[x]?.d === at.d && saved.plan[x]?.s === at.s : !saved.plan[x]));
-        const k = same.indexOf(id);
-        const other = same[k + dir];
-        if (!other) return prev;
-        const next = prev.slice();
-        const a = next.indexOf(id), b = next.indexOf(other);
-        [next[a], next[b]] = [next[b], next[a]];
-        return next;
+        const g = group(prev, to.d, to.s);
+        const rest = prev.filter((x) => x !== id);
+        if (!g.length) return [...rest, id];
+        // first of the next time of day, or last of the one before
+        const k = dir === 1 ? rest.indexOf(g[0]) : rest.indexOf(g[g.length - 1]) + 1;
+        return [...rest.slice(0, k), id, ...rest.slice(k)];
       });
     },
-    [saved.plan],
+    [saved.plan, saved.days, ids],
   );
   const apply = useCallback((c: { order: string[]; plan: Plan }) => {
     setIds((prev) => [...c.order.filter((x) => prev.includes(x)), ...prev.filter((x) => !c.order.includes(x))]);

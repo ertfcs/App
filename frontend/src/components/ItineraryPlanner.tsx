@@ -207,6 +207,15 @@ export function ItineraryPlanner({
     }
   };
 
+  // Placed stops can always move on to the next/previous time of day, except at the very start of the
+  // first day and the very end of the last one.
+  const canMove = (id: string, list: string[], k: number, dir: -1 | 1) => {
+    if (list[k + dir]) return true;
+    const a = at(id);
+    if (!a) return false;
+    return dir === -1 ? !(a.d === 1 && a.s === "m") : !(a.d === it.days && a.s === "s");
+  };
+
   const stopRow = (
     id: string,
     list: string[] | null,
@@ -250,7 +259,7 @@ export function ItineraryPlanner({
                 <Pressable
                   testID={`up-${id}`}
                   onPress={() => it.move(id, -1)}
-                  disabled={k === 0}
+                  disabled={!canMove(id, list, k, -1)}
                   hitSlop={4}
                   style={s.ib}
                   accessibilityLabel={t("plan.move_up")}
@@ -258,13 +267,17 @@ export function ItineraryPlanner({
                   <Icon
                     name="arrow-up"
                     size={19}
-                    color={k === 0 ? colors.border : colors.onSurfaceSecondary}
+                    color={
+                      canMove(id, list, k, -1)
+                        ? colors.onSurfaceSecondary
+                        : colors.border
+                    }
                   />
                 </Pressable>
                 <Pressable
                   testID={`down-${id}`}
                   onPress={() => it.move(id, 1)}
-                  disabled={k === list.length - 1}
+                  disabled={!canMove(id, list, k, 1)}
                   hitSlop={4}
                   style={s.ib}
                   accessibilityLabel={t("plan.move_down")}
@@ -273,9 +286,9 @@ export function ItineraryPlanner({
                     name="arrow-down"
                     size={19}
                     color={
-                      k === list.length - 1
-                        ? colors.border
-                        : colors.onSurfaceSecondary
+                      canMove(id, list, k, 1)
+                        ? colors.onSurfaceSecondary
+                        : colors.border
                     }
                   />
                 </Pressable>
