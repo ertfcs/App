@@ -3748,10 +3748,11 @@ PDF_CONTACTS = {
     "email": "info@appartamentomatteo.it",
     "cin": "IT082074C2NA6HPQMB",
     "cir": "19082074C252260",
+    "booking": "https://www.booking.com/hotel/it/appartamento-matteo-trappeto.html",
 }
 
 
-def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None):
+def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None, site_url=""):
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.units import mm
     from reportlab.lib import colors
@@ -3774,7 +3775,7 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None)
     doc = SimpleDocTemplate(
         buf, pagesize=A4,
         leftMargin=16 * mm, rightMargin=16 * mm,
-        topMargin=14 * mm, bottomMargin=36 * mm,   # room for the contacts at the foot of every page
+        topMargin=14 * mm, bottomMargin=42 * mm,   # room for the contacts at the foot of every page
         title="Itinerario - Appartamento Matteo",
     )
     page_w = A4[0] - 32 * mm
@@ -3954,31 +3955,69 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None)
         Paragraph("Miglior prezzo garantito e nessuna commissione.", small),
     ], bg=CREAM, border=CREAM))
 
-    # Contacts in a box at the foot of every page
+    # A box at the foot of every page, in three parts: where we are (with CIN and CIR), how to reach us,
+    # and the official site and Booking.com as clickable logos.
     c = PDF_CONTACTS
-    contacts = [
-        ("Helvetica-Bold", 8.5, INK, "Appartamento Matteo · Via Gioacchino Rossini 40, 90040 Trappeto (PA)"),
-        ("Helvetica", 8.5, INK, f"Tel. {'  ·  '.join(c['phones'])}  ·  {c['email']}"),
-        ("Helvetica", 8.5, GREY, f"CIN {c['cin']}  ·  CIR {c['cir']}"),
-    ]
+    where_col = [("Helvetica-Bold", "Appartamento Matteo"), ("Helvetica", "Via Gioacchino Rossini 40"),
+                 ("Helvetica", "90040 Trappeto (PA), Sicilia"), ("Helvetica", f"CIN {c['cin']}"), ("Helvetica", f"CIR {c['cir']}")]
+    contact_col = [("Helvetica-Bold", "Contatti")] + [("Helvetica", f"Tel. {ph}") for ph in c["phones"]] + [("Helvetica", c["email"])]
+    logo_reader = None
+    try:
+        from PIL import Image as PILImage
+        lb = BytesIO()
+        PILImage.open(os.path.join(ROOT_DIR, "assets", "matteo-logo.jpg")).convert("RGB").crop((130, 245, 510, 745)).save(lb, "JPEG", quality=90)
+        lb.seek(0)
+        logo_reader = ImageReader(lb)
+    except Exception:
+        logo_reader = None
+    site = (site_url or "").rstrip("/") + "/"
 
     def foot(canv, d):
         canv.saveState()
         x0, x1 = d.leftMargin, A4[0] - d.rightMargin
-        y0, h = 10 * mm, 19 * mm
+        y0, h = 12 * mm, 26 * mm
         canv.setFillColor(CREAM)
         canv.setStrokeColor(TERRA)
         canv.setLineWidth(0.8)
         canv.roundRect(x0, y0, x1 - x0, h, 3 * mm, stroke=1, fill=1)
-        y = y0 + h - 5.5 * mm
-        for font, size, col, txt in contacts:
-            canv.setFillColor(col)
-            canv.setFont(font, size)
-            canv.drawString(x0 + 4 * mm, y, txt)
-            y -= 4.6 * mm
-        canv.setFillColor(TERRA)
-        canv.setFont("Helvetica-Bold", 8.5)
-        canv.drawRightString(x1 - 4 * mm, y0 + h - 5.5 * mm, f"Pagina {canv.getPageNumber()}")
+        cw = [(x1 - x0) * f for f in (0.37, 0.33, 0.30)]
+        xs = [x0, x0 + cw[0], x0 + cw[0] + cw[1]]
+        canv.setStrokeColor(colors.HexColor("#D9C6AC"))
+        canv.setLineWidth(0.6)
+        for xx in xs[1:]:
+            canv.line(xx, y0 + 3 * mm, xx, y0 + h - 3 * mm)
+        for col, xx in ((where_col, xs[0]), (contact_col, xs[1])):
+            y = y0 + h - 5.5 * mm
+            for font, txt in col:
+                canv.setFillColor(TERRA if font.endswith("Bold") else INK)
+                canv.setFont(font, 8)
+                canv.drawString(xx + 4 * mm, y, txt)
+                y -= 4.2 * mm
+        # logos: the apartment's (to the official site) and Booking.com (to the listing)
+        lh = h - 6 * mm
+        lw = lh * 380 / 500
+        bw = 25 * mm
+        gap = 3 * mm
+        lx = xs[2] + (cw[2] - lw - gap - bw) / 2
+        ly = y0 + 3 * mm
+        if logo_reader and site_url:
+            canv.drawImage(logo_reader, lx, ly, lw, lh)
+            canv.linkURL(site, (lx, ly, lx + lw, ly + lh), relative=0)
+        bx, by, bh = lx + lw + gap, y0 + (h - 9 * mm) / 2, 9 * mm
+        canv.setFillColor(colors.HexColor("#003580"))
+        canv.roundRect(bx, by, bw, bh, 1.8 * mm, stroke=0, fill=1)
+        canv.setFont("Helvetica-Bold", 10.5)
+        tw = canv.stringWidth("Booking", "Helvetica-Bold", 10.5) + canv.stringWidth(".com", "Helvetica", 10.5)
+        tx = bx + (bw - tw) / 2
+        canv.setFillColor(colors.white)
+        canv.drawString(tx, by + 3.1 * mm, "Booking")
+        canv.setFillColor(colors.HexColor("#5BBAFF"))
+        canv.setFont("Helvetica", 10.5)
+        canv.drawString(tx + canv.stringWidth("Booking", "Helvetica-Bold", 10.5), by + 3.1 * mm, ".com")
+        canv.linkURL(c["booking"], (bx, by, bx + bw, by + bh), relative=0)
+        canv.setFillColor(GREY)
+        canv.setFont("Helvetica", 7.5)
+        canv.drawCentredString((x0 + x1) / 2, y0 - 4.5 * mm, f"Pagina {canv.getPageNumber()}")
         canv.restoreState()
 
     doc.build(story, onFirstPage=foot, onLaterPages=foot)
@@ -3986,7 +4025,7 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None)
 
 
 @api.post("/itinerary/pdf")
-async def itinerary_pdf(body: ItineraryPdfIn):
+async def itinerary_pdf(body: ItineraryPdfIn, request: Request):
     if not await _is_valid_unlock_code(body.code or ""):
         raise HTTPException(status_code=403, detail="Codice richiesto per scaricare l'itinerario")
     if not body.poi_ids:
@@ -4004,7 +4043,7 @@ async def itinerary_pdf(body: ItineraryPdfIn):
             for x in (body.plan or [])}
     days = max(1, min(int(body.days or 1), 14))
     pdf_bytes = await asyncio.to_thread(
-        _build_itinerary_pdf_sync, docs, images, (body.traveler_name or "").strip(), plan, days
+        _build_itinerary_pdf_sync, docs, images, (body.traveler_name or "").strip(), plan, days, seo.base_url(request)
     )
     try:
         await _guest_itins.pdf_downloaded(body.code or "")
