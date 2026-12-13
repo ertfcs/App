@@ -17,13 +17,13 @@ function blobToBase64(blob: Blob): Promise<string> {
 
 // Requests the itinerary PDF from the backend (requires a valid unlock code) and
 // saves/shares it natively, or triggers a browser download on web.
-export type PdfStop = { poi_id: string; day?: number; slot?: string; move?: string };
+export type PdfStop = { poi_id: string; day?: number; slot?: string; move?: string; url?: string };
 
-export async function downloadItineraryPdf(opts: { code: string; poiIds: string[]; travelerName?: string; plan?: PdfStop[]; days?: number; mode?: string }) {
+export async function downloadItineraryPdf(opts: { code: string; poiIds: string[]; travelerName?: string; plan?: PdfStop[]; days?: number }) {
   const res = await fetch(`${API_BASE}/itinerary/pdf`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ code: opts.code, poi_ids: opts.poiIds, traveler_name: opts.travelerName || "", plan: opts.plan, days: opts.days, mode: opts.mode }),
+    body: JSON.stringify({ code: opts.code, poi_ids: opts.poiIds, traveler_name: opts.travelerName || "", plan: opts.plan, days: opts.days }),
   });
   if (!res.ok) {
     let detail = "Impossibile generare il PDF";

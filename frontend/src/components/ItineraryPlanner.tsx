@@ -107,23 +107,46 @@ export function ItineraryPlanner({
   const dayIds = (d: number) => SLOTS.flatMap((sl) => inSlot(d, sl));
   const todo = ids.filter((id) => !at(id));
 
-  // Directions from the stop before (the apartment for the first stop of a day) to this stop, on foot or by
-  // car as in the itinerary: Google Maps then shows the live traffic for that stretch. Stops not placed
-  // in a day keep the usual directions from where the phone is.
-  const directions = (id: string) => {
-    const a = at(id);
-    if (!a) return onDirections(byId[id]);
-    const day = dayIds(a.d);
-    const k = day.indexOf(id);
-    const from = k > 0 ? day[k - 1] : "home";
+  // Google Maps link for a stop placed in a day. A stretch by car opens just A → B (with live traffic).
+  // Stops reached on foot one after the other form a walk: each of them opens the same whole walk, from
+  // the stop where it starts to the last one. Google takes at most 9 waypoints, so a longer walk is split
+  // into pieces and the piece holding the stop is opened.
+  const where = (x: string) => {
+    if (x === "home") return HOME_ADDRESS;
     // by name, so Google Maps finds the real place (entrance, name, opening hours) rather than a bare pin
-    const where = (x: string) => {
-      if (x === "home") return HOME_ADDRESS;
-      const q = byId[x]?.maps_query?.trim();
-      return q || [byId[x]?.name, byId[x]?.town].filter(Boolean).join(", ") || travel.pos(x).join(",");
-    };
-    const mode = travel.leg(from, id, it.mode).kind === "foot" ? "walking" : "driving";
-    const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(where(from))}&destination=${encodeURIComponent(where(id))}&travelmode=${mode}`;
+    const q = byId[x]?.maps_query?.trim();
+    return q || [byId[x]?.name, byId[x]?.town].filter(Boolean).join(", ") || travel.pos(x).join(",");
+  };
+  const routeLink = (id: string): string | undefined => {
+    const a = at(id);
+    if (!a) return undefined;
+    const day = ["home", ...dayIds(a.d)];
+    const k = day.indexOf(id);
+    const foot = (i: number) => travel.leg(day[i - 1], day[i], it.mode).kind === "foot";
+    let pts = [day[k - 1], id];
+    let walk = foot(k);
+    if (walk) {
+      let s = k - 1;
+      while (s > 0 && foot(s)) s--;
+      let e = k;
+      while (e + 1 < day.length && foot(e + 1)) e++;
+      const all = day.slice(s, e + 1);
+      // pieces of up to 11 points (origin + 9 waypoints + destination) that share their end points
+      let from = 0;
+      while (all.indexOf(id) > from + 10) from += 10;
+      pts = all.slice(from, from + 11);
+    }
+    const enc = (x: string) => encodeURIComponent(where(x));
+    const mid = pts.slice(1, -1);
+    return (
+      `https://www.google.com/maps/dir/?api=1&origin=${enc(pts[0])}&destination=${enc(pts[pts.length - 1])}` +
+      (mid.length ? `&waypoints=${mid.map(enc).join("%7C")}` : "") +
+      `&travelmode=${walk ? "walking" : "driving"}`
+    );
+  };
+  const directions = (id: string) => {
+    const url = routeLink(id);
+    if (!url) return onDirections(byId[id]);
     Linking.openURL(url).catch(() => {});
     if (unlocked && code) api.post("/guest/event", { code, kind: "dir" }).catch(() => {});
   };
@@ -167,7 +190,7 @@ export function ItineraryPlanner({
           move = legText(travel.leg(k ? day[k - 1] : "home", id, it.mode));
           if (!k) move = `${t("plan.from_home")}: ${move}`;
         }
-        return { poi_id: id, day: a?.d, slot: a?.s, move };
+        return { poi_id: id, day: a?.d, slot: a?.s, move, url: routeLink(id) };
       });
       await downloadItineraryPdf({
         code,
@@ -175,7 +198,6 @@ export function ItineraryPlanner({
         travelerName: name.trim(),
         plan: stops,
         days: it.days,
-        mode: it.mode,
       });
       toast.show(t("guest.itinerary_ready"), "success");
     } catch (e: any) {
