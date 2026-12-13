@@ -3745,7 +3745,7 @@ SLOT_LABELS_IT = {"m": "Mattina", "p": "Pomeriggio", "s": "Sera"}
 # Contacts printed at the foot of every page of the guest's itinerary PDF
 PDF_CONTACTS = {
     "phones": ["+39 388 161 1514", "+39 351 302 8126"],
-    "email": "info@appartamentomatteo.it",
+    "email": "appartamentomatteotrappeto@gmail.com",
     "cin": "IT082074C2NA6HPQMB",
     "cir": "19082074C252260",
     "booking": "https://www.booking.com/hotel/it/appartamento-matteo-trappeto.html",
@@ -4032,7 +4032,10 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
             y -= 4.8 * mm
         icon_mail(canv, bx + 4 * mm, y - 0.2 * mm)
         canv.setFillColor(INK)
-        canv.setFont("Helvetica", 8)
+        fs = 8
+        while fs > 6 and canv.stringWidth(c["email"], "Helvetica", fs) > w - 11 * mm:
+            fs -= 0.25
+        canv.setFont("Helvetica", fs)
         canv.drawString(bx + 8.5 * mm, y, c["email"])
         # logos: the apartment's (to the official site) and Booking.com's "B." (to the listing)
         bx = boxes[2]
