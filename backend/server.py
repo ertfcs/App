@@ -3744,7 +3744,7 @@ SLOT_LABELS_IT = {"m": "Mattina", "p": "Pomeriggio", "s": "Sera"}
 
 # Contacts printed at the foot of every page of the guest's itinerary PDF
 PDF_CONTACTS = {
-    "phone": "+39 388 161 1514",
+    "phones": ["+39 388 161 1514", "+39 351 302 8126"],
     "email": "info@appartamentomatteo.it",
     "cin": "IT082074C2NA6HPQMB",
     "cir": "19082074C252260",
@@ -3774,7 +3774,7 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None)
     doc = SimpleDocTemplate(
         buf, pagesize=A4,
         leftMargin=16 * mm, rightMargin=16 * mm,
-        topMargin=14 * mm, bottomMargin=30 * mm,   # room for the contacts at the foot of every page
+        topMargin=14 * mm, bottomMargin=36 * mm,   # room for the contacts at the foot of every page
         title="Itinerario - Appartamento Matteo",
     )
     page_w = A4[0] - 32 * mm
@@ -3787,7 +3787,7 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None)
     label = ParagraphStyle("lb", parent=styles["Normal"], textColor=GREY, fontSize=8.5, leading=12.5)
     val = ParagraphStyle("vl", parent=styles["Normal"], textColor=INK, fontSize=9.5, leading=12.5)
     h_day = ParagraphStyle("d", parent=styles["Normal"], textColor=colors.white, fontName="Helvetica-Bold", fontSize=12, leading=15)
-    h_slot = ParagraphStyle("sl", parent=styles["Normal"], textColor=TERRA, fontName="Helvetica-Bold", fontSize=9.5, leading=13, spaceBefore=2, spaceAfter=3)
+    h_slot = ParagraphStyle("sl", parent=styles["Normal"], textColor=TERRA, fontName="Helvetica-Bold", fontSize=13, leading=17, spaceBefore=4, spaceAfter=4)
     move_st = ParagraphStyle("mv", parent=styles["Normal"], textColor=GREY, fontSize=9, leading=12)
     ov_day = ParagraphStyle("od", parent=styles["Normal"], textColor=TERRA, fontName="Helvetica-Bold", fontSize=10, leading=13)
     ov_item = ParagraphStyle("oi", parent=styles["Normal"], textColor=INK, fontSize=9.5, leading=13)
@@ -3797,35 +3797,13 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None)
     by_day = bool(plan) and any(x.get("day") for x in plan.values())
     span = f"{days} {'giorno' if days == 1 else 'giorni'} · " if by_day and days else ""
     who = f"Preparato per {html.escape(traveler_name)}" if traveler_name else "Le meraviglie scelte da te"
-    head_txt = [
-        Paragraph("APPARTAMENTO MATTEO · TRAPPETO, SICILIA", h_kick),
-        Paragraph("Il tuo itinerario in Sicilia", h_title),
+    story = [
+        Paragraph("Appartamento Matteo", h_title),
         Paragraph(who, body),
-        Spacer(1, 3),
+        Spacer(1, 2),
         Paragraph(f"{span}{len(pois)} {'tappa' if len(pois) == 1 else 'tappe'} · Prezzi e orari indicativi: verifica sempre sui siti ufficiali.", small),
+        Spacer(1, 12),
     ]
-    art = None
-    try:
-        from PIL import Image as PILImage
-        logo = PILImage.open(os.path.join(ROOT_DIR, "assets", "matteo-logo.jpg")).convert("RGB")
-        ab = BytesIO()
-        logo.crop((140, 370, 500, 705)).save(ab, "JPEG", quality=88)
-        ab.seek(0)
-        art = RLImage(ab, width=36 * mm, height=36 * mm * 335 / 360)
-    except Exception:
-        art = None
-    header = Table([[art, head_txt]] if art else [[head_txt]],
-                   colWidths=[42 * mm, page_w - 42 * mm] if art else [page_w])
-    header.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, -1), CREAM),
-        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("LEFTPADDING", (0, 0), (-1, -1), 10),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 10),
-        ("TOPPADDING", (0, 0), (-1, -1), 10),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 10),
-        ("ROUNDEDCORNERS", [8, 8, 8, 8]),
-    ]))
-    story = [header, Spacer(1, 10)]
 
     def card(content, bg=CARD, pad=10, border=SAND):
         t = Table([[content]], colWidths=[page_w])
@@ -3861,7 +3839,7 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None)
                 cols[d] = []
                 order_days.append(d)
             if x.get("slot") and (not cols[d] or cols[d][-1][0] != x["slot"]):
-                cols[d].append((x["slot"], Paragraph(SLOT_LABELS_IT.get(x["slot"], ""), small)))
+                cols[d].append((x["slot"], Paragraph(f'<font color="#A6634A"><b>{SLOT_LABELS_IT.get(x["slot"], "")}</b></font>', ov_item)))
             cols[d].append((x.get("slot"), Paragraph(f"• {html.escape(p.get('name', ''))}", ov_item)))
         cells = [[Paragraph(f"Giorno {d}" if d else "Altre tappe", ov_day)] + [c for _, c in cols[d]] for d in order_days]
         per_row = min(3, len(cells))
@@ -3977,29 +3955,31 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None)
         Paragraph("Miglior prezzo garantito e nessuna commissione.", small),
     ], bg=CREAM, border=CREAM))
 
-    # Contacts at the foot of every page
+    # Contacts in a box at the foot of every page
+    c = PDF_CONTACTS
     contacts = [
-        "Appartamento Matteo · Via Gioacchino Rossini 40, 90040 Trappeto (PA)",
-        f"Tel. e WhatsApp {PDF_CONTACTS['phone']}  ·  {PDF_CONTACTS['email']}",
-        f"CIN {PDF_CONTACTS['cin']}  ·  CIR {PDF_CONTACTS['cir']}",
+        ("Helvetica-Bold", 8.5, INK, "Appartamento Matteo · Via Gioacchino Rossini 40, 90040 Trappeto (PA)"),
+        ("Helvetica", 8.5, INK, f"Tel. {'  ·  '.join(c['phones'])}  ·  {c['email']}"),
+        ("Helvetica", 8.5, GREY, f"CIN {c['cin']}  ·  CIR {c['cir']}"),
     ]
 
     def foot(canv, d):
         canv.saveState()
         x0, x1 = d.leftMargin, A4[0] - d.rightMargin
-        y = 22 * mm
+        y0, h = 10 * mm, 19 * mm
+        canv.setFillColor(CREAM)
         canv.setStrokeColor(TERRA)
         canv.setLineWidth(0.8)
-        canv.line(x0, y, x1, y)
-        canv.setFillColor(GREY)
-        canv.setFont("Helvetica-Bold", 8)
-        canv.drawString(x0, y - 4.5 * mm, contacts[0])
-        canv.setFont("Helvetica", 8)
-        canv.drawString(x0, y - 8.5 * mm, contacts[1])
-        canv.drawString(x0, y - 12.5 * mm, contacts[2])
+        canv.roundRect(x0, y0, x1 - x0, h, 3 * mm, stroke=1, fill=1)
+        y = y0 + h - 5.5 * mm
+        for font, size, col, txt in contacts:
+            canv.setFillColor(col)
+            canv.setFont(font, size)
+            canv.drawString(x0 + 4 * mm, y, txt)
+            y -= 4.6 * mm
         canv.setFillColor(TERRA)
-        canv.setFont("Helvetica-Bold", 8)
-        canv.drawRightString(x1, y - 4.5 * mm, f"Pagina {canv.getPageNumber()}")
+        canv.setFont("Helvetica-Bold", 8.5)
+        canv.drawRightString(x1 - 4 * mm, y0 + h - 5.5 * mm, f"Pagina {canv.getPageNumber()}")
         canv.restoreState()
 
     doc.build(story, onFirstPage=foot, onLaterPages=foot)
