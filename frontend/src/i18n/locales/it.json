@@ -623,7 +623,7 @@
       "Organico": "Organico",
       "Plastica": "Plastica",
       "Carta": "Carta",
-      "Vetro": "Vetro",
+      "Vetro": "Vetro e lattine",
       "Indifferenziato": "Indifferenziato"
     },
     "net_title": "Serve la connessione internet",
@@ -650,7 +650,21 @@
     "error": "Non riesco a caricare il manuale. Controlla la connessione e riprova.",
     "retry": "Riprova",
     "bad_code": "Il codice del link non è valido o è scaduto.",
-    "code_later": "Il codice del link sarà valido dal {{when}} (ora italiana). Fino ad allora Wi-Fi e accesso restano nascosti."
+    "code_later": "Il codice del link sarà valido dal {{when}} (ora italiana). Fino ad allora Wi-Fi e accesso restano nascosti.",
+    "put_out_from": "Dalle {{from}} di stasera, entro le 6:00 di domani mattina",
+    "put_out_now": "Entro le 6:00 di stamattina",
+    "next_days": "Prossimi giorni",
+    "pickup_note": "Giorno del ritiro: i sacchetti si mettono fuori la sera prima.",
+    "what_where": "Cosa va dove",
+    "no_black_bags": "Mai sacchi neri: non vengono ritirati, anche se la differenziata è giusta.",
+    "official_cal": "Calendario ufficiale del Comune di Trappeto (Agesp), aprile 2026 – gennaio 2027.",
+    "bins_desc": {
+      "Organico": "Avanzi di cibo, bucce, fondi e cialde di caffè, filtri di tè, gusci d'uovo, cartone della pizza unto, pannolini. In sacchetti biodegradabili, bidone marrone.",
+      "Plastica": "Bottiglie (schiacciate), vaschette, buste, pellicole, polistirolo, flaconi di detersivo. Bidone giallo o sacchetti trasparenti.",
+      "Carta": "Giornali, cartoni e scatole piegati, Tetra Pak, cartone della pizza pulito. Bidone blu o sacchetti di carta.",
+      "Vetro": "Bottiglie e vasetti di vetro, lattine, scatolette e vaschette di alluminio. Direttamente nel bidone verde.",
+      "Indifferenziato": "Quello che non si ricicla: ceramica, carta sporca, posate di plastica, assorbenti, cotton fioc, spugne. Bidone grigio o sacchetti trasparenti."
+    }
   },
   "plan": {
     "days_q": "Quanti giorni?",

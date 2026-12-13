@@ -20,6 +20,7 @@ import { useLayout, useHydrated } from "@/src/lib/layout";
 import { storage } from "@/src/utils/storage";
 import { SECTION_COLORS, SECTION_ICONS, RULE_ICONS, BIN_COLORS, DAY_ORDER, tint } from "@/src/lib/manualTheme";
 import i18n from "@/src/i18n";
+import { binsOn, covered, outFrom, romeDate, romeHour } from "@/src/lib/raccolta";
 
 // The guest's house manual: one page with its own icon bar on top, a colour per section and a home
 // with Wi-Fi and tonight's rubbish. Wi-Fi and "how to get in" need a valid guest code (also in the link: ?code=).
@@ -99,18 +100,25 @@ export default function ManualScreen() {
   const c = q.data?.content ?? {};
   const color = (k: string) => c.colori?.[k] || SECTION_COLORS[k];
 
+  // Official Trappeto calendar (see raccolta.ts): what goes out tonight is what is collected tomorrow
+  // morning; between midnight and 6:00 it is still this morning's collection.
+  const early = romeHour() < 6;
+  const pickDate = romeDate(early ? 0 : 1);
+  const official = binsOn(pickDate);
+  const hasOfficial = official !== null;
+
   const visible = useMemo(() => {
     const has: Record<string, boolean> = {
       arrivo: true,
       casa: !!c.casa?.length,
       regole: !!c.regole?.length,
-      rifiuti: !!(c.rifiuti_dove || Object.keys(c.rifiuti_cal ?? {}).length),
+      rifiuti: hasOfficial || !!(c.rifiuti_dove || Object.keys(c.rifiuti_cal ?? {}).length),
       dintorni: !!c.dintorni?.length,
       servizi: true, itinerari: true, faq: true,
       partenza: !!(c.checkout || c.partenza?.length || c.saluto),
     };
     return (c.sezioni ?? Object.keys(has)).filter((k) => has[k]);
-  }, [c]);
+  }, [c, hasOfficial]);
 
   const go = (k: string) => {
     setSec(k);
@@ -119,9 +127,18 @@ export default function ManualScreen() {
 
   const today = new Date().getDay();
   const cal = c.rifiuti_cal ?? {};
-  const hasCal = Object.keys(cal).length > 0;
+  const hasCal = hasOfficial || Object.keys(cal).length > 0;
   const binName = (b: string) => t(`manual.bins.${b}`, { defaultValue: b });
-  const tonight = (cal[String(today)] ?? []).map(binName).join(" + ") || t("manual.no_collection");
+  const tonight = ((hasOfficial ? official : cal[String(today)]) ?? []).map(binName).join(" + ") || t("manual.no_collection");
+  const nextDays = hasOfficial ? Array.from({ length: 7 }, (_, i) => romeDate((early ? 0 : 1) + i)).filter(covered) : [];
+  const dateLabel = (d: string) =>
+    new Intl.DateTimeFormat(i18n.language, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(d + "T12:00:00Z"));
+  const binRow = (b: string) => (
+    <View key={b} style={s.bin}>
+      <View style={[s.dot, { backgroundColor: BIN_COLORS[b] ?? "#777" }]} />
+      <Text style={s.binTxt}>{binName(b)}</Text>
+    </View>
+  );
   const dayName = (d: number) => new Intl.DateTimeFormat(i18n.language, { weekday: "long" }).format(new Date(2024, 0, 7 + d));
   const unlocked = !!q.data?.unlocked;
   const heroSrc = photos.data?.[0]?.data_url ? { uri: photos.data[0].data_url } : HERO_IMG;
@@ -202,7 +219,47 @@ export default function ManualScreen() {
         ))}
       </View>
     ),
-    rifiuti: () => (
+    rifiuti: () =>
+      hasOfficial ? (
+        <>
+          <View style={[s.card, { backgroundColor: color("rifiuti"), borderColor: color("rifiuti") }]}>
+            <Text style={s.onColorSmall}>{t("manual.tonight")}</Text>
+            <Text style={s.onColorBig}>{tonight}</Text>
+            {official?.length ? (
+              <Text style={[s.onColorSmall, { marginTop: 6 }]}>
+                {early ? t("manual.put_out_now") : t("manual.put_out_from", { from: outFrom(pickDate) })}
+              </Text>
+            ) : null}
+          </View>
+          {textCard(t("manual.bins_where"), c.rifiuti_dove)}
+          {card(<>
+            <Text style={s.cardTitle}>{t("manual.next_days")}</Text>
+            <Text style={[s.binTxt, { marginBottom: 4 }]}>{t("manual.pickup_note")}</Text>
+            {nextDays.map((d, i) => (
+              <View key={d} style={[s.day, i === nextDays.length - 1 && { borderBottomWidth: 0 }]}>
+                <Text style={[s.dayTxt, i === 0 && { fontWeight: "700", color: color("rifiuti") }]}>{dateLabel(d)}</Text>
+                <View style={s.bins}>
+                  {(binsOn(d) ?? []).length ? (binsOn(d) ?? []).map(binRow) : <Text style={s.binTxt}>{t("manual.no_collection")}</Text>}
+                </View>
+              </View>
+            ))}
+          </>)}
+          {card(<>
+            <Text style={s.cardTitle}>{t("manual.what_where")}</Text>
+            {["Organico", "Plastica", "Carta", "Vetro", "Indifferenziato"].map((b, i) => (
+              <View key={b} style={[{ paddingVertical: 9, gap: 3 }, i > 0 && { borderTopWidth: 1, borderTopColor: colors.divider }]}>
+                <View style={s.bin}>
+                  <View style={[s.dot, { width: 14, height: 14, borderRadius: 7, backgroundColor: BIN_COLORS[b] }]} />
+                  <Text style={[s.dayTxt, { fontWeight: "700", textTransform: "none" }]}>{binName(b)}</Text>
+                </View>
+                <Text style={s.cardText}>{t(`manual.bins_desc.${b}`)}</Text>
+              </View>
+            ))}
+            <Text style={[s.cardText, { fontWeight: "700", color: colors.onSurface, marginTop: 6 }]}>{t("manual.no_black_bags")}</Text>
+          </>)}
+          <Text style={s.foot}>{t("manual.official_cal")}</Text>
+        </>
+      ) : (
       <>
         {hasCal ? (
           <View style={[s.card, { backgroundColor: color("rifiuti"), borderColor: color("rifiuti") }]}>
@@ -234,7 +291,7 @@ export default function ManualScreen() {
             </>)
           : null}
       </>
-    ),
+      ),
     dintorni: () =>
       (c.dintorni ?? []).map((it, i) =>
         card(<>

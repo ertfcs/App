@@ -623,7 +623,7 @@
       "Organico": "Orgánico",
       "Plastica": "Plástico",
       "Carta": "Papel",
-      "Vetro": "Vidrio",
+      "Vetro": "Vidrio y latas",
       "Indifferenziato": "Resto"
     },
     "net_title": "Se necesita conexión a internet",
@@ -650,7 +650,21 @@
     "error": "No se pudo cargar el manual. Comprueba la conexión e inténtalo de nuevo.",
     "retry": "Reintentar",
     "bad_code": "El código del enlace no es válido o ha caducado.",
-    "code_later": "El código del enlace será válido desde el {{when}} (hora italiana). Hasta entonces, el Wi-Fi y la entrada siguen ocultos."
+    "code_later": "El código del enlace será válido desde el {{when}} (hora italiana). Hasta entonces, el Wi-Fi y la entrada siguen ocultos.",
+    "put_out_from": "Desde las {{from}} de esta noche, antes de las 6:00 de mañana",
+    "put_out_now": "Antes de las 6:00 de esta mañana",
+    "next_days": "Próximos días",
+    "pickup_note": "Día de recogida: las bolsas se sacan la noche anterior.",
+    "what_where": "Qué va dónde",
+    "no_black_bags": "Nunca bolsas negras: no se recogen, aunque la separación sea correcta.",
+    "official_cal": "Calendario oficial del Ayuntamiento de Trappeto (Agesp), abril 2026 – enero 2027.",
+    "bins_desc": {
+      "Organico": "Restos de comida, cáscaras, posos y cápsulas de café, bolsitas de té, cáscaras de huevo, cajas de pizza grasientas, pañales. En bolsas biodegradables, contenedor marrón.",
+      "Plastica": "Botellas (aplastadas), bandejas, bolsas, film, poliestireno, botes de detergente. Contenedor amarillo o bolsas transparentes.",
+      "Carta": "Periódicos, cartones y cajas plegados, Tetra Pak, cajas de pizza limpias. Contenedor azul o bolsas de papel.",
+      "Vetro": "Botellas y tarros de vidrio, latas y bandejas de aluminio. Directamente en el contenedor verde.",
+      "Indifferenziato": "Lo que no se recicla: cerámica, papel sucio, cubiertos de plástico, compresas, bastoncillos, esponjas. Contenedor gris o bolsas transparentes."
+    }
   },
   "plan": {
     "days_q": "¿Cuántos días?",

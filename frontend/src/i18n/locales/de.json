@@ -623,7 +623,7 @@
       "Organico": "Bio",
       "Plastica": "Plastik",
       "Carta": "Papier",
-      "Vetro": "Glas",
+      "Vetro": "Glas und Dosen",
       "Indifferenziato": "Restmüll"
     },
     "net_title": "Internetverbindung nötig",
@@ -650,7 +650,21 @@
     "error": "Das Hausbuch konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.",
     "retry": "Erneut versuchen",
     "bad_code": "Der Code im Link ist ungültig oder abgelaufen.",
-    "code_later": "Der Code im Link gilt ab {{when}} (italienische Zeit). Bis dahin bleiben WLAN und Zugang verborgen."
+    "code_later": "Der Code im Link gilt ab {{when}} (italienische Zeit). Bis dahin bleiben WLAN und Zugang verborgen.",
+    "put_out_from": "Ab {{from}} Uhr heute Abend, bis 6:00 Uhr morgen früh",
+    "put_out_now": "Bis 6:00 Uhr heute früh",
+    "next_days": "Nächste Tage",
+    "pickup_note": "Abholtag: Die Beutel werden am Vorabend rausgestellt.",
+    "what_where": "Was kommt wohin",
+    "no_black_bags": "Nie schwarze Säcke: Sie werden nicht abgeholt, auch wenn richtig getrennt.",
+    "official_cal": "Offizieller Kalender der Gemeinde Trappeto (Agesp), April 2026 – Januar 2027.",
+    "bins_desc": {
+      "Organico": "Essensreste, Schalen, Kaffeesatz und -kapseln, Teebeutel, Eierschalen, fettige Pizzakartons, Windeln. In kompostierbaren Beuteln, brauner Behälter.",
+      "Plastica": "Flaschen (zusammengedrückt), Schalen, Tüten, Folie, Styropor, Waschmittelflaschen. Gelber Behälter oder durchsichtige Beutel.",
+      "Carta": "Zeitungen, gefaltete Kartons und Schachteln, Tetra Pak, saubere Pizzakartons. Blauer Behälter oder Papiertüten.",
+      "Vetro": "Glasflaschen und -gläser, Dosen und Aluschalen. Direkt in den grünen Behälter.",
+      "Indifferenziato": "Was nicht recycelbar ist: Keramik, verschmutztes Papier, Plastikbesteck, Binden, Wattestäbchen, Schwämme. Grauer Behälter oder durchsichtige Beutel."
+    }
   },
   "plan": {
     "days_q": "Wie viele Tage?",

@@ -623,7 +623,7 @@
       "Organico": "Organique",
       "Plastica": "Plastique",
       "Carta": "Papier",
-      "Vetro": "Verre",
+      "Vetro": "Verre et canettes",
       "Indifferenziato": "Non recyclable"
     },
     "net_title": "Connexion internet nécessaire",
@@ -650,7 +650,21 @@
     "error": "Impossible de charger le manuel. Vérifiez la connexion et réessayez.",
     "retry": "Réessayer",
     "bad_code": "Le code du lien n'est pas valide ou a expiré.",
-    "code_later": "Le code du lien sera valable à partir du {{when}} (heure italienne). D'ici là, le Wi-Fi et l'accès restent masqués."
+    "code_later": "Le code du lien sera valable à partir du {{when}} (heure italienne). D'ici là, le Wi-Fi et l'accès restent masqués.",
+    "put_out_from": "À partir de {{from}} ce soir, avant 6h00 demain matin",
+    "put_out_now": "Avant 6h00 ce matin",
+    "next_days": "Prochains jours",
+    "pickup_note": "Jour de collecte : les sacs se sortent la veille au soir.",
+    "what_where": "Quoi va où",
+    "no_black_bags": "Jamais de sacs noirs : ils ne sont pas ramassés, même si le tri est correct.",
+    "official_cal": "Calendrier officiel de la commune de Trappeto (Agesp), avril 2026 – janvier 2027.",
+    "bins_desc": {
+      "Organico": "Restes de repas, épluchures, marc et capsules de café, sachets de thé, coquilles d'œuf, cartons de pizza gras, couches. Dans des sacs compostables, bac marron.",
+      "Plastica": "Bouteilles (écrasées), barquettes, sacs, film, polystyrène, flacons de lessive. Bac jaune ou sacs transparents.",
+      "Carta": "Journaux, cartons et boîtes pliés, Tetra Pak, cartons de pizza propres. Bac bleu ou sacs en papier.",
+      "Vetro": "Bouteilles et bocaux en verre, canettes, boîtes et barquettes en aluminium. Directement dans le bac vert.",
+      "Indifferenziato": "Ce qui ne se recycle pas : céramique, papier sale, couverts en plastique, serviettes hygiéniques, cotons-tiges, éponges. Bac gris ou sacs transparents."
+    }
   },
   "plan": {
     "days_q": "Combien de jours ?",

@@ -623,7 +623,7 @@
       "Organico": "Organic",
       "Plastica": "Plastic",
       "Carta": "Paper",
-      "Vetro": "Glass",
+      "Vetro": "Glass and cans",
       "Indifferenziato": "General waste"
     },
     "net_title": "Internet connection needed",
@@ -650,7 +650,21 @@
     "error": "The manual could not be loaded. Check your connection and try again.",
     "retry": "Try again",
     "bad_code": "The code in the link is not valid or has expired.",
-    "code_later": "The code in the link will work from {{when}} (Italian time). Until then Wi-Fi and entry details stay hidden."
+    "code_later": "The code in the link will work from {{when}} (Italian time). Until then Wi-Fi and entry details stay hidden.",
+    "put_out_from": "From {{from}} tonight, by 6:00 tomorrow morning",
+    "put_out_now": "By 6:00 this morning",
+    "next_days": "Next days",
+    "pickup_note": "Collection day: put the bags out the evening before.",
+    "what_where": "What goes where",
+    "no_black_bags": "Never use black bags: they are not collected, even if sorted correctly.",
+    "official_cal": "Official calendar of the Municipality of Trappeto (Agesp), April 2026 – January 2027.",
+    "bins_desc": {
+      "Organico": "Food scraps, peels, coffee grounds and pods, tea bags, eggshells, greasy pizza boxes, nappies. In compostable bags, brown bin.",
+      "Plastica": "Bottles (squashed), trays, bags, cling film, polystyrene, detergent bottles. Yellow bin or clear bags.",
+      "Carta": "Newspapers, flattened cardboard and boxes, Tetra Pak, clean pizza boxes. Blue bin or paper bags.",
+      "Vetro": "Glass bottles and jars, cans, tins and aluminium trays. Straight into the green bin.",
+      "Indifferenziato": "Whatever can't be recycled: ceramics, dirty paper, plastic cutlery, sanitary pads, cotton buds, sponges. Grey bin or clear bags."
+    }
   },
   "plan": {
     "days_q": "How many days?",
