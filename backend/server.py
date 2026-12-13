@@ -3782,10 +3782,10 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
     styles = getSampleStyleSheet()
     h_title = ParagraphStyle("t", parent=styles["Title"], textColor=INK, fontSize=24, leading=28, alignment=0, spaceBefore=2, spaceAfter=4)
     h_poi = ParagraphStyle("p", parent=styles["Heading2"], textColor=INK, fontSize=14, leading=18, spaceBefore=0, spaceAfter=1)
-    body = ParagraphStyle("b", parent=styles["Normal"], textColor=INK, fontSize=10, leading=14.5)
+    body = ParagraphStyle("b", parent=styles["Normal"], textColor=INK, fontSize=9.5, leading=13.5)
     small = ParagraphStyle("sm", parent=styles["Normal"], textColor=GREY, fontSize=9, leading=12)
-    label = ParagraphStyle("lb", parent=styles["Normal"], textColor=GREY, fontSize=8.5, leading=12.5)
-    val = ParagraphStyle("vl", parent=styles["Normal"], textColor=INK, fontSize=9.5, leading=12.5)
+    label = ParagraphStyle("lb", parent=styles["Normal"], textColor=GREY, fontSize=7.5, leading=11)
+    val = ParagraphStyle("vl", parent=styles["Normal"], textColor=INK, fontSize=8.5, leading=11)
     h_day = ParagraphStyle("d", parent=styles["Normal"], textColor=colors.white, fontName="Helvetica-Bold", fontSize=12, leading=15)
     h_slot = ParagraphStyle("sl", parent=styles["Normal"], textColor=TERRA, fontName="Helvetica-Bold", fontSize=13, leading=17, spaceBefore=4, spaceAfter=4)
     move_st = ParagraphStyle("mv", parent=styles["Normal"], textColor=GREY, fontSize=9, leading=12)
@@ -3906,11 +3906,11 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
 
         info_table = None
         if info_rows:
-            info_table = Table(info_rows, colWidths=[22 * mm, None])
+            info_table = Table(info_rows, colWidths=[20 * mm, None])
             info_table.setStyle(TableStyle([
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("TOPPADDING", (0, 0), (-1, -1), 2),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
+                ("TOPPADDING", (0, 0), (-1, -1), 1.5),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
                 ("LEFTPADDING", (0, 0), (-1, -1), 0),
                 ("LINEBELOW", (0, 0), (-1, -2), 0.4, SAND),
             ]))
@@ -3922,10 +3922,10 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
             try:
                 ir = ImageReader(BytesIO(img_bytes))
                 iw, ih = ir.getSize()
-                w = 56 * mm
+                w = 46 * mm
                 h = w * ih / iw
-                if h > 42 * mm:
-                    h = 42 * mm
+                if h > 33 * mm:
+                    h = 33 * mm
                     w = h * iw / ih
                 img_w = w
                 img_flowable = RLImage(BytesIO(img_bytes), width=w, height=h)
@@ -3947,7 +3947,7 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
             inside.append(info_table)
 
         story.append(KeepTogether(head + [card(inside)]))
-        story.append(Spacer(1, 9))
+        story.append(Spacer(1, 7))
 
     story.append(Spacer(1, 4))
     story.append(card([

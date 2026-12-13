@@ -14,7 +14,7 @@ import httpx
 
 logger = logging.getLogger("appmatteo.poi_images")
 
-USER_AGENT = "AppartamentoMatteo/1.0 (https://appartamentomatteo.it; info@appartamentomatteo.it)"
+USER_AGENT = "AppartamentoMatteo/1.0 (https://appartamentomatteo.it; appartamentomatteotrappeto@gmail.com)"
 
 # Immagini di fallback per categoria (Unsplash/Pexels, uso libero)
 CATEGORY_IMAGES = {

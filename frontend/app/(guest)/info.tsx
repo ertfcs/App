@@ -168,9 +168,9 @@ export default function InfoScreen() {
             <Icon name="whatsapp" size={20} color={colors.olive} />
             <Text style={s.contactTxt}>WhatsApp: +39 388 161 1514</Text>
           </Pressable>
-          <Pressable style={s.contactRow} onPress={() => Linking.openURL("mailto:info@appartamentomatteo.it")}>
+          <Pressable style={s.contactRow} onPress={() => Linking.openURL("mailto:appartamentomatteotrappeto@gmail.com")}>
             <Icon name="email-outline" size={20} color={colors.olive} />
-            <Text style={s.contactTxt}>info@appartamentomatteo.it</Text>
+            <Text style={s.contactTxt}>appartamentomatteotrappeto@gmail.com</Text>
           </Pressable>
           <Pressable
             testID="contact-address"

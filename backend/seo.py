@@ -30,7 +30,7 @@ BUSINESS = {
     "streetAddress": "Via Gioacchino Rossini, 40",
     "postalCode": "90040",
     "telephone": "+39 388 161 1514",
-    "email": "info@appartamentomatteo.it",
+    "email": "appartamentomatteotrappeto@gmail.com",
     "sameAs": [
         "https://www.booking.com/hotel/it/appartamento-matteo-trappeto.html",
         "https://www.google.com/search?kgmid=/g/11mcsd_xvc",
