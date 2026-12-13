@@ -3775,7 +3775,7 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
     doc = SimpleDocTemplate(
         buf, pagesize=A4,
         leftMargin=16 * mm, rightMargin=16 * mm,
-        topMargin=14 * mm, bottomMargin=44 * mm,   # room for the contacts at the foot of every page
+        topMargin=16 * mm, bottomMargin=42 * mm,   # room for the contacts at the foot of every page
         title="Itinerario - Appartamento Matteo",
     )
     page_w = A4[0] - 32 * mm
@@ -3997,12 +3997,26 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
     def foot(canv, d):
         canv.saveState()
         x0, x1 = d.leftMargin, A4[0] - d.rightMargin
-        y0, h = 12 * mm, 26 * mm
-        # one box, three columns separated by thin lines
-        canv.setFillColor(CARD)
+        y0, h = 14 * mm, 25 * mm
+        # The whole page is one card: a frame around the itinerary, with the contacts as its last band
+        fx0, fx1, ftop = x0 - 6 * mm, x1 + 6 * mm, A4[1] - 8 * mm
         canv.setStrokeColor(TERRA)
-        canv.setLineWidth(0.8)
-        canv.roundRect(x0, y0, x1 - x0, h, 2.5 * mm, stroke=1, fill=1)
+        canv.setLineWidth(0.9)
+        canv.roundRect(fx0, y0, fx1 - fx0, ftop - y0, 4 * mm, stroke=1, fill=0)
+        canv.setFillColor(CARD)
+        p_ = canv.beginPath()
+        r = 4 * mm
+        p_.moveTo(fx0, y0 + h)
+        p_.lineTo(fx0, y0 + r)
+        p_.arcTo(fx0, y0, fx0 + 2 * r, y0 + 2 * r, startAng=180, extent=90)
+        p_.lineTo(fx1 - r, y0)
+        p_.arcTo(fx1 - 2 * r, y0, fx1, y0 + 2 * r, startAng=270, extent=90)
+        p_.lineTo(fx1, y0 + h)
+        p_.close()
+        canv.drawPath(p_, stroke=1, fill=1)
+        canv.setStrokeColor(TERRA)
+        canv.setLineWidth(0.9)
+        canv.line(fx0, y0 + h, fx1, y0 + h)
         w = (x1 - x0) / 3
         boxes = [x0 + i * w for i in range(3)]
         canv.setStrokeColor(colors.HexColor("#D9C6AC"))
