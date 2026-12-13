@@ -3772,7 +3772,12 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
     LINK = "#1E70B7"
 
     buf = BytesIO()
-    doc = SimpleDocTemplate(
+    class _Doc(SimpleDocTemplate):
+        # the contacts band is drawn right under the last card of each page (see foot below)
+        def afterPage(self):
+            foot(self.canv, self, self.frame._y)
+
+    doc = _Doc(
         buf, pagesize=A4,
         leftMargin=16 * mm, rightMargin=16 * mm,
         topMargin=16 * mm, bottomMargin=42 * mm,   # room for the contacts at the foot of every page
@@ -3788,7 +3793,7 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
     val = ParagraphStyle("vl", parent=styles["Normal"], textColor=INK, fontSize=8.5, leading=11)
     h_day = ParagraphStyle("d", parent=styles["Normal"], textColor=colors.white, fontName="Helvetica-Bold", fontSize=12, leading=15)
     h_slot = ParagraphStyle("sl", parent=styles["Normal"], textColor=TERRA, fontName="Helvetica-Bold", fontSize=13, leading=17, spaceBefore=4, spaceAfter=4)
-    move_st = ParagraphStyle("mv", parent=styles["Normal"], textColor=GREY, fontSize=9, leading=12)
+    move_st = ParagraphStyle("mv", parent=styles["Normal"], textColor=INK, fontSize=10.5, leading=13)
     ov_item = ParagraphStyle("oi", parent=styles["Normal"], textColor=INK, fontSize=9.5, leading=13)
 
     # Header: the illustration from the logo next to the title, on the logo's cream background
@@ -3863,15 +3868,32 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
         x = plan.get(p["id"]) or {}
         key = (x.get("day"), x.get("slot"))
         if by_day and key[0] != (last or (None,))[0]:
-            head += [Spacer(1, 4), day_band(f"Giorno {key[0]}" if key[0] else "Altre tappe"), Spacer(1, 6)]
+            band = day_band(f"Giorno {key[0]}" if key[0] else "Altre tappe")
+            band.spaceBefore = 4
+            head += [band, Spacer(1, 6)]
             if key[0] and day_stops.get(key[0]):
                 head += [day_summary(key[0]), Spacer(1, 8)]
         if by_day and key != last and key[0] and key[1]:
             head.append(Paragraph(SLOT_LABELS_IT.get(key[1], "").upper(), h_slot))
         last = key
         if x.get("move"):
-            head.append(Paragraph(f"→ {html.escape(x['move'])}", move_st))
-            head.append(Spacer(1, 3))
+            # how to get there, in a soft terracotta pill sized to its text
+            mv = x["move"]
+            pre, _, rest = mv.partition(": ") if mv.startswith("Da casa: ") else ("", "", mv)
+            how, _, tail = rest.partition(" · ")
+            txt = (f"{html.escape(pre)}: " if pre else "") + f"<b>{html.escape(how)}</b>" + (f" · {html.escape(tail)}" if tail else "")
+            from reportlab.pdfbase.pdfmetrics import stringWidth
+            tw = stringWidth("→  " + mv, "Helvetica-Bold", 10.5) + 8 * mm
+            pill = Table([[Paragraph(f'<font color="#A6634A"><b>→</b></font>&nbsp;&nbsp;{txt}', move_st)]], colWidths=[min(tw, page_w)], hAlign="LEFT")
+            pill.setStyle(TableStyle([
+                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F3E3DA")),
+                ("ROUNDEDCORNERS", [9, 9, 9, 9]),
+                ("LEFTPADDING", (0, 0), (-1, -1), 9),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 9),
+                ("TOPPADDING", (0, 0), (-1, -1), 4),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+            ]))
+            head += [pill, Spacer(1, 5)]
 
         inside = []
         cat = CATEGORY_LABELS_IT.get(p.get("category"), "")
@@ -3946,10 +3968,17 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
         elif info_table:
             inside.append(info_table)
 
-        story.append(KeepTogether(head + [card(inside)]))
-        story.append(Spacer(1, 7))
+        # the gap between cards goes in "space before", which is dropped at the top of a page
+        items = head + [card(inside)]
+        if i:
+            first = items[0]
+            if isinstance(first, Paragraph):
+                first.style = ParagraphStyle(f"gap{i}", parent=first.style, spaceBefore=first.style.spaceBefore + 12)
+            else:
+                first.spaceBefore = 12
+        story.append(KeepTogether(items))
 
-    story.append(Spacer(1, 4))
+    story.append(Spacer(1, 12))
     story.append(card([
         Paragraph("<b>Prenota il tuo prossimo soggiorno direttamente da noi</b>", body),
         Paragraph("Miglior prezzo garantito e nessuna commissione.", small),
@@ -3994,10 +4023,11 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
         canv.line(x, y + 2.2 * mm, x + 1.5 * mm, y + 0.9 * mm)
         canv.line(x + 1.5 * mm, y + 0.9 * mm, x + 3 * mm, y + 2.2 * mm)
 
-    def foot(canv, d):
+    def foot(canv, d, content_bottom):
         canv.saveState()
         x0, x1 = d.leftMargin, A4[0] - d.rightMargin
-        y0, h = 14 * mm, 25 * mm
+        h = 25 * mm
+        y0 = max(14 * mm, content_bottom - 2 * mm - h)   # right under the last card, no white gap
         # The whole page is one card: a frame around the itinerary, with the contacts as its last band
         fx0, fx1, ftop = x0 - 6 * mm, x1 + 6 * mm, A4[1] - 8 * mm
         canv.setStrokeColor(TERRA)
@@ -4079,7 +4109,7 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
         canv.drawCentredString((x0 + x1) / 2, y0 - 4.5 * mm, f"Pagina {canv.getPageNumber()}")
         canv.restoreState()
 
-    doc.build(story, onFirstPage=foot, onLaterPages=foot)
+    doc.build(story)
     return buf.getvalue()
 
 
