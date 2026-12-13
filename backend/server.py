@@ -3775,7 +3775,7 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
     doc = SimpleDocTemplate(
         buf, pagesize=A4,
         leftMargin=16 * mm, rightMargin=16 * mm,
-        topMargin=14 * mm, bottomMargin=42 * mm,   # room for the contacts at the foot of every page
+        topMargin=14 * mm, bottomMargin=44 * mm,   # room for the contacts at the foot of every page
         title="Itinerario - Appartamento Matteo",
     )
     page_w = A4[0] - 32 * mm
@@ -3955,12 +3955,9 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
         Paragraph("Miglior prezzo garantito e nessuna commissione.", small),
     ], bg=CREAM, border=CREAM))
 
-    # A box at the foot of every page, in three parts: where we are (with CIN and CIR), how to reach us,
-    # and the official site and Booking.com as clickable logos.
+    # At the foot of every page, three boxes side by side: address (with CIN and CIR), contacts, and the
+    # official site and Booking.com as clickable logos.
     c = PDF_CONTACTS
-    where_col = [("Helvetica-Bold", "Appartamento Matteo"), ("Helvetica", "Via Gioacchino Rossini 40"),
-                 ("Helvetica", "90040 Trappeto (PA), Sicilia"), ("Helvetica", f"CIN {c['cin']}"), ("Helvetica", f"CIR {c['cir']}")]
-    contact_col = [("Helvetica-Bold", "Contatti")] + [("Helvetica", f"Tel. {ph}") for ph in c["phones"]] + [("Helvetica", c["email"])]
     logo_reader = None
     try:
         from PIL import Image as PILImage
@@ -3972,49 +3969,90 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
         logo_reader = None
     site = (site_url or "").rstrip("/") + "/"
 
+    def icon_pin(canv, x, y):
+        canv.setFillColor(TERRA)
+        p_ = canv.beginPath()
+        p_.moveTo(x + 1.4 * mm, y)
+        p_.lineTo(x + 0.2 * mm, y + 1.8 * mm)
+        p_.lineTo(x + 2.6 * mm, y + 1.8 * mm)
+        p_.close()
+        canv.drawPath(p_, stroke=0, fill=1)
+        canv.circle(x + 1.4 * mm, y + 2.2 * mm, 1.25 * mm, stroke=0, fill=1)
+        canv.setFillColor(CREAM)
+        canv.circle(x + 1.4 * mm, y + 2.25 * mm, 0.5 * mm, stroke=0, fill=1)
+
+    def icon_phone(canv, x, y):
+        canv.setStrokeColor(TERRA)
+        canv.setLineWidth(0.7)
+        canv.roundRect(x + 0.5 * mm, y - 0.2 * mm, 1.9 * mm, 3.2 * mm, 0.4 * mm, stroke=1, fill=0)
+        canv.line(x + 1.1 * mm, y + 0.3 * mm, x + 1.8 * mm, y + 0.3 * mm)
+
+    def icon_mail(canv, x, y):
+        canv.setStrokeColor(TERRA)
+        canv.setLineWidth(0.7)
+        canv.rect(x, y, 3 * mm, 2.2 * mm, stroke=1, fill=0)
+        canv.line(x, y + 2.2 * mm, x + 1.5 * mm, y + 0.9 * mm)
+        canv.line(x + 1.5 * mm, y + 0.9 * mm, x + 3 * mm, y + 2.2 * mm)
+
     def foot(canv, d):
         canv.saveState()
         x0, x1 = d.leftMargin, A4[0] - d.rightMargin
-        y0, h = 12 * mm, 26 * mm
-        canv.setFillColor(CREAM)
-        canv.setStrokeColor(TERRA)
-        canv.setLineWidth(0.8)
-        canv.roundRect(x0, y0, x1 - x0, h, 3 * mm, stroke=1, fill=1)
-        cw = [(x1 - x0) * f for f in (0.37, 0.33, 0.30)]
-        xs = [x0, x0 + cw[0], x0 + cw[0] + cw[1]]
-        canv.setStrokeColor(colors.HexColor("#D9C6AC"))
-        canv.setLineWidth(0.6)
-        for xx in xs[1:]:
-            canv.line(xx, y0 + 3 * mm, xx, y0 + h - 3 * mm)
-        for col, xx in ((where_col, xs[0]), (contact_col, xs[1])):
-            y = y0 + h - 5.5 * mm
-            for font, txt in col:
-                canv.setFillColor(TERRA if font.endswith("Bold") else INK)
-                canv.setFont(font, 8)
-                canv.drawString(xx + 4 * mm, y, txt)
-                y -= 4.2 * mm
-        # logos: the apartment's (to the official site) and Booking.com (to the listing)
-        lh = h - 6 * mm
+        y0, h, gap = 12 * mm, 27 * mm, 4 * mm
+        w = (x1 - x0 - 2 * gap) / 3
+        boxes = [x0 + i * (w + gap) for i in range(3)]
+        for bx in boxes:
+            canv.setFillColor(CARD)
+            canv.setStrokeColor(TERRA)
+            canv.setLineWidth(0.8)
+            canv.rect(bx, y0, w, h, stroke=1, fill=1)
+        top = y0 + h - 6 * mm
+        for bx, title in zip(boxes, ("Indirizzo", "Contatti", "Sito e prenotazioni")):
+            canv.setFillColor(TERRA)
+            canv.setFont("Helvetica-Bold", 10)
+            canv.drawString(bx + 4 * mm, top, title)
+        # address
+        bx = boxes[0]
+        icon_pin(canv, bx + 4 * mm, top - 6.2 * mm)
+        canv.setFillColor(INK)
+        canv.setFont("Helvetica", 8)
+        canv.drawString(bx + 8.5 * mm, top - 4.6 * mm, "Via Gioacchino Rossini, 40")
+        canv.drawString(bx + 8.5 * mm, top - 8.4 * mm, "90040 Trappeto (PA)")
+        canv.setFillColor(GREY)
+        canv.setFont("Helvetica", 7.5)
+        canv.drawString(bx + 4 * mm, top - 13.6 * mm, f"CIR:  {c['cir']}")
+        canv.drawString(bx + 4 * mm, top - 17.4 * mm, f"CIN:  {c['cin']}")
+        # contacts
+        bx = boxes[1]
+        y = top - 5.2 * mm
+        for ph in c["phones"]:
+            icon_phone(canv, bx + 4 * mm, y - 0.4 * mm)
+            canv.setFillColor(INK)
+            canv.setFont("Helvetica", 8.5)
+            canv.drawString(bx + 8.5 * mm, y, ph)
+            y -= 4.8 * mm
+        icon_mail(canv, bx + 4 * mm, y - 0.2 * mm)
+        canv.setFillColor(INK)
+        canv.setFont("Helvetica", 8)
+        canv.drawString(bx + 8.5 * mm, y, c["email"])
+        # logos: the apartment's (to the official site) and Booking.com's "B." (to the listing)
+        bx = boxes[2]
+        lh = 15 * mm
         lw = lh * 380 / 500
-        bw = 25 * mm
-        gap = 3 * mm
-        lx = xs[2] + (cw[2] - lw - gap - bw) / 2
         ly = y0 + 3 * mm
+        lx = bx + 6 * mm
         if logo_reader and site_url:
             canv.drawImage(logo_reader, lx, ly, lw, lh)
             canv.linkURL(site, (lx, ly, lx + lw, ly + lh), relative=0)
-        bx, by, bh = lx + lw + gap, y0 + (h - 9 * mm) / 2, 9 * mm
+        sq = 10 * mm
+        sx, sy = lx + lw + 6 * mm, ly + (lh - sq) / 2
         canv.setFillColor(colors.HexColor("#003580"))
-        canv.roundRect(bx, by, bw, bh, 1.8 * mm, stroke=0, fill=1)
-        canv.setFont("Helvetica-Bold", 10.5)
-        tw = canv.stringWidth("Booking", "Helvetica-Bold", 10.5) + canv.stringWidth(".com", "Helvetica", 10.5)
-        tx = bx + (bw - tw) / 2
+        canv.roundRect(sx, sy, sq, sq, 2.2 * mm, stroke=0, fill=1)
         canv.setFillColor(colors.white)
-        canv.drawString(tx, by + 3.1 * mm, "Booking")
+        canv.setFont("Helvetica-Bold", 17)
+        canv.drawString(sx + 2.1 * mm, sy + 2.5 * mm, "B")
         canv.setFillColor(colors.HexColor("#5BBAFF"))
-        canv.setFont("Helvetica", 10.5)
-        canv.drawString(tx + canv.stringWidth("Booking", "Helvetica-Bold", 10.5), by + 3.1 * mm, ".com")
-        canv.linkURL(c["booking"], (bx, by, bx + bw, by + bh), relative=0)
+        canv.circle(sx + 7.6 * mm, sy + 3.1 * mm, 0.85 * mm, stroke=0, fill=1)
+        canv.linkURL(c["booking"], (sx, sy, sx + sq, sy + sq), relative=0)
         canv.setFillColor(GREY)
         canv.setFont("Helvetica", 7.5)
         canv.drawCentredString((x0 + x1) / 2, y0 - 4.5 * mm, f"Pagina {canv.getPageNumber()}")
