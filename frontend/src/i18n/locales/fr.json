@@ -664,6 +664,8 @@
     "no_stops": "Aucune étape",
     "todo": "À placer",
     "todo_empty": "Toutes les étapes ont un jour et un moment.",
+    "all_days": "Tous",
+    "day_short": "J{{n}}",
     "todo_hint": "Les lieux ajoutés arrivent ici : touchez « Choisir quand ».",
     "choose_when": "Choisir quand",
     "move": "Déplacer",

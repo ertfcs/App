@@ -664,6 +664,8 @@
     "no_stops": "Keine Stationen",
     "todo": "Noch einplanen",
     "todo_empty": "Alle Stationen haben Tag und Tageszeit.",
+    "all_days": "Alle",
+    "day_short": "T{{n}}",
     "todo_hint": "Hinzugefügte Orte landen hier: tippe auf „Wann?“.",
     "choose_when": "Wann?",
     "move": "Verschieben",

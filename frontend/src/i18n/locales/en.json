@@ -664,6 +664,8 @@
     "no_stops": "No stops",
     "todo": "To be placed",
     "todo_empty": "Every stop has a day and a time.",
+    "all_days": "All",
+    "day_short": "D{{n}}",
     "todo_hint": "Places you add arrive here: tap \"Choose when\".",
     "choose_when": "Choose when",
     "move": "Move",

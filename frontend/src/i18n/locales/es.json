@@ -664,6 +664,8 @@
     "no_stops": "Sin paradas",
     "todo": "Por colocar",
     "todo_empty": "Todas las paradas tienen día y momento.",
+    "all_days": "Todos",
+    "day_short": "D{{n}}",
     "todo_hint": "Los lugares que añades llegan aquí: toca \"Elegir cuándo\".",
     "choose_when": "Elegir cuándo",
     "move": "Mover",

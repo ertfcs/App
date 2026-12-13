@@ -664,6 +664,8 @@
     "no_stops": "Nessuna tappa",
     "todo": "Da sistemare",
     "todo_empty": "Tutte le tappe hanno giorno e momento.",
+    "all_days": "Tutti",
+    "day_short": "G{{n}}",
     "todo_hint": "I luoghi che aggiungi arrivano qui: tocca \"Scegli quando\".",
     "choose_when": "Scegli quando",
     "move": "Sposta",

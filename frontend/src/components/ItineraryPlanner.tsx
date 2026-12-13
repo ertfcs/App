@@ -1,5 +1,13 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { View, Text, Pressable, Modal, Switch, ScrollView, Linking } from "react-native";
+import {
+  View,
+  Text,
+  Pressable,
+  Modal,
+  Switch,
+  ScrollView,
+  Linking,
+} from "react-native";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 
@@ -85,6 +93,14 @@ export function ItineraryPlanner({
   const [picking, setPicking] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [downloading, setDownloading] = useState(false);
+  // From 3 days on, the days are shown one at a time (0 = all), so the page does not grow without end.
+  const [tab, setTab] = useState(0);
+  const tabs = it.days >= 3;
+  const shownTab = tabs && tab <= it.days ? tab : 0;
+  // when a stop moves to another day while one day is shown, follow it
+  const follow = (d: number) => {
+    if (shownTab) setTab(d);
+  };
 
   const byId = useMemo(
     () => Object.fromEntries(pois.map((p) => [p.id, p])),
@@ -115,14 +131,19 @@ export function ItineraryPlanner({
     if (x === "home") return HOME_ADDRESS;
     // by name, so Google Maps finds the real place (entrance, name, opening hours) rather than a bare pin
     const q = byId[x]?.maps_query?.trim();
-    return q || [byId[x]?.name, byId[x]?.town].filter(Boolean).join(", ") || travel.pos(x).join(",");
+    return (
+      q ||
+      [byId[x]?.name, byId[x]?.town].filter(Boolean).join(", ") ||
+      travel.pos(x).join(",")
+    );
   };
   const routeLink = (id: string): string | undefined => {
     const a = at(id);
     if (!a) return undefined;
     const day = ["home", ...dayIds(a.d)];
     const k = day.indexOf(id);
-    const foot = (i: number) => travel.leg(day[i - 1], day[i], it.mode).kind === "foot";
+    const foot = (i: number) =>
+      travel.leg(day[i - 1], day[i], it.mode).kind === "foot";
     let pts = [day[k - 1], id];
     let walk = foot(k);
     if (walk) {
@@ -148,7 +169,8 @@ export function ItineraryPlanner({
     const url = routeLink(id);
     if (!url) return onDirections(byId[id]);
     Linking.openURL(url).catch(() => {});
-    if (unlocked && code) api.post("/guest/event", { code, kind: "dir" }).catch(() => {});
+    if (unlocked && code)
+      api.post("/guest/event", { code, kind: "dir" }).catch(() => {});
   };
 
   // With the smart itinerary on, new places, a different number of days or a change of transport are
@@ -213,7 +235,9 @@ export function ItineraryPlanner({
     if (list[k + dir]) return true;
     const a = at(id);
     if (!a) return false;
-    return dir === -1 ? !(a.d === 1 && a.s === "m") : !(a.d === it.days && a.s === "s");
+    return dir === -1
+      ? !(a.d === 1 && a.s === "m")
+      : !(a.d === it.days && a.s === "s");
   };
 
   const stopRow = (
@@ -258,7 +282,11 @@ export function ItineraryPlanner({
               <>
                 <Pressable
                   testID={`up-${id}`}
-                  onPress={() => it.move(id, -1)}
+                  onPress={() => {
+                    const a = at(id);
+                    if (a && !list[k - 1] && a.s === "m") follow(a.d - 1);
+                    it.move(id, -1);
+                  }}
                   disabled={!canMove(id, list, k, -1)}
                   hitSlop={4}
                   style={s.ib}
@@ -276,7 +304,11 @@ export function ItineraryPlanner({
                 </Pressable>
                 <Pressable
                   testID={`down-${id}`}
-                  onPress={() => it.move(id, 1)}
+                  onPress={() => {
+                    const a = at(id);
+                    if (a && !list[k + 1] && a.s === "s") follow(a.d + 1);
+                    it.move(id, 1);
+                  }}
                   disabled={!canMove(id, list, k, 1)}
                   hitSlop={4}
                   style={s.ib}
@@ -411,58 +443,87 @@ export function ItineraryPlanner({
         />
       </View>
 
-      {Array.from({ length: it.days }, (_, i) => i + 1).map((d) => {
-        const list = dayIds(d);
-        const st = dayStats(list, places, travel, it.mode);
-        return (
-          <View key={d} style={s.day} testID={`day-${d}`}>
-            <View style={s.dayHead}>
-              <Text style={s.dayTitle}>{t("plan.day", { n: d })}</Text>
-              {list.length ? (
-                <Text style={s.dayMeta}>
-                  {t("plan.about")} {st.km} km · {Math.round(st.hours)} h
+      {tabs ? (
+        <View style={s.tabs} accessibilityRole="tablist">
+          {Array.from({ length: it.days + 1 }, (_, d) => d).map((d) => {
+            const on = shownTab === d;
+            const n = d ? dayIds(d).length : 0;
+            return (
+              <Pressable
+                key={d}
+                testID={`tab-${d}`}
+                onPress={() => setTab(d)}
+                style={[s.tab, on && s.tabOn]}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: on }}
+              >
+                <Text style={[s.tabTxt, on && s.tabTxtOn]}>
+                  {d
+                    ? `${t("plan.day_short", { n: d })} · ${n}`
+                    : t("plan.all_days")}
                 </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      ) : null}
+
+      {Array.from({ length: it.days }, (_, i) => i + 1)
+        .filter((d) => !shownTab || d === shownTab)
+        .map((d) => {
+          const list = dayIds(d);
+          const st = dayStats(list, places, travel, it.mode);
+          return (
+            <View key={d} style={s.day} testID={`day-${d}`}>
+              <View style={s.dayHead}>
+                <Text style={s.dayTitle}>{t("plan.day", { n: d })}</Text>
+                {list.length ? (
+                  <Text style={s.dayMeta}>
+                    {t("plan.about")} {st.km} km · {Math.round(st.hours)} h
+                  </Text>
+                ) : null}
+              </View>
+              {st.hours > 9 ? (
+                <Text style={s.warn}>{t("plan.full_day")}</Text>
               ) : null}
-            </View>
-            {st.hours > 9 ? (
-              <Text style={s.warn}>{t("plan.full_day")}</Text>
-            ) : null}
-            {SLOTS.map((sl) => {
-              const L = inSlot(d, sl);
-              return (
-                <View
-                  key={sl}
-                  style={[s.slot, { backgroundColor: slotBg(sl, colors) }]}
-                >
-                  <View style={s.slotHead}>
-                    <Icon
-                      name={SLOT_ICON[sl]}
-                      size={15}
-                      color={slotInk(sl, colors)}
-                    />
-                    <Text style={[s.slotTitle, { color: slotInk(sl, colors) }]}>
-                      {t(`plan.slot_${sl}`)}
-                    </Text>
+              {SLOTS.map((sl) => {
+                const L = inSlot(d, sl);
+                return (
+                  <View
+                    key={sl}
+                    style={[s.slot, { backgroundColor: slotBg(sl, colors) }]}
+                  >
+                    <View style={s.slotHead}>
+                      <Icon
+                        name={SLOT_ICON[sl]}
+                        size={15}
+                        color={slotInk(sl, colors)}
+                      />
+                      <Text
+                        style={[s.slotTitle, { color: slotInk(sl, colors) }]}
+                      >
+                        {t(`plan.slot_${sl}`)}
+                      </Text>
+                    </View>
+                    {L.length ? (
+                      L.map((id, k) =>
+                        stopRow(
+                          id,
+                          L,
+                          k,
+                          st.legs[list.indexOf(id)],
+                          list.indexOf(id) === 0,
+                        ),
+                      )
+                    ) : (
+                      <Text style={s.empty}>{t("plan.no_stops")}</Text>
+                    )}
                   </View>
-                  {L.length ? (
-                    L.map((id, k) =>
-                      stopRow(
-                        id,
-                        L,
-                        k,
-                        st.legs[list.indexOf(id)],
-                        list.indexOf(id) === 0,
-                      ),
-                    )
-                  ) : (
-                    <Text style={s.empty}>{t("plan.no_stops")}</Text>
-                  )}
-                </View>
-              );
-            })}
-          </View>
-        );
-      })}
+                );
+              })}
+            </View>
+          );
+        })}
 
       <View style={s.todo} testID="todo">
         <Text style={s.todoTitle}>
@@ -538,7 +599,10 @@ export function ItineraryPlanner({
                         style={[s.gridBtn, on && s.gridOn]}
                         accessibilityLabel={`${t("plan.day", { n: d })}, ${t(`plan.slot_${sl}`)}`}
                         onPress={() => {
-                          if (picking) it.place(picking, { d, s: sl });
+                          if (picking) {
+                            it.place(picking, { d, s: sl });
+                            follow(d);
+                          }
                           setPicking(null);
                         }}
                       >
@@ -644,6 +708,23 @@ const useStyles = makeStyles((c) => ({
     height: 40,
   },
   segOn: { backgroundColor: c.brandPrimary },
+  tabs: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
+  tab: {
+    paddingHorizontal: 12,
+    minHeight: 36,
+    justifyContent: "center",
+    borderRadius: radius.pill,
+    borderWidth: 1.5,
+    borderColor: c.border,
+  },
+  tabOn: { backgroundColor: c.brandPrimary, borderColor: c.brandPrimary },
+  tabTxt: {
+    color: c.onSurfaceSecondary,
+    fontSize: 14,
+    fontWeight: "600",
+    fontFamily: fonts.body,
+  },
+  tabTxtOn: { color: c.onBrandPrimary },
   segTxt: {
     color: c.onSurfaceSecondary,
     fontSize: 14,
