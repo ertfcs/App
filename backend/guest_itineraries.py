@@ -19,6 +19,13 @@ ROME = ZoneInfo("Europe/Rome")
 KEEP_DAYS = 5  # after the end of the stay
 MAX_ITINERARIES = 10
 MAX_STOPS = 60
+# The host's own codes: their itineraries are still saved (to find them on another phone), but they
+# are not counted and not shown in the admin page.
+STAFF_CODES = {"MATTEO26"}
+
+
+def is_staff(code: str) -> bool:
+    return (code or "").strip().upper() in STAFF_CODES
 
 
 class StopAt(BaseModel):
@@ -93,6 +100,14 @@ def build_router(db, get_current_admin, guest_code_access, now: Callable[[], dat
                     plan[k] = {"d": v["d"], "s": v["s"]}
             items.append({"id": it.id, "name": it.name.strip(), "ids": ids, "days": max(1, min(it.days, 14)),
                           "mode": "foot" if it.mode == "foot" else "car", "plan": plan})
+        if is_staff(g["code"]):
+            await db.guest_itineraries.update_one(
+                {"_id": g["code"]},
+                {"$set": {"staff": True, "name": g["name"], "active": body.active, "itineraries": items,
+                          "updated_at": now().isoformat(), "delete_after": delete_after(g["to"])}},
+                upsert=True,
+            )
+            return {"ok": True}
         old = await db.guest_itineraries.find_one({"_id": g["code"]}, {"counted": 1, "itins_seen": 1}) or {}
         # anonymous counts: each place once per guest, each itinerary once
         counted = set(old.get("counted") or [])
@@ -123,6 +138,8 @@ def build_router(db, get_current_admin, guest_code_access, now: Callable[[], dat
         try:
             g = await who(code)
         except HTTPException:
+            return
+        if is_staff(g["code"]):
             return
         await count(field)
         await db.guest_itineraries.update_one(
@@ -159,7 +176,8 @@ def build_router(db, get_current_admin, guest_code_access, now: Callable[[], dat
             for k in usage:
                 usage[k] += u.get(k, 0)
         guests = []
-        async for d in db.guest_itineraries.find({}, {"counted": 0, "itins_seen": 0}).sort("from", -1):
+        async for d in db.guest_itineraries.find({"_id": {"$nin": list(STAFF_CODES)}, "staff": {"$ne": True}},
+                                                 {"counted": 0, "itins_seen": 0}).sort("from", -1):
             its = [{**it, "stops": [{"id": x, "name": names.get(x, "Luogo eliminato"), "at": it["plan"].get(x)} for x in it["ids"]]}
                    for it in d.get("itineraries") or []]
             guests.append({"name": d.get("name"), "from": d.get("from"), "to": d.get("to"), "kind": d.get("kind"),
@@ -172,7 +190,33 @@ def build_router(db, get_current_admin, guest_code_access, now: Callable[[], dat
         if res.deleted_count:
             logger.info("Deleted %s guests' itineraries past the keep period", res.deleted_count)
 
+    async def forget_staff_counts():
+        """Once: take back out of the anonymous counts what the host's own codes added before they were
+        excluded (one per place, most recent day first; PDFs, directions and itineraries likewise)."""
+        if await db.settings.find_one({"_id": "staff_counts_removed"}):
+            return
+        async for d in db.guest_itineraries.find({"_id": {"$in": list(STAFF_CODES)}}):
+            for pid in d.get("counted") or []:
+                c = await db.guest_place_counts.find_one({"poi": pid, "n": {"$gt": 0}}, sort=[("day", -1)])
+                if c:
+                    await db.guest_place_counts.update_one({"_id": c["_id"]}, {"$inc": {"n": -1}})
+            for field, n in (("pdf", d.get("pdf", 0)), ("dir", d.get("dir", 0)), ("itineraries", len(d.get("itins_seen") or []))):
+                while n > 0:
+                    u = await db.guest_usage.find_one({field: {"$gt": 0}}, sort=[("_id", -1)])
+                    if not u:
+                        break
+                    k = min(n, u[field])
+                    await db.guest_usage.update_one({"_id": u["_id"]}, {"$inc": {field: -k}})
+                    n -= k
+            await db.guest_itineraries.update_one({"_id": d["_id"]}, {"$set": {"staff": True, "counted": [], "itins_seen": [], "pdf": 0, "dir": 0}})
+        await db.guest_place_counts.delete_many({"n": {"$lte": 0}})
+        await db.settings.insert_one({"_id": "staff_counts_removed", "at": now().isoformat()})
+
     async def on_start():
+        try:
+            await forget_staff_counts()
+        except Exception as e:
+            logger.warning("Removing the host's own counts failed: %s", e)
         while True:
             try:
                 await cleanup()

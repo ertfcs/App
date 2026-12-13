@@ -66,7 +66,15 @@ export default function MapScreen() {
           <Text style={s.kicker}>{t("itin.create_kicker")}</Text>
           <Text style={s.h2}>{t("itin.create_title")}</Text>
           <Text style={s.hint}>{t("itin.create_hint")}</Text>
-          <Button testID="pick-places" label={t("itin.pick_places")} icon="plus" variant="outline" onPress={() => router.push("/places")} />
+          {/* beaches have their own section, so they get their own button */}
+          <View style={{ flexDirection: "row", gap: 10 }}>
+            <View style={{ flex: 1 }}>
+              <Button testID="pick-places" label={t("itin.add_places")} icon="plus" variant="outline" onPress={() => router.push("/places")} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Button testID="pick-beaches" label={t("itin.add_beaches")} icon="plus" variant="outline" onPress={() => router.push("/beaches")} />
+            </View>
+          </View>
 
           <ItinerarySwitcher />
 
