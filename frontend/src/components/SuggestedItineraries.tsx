@@ -35,7 +35,7 @@ export function SuggestedItineraries({ code, hideTitle }: { code: string; hideTi
         <Pressable key={it.id} testID={`sugg-${it.slug}`} style={s.card} onPress={() => download(it)}>
           <View style={{ flex: 1 }}>
             <Text style={s.name}>{it.title}</Text>
-            <Text style={s.meta}>{t("guest.days", { count: it.days })}{it.theme ? ` · ${it.theme}` : ""}</Text>
+            <Text style={s.meta}>{t("plan.days_count", { count: it.days })}{it.theme ? ` · ${it.theme}` : ""}</Text>
             {it.preview_text ? <Text style={s.preview} numberOfLines={3}>{it.preview_text}</Text> : null}
           </View>
           {it.has_pdf ? (

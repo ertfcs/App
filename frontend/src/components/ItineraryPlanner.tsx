@@ -362,7 +362,20 @@ export function ItineraryPlanner({
     );
   };
 
-  if (!ids.length) return <Text style={s.hint}>{t("itin.empty")}</Text>;
+  // Empty itinerary: three short steps in place of the planner; they go away with the first stop.
+  if (!ids.length)
+    return (
+      <View style={s.steps} testID="itin-steps">
+        {(["plus-circle-outline", "calendar-month-outline", "file-pdf-box"] as const).map((ic, i) => (
+          <View key={ic} style={s.stepRow}>
+            <View style={s.stepIcon}>
+              <Icon name={ic} size={20} color={colors.brandText} />
+            </View>
+            <Text style={s.howTxt}>{t(`itin.step_${i + 1}`)}</Text>
+          </View>
+        ))}
+      </View>
+    );
 
   const pickAt = picking ? at(picking) : undefined;
   return (
@@ -709,6 +722,23 @@ const useStyles = makeStyles((c) => ({
   },
   segOn: { backgroundColor: c.brandPrimary },
   tabs: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
+  steps: { gap: 10, paddingVertical: 4 },
+  stepRow: { flexDirection: "row", alignItems: "center", gap: 12 },
+  stepIcon: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: c.brandPrimary + "18",
+  },
+  howTxt: {
+    flex: 1,
+    color: c.onSurfaceSecondary,
+    fontSize: 14,
+    lineHeight: 20,
+    fontFamily: fonts.body,
+  },
   tab: {
     paddingHorizontal: 12,
     minHeight: 36,

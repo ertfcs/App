@@ -31,7 +31,12 @@ export default function MapScreen() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const pois = usePois();
-  const { toggle, has } = useItinerary();
+  const { toggle, has, ids } = useItinerary();
+  // Two tabs once Matteo has published suggested itineraries: the guest's own, and his. Until the guest
+  // picks one, it opens on their own itinerary if it has stops, otherwise on Matteo's tips.
+  const hasTips = (suggested.data ?? []).length > 0;
+  const [tab, setTab] = useState<"mine" | "tips" | null>(null);
+  const shown = !hasTips ? "mine" : tab ?? (ids.length ? "mine" : "tips");
 
   const access = useGuestAccess();
   const unlocked = access.unlocked;
@@ -50,8 +55,26 @@ export default function MapScreen() {
     <View style={s.screen}>
       <Header title={t("guest.map_title")} kicker={t("guest.map_kicker")} />
       <ScrollView contentContainerStyle={[{ padding: spacing.md, paddingBottom: insets.bottom + 24, gap: spacing.md }, layout.content]} showsVerticalScrollIndicator={false}>
-        {/* 1. Itinerari consigliati (shown only once Matteo has published some) */}
-        {(suggested.data ?? []).length > 0 ? (
+        {hasTips ? (
+          <View style={s.seg} accessibilityRole="tablist">
+            {(["mine", "tips"] as const).map((k) => (
+              <Pressable
+                key={k}
+                testID={`itin-tab-${k}`}
+                onPress={() => setTab(k)}
+                style={[s.segBtn, shown === k && s.segOn]}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: shown === k }}
+              >
+                <Icon name={k === "mine" ? "map-marker-path" : "star-outline"} size={17} color={shown === k ? colors.onBrandPrimary : colors.onSurfaceSecondary} />
+                <Text style={[s.segTxt, shown === k && { color: colors.onBrandPrimary }]} numberOfLines={1}>{t(k === "mine" ? "itin.tab_mine" : "itin.tab_tips")}</Text>
+              </Pressable>
+            ))}
+          </View>
+        ) : null}
+
+        {/* Matteo's suggested itineraries (only once he has published some) */}
+        {hasTips && shown === "tips" ? (
           <>
             <View style={{ gap: 4 }}>
               <Text style={s.kicker}>{t("itin.suggested_kicker")}</Text>
@@ -61,11 +84,11 @@ export default function MapScreen() {
           </>
         ) : null}
 
-        {/* 2. Crea il tuo itinerario */}
-        <View style={[s.createCard]} testID="create-itinerary">
+        {/* The guest's own itinerary */}
+        {shown === "mine" ? (
+        <View style={[s.createCard, hasTips && { marginTop: 0 }]} testID="create-itinerary">
           <Text style={s.kicker}>{t("itin.create_kicker")}</Text>
           <Text style={s.h2}>{t("itin.create_title")}</Text>
-          <Text style={s.hint}>{t("itin.create_hint")}</Text>
           {/* beaches have their own section, so they get their own button */}
           <View style={{ flexDirection: "row", gap: 10 }}>
             <View style={{ flex: 1 }}>
@@ -80,6 +103,7 @@ export default function MapScreen() {
 
           <ItineraryPlanner pois={all} unlocked={unlocked} code={access.code} onDetail={setDetail} onDirections={openDirections} />
         </View>
+        ) : null}
       </ScrollView>
 
       {/* POI detail sheet */}
@@ -151,6 +175,10 @@ function InfoChip({ icon, label, c }: { icon: IconName; label: string; c: any })
 const useStyles = makeStyles((c) => ({
   kicker: { color: c.brandText, fontSize: 12, fontWeight: "700", letterSpacing: 1.2, textTransform: "uppercase", fontFamily: fonts.body },
   h2: { color: c.onSurface, fontSize: 24, lineHeight: 28, fontFamily: fonts.heading },
+  seg: { flexDirection: "row", borderWidth: 1.5, borderColor: c.border, borderRadius: radius.pill, overflow: "hidden" },
+  segBtn: { flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, minHeight: 44, paddingHorizontal: 8 },
+  segOn: { backgroundColor: c.brandPrimary },
+  segTxt: { color: c.onSurfaceSecondary, fontSize: 14, fontWeight: "600", fontFamily: fonts.body, flexShrink: 1 },
   createCard: { gap: spacing.sm, marginTop: spacing.md, padding: spacing.md, borderRadius: radius.lg, borderWidth: 1, borderColor: c.border, backgroundColor: c.surfaceSecondary },
   screen: { flex: 1, backgroundColor: c.surface },
   mapBox: { height: 340, overflow: "hidden", backgroundColor: c.surfaceTertiary, borderBottomWidth: 1, borderBottomColor: c.divider },
