@@ -3829,13 +3829,8 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
     # Header: the illustration from the logo next to the title, on the logo's cream background
     plan = plan or {}
     by_day = bool(plan) and any(x.get("day") for x in plan.values())
-    span = f"{days} {'giorno' if days == 1 else 'giorni'} · " if by_day and days else ""
-    who = f"Preparato per {html.escape(traveler_name)}" if traveler_name else "Le meraviglie scelte da te"
     story = [
         Paragraph("Appartamento Matteo", h_title),
-        Paragraph(who, body),
-        Spacer(1, 2),
-        Paragraph(f"{span}{len(pois)} {'tappa' if len(pois) == 1 else 'tappe'} · Prezzi e orari indicativi: verifica sempre sui siti ufficiali.", small),
         Spacer(1, 12),
     ]
 
@@ -4001,12 +3996,7 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
         # the gap between cards goes in "space before", which is dropped at the top of a page
         # name and description stay with the heading; the photo and details may go on to the next page
         # when they do not fit, so pages are not left half empty
-        bottom = None
-        if len(inside) > 2 and isinstance(inside[-1], Table):
-            items = head + [card(inside[:-1], part="top")]
-            bottom = card([inside[-1]], part="bottom")
-        else:
-            items = head + [card(inside)]
+        items = head + [card(inside)]
         if i:
             first = items[0]
             if isinstance(first, Paragraph):
@@ -4014,8 +4004,6 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
             else:
                 first.spaceBefore = 12
         story.append(KeepTogether(items))
-        if bottom is not None:
-            story.append(bottom)
 
     story.append(Spacer(1, 12))
     story.append(card([
@@ -4145,7 +4133,7 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
         canv.linkURL(c["booking"], (sx, sy, sx + sq, sy + sq), relative=0)
         canv.setFillColor(GREY)
         canv.setFont(SANS, 7.5)
-        canv.drawCentredString((x0 + x1) / 2, y0 - 4.5 * mm, f"Pagina {canv.getPageNumber()}")
+        canv.drawCentredString((x0 + x1) / 2, y0 - 4.5 * mm, f"Prezzi e orari indicativi: verifica sempre sui siti ufficiali  ·  Pagina {canv.getPageNumber()}")
         canv.restoreState()
 
     doc.build(story)
