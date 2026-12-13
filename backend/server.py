@@ -3752,6 +3752,34 @@ PDF_CONTACTS = {
 }
 
 
+_PDF_FONTS = None
+
+
+def _pdf_fonts():
+    """Lora (serif, close to the logo) for titles and Lato for text, embedded in the PDF so it looks the
+    same on every phone. Falls back to Helvetica if the files are missing."""
+    global _PDF_FONTS
+    if _PDF_FONTS:
+        return _PDF_FONTS
+    try:
+        from reportlab.pdfbase import pdfmetrics
+        from reportlab.pdfbase.ttfonts import TTFont
+        from reportlab.lib.fonts import addMapping
+        d = os.path.join(ROOT_DIR, "assets", "fonts")
+        pdfmetrics.registerFont(TTFont("Lora-SemiBold", os.path.join(d, "Lora-SemiBold.ttf")))
+        pdfmetrics.registerFont(TTFont("Lato", os.path.join(d, "Lato-Regular.ttf")))
+        pdfmetrics.registerFont(TTFont("Lato-Bold", os.path.join(d, "Lato-Bold.ttf")))
+        addMapping("Lato", 0, 0, "Lato")
+        addMapping("Lato", 1, 0, "Lato-Bold")
+        addMapping("Lato", 0, 1, "Lato")
+        addMapping("Lato", 1, 1, "Lato-Bold")
+        _PDF_FONTS = ("Lora-SemiBold", "Lato", "Lato-Bold")
+    except Exception as e:
+        logger.warning("PDF fonts not loaded, using Helvetica: %s", e)
+        _PDF_FONTS = ("Helvetica-Bold", "Helvetica", "Helvetica-Bold")
+    return _PDF_FONTS
+
+
 def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None, site_url=""):
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.units import mm
@@ -3763,13 +3791,14 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
     )
     from reportlab.lib.utils import ImageReader
 
+    SERIF, SANS, SANS_B = _pdf_fonts()
     TERRA = colors.HexColor("#A6634A")
     INK = colors.HexColor("#2C2A28")
     GREY = colors.HexColor("#6B6661")
     SAND = colors.HexColor("#E6E2DB")
     CREAM = colors.HexColor("#EBDECB")   # the logo's background
     CARD = colors.HexColor("#FBF8F3")
-    LINK = "#1E70B7"
+    LINK = "#A6634A"
 
     buf = BytesIO()
     class _Doc(SimpleDocTemplate):
@@ -3785,14 +3814,15 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
     )
     page_w = A4[0] - 32 * mm
     styles = getSampleStyleSheet()
-    h_title = ParagraphStyle("t", parent=styles["Title"], textColor=INK, fontSize=24, leading=28, alignment=0, spaceBefore=2, spaceAfter=4)
-    h_poi = ParagraphStyle("p", parent=styles["Heading2"], textColor=INK, fontSize=14, leading=18, spaceBefore=0, spaceAfter=1)
+    styles["Normal"].fontName = SANS
+    h_title = ParagraphStyle("t", parent=styles["Title"], fontName=SERIF, textColor=INK, fontSize=28, leading=32, alignment=0, spaceBefore=2, spaceAfter=6)
+    h_poi = ParagraphStyle("p", parent=styles["Heading2"], fontName=SERIF, textColor=INK, fontSize=15, leading=19, spaceBefore=0, spaceAfter=1)
     body = ParagraphStyle("b", parent=styles["Normal"], textColor=INK, fontSize=9.5, leading=13.5)
     small = ParagraphStyle("sm", parent=styles["Normal"], textColor=GREY, fontSize=9, leading=12)
-    label = ParagraphStyle("lb", parent=styles["Normal"], textColor=GREY, fontSize=7.5, leading=11)
-    val = ParagraphStyle("vl", parent=styles["Normal"], textColor=INK, fontSize=8.5, leading=11)
-    h_day = ParagraphStyle("d", parent=styles["Normal"], textColor=colors.white, fontName="Helvetica-Bold", fontSize=12, leading=15)
-    h_slot = ParagraphStyle("sl", parent=styles["Normal"], textColor=TERRA, fontName="Helvetica-Bold", fontSize=13, leading=17, spaceBefore=4, spaceAfter=4)
+    label = ParagraphStyle("lb", parent=styles["Normal"], textColor=colors.HexColor("#57524C"), fontName=SANS_B, fontSize=8, leading=12.5)
+    val = ParagraphStyle("vl", parent=styles["Normal"], textColor=INK, fontSize=9.5, leading=12.5)
+    h_day = ParagraphStyle("d", parent=styles["Normal"], textColor=colors.white, fontName=SERIF, fontSize=14, leading=17)
+    h_slot = ParagraphStyle("sl", parent=styles["Normal"], textColor=TERRA, fontName=SANS_B, fontSize=13, leading=17, spaceBefore=4, spaceAfter=4)
     move_st = ParagraphStyle("mv", parent=styles["Normal"], textColor=INK, fontSize=10.5, leading=13)
     ov_item = ParagraphStyle("oi", parent=styles["Normal"], textColor=INK, fontSize=9.5, leading=13)
 
@@ -3809,16 +3839,17 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
         Spacer(1, 12),
     ]
 
-    def card(content, bg=CARD, pad=10, border=SAND):
+    def card(content, bg=CARD, pad=10, border=SAND, part="all"):
+        # part: "all", or "top"/"bottom" for the two halves of a place card that may fall on two pages
+        corners = {"all": [7, 7, 7, 7], "top": [7, 7, 0, 0], "bottom": [0, 0, 7, 7]}[part]
         t = Table([[content]], colWidths=[page_w])
         t.setStyle(TableStyle([
             ("BACKGROUND", (0, 0), (-1, -1), bg),
-            ("BOX", (0, 0), (-1, -1), 0.8, border),
-            ("ROUNDEDCORNERS", [7, 7, 7, 7]),
+            ("ROUNDEDCORNERS", corners),
             ("LEFTPADDING", (0, 0), (-1, -1), pad),
             ("RIGHTPADDING", (0, 0), (-1, -1), pad),
-            ("TOPPADDING", (0, 0), (-1, -1), pad - 2),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), pad - 2),
+            ("TOPPADDING", (0, 0), (-1, -1), 0 if part == "bottom" else pad - 2),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 2 if part == "top" else pad - 2),
         ]))
         return t
 
@@ -3839,7 +3870,7 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
         x = plan.get(p["id"]) or {}
         if x.get("day") and x.get("slot"):
             day_stops.setdefault(x["day"], []).append((x["slot"], n, p.get("name", "")))
-    slot_hd = ParagraphStyle("sh", parent=styles["Normal"], textColor=TERRA, fontName="Helvetica-Bold", fontSize=11, leading=14)
+    slot_hd = ParagraphStyle("sh", parent=styles["Normal"], textColor=TERRA, fontName=SANS_B, fontSize=11, leading=14)
 
     def day_summary(d):
         cols = ["m", "p", "s"]
@@ -3853,7 +3884,6 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
             ("BACKGROUND", (0, 0), (-1, -1), CARD),
             ("LINEBELOW", (0, 0), (-1, 0), 0.6, SAND),
             ("LINEAFTER", (0, 0), (1, -1), 0.6, SAND),
-            ("BOX", (0, 0), (-1, -1), 0.8, SAND),
             ("ROUNDEDCORNERS", [7, 7, 7, 7]),
             ("LEFTPADDING", (0, 0), (-1, -1), 8),
             ("RIGHTPADDING", (0, 0), (-1, -1), 8),
@@ -3883,8 +3913,8 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
             how, _, tail = rest.partition(" · ")
             txt = (f"{html.escape(pre)}: " if pre else "") + f"<b>{html.escape(how)}</b>" + (f" · {html.escape(tail)}" if tail else "")
             from reportlab.pdfbase.pdfmetrics import stringWidth
-            tw = stringWidth("→  " + mv, "Helvetica-Bold", 10.5) + 8 * mm
-            pill = Table([[Paragraph(f'<font color="#A6634A"><b>→</b></font>&nbsp;&nbsp;{txt}', move_st)]], colWidths=[min(tw, page_w)], hAlign="LEFT")
+            tw = stringWidth("→  " + mv, SANS_B, 10.5) + 8 * mm
+            pill = Table([[Paragraph(f'<font name="Helvetica-Bold" color="#A6634A">→</font>&nbsp;&nbsp;{txt}', move_st)]], colWidths=[min(tw, page_w)], hAlign="LEFT")
             pill.setStyle(TableStyle([
                 ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F3E3DA")),
                 ("ROUNDEDCORNERS", [9, 9, 9, 9]),
@@ -3922,13 +3952,13 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
         gmaps = x.get("url") or \
             f'https://www.google.com/maps/dir/?api=1&destination={p.get("lat")},{p.get("lng")}'
         gmaps = html.escape(gmaps, quote=True)
-        add_row("Indicazioni", f'<a href="{gmaps}"><font color="{LINK}"><u>Apri in Google Maps</u></font></a>')
+        add_row("Indicazioni", f'<a href="{gmaps}"><font color="{LINK}"><b><u>Apri in Google Maps</u></b></font></a>')
         if p.get("ticket_url"):
-            add_row("Biglietti", f'<a href="{html.escape(p["ticket_url"], quote=True)}"><font color="{LINK}"><u>Acquista biglietti</u></font></a>')
+            add_row("Biglietti", f'<a href="{html.escape(p["ticket_url"], quote=True)}"><font color="{LINK}"><b><u>Acquista biglietti</u></b></font></a>')
 
         info_table = None
         if info_rows:
-            info_table = Table(info_rows, colWidths=[20 * mm, None])
+            info_table = Table(info_rows, colWidths=[23 * mm, None])
             info_table.setStyle(TableStyle([
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
                 ("TOPPADDING", (0, 0), (-1, -1), 1.5),
@@ -3969,7 +3999,14 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
             inside.append(info_table)
 
         # the gap between cards goes in "space before", which is dropped at the top of a page
-        items = head + [card(inside)]
+        # name and description stay with the heading; the photo and details may go on to the next page
+        # when they do not fit, so pages are not left half empty
+        bottom = None
+        if len(inside) > 2 and isinstance(inside[-1], Table):
+            items = head + [card(inside[:-1], part="top")]
+            bottom = card([inside[-1]], part="bottom")
+        else:
+            items = head + [card(inside)]
         if i:
             first = items[0]
             if isinstance(first, Paragraph):
@@ -3977,6 +4014,8 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
             else:
                 first.spaceBefore = 12
         story.append(KeepTogether(items))
+        if bottom is not None:
+            story.append(bottom)
 
     story.append(Spacer(1, 12))
     story.append(card([
@@ -4056,17 +4095,17 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
         top = y0 + h - 5.5 * mm
         for bx, title in zip(boxes, ("Indirizzo", "Contatti", "Sito e prenotazioni")):
             canv.setFillColor(TERRA)
-            canv.setFont("Helvetica-Bold", 10)
+            canv.setFont(SANS_B, 10)
             canv.drawString(bx + 4 * mm, top, title)
         # address
         bx = boxes[0]
         icon_pin(canv, bx + 4 * mm, top - 6.2 * mm)
         canv.setFillColor(INK)
-        canv.setFont("Helvetica", 8)
+        canv.setFont(SANS, 8)
         canv.drawString(bx + 8.5 * mm, top - 4.6 * mm, "Via Gioacchino Rossini, 40")
         canv.drawString(bx + 8.5 * mm, top - 8.4 * mm, "90040 Trappeto (PA)")
         canv.setFillColor(GREY)
-        canv.setFont("Helvetica", 7.5)
+        canv.setFont(SANS, 7.5)
         canv.drawString(bx + 4 * mm, top - 13.6 * mm, f"CIR:  {c['cir']}")
         canv.drawString(bx + 4 * mm, top - 17.4 * mm, f"CIN:  {c['cin']}")
         # contacts
@@ -4075,15 +4114,15 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
         for ph in c["phones"]:
             icon_phone(canv, bx + 4 * mm, y - 0.4 * mm)
             canv.setFillColor(INK)
-            canv.setFont("Helvetica", 8.5)
+            canv.setFont(SANS, 8.5)
             canv.drawString(bx + 8.5 * mm, y, ph)
             y -= 4.8 * mm
         icon_mail(canv, bx + 4 * mm, y - 0.2 * mm)
         canv.setFillColor(INK)
         fs = 8
-        while fs > 6 and canv.stringWidth(c["email"], "Helvetica", fs) > w - 11 * mm:
+        while fs > 6 and canv.stringWidth(c["email"], SANS, fs) > w - 11 * mm:
             fs -= 0.25
-        canv.setFont("Helvetica", fs)
+        canv.setFont(SANS, fs)
         canv.drawString(bx + 8.5 * mm, y, c["email"])
         # logos: the apartment's (to the official site) and Booking.com's "B." (to the listing)
         bx = boxes[2]
@@ -4099,13 +4138,13 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
         canv.setFillColor(colors.HexColor("#003580"))
         canv.roundRect(sx, sy, sq, sq, 2.2 * mm, stroke=0, fill=1)
         canv.setFillColor(colors.white)
-        canv.setFont("Helvetica-Bold", 17)
+        canv.setFont(SANS_B, 17)
         canv.drawString(sx + 2.1 * mm, sy + 2.5 * mm, "B")
         canv.setFillColor(colors.HexColor("#5BBAFF"))
         canv.circle(sx + 7.6 * mm, sy + 3.1 * mm, 0.85 * mm, stroke=0, fill=1)
         canv.linkURL(c["booking"], (sx, sy, sx + sq, sy + sq), relative=0)
         canv.setFillColor(GREY)
-        canv.setFont("Helvetica", 7.5)
+        canv.setFont(SANS, 7.5)
         canv.drawCentredString((x0 + x1) / 2, y0 - 4.5 * mm, f"Pagina {canv.getPageNumber()}")
         canv.restoreState()
 
