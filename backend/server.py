@@ -3697,6 +3697,7 @@ class ItineraryPdfIn(BaseModel):
     code: Optional[str] = None
     plan: Optional[List[ItineraryStopIn]] = None  # same order as poi_ids, with day / time of day / transfer
     days: Optional[int] = None
+    mode: Optional[str] = None  # "foot" | "car": how the guest gets around (for the day route link)
 
 
 CATEGORY_LABELS_IT = {
@@ -3741,7 +3742,49 @@ async def _fetch_image_bytes(src: Optional[str]) -> Optional[bytes]:
 SLOT_LABELS_IT = {"m": "Mattina", "p": "Pomeriggio", "s": "Sera"}
 
 
-def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None):
+def _day_route_links(pois: list, mode: Optional[str]) -> list:
+    """Google Maps links for one day, through the stops in order (at most 9 stops in between per link,
+    so a long day gets more links, each starting where the previous one ended). By car the route starts
+    at the apartment. On foot only when every stretch is short (as in the app, 3.5 km at most); the
+    apartment is the start only if it is that close too, otherwise the route goes by car."""
+    import math
+    from urllib.parse import quote
+    from route_matrix import HOME
+
+    def km(a, b):
+        if not all(isinstance(v, (int, float)) for v in (*a, *b)):
+            return 0.0
+        dx = (b[1] - a[1]) * 111.32 * math.cos(math.radians((a[0] + b[0]) / 2))
+        return math.hypot(dx, (b[0] - a[0]) * 110.57) * 1.3  # about 30% more along the streets
+
+    where = lambda p: (p.get("maps_query") or ", ".join(x for x in [p.get("name"), p.get("town")] if x)).strip()  # noqa: E731
+    stops = [p for p in pois if where(p)]
+    if not stops:
+        return []
+    pos = [(p.get("lat"), p.get("lng")) for p in stops]
+    home_near = km(HOME, pos[0]) <= 3.5
+    walk = mode == "foot" and all(km(a, b) <= 3.5 for a, b in zip(pos, pos[1:])) and home_near
+    walk_no_home = mode == "foot" and not home_near and all(km(a, b) <= 3.5 for a, b in zip(pos, pos[1:]))
+    if walk_no_home:
+        pts = [where(p) for p in stops]  # the walk around the area, after getting there
+        walk = True
+    else:
+        pts = ["Via Gioacchino Rossini 40, 90040 Trappeto PA"] + [where(p) for p in stops]
+    travel = "walking" if walk else "driving"
+    links = []
+    i = 0
+    while i < len(pts) - 1:
+        chunk = pts[i:i + 11]
+        url = (f"https://www.google.com/maps/dir/?api=1&origin={quote(chunk[0])}&destination={quote(chunk[-1])}"
+               f"&travelmode={travel}")
+        if len(chunk) > 2:
+            url += "&waypoints=" + quote("|".join(chunk[1:-1]))
+        links.append(url)
+        i += len(chunk) - 1
+    return links
+
+
+def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None, maps=None, mode=None):
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.units import mm
     from reportlab.lib import colors
@@ -3790,18 +3833,45 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None)
     h_slot = ParagraphStyle("sl", parent=styles["Normal"], textColor=TERRA, fontSize=10.5, leading=14, spaceBefore=2)
     move_st = ParagraphStyle("mv", parent=styles["Normal"], textColor=GREY, fontSize=9.5, leading=13, leftIndent=4)
 
-    if by_day:  # the whole plan at a glance, before the place cards
+    if by_day:  # the whole plan at a glance, before the place cards: each day's list beside its map
         story.append(Spacer(1, 8))
-        last = None
-        for p in pois:
-            x = plan.get(p["id"]) or {}
-            key = (x.get("day"), x.get("slot"))
-            if key[0] != (last or (None,))[0]:
-                story.append(Paragraph(f"<b>Giorno {key[0]}</b>" if key[0] else "<b>Altre tappe</b>", body))
-            if key != last and key[0] and key[1]:
-                story.append(Paragraph(SLOT_LABELS_IT.get(key[1], ""), small))
-            story.append(Paragraph(f"&nbsp;&nbsp;• {html.escape(p.get('name', ''))}", body))
-            last = key
+        maps = maps or {}
+        link_st = ParagraphStyle("lk", parent=styles["Normal"], fontSize=9.5, leading=13, spaceBefore=4)
+        groups: list = []
+        for i, p in enumerate(pois):
+            d = (plan.get(p["id"]) or {}).get("day")
+            if not groups or groups[-1][0] != d:
+                groups.append((d, []))
+            groups[-1][1].append((i, p))
+        for d, items in groups:
+            left = [Paragraph(f"<b>Giorno {d}</b>" if d else "<b>Altre tappe</b>", body)]
+            last_slot = None
+            for i, p in items:
+                sl = (plan.get(p["id"]) or {}).get("slot")
+                if d and sl and sl != last_slot:
+                    left.append(Paragraph(SLOT_LABELS_IT.get(sl, ""), small))
+                last_slot = sl
+                left.append(Paragraph(f"&nbsp;{i + 1}. {html.escape(p.get('name', ''))}", body))
+            if d:
+                for k, url in enumerate(_day_route_links([p for _, p in items], mode)):
+                    part = f" ({k + 1})" if k else ""
+                    left.append(Paragraph(f'<a href="{html.escape(url)}"><font color="#1E70B7">Apri il percorso del giorno in Google Maps{part}</font></a>', link_st))
+            png = maps.get(d) if d else None
+            if png:
+                mw = 104 * mm
+                pic = RLImage(BytesIO(png), width=mw, height=mw * 400 / 560)
+                t = Table([[left, pic]], colWidths=[None, mw + 4 * mm])
+                t.setStyle(TableStyle([
+                    ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                    ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                    ("RIGHTPADDING", (0, 0), (0, 0), 8),
+                    ("RIGHTPADDING", (1, 0), (1, 0), 0),
+                    ("ALIGN", (1, 0), (1, 0), "RIGHT"),
+                ]))
+                story.append(KeepTogether([t, Spacer(1, 8)]))
+            else:
+                story.extend(left)
+                story.append(Spacer(1, 6))
     story.append(Spacer(1, 8))
     story.append(HRFlowable(width="100%", color=SAND, thickness=2))
     story.append(Spacer(1, 10))
@@ -3924,8 +3994,21 @@ async def itinerary_pdf(body: ItineraryPdfIn):
     plan = {x.poi_id: {"day": x.day, "slot": x.slot if x.slot in SLOT_LABELS_IT else None, "move": (x.move or "")[:120]}
             for x in (body.plan or [])}
     days = max(1, min(int(body.days or 1), 14))
+    maps = {}
+    try:
+        from day_map import day_map, HEADERS as MAP_HEADERS
+        from route_matrix import HOME
+        async with httpx.AsyncClient(timeout=8, headers=MAP_HEADERS) as client:
+            for d in sorted({x["day"] for x in plan.values() if x.get("day")}):
+                stops = [(p.get("lat"), p.get("lng"), i + 1, plan[p["id"]].get("slot"))
+                         for i, p in enumerate(docs) if (plan.get(p["id"]) or {}).get("day") == d]
+                png = await day_map(stops, HOME, client)
+                if png:
+                    maps[d] = png
+    except Exception as e:
+        logger.warning("Day maps not drawn: %s", e)
     pdf_bytes = await asyncio.to_thread(
-        _build_itinerary_pdf_sync, docs, images, (body.traveler_name or "").strip(), plan, days
+        _build_itinerary_pdf_sync, docs, images, (body.traveler_name or "").strip(), plan, days, maps, body.mode
     )
     try:
         await _guest_itins.pdf_downloaded(body.code or "")

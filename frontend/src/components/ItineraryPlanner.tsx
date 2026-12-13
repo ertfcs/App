@@ -175,6 +175,7 @@ export function ItineraryPlanner({
         travelerName: name.trim(),
         plan: stops,
         days: it.days,
+        mode: it.mode,
       });
       toast.show(t("guest.itinerary_ready"), "success");
     } catch (e: any) {
