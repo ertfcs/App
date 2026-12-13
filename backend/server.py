@@ -3779,7 +3779,6 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None)
     )
     page_w = A4[0] - 32 * mm
     styles = getSampleStyleSheet()
-    h_kick = ParagraphStyle("k", parent=styles["Normal"], textColor=TERRA, fontName="Helvetica-Bold", fontSize=9, leading=12)
     h_title = ParagraphStyle("t", parent=styles["Title"], textColor=INK, fontSize=24, leading=28, alignment=0, spaceBefore=2, spaceAfter=4)
     h_poi = ParagraphStyle("p", parent=styles["Heading2"], textColor=INK, fontSize=14, leading=18, spaceBefore=0, spaceAfter=1)
     body = ParagraphStyle("b", parent=styles["Normal"], textColor=INK, fontSize=10, leading=14.5)
@@ -3789,7 +3788,6 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None)
     h_day = ParagraphStyle("d", parent=styles["Normal"], textColor=colors.white, fontName="Helvetica-Bold", fontSize=12, leading=15)
     h_slot = ParagraphStyle("sl", parent=styles["Normal"], textColor=TERRA, fontName="Helvetica-Bold", fontSize=13, leading=17, spaceBefore=4, spaceAfter=4)
     move_st = ParagraphStyle("mv", parent=styles["Normal"], textColor=GREY, fontSize=9, leading=12)
-    ov_day = ParagraphStyle("od", parent=styles["Normal"], textColor=TERRA, fontName="Helvetica-Bold", fontSize=10, leading=13)
     ov_item = ParagraphStyle("oi", parent=styles["Normal"], textColor=INK, fontSize=9.5, leading=13)
 
     # Header: the illustration from the logo next to the title, on the logo's cream background
@@ -3829,35 +3827,34 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None)
         ]))
         return t
 
-    if by_day:  # the whole plan at a glance, one column per day (up to 3 a row)
-        cols: dict = {}
-        order_days: list = []
-        for p in pois:
-            x = plan.get(p["id"]) or {}
-            d = x.get("day") or 0
-            if d not in cols:
-                cols[d] = []
-                order_days.append(d)
-            if x.get("slot") and (not cols[d] or cols[d][-1][0] != x["slot"]):
-                cols[d].append((x["slot"], Paragraph(f'<font color="#A6634A"><b>{SLOT_LABELS_IT.get(x["slot"], "")}</b></font>', ov_item)))
-            cols[d].append((x.get("slot"), Paragraph(f"• {html.escape(p.get('name', ''))}", ov_item)))
-        cells = [[Paragraph(f"Giorno {d}" if d else "Altre tappe", ov_day)] + [c for _, c in cols[d]] for d in order_days]
-        per_row = min(3, len(cells))
-        rows = [cells[i:i + per_row] for i in range(0, len(cells), per_row)]
-        rows[-1] += [[""]] * (per_row - len(rows[-1]))
-        ov = Table(rows, colWidths=[page_w / per_row] * per_row)
-        ov.setStyle(TableStyle([
+    # Each day opens with its own summary: what is in the morning, afternoon and evening
+    day_stops: dict = {}
+    for n, p in enumerate(pois, 1):
+        x = plan.get(p["id"]) or {}
+        if x.get("day") and x.get("slot"):
+            day_stops.setdefault(x["day"], []).append((x["slot"], n, p.get("name", "")))
+    slot_hd = ParagraphStyle("sh", parent=styles["Normal"], textColor=TERRA, fontName="Helvetica-Bold", fontSize=11, leading=14)
+
+    def day_summary(d):
+        cols = ["m", "p", "s"]
+        names = []
+        for k in cols:
+            items = [f'<font color="#A6634A"><b>{n}.</b></font> {html.escape(nm)}' for sl, n, nm in day_stops.get(d, []) if sl == k]
+            names.append(Paragraph("<br/>".join(items) if items else '<font color="#9A948C">–</font>', ov_item))
+        t = Table([[Paragraph(SLOT_LABELS_IT.get(k, ""), slot_hd) for k in cols], names], colWidths=[page_w / 3] * 3)
+        t.setStyle(TableStyle([
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
-            ("LEFTPADDING", (0, 0), (-1, -1), 8),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 8),
-            ("TOPPADDING", (0, 0), (-1, -1), 6),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
             ("BACKGROUND", (0, 0), (-1, -1), CARD),
-            ("INNERGRID", (0, 0), (-1, -1), 0.6, SAND),
+            ("LINEBELOW", (0, 0), (-1, 0), 0.6, SAND),
+            ("LINEAFTER", (0, 0), (1, -1), 0.6, SAND),
             ("BOX", (0, 0), (-1, -1), 0.8, SAND),
             ("ROUNDEDCORNERS", [7, 7, 7, 7]),
+            ("LEFTPADDING", (0, 0), (-1, -1), 8),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 8),
+            ("TOPPADDING", (0, 0), (-1, -1), 5),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
         ]))
-        story += [Paragraph("IL TUO PROGRAMMA", h_kick), Spacer(1, 4), ov, Spacer(1, 12)]
+        return t
 
     last = None
     for i, p in enumerate(pois):
@@ -3866,6 +3863,8 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None)
         key = (x.get("day"), x.get("slot"))
         if by_day and key[0] != (last or (None,))[0]:
             head += [Spacer(1, 4), day_band(f"Giorno {key[0]}" if key[0] else "Altre tappe"), Spacer(1, 6)]
+            if key[0] and day_stops.get(key[0]):
+                head += [day_summary(key[0]), Spacer(1, 8)]
         if by_day and key != last and key[0] and key[1]:
             head.append(Paragraph(SLOT_LABELS_IT.get(key[1], "").upper(), h_slot))
         last = key
