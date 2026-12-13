@@ -624,7 +624,8 @@
       "Plastica": "Plastica",
       "Carta": "Carta",
       "Vetro": "Vetro e lattine",
-      "Indifferenziato": "Indifferenziato"
+      "Indifferenziato": "Indifferenziato",
+      "Pannolini": "Pannolini"
     },
     "net_title": "Serve la connessione internet",
     "net_text": "Queste sezioni del sito si aprono solo con internet attivo. Il resto del manuale funziona anche offline.",
@@ -659,7 +660,8 @@
     "no_black_bags": "Mai sacchi neri: non vengono ritirati, anche se la differenziata è giusta.",
     "official_cal": "Calendario ufficiale del Comune di Trappeto (Agesp), aprile 2026 – gennaio 2027.",
     "bins_desc": {
-      "Organico": "Avanzi di cibo, bucce, fondi e cialde di caffè, filtri di tè, gusci d'uovo, cartone della pizza unto, pannolini. In sacchetti biodegradabili, bidone marrone.",
+      "Organico": "Avanzi di cibo, bucce, fondi e cialde di caffè, filtri di tè, gusci d'uovo, cartone della pizza unto. In sacchetti biodegradabili, bidone marrone.",
+      "Pannolini": "Pannolini e simili, in un sacchetto a parte (non insieme all'organico), mai sacco nero. Si ritirano negli stessi giorni dell'organico.",
       "Plastica": "Bottiglie (schiacciate), vaschette, buste, pellicole, polistirolo, flaconi di detersivo. Bidone giallo o sacchetti trasparenti.",
       "Carta": "Giornali, cartoni e scatole piegati, Tetra Pak, cartone della pizza pulito. Bidone blu o sacchetti di carta.",
       "Vetro": "Bottiglie e vasetti di vetro, lattine, scatolette e vaschette di alluminio. Direttamente nel bidone verde.",

@@ -624,7 +624,8 @@
       "Plastica": "Plastik",
       "Carta": "Papier",
       "Vetro": "Glas und Dosen",
-      "Indifferenziato": "Restmüll"
+      "Indifferenziato": "Restmüll",
+      "Pannolini": "Windeln"
     },
     "net_title": "Internetverbindung nötig",
     "net_text": "Diese Bereiche der Website öffnen sich nur mit Internet. Der Rest des Hausbuchs funktioniert auch offline.",
@@ -659,7 +660,8 @@
     "no_black_bags": "Nie schwarze Säcke: Sie werden nicht abgeholt, auch wenn richtig getrennt.",
     "official_cal": "Offizieller Kalender der Gemeinde Trappeto (Agesp), April 2026 – Januar 2027.",
     "bins_desc": {
-      "Organico": "Essensreste, Schalen, Kaffeesatz und -kapseln, Teebeutel, Eierschalen, fettige Pizzakartons, Windeln. In kompostierbaren Beuteln, brauner Behälter.",
+      "Organico": "Essensreste, Schalen, Kaffeesatz und -kapseln, Teebeutel, Eierschalen, fettige Pizzakartons. In kompostierbaren Beuteln, brauner Behälter.",
+      "Pannolini": "Windeln und Ähnliches, in einem eigenen Beutel (nicht zum Biomüll), nie in schwarzen Säcken. Abholung an denselben Tagen wie Biomüll.",
       "Plastica": "Flaschen (zusammengedrückt), Schalen, Tüten, Folie, Styropor, Waschmittelflaschen. Gelber Behälter oder durchsichtige Beutel.",
       "Carta": "Zeitungen, gefaltete Kartons und Schachteln, Tetra Pak, saubere Pizzakartons. Blauer Behälter oder Papiertüten.",
       "Vetro": "Glasflaschen und -gläser, Dosen und Aluschalen. Direkt in den grünen Behälter.",

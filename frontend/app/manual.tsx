@@ -132,7 +132,7 @@ export default function ManualScreen() {
   const tonight = ((hasOfficial ? official : cal[String(today)]) ?? []).map(binName).join(" + ") || t("manual.no_collection");
   const nextDays = hasOfficial ? Array.from({ length: 7 }, (_, i) => romeDate((early ? 0 : 1) + i)).filter(covered) : [];
   const dateLabel = (d: string) =>
-    new Intl.DateTimeFormat(i18n.language, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(d + "T12:00:00Z"));
+    new Intl.DateTimeFormat(i18n.language, { weekday: "long", timeZone: "UTC" }).format(new Date(d + "T12:00:00Z"));
   const binRow = (b: string) => (
     <View key={b} style={s.bin}>
       <View style={[s.dot, { backgroundColor: BIN_COLORS[b] ?? "#777" }]} />
@@ -246,7 +246,7 @@ export default function ManualScreen() {
           </>)}
           {card(<>
             <Text style={s.cardTitle}>{t("manual.what_where")}</Text>
-            {["Organico", "Plastica", "Carta", "Vetro", "Indifferenziato"].map((b, i) => (
+            {["Organico", "Pannolini", "Plastica", "Carta", "Vetro", "Indifferenziato"].map((b, i) => (
               <View key={b} style={[{ paddingVertical: 9, gap: 3 }, i > 0 && { borderTopWidth: 1, borderTopColor: colors.divider }]}>
                 <View style={s.bin}>
                   <View style={[s.dot, { width: 14, height: 14, borderRadius: 7, backgroundColor: BIN_COLORS[b] }]} />

@@ -624,7 +624,8 @@
       "Plastica": "Plastique",
       "Carta": "Papier",
       "Vetro": "Verre et canettes",
-      "Indifferenziato": "Non recyclable"
+      "Indifferenziato": "Non recyclable",
+      "Pannolini": "Couches"
     },
     "net_title": "Connexion internet nécessaire",
     "net_text": "Ces parties du site ne s'ouvrent qu'avec internet. Le reste du manuel fonctionne aussi hors ligne.",
@@ -659,7 +660,8 @@
     "no_black_bags": "Jamais de sacs noirs : ils ne sont pas ramassés, même si le tri est correct.",
     "official_cal": "Calendrier officiel de la commune de Trappeto (Agesp), avril 2026 – janvier 2027.",
     "bins_desc": {
-      "Organico": "Restes de repas, épluchures, marc et capsules de café, sachets de thé, coquilles d'œuf, cartons de pizza gras, couches. Dans des sacs compostables, bac marron.",
+      "Organico": "Restes de repas, épluchures, marc et capsules de café, sachets de thé, coquilles d'œuf, cartons de pizza gras. Dans des sacs compostables, bac marron.",
+      "Pannolini": "Couches et similaires, dans un sac à part (pas avec les déchets organiques), jamais de sac noir. Ramassées les mêmes jours que les déchets organiques.",
       "Plastica": "Bouteilles (écrasées), barquettes, sacs, film, polystyrène, flacons de lessive. Bac jaune ou sacs transparents.",
       "Carta": "Journaux, cartons et boîtes pliés, Tetra Pak, cartons de pizza propres. Bac bleu ou sacs en papier.",
       "Vetro": "Bouteilles et bocaux en verre, canettes, boîtes et barquettes en aluminium. Directement dans le bac vert.",

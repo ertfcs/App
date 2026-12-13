@@ -13,7 +13,7 @@ export const SECTION_ICONS: Record<string, IconName> = {
 export const RULE_ICONS: Record<string, IconName> = {
   fumo: "smoking-off", luna: "weather-night", festa: "party-popper", luce: "lightbulb-outline", ospiti: "account-group-outline", regole: "clipboard-text-outline",
 };
-export const BIN_COLORS: Record<string, string> = { Organico: "#8A6A3C", Plastica: "#D4AD00", Carta: "#3D6FD6", Vetro: "#2E9D6A", Indifferenziato: "#777777" };
+export const BIN_COLORS: Record<string, string> = { Organico: "#8A6A3C", Plastica: "#D4AD00", Carta: "#3D6FD6", Vetro: "#2E9D6A", Indifferenziato: "#777777", Pannolini: "#9B7BB8" };
 export const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
 
 /** `hex` mixed with `base` (amount of `hex` from 0 to 1). */

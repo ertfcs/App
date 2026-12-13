@@ -624,7 +624,8 @@
       "Plastica": "Plástico",
       "Carta": "Papel",
       "Vetro": "Vidrio y latas",
-      "Indifferenziato": "Resto"
+      "Indifferenziato": "Resto",
+      "Pannolini": "Pañales"
     },
     "net_title": "Se necesita conexión a internet",
     "net_text": "Estas secciones del sitio solo se abren con internet. El resto del manual funciona también sin conexión.",
@@ -659,7 +660,8 @@
     "no_black_bags": "Nunca bolsas negras: no se recogen, aunque la separación sea correcta.",
     "official_cal": "Calendario oficial del Ayuntamiento de Trappeto (Agesp), abril 2026 – enero 2027.",
     "bins_desc": {
-      "Organico": "Restos de comida, cáscaras, posos y cápsulas de café, bolsitas de té, cáscaras de huevo, cajas de pizza grasientas, pañales. En bolsas biodegradables, contenedor marrón.",
+      "Organico": "Restos de comida, cáscaras, posos y cápsulas de café, bolsitas de té, cáscaras de huevo, cajas de pizza grasientas. En bolsas biodegradables, contenedor marrón.",
+      "Pannolini": "Pañales y similares, en una bolsa aparte (no con lo orgánico), nunca bolsa negra. Se recogen los mismos días que lo orgánico.",
       "Plastica": "Botellas (aplastadas), bandejas, bolsas, film, poliestireno, botes de detergente. Contenedor amarillo o bolsas transparentes.",
       "Carta": "Periódicos, cartones y cajas plegados, Tetra Pak, cajas de pizza limpias. Contenedor azul o bolsas de papel.",
       "Vetro": "Botellas y tarros de vidrio, latas y bandejas de aluminio. Directamente en el contenedor verde.",

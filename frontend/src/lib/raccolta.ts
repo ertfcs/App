@@ -23,7 +23,9 @@ const TUESDAYS: Record<string, string> = {
   "2027-01-12": I, "2027-01-19": V,
 };
 const NO_COLLECTION = new Set(["2026-05-01", "2026-12-25", "2027-01-01"]);
-const BY_WEEKDAY: Record<number, string[]> = { 0: [], 1: ["Organico"], 2: [], 3: ["Organico"], 4: ["Plastica"], 5: ["Carta"], 6: ["Organico"] };
+// I pannolini si ritirano negli stessi giorni dell'organico, in un sacchetto a parte.
+const ORG = ["Organico", "Pannolini"];
+const BY_WEEKDAY: Record<number, string[]> = { 0: [], 1: ORG, 2: [], 3: ORG, 4: ["Plastica"], 5: ["Carta"], 6: ORG };
 
 /** "YYYY-MM-DD" di oggi in Italia, spostato di `add` giorni. */
 export function romeDate(add = 0, now = new Date()): string {

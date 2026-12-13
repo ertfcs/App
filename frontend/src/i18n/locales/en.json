@@ -624,7 +624,8 @@
       "Plastica": "Plastic",
       "Carta": "Paper",
       "Vetro": "Glass and cans",
-      "Indifferenziato": "General waste"
+      "Indifferenziato": "General waste",
+      "Pannolini": "Nappies"
     },
     "net_title": "Internet connection needed",
     "net_text": "These parts of the site open only with an internet connection. The rest of the manual works offline too.",
@@ -659,7 +660,8 @@
     "no_black_bags": "Never use black bags: they are not collected, even if sorted correctly.",
     "official_cal": "Official calendar of the Municipality of Trappeto (Agesp), April 2026 – January 2027.",
     "bins_desc": {
-      "Organico": "Food scraps, peels, coffee grounds and pods, tea bags, eggshells, greasy pizza boxes, nappies. In compostable bags, brown bin.",
+      "Organico": "Food scraps, peels, coffee grounds and pods, tea bags, eggshells, greasy pizza boxes. In compostable bags, brown bin.",
+      "Pannolini": "Nappies and similar items, in a separate bag (not with the organic waste), never a black bag. Collected on the same days as organic waste.",
       "Plastica": "Bottles (squashed), trays, bags, cling film, polystyrene, detergent bottles. Yellow bin or clear bags.",
       "Carta": "Newspapers, flattened cardboard and boxes, Tetra Pak, clean pizza boxes. Blue bin or paper bags.",
       "Vetro": "Glass bottles and jars, cans, tins and aluminium trays. Straight into the green bin.",
