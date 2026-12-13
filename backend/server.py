@@ -4008,7 +4008,6 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
     story.append(Spacer(1, 12))
     story.append(card([
         Paragraph("<b>Prenota il tuo prossimo soggiorno direttamente da noi</b>", body),
-        Paragraph("Miglior prezzo garantito e nessuna commissione.", small),
     ], bg=CREAM, border=CREAM))
 
     # At the foot of every page, three boxes side by side: address (with CIN and CIR), contacts, and the
@@ -4016,11 +4015,7 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
     c = PDF_CONTACTS
     logo_reader = None
     try:
-        from PIL import Image as PILImage
-        lb = BytesIO()
-        PILImage.open(os.path.join(ROOT_DIR, "assets", "matteo-logo.jpg")).convert("RGB").crop((130, 245, 510, 745)).save(lb, "JPEG", quality=90)
-        lb.seek(0)
-        logo_reader = ImageReader(lb)
+        logo_reader = ImageReader(os.path.join(ROOT_DIR, "assets", "logo-orizzontale.png"))
     except Exception:
         logo_reader = None
     site = (site_url or "").rstrip("/") + "/"
@@ -4114,15 +4109,16 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
         canv.drawString(bx + 8.5 * mm, y, c["email"])
         # logos: the apartment's (to the official site) and Booking.com's "B." (to the listing)
         bx = boxes[2]
-        lh = 15 * mm
-        lw = lh * 380 / 500
-        ly = y0 + 3 * mm
+        # the full logo (medallion + "Appartamento Matteo"), 900 x 346 px
+        lw = 34 * mm
+        lh = lw * 346 / 900
+        ly = y0 + 4 * mm
         lx = bx + 6 * mm
         if logo_reader and site_url:
-            canv.drawImage(logo_reader, lx, ly, lw, lh)
+            canv.drawImage(logo_reader, lx, ly, lw, lh, mask="auto")
             canv.linkURL(site, (lx, ly, lx + lw, ly + lh), relative=0)
         sq = 10 * mm
-        sx, sy = lx + lw + 6 * mm, ly + (lh - sq) / 2
+        sx, sy = lx + lw + 4 * mm, ly + (lh - sq) / 2
         canv.setFillColor(colors.HexColor("#003580"))
         canv.roundRect(sx, sy, sq, sq, 2.2 * mm, stroke=0, fill=1)
         canv.setFillColor(colors.white)
