@@ -3997,15 +3997,19 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
     def foot(canv, d):
         canv.saveState()
         x0, x1 = d.leftMargin, A4[0] - d.rightMargin
-        y0, h, gap = 12 * mm, 27 * mm, 4 * mm
-        w = (x1 - x0 - 2 * gap) / 3
-        boxes = [x0 + i * (w + gap) for i in range(3)]
-        for bx in boxes:
-            canv.setFillColor(CARD)
-            canv.setStrokeColor(TERRA)
-            canv.setLineWidth(0.8)
-            canv.rect(bx, y0, w, h, stroke=1, fill=1)
-        top = y0 + h - 6 * mm
+        y0, h = 12 * mm, 26 * mm
+        # one box, three columns separated by thin lines
+        canv.setFillColor(CARD)
+        canv.setStrokeColor(TERRA)
+        canv.setLineWidth(0.8)
+        canv.roundRect(x0, y0, x1 - x0, h, 2.5 * mm, stroke=1, fill=1)
+        w = (x1 - x0) / 3
+        boxes = [x0 + i * w for i in range(3)]
+        canv.setStrokeColor(colors.HexColor("#D9C6AC"))
+        canv.setLineWidth(0.6)
+        for bx in boxes[1:]:
+            canv.line(bx, y0 + 3 * mm, bx, y0 + h - 3 * mm)
+        top = y0 + h - 5.5 * mm
         for bx, title in zip(boxes, ("Indirizzo", "Contatti", "Sito e prenotazioni")):
             canv.setFillColor(TERRA)
             canv.setFont("Helvetica-Bold", 10)
