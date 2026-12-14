@@ -354,7 +354,8 @@
       "discover_place": "Descubre el lugar: qué ver y cómo llegar",
       "swim": "Bañarse aquí: viento, aparcamiento y consejos",
       "not_found": "Playa no encontrada",
-      "all_beaches": "Todas las playas"
+      "all_beaches": "Todas las playas",
+      "weather_unavailable": "El tiempo en directo no está disponible en este momento. Todas las playas están aquí abajo: vuelve a intentarlo en unos minutos para ver las recomendadas con el viento de hoy."
     },
     "food": {
       "title": "Guía gastronómica",

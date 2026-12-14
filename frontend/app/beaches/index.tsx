@@ -41,7 +41,7 @@ export default function BeachesScreen() {
   const { width } = useScreenSize();
   const cols = width >= 1100 ? 3 : width >= 600 ? 2 : 1;
 
-  const weather = useQuery({ queryKey: ["beach-weather"], queryFn: fetchWeather, staleTime: 10 * 60 * 1000 });
+  const weather = useQuery({ queryKey: ["beach-weather"], queryFn: fetchWeather, staleTime: 10 * 60 * 1000, retry: 1 });
   const w = weather.data;
   const windName = w?.windName ?? "";
 
@@ -133,11 +133,15 @@ export default function BeachesScreen() {
                 <View style={{ padding: spacing.lg }}>
                   <Loading label={t("ui.beaches.loading")} />
                 </View>
+              ) : weather.isError ? (
+                <View style={{ padding: spacing.lg }}>
+                  <Text style={s.weatherMissing}>{t("ui.beaches.weather_unavailable")}</Text>
+                </View>
               ) : (
                 <View style={s.weatherRow}>
                   <WeatherCell icon="🌡️" label={t("ui.beaches.temp")} value={`${w?.temp ?? "--"}°`} />
                   <WeatherCell icon="🌬️" label={t("ui.beaches.wind")} value={w?.windName ?? "--"} sub={`${w?.windSpeed ?? "--"} km/h`} />
-                  <WeatherCell icon="☀️" label={t("ui.beaches.uv")} value={`${w?.uv ?? "--"}`} />
+                  <WeatherCell icon="☀️" label={t("ui.beaches.uv")} value={w?.uv != null ? `${w.uv}` : "--"} />
                   <WeatherCell icon="🌅" label={t("ui.beaches.sunset")} value={w?.sunset ?? "--"} />
                 </View>
               )}
@@ -203,6 +207,7 @@ const useStyles = makeStyles((c) => ({
   weatherWrap: { margin: spacing.md, borderRadius: radius.lg, overflow: "hidden", minHeight: 92 },
   weatherBg: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 },
   weatherRow: { flexDirection: "row", padding: spacing.md, gap: spacing.sm },
+  weatherMissing: { color: "#fff", fontSize: 15, lineHeight: 21, textAlign: "center" },
   wCell: { flex: 1, alignItems: "center" },
   wLabel: { color: "rgba(255,255,255,0.8)", fontSize: 12, letterSpacing: 1, fontFamily: fonts.body, fontWeight: "700" },
   wValue: { color: "#fff", fontSize: 15, fontFamily: fonts.heading, marginTop: 4, textAlign: "center" },

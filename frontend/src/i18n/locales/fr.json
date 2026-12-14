@@ -354,7 +354,8 @@
       "discover_place": "Découvrir le lieu : quoi voir et comment y aller",
       "swim": "Se baigner ici : vent, parking et conseils",
       "not_found": "Plage introuvable",
-      "all_beaches": "Toutes les plages"
+      "all_beaches": "Toutes les plages",
+      "weather_unavailable": "La météo en direct n'est pas disponible pour le moment. Toutes les plages sont listées ci-dessous : réessayez dans quelques minutes pour voir celles conseillées avec le vent du jour."
     },
     "food": {
       "title": "Guide culinaire",

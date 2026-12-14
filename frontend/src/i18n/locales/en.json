@@ -354,7 +354,8 @@
       "discover_place": "Discover the place: what to see and how to get there",
       "swim": "Swimming here: wind, parking and tips",
       "not_found": "Beach not found",
-      "all_beaches": "All beaches"
+      "all_beaches": "All beaches",
+      "weather_unavailable": "Live weather isn't available right now. All the beaches are listed below: try again in a few minutes to see the ones recommended for today's wind."
     },
     "food": {
       "title": "Food guide",

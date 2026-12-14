@@ -25,7 +25,7 @@ export default function BeachDetail() {
   const beaches = useBeaches();
   const pois = usePois();
   const links = useBeachLinks(pois.data);
-  const weather = useQuery({ queryKey: ["beach-weather"], queryFn: fetchWeather, staleTime: 10 * 60 * 1000 });
+  const weather = useQuery({ queryKey: ["beach-weather"], queryFn: fetchWeather, staleTime: 10 * 60 * 1000, retry: 1 });
   const beach = beaches.data?.find((b) => b.id === id);
   // the card shows the name under its photo: the top bar shows it only once that has scrolled away
   const nameAt = useRef(0);

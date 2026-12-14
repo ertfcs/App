@@ -6266,6 +6266,46 @@ class BeachIn(BaseModel):
     zone: Optional[str] = None  # id of the attraction (reserve, island) the beach is part of; "" = none
 
 
+_WEATHER_URL = ("https://api.open-meteo.com/v1/forecast?latitude=38.0667&longitude=13.0333"
+                "&current_weather=true&daily=sunset,uv_index_max&timezone=Europe%2FRome")
+_weather_cache: dict = {"at": 0.0, "data": None}
+_weather_lock = asyncio.Lock()
+
+
+@api.get("/beaches/weather")
+async def beaches_weather():
+    """Weather at Trappeto for the beach compass, asked to Open-Meteo at most every 10 minutes for all guests.
+    If Open-Meteo does not answer, the last reading (up to 3 hours old) is returned; never invented values."""
+    now = time.time()
+    async with _weather_lock:
+        if _weather_cache["data"] and now - _weather_cache["at"] < 600:
+            return _weather_cache["data"]
+        try:
+            async with httpx.AsyncClient(timeout=8.0) as client:
+                r = await client.get(_WEATHER_URL)
+                r.raise_for_status()
+                d = r.json()
+            cw = d["current_weather"]
+            daily = d.get("daily") or {}
+            uv = (daily.get("uv_index_max") or [None])[0]
+            sunset = (daily.get("sunset") or [None])[0]
+            data = {
+                "temp": round(cw["temperature"]),
+                "wind_speed": round(cw["windspeed"]),
+                "wind_dir": cw["winddirection"],
+                "uv": round(uv) if isinstance(uv, (int, float)) else None,
+                "sunset": sunset.split("T")[1] if isinstance(sunset, str) and "T" in sunset else None,
+                "read_at": datetime.now(timezone.utc).isoformat(),
+            }
+            _weather_cache.update(at=now, data=data)
+            return data
+        except Exception as e:  # network, rate limit or unexpected answer
+            logger.warning("Beach weather not available: %s", e)
+            if _weather_cache["data"] and now - _weather_cache["at"] < 3 * 3600:
+                return _weather_cache["data"]
+            raise HTTPException(status_code=503, detail="Meteo non disponibile")
+
+
 @api.get("/beaches/overrides")
 async def list_beach_overrides():
     return await db.beach_overrides.find({}, {"_id": 0}).to_list(1000)

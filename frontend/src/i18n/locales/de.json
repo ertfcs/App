@@ -354,7 +354,8 @@
       "discover_place": "Den Ort entdecken: Sehenswertes und Anfahrt",
       "swim": "Hier baden: Wind, Parken und Tipps",
       "not_found": "Strand nicht gefunden",
-      "all_beaches": "Alle Strände"
+      "all_beaches": "Alle Strände",
+      "weather_unavailable": "Das Live-Wetter ist gerade nicht verfügbar. Alle Strände stehen unten: Versuche es in ein paar Minuten erneut, um die für den heutigen Wind empfohlenen zu sehen."
     },
     "food": {
       "title": "Kulinarischer Führer",
