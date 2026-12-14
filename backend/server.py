@@ -3800,6 +3800,38 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
     CARD = colors.HexColor("#FBF8F3")
     LINK = "#A6634A"
 
+    from reportlab.platypus.flowables import Flowable
+
+    class _Fit(Flowable):
+        # one stop (heading + card), kept whole; uses the compact card only when the full one does not fit
+        def __init__(self, head, full, compact, gap):
+            super().__init__()
+            self.spaceBefore = gap
+            self.variants = [self._box(head, full), self._box(head, compact)]
+            self.cur = self.variants[0]
+
+        @staticmethod
+        def _box(head, c):
+            t = Table([[head + [c]]], colWidths=[None])
+            t.setStyle(TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                                   ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
+            return t
+
+        def wrap(self, aw, ah):
+            for v in self.variants:
+                w, h = v.wrap(aw, ah)
+                if h <= ah + 0.5:
+                    self.cur = v
+                    return w, h
+            self.cur = self.variants[0]
+            return self.cur.wrap(aw, ah)
+
+        def split(self, aw, ah):
+            return []
+
+        def draw(self):
+            self.cur.drawOn(self.canv, 0, 0)
+
     buf = BytesIO()
     class _Doc(SimpleDocTemplate):
         # the contacts band is drawn right under the last card of each page (see foot below)
@@ -3920,90 +3952,99 @@ def _build_itinerary_pdf_sync(pois, images, traveler_name, plan=None, days=None,
             ]))
             head += [pill, Spacer(1, 5)]
 
-        inside = []
-        cat = CATEGORY_LABELS_IT.get(p.get("category"), "")
-        loc = p.get("town") or ""
-        prov = p.get("province") or ""
-        loc_str = f"{loc} ({prov})" if loc and prov else loc
-        inside.append(Paragraph(f'<font color="#A6634A">{i + 1}.</font> {html.escape(p.get("name", ""))}', h_poi))
-        meta = " · ".join([m for m in [cat, loc_str] if m])
-        if meta:
-            inside.append(Paragraph(meta, small))
-        inside.append(Spacer(1, 4))
-        if p.get("description"):
-            inside.append(Paragraph(p["description"], body))
-            inside.append(Spacer(1, 5))
+        def build_card(compact):
+            inside = []
+            b_st = ParagraphStyle("bc", parent=body, leading=12.3) if compact else body
+            v_st = ParagraphStyle("vc", parent=val, leading=11.3) if compact else val
+            l_st = ParagraphStyle("lc", parent=label, leading=11.3) if compact else label
+            sp = 0.5 if compact else 1
+            cat = CATEGORY_LABELS_IT.get(p.get("category"), "")
+            loc = p.get("town") or ""
+            prov = p.get("province") or ""
+            loc_str = f"{loc} ({prov})" if loc and prov else loc
+            inside.append(Paragraph(f'<font color="#A6634A">{i + 1}.</font> {html.escape(p.get("name", ""))}', h_poi))
+            meta = " · ".join([m for m in [cat, loc_str] if m])
+            if meta:
+                inside.append(Paragraph(meta, small))
+            inside.append(Spacer(1, 4 * sp))
+            if p.get("description"):
+                inside.append(Paragraph(p["description"], b_st))
+                inside.append(Spacer(1, 5 * sp))
 
-        info_rows = []
+            info_rows = []
 
-        def add_row(lbl, value):
-            if value:
-                info_rows.append([Paragraph(lbl.upper(), label), Paragraph(str(value), val)])
+            def add_row(lbl, value):
+                if value:
+                    info_rows.append([Paragraph(lbl.upper(), l_st), Paragraph(str(value), v_st)])
 
-        add_row("Prezzo", p.get("price"))
-        add_row("Orari", p.get("hours"))
-        add_row("Durata", p.get("duration"))
-        add_row("Sconti", p.get("discount"))
-        gmaps = x.get("url") or \
-            f'https://www.google.com/maps/dir/?api=1&destination={p.get("lat")},{p.get("lng")}'
-        gmaps = html.escape(gmaps, quote=True)
-        add_row("Indicazioni", f'<a href="{gmaps}"><font color="{LINK}"><b><u>Apri in Google Maps</u></b></font></a>')
-        if p.get("ticket_url"):
-            add_row("Biglietti", f'<a href="{html.escape(p["ticket_url"], quote=True)}"><font color="{LINK}"><b><u>Acquista biglietti</u></b></font></a>')
+            add_row("Prezzo", p.get("price"))
+            add_row("Orari", p.get("hours"))
+            add_row("Durata", p.get("duration"))
+            add_row("Sconti", p.get("discount"))
+            gmaps = x.get("url") or \
+                f'https://www.google.com/maps/dir/?api=1&destination={p.get("lat")},{p.get("lng")}'
+            gmaps = html.escape(gmaps, quote=True)
+            add_row("Indicazioni", f'<a href="{gmaps}"><font color="{LINK}"><b><u>Apri in Google Maps</u></b></font></a>')
+            if p.get("ticket_url"):
+                add_row("Biglietti", f'<a href="{html.escape(p["ticket_url"], quote=True)}"><font color="{LINK}"><b><u>Acquista biglietti</u></b></font></a>')
 
-        info_table = None
-        if info_rows:
-            info_table = Table(info_rows, colWidths=[23 * mm, None])
-            info_table.setStyle(TableStyle([
-                ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("TOPPADDING", (0, 0), (-1, -1), 1.5),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
-                ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                ("LINEBELOW", (0, 0), (-1, -2), 0.4, SAND),
-            ]))
+            info_table = None
+            if info_rows:
+                info_table = Table(info_rows, colWidths=[23 * mm, None])
+                info_table.setStyle(TableStyle([
+                    ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                    ("TOPPADDING", (0, 0), (-1, -1), 1.5 * sp),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5 * sp),
+                    ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                    ("LINEBELOW", (0, 0), (-1, -2), 0.4, SAND),
+                ]))
 
-        img_flowable = None
-        img_w = 0
-        img_bytes = images.get(p["id"])
-        if img_bytes:
-            try:
-                ir = ImageReader(BytesIO(img_bytes))
-                iw, ih = ir.getSize()
-                w = 46 * mm
-                h = w * ih / iw
-                if h > 33 * mm:
-                    h = 33 * mm
-                    w = h * iw / ih
-                img_w = w
-                img_flowable = RLImage(BytesIO(img_bytes), width=w, height=h)
-            except Exception:
-                img_flowable = None
+            img_flowable = None
+            img_w = 0
+            img_bytes = images.get(p["id"])
+            if img_bytes:
+                try:
+                    ir = ImageReader(BytesIO(img_bytes))
+                    iw, ih = ir.getSize()
+                    w = (36 if compact else 46) * mm
+                    h = w * ih / iw
+                    if h > (24 if compact else 33) * mm:
+                        h = (24 if compact else 33) * mm
+                        w = h * iw / ih
+                    img_w = w
+                    img_flowable = RLImage(BytesIO(img_bytes), width=w, height=h)
+                except Exception:
+                    img_flowable = None
 
-        if img_flowable:
-            inner = Table(
-                [[img_flowable, info_table or Paragraph("", body)]],
-                colWidths=[img_w + 5 * mm, None],
-            )
-            inner.setStyle(TableStyle([
-                ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("LEFTPADDING", (0, 0), (-1, -1), 0),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-            ]))
-            inside.append(inner)
-        elif info_table:
-            inside.append(info_table)
+            if img_flowable:
+                inner = Table(
+                    [[img_flowable, info_table or Paragraph("", body)]],
+                    colWidths=[img_w + 5 * mm, None],
+                )
+                inner.setStyle(TableStyle([
+                    ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                    ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                    ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                ]))
+                inside.append(inner)
+            elif info_table:
+                inside.append(info_table)
+            return card(inside, pad=7 if compact else 10)
 
         # the gap between cards goes in "space before", which is dropped at the top of a page
         # name and description stay with the heading; the photo and details may go on to the next page
         # when they do not fit, so pages are not left half empty
-        items = head + [card(inside)]
+        # a card that misses the end of the page by a little gets a smaller photo instead of
+        # moving whole to the next page; it is never split
+        gap = 0
         if i:
-            first = items[0]
+            first = head[0] if head else None
+            gap = 12 + (first.style.spaceBefore if isinstance(first, Paragraph) else getattr(first, "spaceBefore", 0) or 0)
             if isinstance(first, Paragraph):
-                first.style = ParagraphStyle(f"gap{i}", parent=first.style, spaceBefore=first.style.spaceBefore + 12)
-            else:
-                first.spaceBefore = 12
-        story.append(KeepTogether(items))
+                first.style = ParagraphStyle(f"gap{i}", parent=first.style, spaceBefore=0)
+            elif first is not None:
+                first.spaceBefore = 0
+        story.append(_Fit(head, build_card(False), build_card(True), gap))
 
     story.append(Spacer(1, 12))
     story.append(card([
