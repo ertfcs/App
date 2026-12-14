@@ -633,6 +633,7 @@ async def startup_event():
         if n_photos:
             logger.info("Attached %d bundled photos to attractions", n_photos)
         n_beach = await apply_beach_photos()
+        n_beach += await apply_beach_photo_replacements()
         if n_beach:
             logger.info("Attached %d bundled photos to beaches", n_beach)
         n_dish = await apply_dish_photos()
@@ -1199,6 +1200,28 @@ async def apply_beach_photos() -> int:
         done.add(beach_id)
         await db.app_meta.update_one({"_id": "beach_photos_seed"}, {"$set": {"done": sorted(done)}}, upsert=True)
     return added
+
+async def apply_beach_photo_replacements() -> int:
+    """Once per beach (beach_photo_replace.json): swap a beach photo for a sharper version of the same picture,
+    only while the beach still shows the exact old photo listed in "replaces"; a photo chosen in the admin is kept."""
+    index = POI_PHOTOS / "beach_photo_replace.json"
+    if not index.exists():
+        return 0
+    done_doc = await db.app_meta.find_one({"_id": "beach_photo_replace"}) or {}
+    done = set(done_doc.get("done", []))
+    changed = 0
+    for beach_id, info in json.loads(index.read_text(encoding="utf-8")).items():
+        if beach_id in done:
+            continue
+        o = await db.beach_overrides.find_one({"id": beach_id}, {"_id": 0, "image": 1}) or {}
+        if o.get("image") in info.get("replaces", []):
+            url = await store_photo_bytes((POI_PHOTOS / info["file"]).read_bytes(), "image/jpeg", info["file"])
+            await db.beach_overrides.update_one({"id": beach_id}, {"$set": {"image": url}})
+            changed += 1
+            logger.info("Replaced the photo of beach %s", beach_id)
+        done.add(beach_id)
+        await db.app_meta.update_one({"_id": "beach_photo_replace"}, {"$set": {"done": sorted(done)}}, upsert=True)
+    return changed
 
 DISH_PHOTOS = ROOT_DIR / "assets" / "dishes" / "photos"
 
