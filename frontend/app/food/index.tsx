@@ -58,7 +58,7 @@ export default function FoodList() {
 
   const renderItem = ({ item }: { item: MergedDish }) => (
     <View style={{ flex: 1, paddingHorizontal: cols > 1 ? 0 : spacing.md }}>
-      <DishCard dish={item} {...dishPhoto(item)} />
+      <DishCard dish={item} {...dishPhoto(item)} compact />
     </View>
   );
 

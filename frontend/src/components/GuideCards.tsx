@@ -4,6 +4,7 @@ import { Photo } from "./Photo";
 import { useTranslation } from "react-i18next";
 
 import { Icon, IconName } from "@/src/components/Icon";
+import { DetailsToggle } from "@/src/components/DetailsToggle";
 import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
 import { analyzeBeach, type Beach } from "@/src/lib/beaches";
@@ -67,10 +68,17 @@ function GuideCard(props: {
   onOpen?: () => void;
   /** Short line under the subtitle (e.g. bathing status). */
   note?: React.ReactNode;
+  /** Shown with rows and tip, hidden while a compact card is closed. */
+  details?: React.ReactNode;
+  /** Long lists: description cut to 3 lines, rows/details/tip behind "Show all details". */
+  compact?: boolean;
 }) {
   const s = useStyles();
   const { colors } = useTheme();
+  const [open, setOpen] = React.useState(false);
+  const shut = !!props.compact && !open;
   const rows = (props.rows ?? []).filter((r) => r.value);
+  const hasMore = rows.length > 0 || !!props.details || !!props.tip;
   const Photo_ = props.onOpen ? Pressable : View;
   return (
     <View style={s.card} testID={props.testID}>
@@ -107,8 +115,9 @@ function GuideCard(props: {
         )}
         {props.sub ? <Text style={s.sub}>{props.sub}</Text> : null}
         {props.note}
-        {props.desc ? <Text style={s.desc}>{props.desc}</Text> : null}
-        {rows.length ? (
+        {props.desc ? <Text style={s.desc} numberOfLines={shut ? 3 : undefined}>{props.desc}</Text> : null}
+        {props.compact && hasMore ? <DetailsToggle open={open} onToggle={() => setOpen((v) => !v)} testID={`${props.testID}-details`} /> : null}
+        {!shut && rows.length ? (
           <View style={s.box}>
             {rows.map((r) => (
               <Text key={r.label} style={s.row}>
@@ -120,8 +129,9 @@ function GuideCard(props: {
             ))}
           </View>
         ) : null}
+        {shut ? null : props.details}
         {props.extra}
-        {props.tip ? (
+        {!shut && props.tip ? (
           <Text style={s.tip}>
             <Text style={s.tipTitle}>💡 {props.tip.title} </Text>
             {props.tip.text}
@@ -134,7 +144,7 @@ function GuideCard(props: {
 }
 
 // ---------------- food
-export function DishCard({ dish: raw, image, credit }: { dish: MergedDish; image?: { uri: string } | number; credit?: string }) {
+export function DishCard({ dish: raw, image, credit, compact }: { dish: MergedDish; image?: { uri: string } | number; credit?: string; compact?: boolean }) {
   const { t, i18n } = useTranslation();
   const dish = localizeDish(raw, i18n.language);
   const s = useStyles();
@@ -151,7 +161,8 @@ export function DishCard({ dish: raw, image, credit }: { dish: MergedDish; image
       title={dish.name}
       sub={dish.region}
       desc={dish.description}
-      extra={
+      compact={compact}
+      details={
         dish.ingredients?.length ? (
           <View style={{ gap: 6 }}>
             <Text style={s.rowLabel}>{t("ui.ex.ingredients")}</Text>
@@ -243,6 +254,7 @@ export function BeachCard({
       sub={`${beach.location} (${beach.prov}) · ${beach.time} · ${beach.dist}`}
       desc={extra?.desc ? `${bl.desc} ${extra.desc}` : bl.desc}
       onOpen={openable ? openBeach : undefined}
+      compact={openable}
       note={bathing ? <BathingLine state={bathing.state} quality={bathing.quality} /> : null}
       rows={[
         { icon: "🧗", label: t("ui.ex.access"), value: bl.access },

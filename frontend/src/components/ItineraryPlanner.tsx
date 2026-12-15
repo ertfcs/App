@@ -255,15 +255,14 @@ export function ItineraryPlanner({
             <Icon
               name={leg.kind === "foot" ? "walk" : "car"}
               size={14}
-              color={leg.tooFar ? colors.error : colors.muted}
+              color={colors.muted}
             />
             <Text
-              style={[s.legTxt, leg.tooFar && { color: colors.error }]}
+              style={s.legTxt}
               testID={`leg-${id}`}
             >
               {fromHome ? `${t("plan.from_home")}: ` : ""}
               {legText(leg)}
-              {leg.tooFar ? ` · ${t("plan.too_far")}` : ""}
             </Text>
           </View>
         ) : null}
@@ -498,6 +497,9 @@ export function ItineraryPlanner({
               </View>
               {st.hours > 9 ? (
                 <Text style={s.warn}>{t("plan.full_day")}</Text>
+              ) : null}
+              {st.legs.some((l) => l?.tooFar) ? (
+                <Text style={s.warn}>{t("plan.too_far_day")}</Text>
               ) : null}
               {SLOTS.map((sl) => {
                 const L = inSlot(d, sl);

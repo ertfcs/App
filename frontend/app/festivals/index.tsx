@@ -10,7 +10,7 @@ import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
 import { upcomingFestivals, Festival, FESTIVAL_COUNT } from "@/src/lib/festivals";
 import { localizeFestival } from "@/src/lib/festivalsI18n";
-import { useLayout } from "@/src/lib/layout";
+import { useHydrated, useLayout } from "@/src/lib/layout";
 
 const CAT_META: Record<Festival["category"], { icon: IconName; label: string }> = {
   religiosa: { icon: "church", label: "Festa religiosa" },
@@ -33,7 +33,13 @@ export default function FestivalsScreen() {
   const s = useStyles();
   const { colors } = useTheme();
   const [filter, setFilter] = useState("all");
-  const all = useMemo(() => upcomingFestivals().map((f) => localizeFestival(f, i18n.language)), [i18n.language]);
+  // "Upcoming" depends on today's date: compute it only in the browser, so the prerendered HTML
+  // (built on another day) never disagrees with the first client render.
+  const hydrated = useHydrated();
+  const all = useMemo(
+    () => (hydrated ? upcomingFestivals().map((f) => localizeFestival(f, i18n.language)) : []),
+    [hydrated, i18n.language],
+  );
   const sorted = useMemo(() => {
     if (filter === "all") return all;
     if (filter === "PA" || filter === "TP") return all.filter((f) => f.province === filter);
@@ -102,7 +108,7 @@ export default function FestivalsScreen() {
             <View style={{ marginHorizontal: -spacing.md }}>
               <ChipRow items={FILTERS.map((f) => ({ ...f, label: f.key === "all" ? t("ui.fest.f_all") : f.key === "sagra" ? t("ui.fest.f_sagre") : f.key === "nazionale" ? t("ui.fest.f_national") : f.label }))} selected={filter} onSelect={setFilter} />
             </View>
-            <Text style={s.introTxt} testID="festivals-count">{t("ui.fest.count", { n: sorted.length })}</Text>
+            <Text style={s.introTxt} testID="festivals-count">{hydrated ? t("ui.fest.count", { n: sorted.length }) : ""}</Text>
           </View>
         }
       />

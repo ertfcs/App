@@ -571,6 +571,10 @@
       "line_ban": "Divieto di balneazione",
       "line_ban_part": "Divieto in un tratto della spiaggia",
       "line_ban_near": "Divieto al punto di controllo più vicino"
+    },
+    "card": {
+      "more": "Mostra tutti i dettagli",
+      "less": "Nascondi dettagli"
     }
   },
   "not_found": {
@@ -702,7 +706,8 @@
     "by_car": "In auto",
     "from_home": "Da casa",
     "too_far": "troppo lontano a piedi",
-    "estimate_note": "Tempi e distanze sono indicativi, calcolati sulle strade. Per guidare usa \"Indicazioni\": apre Google Maps con il traffico."
+    "estimate_note": "Tempi e distanze sono indicativi, calcolati sulle strade. Per guidare usa \"Indicazioni\": apre Google Maps con il traffico.",
+    "too_far_day": "Alcune tappe di questo giorno sono troppo lontane a piedi: per quelle il tempo è calcolato in auto."
   },
   "itins": {
     "title": "I miei itinerari",

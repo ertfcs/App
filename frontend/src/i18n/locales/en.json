@@ -506,6 +506,10 @@
       "line_ban": "Bathing ban",
       "line_ban_part": "Bathing ban on part of the beach",
       "line_ban_near": "Ban at the nearest monitoring point"
+    },
+    "card": {
+      "more": "Show all details",
+      "less": "Hide details"
     }
   },
   "home_new": {
@@ -702,7 +706,8 @@
     "by_car": "By car",
     "from_home": "From the apartment",
     "too_far": "too far to walk",
-    "estimate_note": "Times and distances are approximate, calculated on the roads. To drive, use \"Directions\": it opens Google Maps with live traffic."
+    "estimate_note": "Times and distances are approximate, calculated on the roads. To drive, use \"Directions\": it opens Google Maps with live traffic.",
+    "too_far_day": "Some stops on this day are too far to walk: for those, the time is calculated by car."
   },
   "itins": {
     "title": "My itineraries",

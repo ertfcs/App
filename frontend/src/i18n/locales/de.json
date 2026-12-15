@@ -506,6 +506,10 @@
       "line_ban": "Badeverbot",
       "line_ban_part": "Badeverbot an einem Teil des Strandes",
       "line_ban_near": "Verbot an der nächsten Messstelle"
+    },
+    "card": {
+      "more": "Alle Details anzeigen",
+      "less": "Details ausblenden"
     }
   },
   "home_new": {
@@ -702,7 +706,8 @@
     "by_car": "Mit dem Auto",
     "from_home": "Ab der Wohnung",
     "too_far": "zu weit zu Fuß",
-    "estimate_note": "Zeiten und Entfernungen sind Richtwerte, auf den Straßen berechnet. Zum Fahren „Route“ nutzen: Google Maps mit Verkehr."
+    "estimate_note": "Zeiten und Entfernungen sind Richtwerte, auf den Straßen berechnet. Zum Fahren „Route“ nutzen: Google Maps mit Verkehr.",
+    "too_far_day": "Einige Stopps dieses Tages sind zu Fuß zu weit: Für diese wird die Zeit mit dem Auto berechnet."
   },
   "itins": {
     "title": "Meine Routen",

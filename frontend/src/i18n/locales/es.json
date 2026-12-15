@@ -506,6 +506,10 @@
       "line_ban": "Prohibido el baño",
       "line_ban_part": "Prohibido el baño en un tramo de la playa",
       "line_ban_near": "Prohibición en el punto de control más cercano"
+    },
+    "card": {
+      "more": "Ver todos los detalles",
+      "less": "Ocultar detalles"
     }
   },
   "home_new": {
@@ -702,7 +706,8 @@
     "by_car": "En coche",
     "from_home": "Desde el apartamento",
     "too_far": "demasiado lejos a pie",
-    "estimate_note": "Tiempos y distancias son aproximados, calculados por carretera. Para conducir usa \"Indicaciones\": abre Google Maps con el tráfico."
+    "estimate_note": "Tiempos y distancias son aproximados, calculados por carretera. Para conducir usa \"Indicaciones\": abre Google Maps con el tráfico.",
+    "too_far_day": "Algunas paradas de este día están demasiado lejos a pie: para esas, el tiempo se calcula en coche."
   },
   "itins": {
     "title": "Mis itinerarios",

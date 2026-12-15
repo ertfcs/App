@@ -11,7 +11,7 @@ import { upcomingFestivals } from "@/src/lib/festivals";
 import { localizeFestival } from "@/src/lib/festivalsI18n";
 import { useGuestAccess } from "@/src/lib/guestAccess";
 import { LockedSection, UnlockedNote } from "@/src/components/LockedSection";
-import { useLayout, useScreenSize } from "@/src/lib/layout";
+import { useHydrated, useLayout, useScreenSize } from "@/src/lib/layout";
 import { usePois, isAttraction } from "@/src/lib/queries";
 
 // The four territory guides as colour tiles (soft bohemian palette, readable in both themes).
@@ -29,7 +29,8 @@ export default function ServicesScreen() {
   const s = useStyles();
   const { width } = useScreenSize();
   const { unlocked } = useGuestAccess();
-  const nextFestival = useMemo(() => upcomingFestivals()[0], []);
+  const hydrated = useHydrated(); // date-dependent: browser only, avoids a hydration mismatch
+  const nextFestival = useMemo(() => (hydrated ? upcomingFestivals()[0] : undefined), [hydrated]);
   const { data: pois } = usePois();
   const nPlaces = useMemo(() => (pois ?? []).filter(isAttraction).length, [pois]);
   const wide = width >= 760;
