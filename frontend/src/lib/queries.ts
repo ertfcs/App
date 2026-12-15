@@ -103,10 +103,11 @@ export type Itinerary = {
   cover_image?: string;
 };
 
-export const useProperty = () =>
+/** Description and amenities come back translated in `lang` when a ready translation exists. */
+export const useProperty = (lang = "it") =>
   useQuery({
-    queryKey: ["property"],
-    queryFn: async () => (await api.get<Property>("/property")).data,
+    queryKey: ["property", lang],
+    queryFn: async () => (await api.get<Property>("/property", { params: { lang } })).data,
   });
 
 /** "novembre 2026" / "November 2026": month and year the attraction's information was last updated. */

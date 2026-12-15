@@ -191,6 +191,20 @@ def apply_flat(v: dict, flat: dict) -> dict:
     return out
 
 
+# Ready translations of the host's current texts (assets/owner_i18n.json: lang -> {Italian text: translation}).
+# Used when Claude has not translated the manual (e.g. no API key): every text found there is shown translated,
+# a new or changed text stays in Italian until it is translated.
+OWNER_I18N_FILE = Path(__file__).parent / "assets" / "owner_i18n.json"
+try:
+    OWNER_I18N: dict = json.loads(OWNER_I18N_FILE.read_text(encoding="utf-8"))
+except Exception:  # missing or broken file: Italian as before
+    OWNER_I18N = {}
+
+
+def owner_text(text: str, lang: str) -> str:
+    return (OWNER_I18N.get(lang) or {}).get(text, text)
+
+
 def src_hash(flat: dict) -> str:
     return hashlib.sha256(json.dumps(flat, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
 
@@ -283,9 +297,15 @@ def build_router(db, get_current_admin, guest_code_access: Callable[[str], Await
         translated = "it"
         if lang in LANGS:
             tr = (doc.get("i18n") or {}).get(lang) or {}
-            if tr.get("src") == src_hash(flatten(v)):
+            flat = flatten(v)
+            if tr.get("src") == src_hash(flat):
                 v = apply_flat(v, tr.get("flat") or {})
                 translated = lang
+            else:
+                ready = {k: owner_text(t, lang) for k, t in flat.items() if owner_text(t, lang) != t}
+                if ready:
+                    v = apply_flat(v, ready)
+                    translated = lang
         acc = await guest_code_access(code) if code else None
         if not acc:
             for k in PRIVATE:

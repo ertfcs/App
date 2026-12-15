@@ -70,7 +70,8 @@ function GuideCard(props: {
   note?: React.ReactNode;
   /** Shown with rows and tip, hidden while a compact card is closed. */
   details?: React.ReactNode;
-  /** Long lists: description cut to 3 lines, rows/details/tip behind "Show all details". */
+  /** Long lists: description cut to 3 lines; rows/details/tip behind "Show all details",
+   *  or only on the item's own page when the card opens one (onOpen). */
   compact?: boolean;
 }) {
   const s = useStyles();
@@ -116,7 +117,7 @@ function GuideCard(props: {
         {props.sub ? <Text style={s.sub}>{props.sub}</Text> : null}
         {props.note}
         {props.desc ? <Text style={s.desc} numberOfLines={shut ? 3 : undefined}>{props.desc}</Text> : null}
-        {props.compact && hasMore ? <DetailsToggle open={open} onToggle={() => setOpen((v) => !v)} testID={`${props.testID}-details`} /> : null}
+        {props.compact && hasMore && !props.onOpen ? <DetailsToggle open={open} onToggle={() => setOpen((v) => !v)} testID={`${props.testID}-details`} /> : null}
         {!shut && rows.length ? (
           <View style={s.box}>
             {rows.map((r) => (

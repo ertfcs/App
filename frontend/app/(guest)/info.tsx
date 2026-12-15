@@ -108,8 +108,8 @@ export default function InfoScreen() {
 
         {/* Guest question CTA */}
         <Card style={{ backgroundColor: colors.brandPrimary, borderColor: colors.brandPrimary }}>
-          <Text style={s.ctaTitle}>{t("map_tutorial.badge")}</Text>
-          <Text style={s.ctaDesc}>{t("ai_itinerary.description")}</Text>
+          <Text style={s.ctaTitle}>{t("guest.ask_title")}</Text>
+          <Text style={s.ctaDesc}>{t("guest.ask_text")}</Text>
           <View style={{ marginTop: spacing.md }}>
             <Button testID="ask-question-btn" label={t("guest.ask_btn")} icon="chat-question-outline" variant="secondary" onPress={() => setAskOpen((v) => !v)} />
           </View>

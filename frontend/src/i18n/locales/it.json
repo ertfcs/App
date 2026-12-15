@@ -256,7 +256,9 @@
     "ask_btn": "Fai una domanda",
     "no_faq": "Nessuna FAQ disponibile",
     "info_title": "Info & FAQ",
-    "codes_title": "Codici struttura"
+    "codes_title": "Codici struttura",
+    "ask_title": "Hai una domanda?",
+    "ask_text": "Scrivi a Matteo: la risposta la trovi qui, in «Le mie domande»."
   },
   "reviews": {
     "title": "Le parole dei nostri ospiti",
@@ -468,7 +470,12 @@
       "cat_religiosa": "Festa religiosa",
       "cat_sagra": "Sagra",
       "cat_folklore": "Folklore",
-      "cat_nazionale": "Festività"
+      "cat_nazionale": "Festività",
+      "search_ph": "Cerca paese o festa (Trapani, Trappeto…)",
+      "month_all": "Tutti i mesi",
+      "km": "{{km}} km da casa",
+      "here": "a Trappeto",
+      "none": "Nessuna festa trovata"
     },
     "ex": {
       "free": "Esempio gratuito",

@@ -111,12 +111,12 @@
   "map_page": {
     "kicker": "Explore",
     "title": "Map of wonders",
-    "subtitle": "All the attractions of the provinces of Palermo and Trapani, curated for the guests of Apartment Matteo. Click on the pins for directions.",
+    "subtitle": "All the attractions of the provinces of Palermo and Trapani, curated for the guests of Appartamento Matteo. Click on the pins for directions.",
     "back_home": "Back to home",
     "search_placeholder": "Search attraction, town…",
     "no_results": "No results",
     "directions": "Directions",
-    "house_popup_title": "Apartment Matteo",
+    "house_popup_title": "Appartamento Matteo",
     "categories": {
       "art": "Art & culture",
       "beach": "Beaches",
@@ -172,7 +172,7 @@
     "app_social": "App & Social",
     "cir": "CIR:",
     "cin": "CIN:",
-    "copyright": "© {{year}} Apartment Matteo — Trappeto (PA)"
+    "copyright": "© {{year}} Appartamento Matteo — Trappeto (PA)"
   },
   "souvenir": {
     "badge": "Free gift",
@@ -256,7 +256,9 @@
     "ask_btn": "Ask a question",
     "no_faq": "No FAQ available",
     "info_title": "Info & FAQ",
-    "codes_title": "Property codes"
+    "codes_title": "Property codes",
+    "ask_title": "Got a question?",
+    "ask_text": "Write to Matteo: you'll find the answer here, under “My questions”."
   },
   "reviews": {
     "title": "In our guests' words",
@@ -403,7 +405,12 @@
       "cat_religiosa": "Religious feast",
       "cat_sagra": "Food fair",
       "cat_folklore": "Folklore",
-      "cat_nazionale": "Holiday"
+      "cat_nazionale": "Holiday",
+      "search_ph": "Search town or festival (Trapani, Trappeto…)",
+      "month_all": "All months",
+      "km": "{{km}} km from home",
+      "here": "in Trappeto",
+      "none": "No festivals found"
     },
     "ex": {
       "free": "Free example",

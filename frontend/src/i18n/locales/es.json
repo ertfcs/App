@@ -111,12 +111,12 @@
   "map_page": {
     "kicker": "Explora",
     "title": "Mapa de las maravillas",
-    "subtitle": "Todas las atracciones de las provincias de Palermo y Trapani, seleccionadas para los huéspedes del Apartamento Matteo. Haz clic en los pines para obtener indicaciones.",
+    "subtitle": "Todas las atracciones de las provincias de Palermo y Trapani, seleccionadas para los huéspedes de Appartamento Matteo. Haz clic en los pines para obtener indicaciones.",
     "back_home": "Volver a la casa",
     "search_placeholder": "Buscar atracción, localidad…",
     "no_results": "Sin resultados",
     "directions": "Indicaciones",
-    "house_popup_title": "Apartamento Matteo",
+    "house_popup_title": "Appartamento Matteo",
     "categories": {
       "art": "Arte y cultura",
       "beach": "Playas",
@@ -172,7 +172,7 @@
     "app_social": "App y redes sociales",
     "cir": "CIR:",
     "cin": "CIN:",
-    "copyright": "© {{year}} Apartamento Matteo — Trappeto (PA)"
+    "copyright": "© {{year}} Appartamento Matteo — Trappeto (PA)"
   },
   "souvenir": {
     "badge": "De regalo",
@@ -256,7 +256,9 @@
     "ask_btn": "Haz una pregunta",
     "no_faq": "No hay FAQ",
     "info_title": "Info y FAQ",
-    "codes_title": "Códigos del alojamiento"
+    "codes_title": "Códigos del alojamiento",
+    "ask_title": "¿Tienes una pregunta?",
+    "ask_text": "Escribe a Matteo: encontrarás la respuesta aquí, en «Mis preguntas»."
   },
   "reviews": {
     "title": "Las palabras de nuestros huéspedes",
@@ -403,7 +405,12 @@
       "cat_religiosa": "Fiesta religiosa",
       "cat_sagra": "Feria",
       "cat_folklore": "Folclore",
-      "cat_nazionale": "Festivo"
+      "cat_nazionale": "Festivo",
+      "search_ph": "Busca pueblo o fiesta (Trapani, Trappeto…)",
+      "month_all": "Todos los meses",
+      "km": "a {{km}} km de casa",
+      "here": "en Trappeto",
+      "none": "No se han encontrado fiestas"
     },
     "ex": {
       "free": "Ejemplo gratuito",

@@ -12,7 +12,6 @@ import { useItinerary } from "@/src/lib/itinerary";
 import { useBeaches } from "@/src/lib/beachData";
 import { router } from "expo-router";
 import { isUnesco } from "@/src/lib/themes";
-import { DetailsToggle } from "@/src/components/DetailsToggle";
 
 // Attraction card: photo with badges, description, practical info, tip, "add to itinerary" + map button.
 // `override` lets the free example cards use translated texts and a bundled photo.
@@ -52,9 +51,8 @@ export function PlaceCard({ poi, override, openable }: { poi: Poi; override?: Pl
   const PhotoBox = openable ? Pressable : View;
   const L = (f: keyof Poi & string) => poiText(poi, f, i18n.language);
   const added = has(poi.id);
-  // list cards are compact: description cut to 3 lines, practical info and tip behind a toggle
-  const [expanded, setExpanded] = React.useState(false);
-  const shut = !!openable && !expanded;
+  // list cards are compact: description cut to 3 lines; practical info and tip are on the place page
+  const shut = !!openable;
   const cat = CAT[poi.category] ?? CAT.art;
   const image = override?.image ?? (poi.image_url ? { uri: imgUri(poi.image_url, CARD_PHOTO_WIDTH) } : null);
   const tip = override?.tip ?? L("notes");
@@ -97,9 +95,6 @@ export function PlaceCard({ poi, override, openable }: { poi: Poi; override?: Pl
         ) : null}
         {override?.description ?? L("description") ? <Text style={s.desc} numberOfLines={shut ? 3 : undefined}>{override?.description ?? L("description")}</Text> : null}
 
-        {openable && (shownRows.length || poi.ticket_url || tip) ? (
-          <DetailsToggle open={expanded} onToggle={() => setExpanded((v) => !v)} testID={`place-details-${poi.id}`} />
-        ) : null}
         {!shut && (shownRows.length || poi.ticket_url) ? (
           <View style={s.box}>
             {shownRows.map((r) => (

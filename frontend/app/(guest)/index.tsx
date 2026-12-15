@@ -67,12 +67,12 @@ function PerkRow({ perk, label, onPress }: { perk: Perk; label: string; onPress?
 }
 
 export default function HomeScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const s = useStyles();
   const { colors } = useTheme();
   const qc = useQueryClient();
 
-  const property = useProperty();
+  const property = useProperty(i18n.language);
   const allPhotos = useAllPhotos();
   const availability = useAvailability();
 

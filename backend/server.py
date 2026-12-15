@@ -927,7 +927,7 @@ async def me(user: str = Depends(get_current_admin)):
 # Property info (static for now)
 # ============================================================
 @api.get("/property")
-async def get_property():
+async def get_property(lang: str = "it"):
     info = await db.settings.find_one({"_id": "property"})
     if not info:
         info = {
@@ -944,6 +944,10 @@ async def get_property():
         }
         await db.settings.insert_one(info)
     info.pop("_id", None)
+    lang = (lang or "it")[:2].lower()
+    if lang != "it":  # the host writes in Italian; ready translations from assets/owner_i18n.json
+        info["description"] = owner_text(info.get("description") or "", lang)
+        info["amenities"] = [owner_text(a, lang) for a in info.get("amenities") or []]
     return info
 
 
@@ -6607,7 +6611,7 @@ async def admin_reply(qid: str, body: ThreadReplyIn, _: str = Depends(get_curren
 # Mount router + CORS
 # ============================================================
 # House manual for guests (Info → "Manuale della casa"; admin → "Manuale ospiti")
-from house_manual import build_router as _manual_router  # noqa: E402
+from house_manual import build_router as _manual_router, owner_text  # noqa: E402
 _manual = _manual_router(db, get_current_admin, guest_code_access, LlmChat, UserMessage, lambda: now_utc().isoformat())
 api.include_router(_manual)
 
