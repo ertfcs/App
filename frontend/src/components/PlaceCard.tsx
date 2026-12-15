@@ -51,7 +51,8 @@ export function PlaceCard({ poi, override, openable }: { poi: Poi; override?: Pl
   const PhotoBox = openable ? Pressable : View;
   const L = (f: keyof Poi & string) => poiText(poi, f, i18n.language);
   const added = has(poi.id);
-  // list cards are compact: description cut to 3 lines; practical info and tip are on the place page
+  // list cards: description cut to 3 lines; hours, price, tickets and tip always shown,
+  // "how to get there" and discounts only on the place page
   const shut = !!openable;
   const cat = CAT[poi.category] ?? CAT.art;
   const image = override?.image ?? (poi.image_url ? { uri: imgUri(poi.image_url, CARD_PHOTO_WIDTH) } : null);
@@ -64,7 +65,8 @@ export function PlaceCard({ poi, override, openable }: { poi: Poi; override?: Pl
     { key: "d", parts: [{ icon: "🏷️", label: t("ui.ex.discounts"), value: L("discount") }] },
     { key: "m", parts: [{ icon: "🚗", label: t("ui.place.how_to"), value: L("how_to") }] },
   ];
-  const shownRows = rows.map((r) => ({ ...r, parts: r.parts.filter((p) => p.value) })).filter((r) => r.parts.length);
+  const listRows = shut ? rows.filter((r) => r.key === "h" || r.key === "dp") : rows;
+  const shownRows = listRows.map((r) => ({ ...r, parts: r.parts.filter((p) => p.value) })).filter((r) => r.parts.length);
 
   return (
     <View style={s.card} testID={`place-${poi.id}`}>
@@ -95,7 +97,7 @@ export function PlaceCard({ poi, override, openable }: { poi: Poi; override?: Pl
         ) : null}
         {override?.description ?? L("description") ? <Text style={s.desc} numberOfLines={shut ? 3 : undefined}>{override?.description ?? L("description")}</Text> : null}
 
-        {!shut && (shownRows.length || poi.ticket_url) ? (
+        {shownRows.length || poi.ticket_url ? (
           <View style={s.box}>
             {shownRows.map((r) => (
               <Text key={r.key} style={s.row}>
@@ -125,7 +127,7 @@ export function PlaceCard({ poi, override, openable }: { poi: Poi; override?: Pl
           </View>
         ) : null}
 
-        {!shut && tip ? (
+        {tip ? (
           <Text style={s.tip}>
             <Text style={s.tipTitle}>💡 {override?.tip ? t("ui.ex.tip") : t("ui.place.note")} </Text>
             {tip}

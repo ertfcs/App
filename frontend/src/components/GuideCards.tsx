@@ -47,7 +47,8 @@ function BathingLine({ state, quality }: { state: BathingState; quality: string 
 // Food and beach cards with the same look as the attraction cards (PlaceCard).
 
 type Badge = { text: string; kind?: "light" | "star" };
-type Row = { icon: string; label: string; value?: React.ReactNode };
+// essential: still shown on a compact list card that opens its own page (the rest is on that page)
+type Row = { icon: string; label: string; value?: React.ReactNode; essential?: boolean };
 
 function GuideCard(props: {
   testID: string;
@@ -118,9 +119,9 @@ function GuideCard(props: {
         {props.note}
         {props.desc ? <Text style={s.desc} numberOfLines={shut ? 3 : undefined}>{props.desc}</Text> : null}
         {props.compact && hasMore && !props.onOpen ? <DetailsToggle open={open} onToggle={() => setOpen((v) => !v)} testID={`${props.testID}-details`} /> : null}
-        {!shut && rows.length ? (
+        {(shut ? rows.filter((r) => r.essential) : rows).length ? (
           <View style={s.box}>
-            {rows.map((r) => (
+            {(shut ? rows.filter((r) => r.essential) : rows).map((r) => (
               <Text key={r.label} style={s.row}>
                 <Text style={s.rowLabel}>
                   {r.icon} {r.label}:{" "}
@@ -132,7 +133,7 @@ function GuideCard(props: {
         ) : null}
         {shut ? null : props.details}
         {props.extra}
-        {!shut && props.tip ? (
+        {(!shut || props.onOpen) && props.tip ? (
           <Text style={s.tip}>
             <Text style={s.tipTitle}>💡 {props.tip.title} </Text>
             {props.tip.text}
@@ -258,12 +259,12 @@ export function BeachCard({
       compact={openable}
       note={bathing ? <BathingLine state={bathing.state} quality={bathing.quality} /> : null}
       rows={[
-        { icon: "🧗", label: t("ui.ex.access"), value: bl.access },
-        { icon: "🌊", label: t("ui.ex.seabed"), value: bl.seabed },
+        { icon: "🧗", label: t("ui.ex.access"), value: bl.access, essential: true },
+        { icon: "🌊", label: t("ui.ex.seabed"), value: bl.seabed, essential: true },
         { icon: "👥", label: t("ui.ex.crowd"), value: bl.crowd },
         { icon: "🍹", label: t("ui.ex.food"), value: bl.food },
-        { icon: "✅", label: t("ui.beaches.services"), value: services.join(" · ") },
-        { icon: "🅿️", label: t("ui.ex.parking"), value: `${parking} — ${bl.parking_info}` },
+        { icon: "✅", label: t("ui.beaches.services"), value: services.join(" · "), essential: true },
+        { icon: "🅿️", label: t("ui.ex.parking"), value: `${parking} — ${bl.parking_info}`, essential: true },
         { icon: "🚗", label: t("ui.place.how_to"), value: extra?.howTo },
       ]}
       tip={extra?.tip ? { title: t("ui.ex.tip"), text: extra.tip } : bl.tips ? { title: t("ui.place.note"), text: bl.tips } : undefined}
