@@ -9854,7 +9854,7 @@
                 "category": "Monumenti",
                 "star": true,
                 "desc": "La maestosa fortezza bianca su Zámocká 2 che domina la città e il Danubio.",
-                "hours": "Giardini 08:00-22:00; Museo 10:00-18:00 (29 Dic aperto)",
+                "hours": "Cortili e giardini 08:00–22:00; museo mer–lun 10:00–18:00, chiuso il martedì (il 29/12 è chiuso)",
                 "duration": "1.5 - 2 ore",
                 "price": "Giardini Gratis; Museo €14",
                 "transit": "🚌 Filobus 44 o 47 Fermata Hrad (oppure 15 min a piedi in salita)",
@@ -9959,7 +9959,7 @@
                 "category": "Monumenti",
                 "star": false,
                 "desc": "Salotto centrale della Città Vecchia con la Fontana di Rolando, il Municipio Vecchio e i caffè storici.",
-                "hours": "Piazza 24/7; Museo Municipio 10:00-17:00",
+                "hours": "Piazza sempre aperta; mercatino di Natale fino al 3 gennaio (di solito 10–22); museo del Municipio 10:00–17:00",
                 "duration": "1 ora",
                 "price": "Piazza gratis; Museo ~€8",
                 "transit": "🚶 Centro Storico Pedonale (Hlavné námestie)",
@@ -11201,7 +11201,7 @@
                                 "startTime": "18:15",
                                 "durationMin": 85,
                                 "time": "18:15 - 19:40",
-                                "notes": "Caffè e dolce come merenda dopo le terme, tra stucchi dorati e lampadari. ⚠️ Prenotare il tavolo per 6 alle 18:15. Arrivo 18:06: 9 min di margine.",
+                                "notes": "Caffè e dolce come merenda dopo le terme, tra stucchi dorati e lampadari. ⚠️ Prenotare subito il tavolo per 6 alle 18:15 sul sito newyorkcafe.hu: consigliano 2–3 settimane di anticipo. Arrivo 18:06: 9 min di margine.",
                                 "transitFromPrev": "17:45 ➔ 18:06 • 🚶 1 min a piedi + 🚇 M1 (direzione Vörösmarty tér) 5 fermate + 🚋 Tram 4 o 6 2 fermate + 🚶 2 min a piedi",
                                 "travelMinFromPrev": 21,
                                 "booking": {
@@ -11323,7 +11323,7 @@
                                 "startTime": "13:30",
                                 "durationMin": 10,
                                 "time": "13:30 - 13:40",
-                                "notes": "Vecchio Municipio (Stará radnica) e fontana di Rolando. Il mercatino di Natale di solito finisce verso il 23/12.",
+                                "notes": "Vecchio Municipio (Stará radnica) e fontana di Rolando. Il mercatino di Natale è aperto fino al 3 gennaio (di solito 10–22): il 29 lo trovate ancora.",
                                 "transitFromPrev": "13:25 ➔ 13:30 • 🚶 5 min a piedi",
                                 "travelMinFromPrev": 5,
                                 "isTransit": false
@@ -11347,7 +11347,7 @@
                                 "startTime": "14:04",
                                 "durationMin": 56,
                                 "time": "14:04 - 15:00",
-                                "notes": "Cortili, giardino barocco (Hradná záhrada) e terrazze gratis: vista sul Danubio, sul ponte UFO e verso Austria e Ungheria. Museo interno a pagamento (orari del 29, martedì, da verificare).",
+                                "notes": "Cortili, giardino barocco (Hradná záhrada) e terrazze gratis, aperti 8–22: vista sul Danubio, sul ponte UFO e verso Austria e Ungheria. Il museo interno il martedì è chiuso, quindi il 29 non si visita.",
                                 "transitFromPrev": "13:45 ➔ 14:04 • 🚶 19 min a piedi",
                                 "travelMinFromPrev": 19,
                                 "isTransit": false
@@ -11659,6 +11659,22 @@
                 saveState();
             } catch (e) {
                 console.warn('Errore aggiornamento cibi v2:', e);
+            }
+        }
+
+        const ATTRACTIONS_V5_KEY = 'tour_natale_2026_attractions_v5';
+        function applyAttractionsV5Once() {
+            try {
+                if (localStorage.getItem(ATTRACTIONS_V5_KEY) === '1') return;
+                ['bts-1', 'bts-8'].forEach(id => {
+                    const def = DEFAULT_ATTRACTIONS.find(a => a.id === id);
+                    const cur = (state.attractions || []).find(a => a && a.id === id);
+                    if (def && cur) cur.hours = def.hours;
+                });
+                localStorage.setItem(ATTRACTIONS_V5_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento attrazioni v5:', e);
             }
         }
 
@@ -12001,6 +12017,21 @@
                 saveState();
             } catch (e) {
                 console.warn('Errore aggiornamento itinerario v17:', e);
+            }
+        }
+
+
+        // Aggiornamento una tantum v18 dell'itinerario
+        // (orario di partenza e arrivo, linea con direzione e fermate, minuti a piedi).
+        const ITINERARY_V18_KEY = 'tour_natale_2026_itinerary_v18';
+        function applyItineraryV18Once() {
+            try {
+                if (localStorage.getItem(ITINERARY_V18_KEY) === '1') return;
+                state.itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+                localStorage.setItem(ITINERARY_V18_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento itinerario v18:', e);
             }
         }
 
@@ -13913,6 +13944,7 @@
                 applyItineraryV15Once();
                 applyItineraryV16Once();
                 applyItineraryV17Once();
+                applyItineraryV18Once();
                 applyLogisticsV2Once();
                 applyOutboundTimesOnce();
                 applyReturnTimesOnce();
@@ -13923,6 +13955,7 @@
                 applyResearchedPricesOnce();
                 applyBastionPriceOnce();
                 applyAttractionsV4Once();
+                applyAttractionsV5Once();
                 applyFoodsV2Once();
                 applyNewPhotosOnce();
                 renderOverview();
