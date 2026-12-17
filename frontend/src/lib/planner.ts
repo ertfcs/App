@@ -22,6 +22,8 @@ const WALK_ALWAYS_M = 1000; // shorter than this, nobody takes the car
 const WALK_MAX_M = 3500; // longer than this, walking is not a sensible plan
 const PARKING_S = 10 * 60;
 const ZONE_KM = 15;
+const MORNING_HOURS = 4; // roughly 9:00–13:00
+const DAY_HOURS = 8; // morning + afternoon
 
 /** Visit length in hours from the free text of the place card ("1–2 ore", "Mezza giornata", "30 minuti"). */
 export function visitHours(text?: string): number {
@@ -81,8 +83,31 @@ export function makeTravel(routes: Routes | null | undefined, places: Record<str
 
 type Travel = ReturnType<typeof makeTravel>;
 
-/** One tour through the places starting at `from`: nearest place first, then crossings removed (2-opt). */
+/** One tour through the places starting at `from`: the best order for up to 8 places, else nearest place first, then crossings removed (2-opt). */
 function tour(ids: string[], from: string, cost: (a: string, b: string) => number): string[] {
+  // up to 8 places: every order is tried and the one with the least travel wins (no zig-zag)
+  if (ids.length > 1 && ids.length <= 8) {
+    const n = ids.length;
+    const start = ids.map((x) => cost(from, x));
+    const c = ids.map((a) => ids.map((b) => cost(a, b)));
+    let best = Infinity;
+    let bestPath: number[] = [];
+    const path: number[] = [];
+    const used = new Array(n).fill(false);
+    const go = (sum: number) => {
+      if (sum >= best - 1e-6) return;
+      if (path.length === n) { best = sum; bestPath = path.slice(); return; }
+      const last = path[path.length - 1];
+      for (let i = 0; i < n; i++) {
+        if (used[i]) continue;
+        used[i] = true; path.push(i);
+        go(sum + (last === undefined ? start[i] : c[last][i]));
+        path.pop(); used[i] = false;
+      }
+    };
+    go(0);
+    return bestPath.map((i) => ids[i]);
+  }
   const out: string[] = [];
   let cur = from;
   const rest = ids.slice();
@@ -151,7 +176,14 @@ export function smartPlan(ids: string[], days: number, places: Record<string, Pl
     }
     zones.splice(0, 1, A, B);
   }
+  // a day is split only when it does not fit: about 8 hours of visits and moves between the places
+  const load = (g: string[]) => {
+    const r = tour(g, g[0], cost);
+    return H(g) + r.reduce((a, id, i) => a + (i ? cost(r[i - 1], id) : 0), 0) / 3600;
+  };
   while (zones.length < days) {
+    zones.sort((a, b) => load(b) - load(a));
+    if (load(zones[0]) <= DAY_HOURS) break;
     const n = zones.length;
     splitHeaviest();
     if (zones.length === n) break;
@@ -184,14 +216,16 @@ export function smartPlan(ids: string[], days: number, places: Record<string, Pl
     r = r.filter((x) => !evening.includes(x));
     r = [...r, ...tour(evening, r.length ? r[r.length - 1] : "home", cost)];
     const daytime = r.filter((x) => !evening.includes(x));
-    const tot = daytime.reduce((a, id) => a + visitHours(places[id]?.duration), 0);
+    // the morning fills first (about 4 hours of visits and moves); what does not fit goes to the afternoon
     let t = 0;
-    for (const id of daytime) {
-      const h = visitHours(places[id]?.duration);
+    let afternoon = false;
+    daytime.forEach((id, i) => {
+      const h = visitHours(places[id]?.duration) + (i ? cost(daytime[i - 1], id) / 3600 : 0);
       const best = places[id]?.best_time;
-      plan[id] = { d, s: best === "morning" ? "m" : best === "afternoon" ? "p" : t + h / 2 <= tot / 2 + 0.01 ? "m" : "p" };
+      if (!afternoon && t > 0 && t + h > MORNING_HOURS + 0.25) afternoon = true;
+      plan[id] = { d, s: best === "morning" ? "m" : best === "afternoon" ? "p" : afternoon ? "p" : "m" };
       t += h;
-    }
+    });
     for (const id of r) if (evening.includes(id)) plan[id] = { d, s: "s" };
     // keep the tour order inside each time of day
     for (const s of SLOTS) order.push(...r.filter((id) => plan[id]?.s === s));
