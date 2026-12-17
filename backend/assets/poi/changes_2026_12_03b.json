@@ -1,0 +1,30 @@
+{
+ "date": "2026-12-03b",
+ "rename": {
+  "Real Casina di Caccia (Ficuzza)": {
+   "new": "Real Casina di Caccia e Bosco della Ficuzza",
+   "lat": 37.872,
+   "lng": 13.4093,
+   "category": "nature",
+   "old": {
+    "description": "Palazzina di caccia di Ferdinando di Borbone ai piedi della Rocca Busambra. Intorno si estende il grande Bosco della Ficuzza.",
+    "hours": "Di solito mattina e primo pomeriggio, aperture variabili",
+    "price": "Circa €5",
+    "duration": "1 ora",
+    "how_to": "🚗 In auto da Trappeto circa 55 min (circa 55 km)",
+    "notes": "Abbinala a una passeggiata nel bosco.",
+    "maps_query": "Real Casina di Caccia (Ficuzza), Corleone, Sicilia",
+    "to_verify": [
+     "hours",
+     "how_to",
+     "price"
+    ],
+    "must_see": false
+   },
+   "old_default": "Palazzina borbonica ai margini del bosco, mercatini nel weekend."
+  }
+ },
+ "remove": [
+  "Bosco della Ficuzza"
+ ]
+}

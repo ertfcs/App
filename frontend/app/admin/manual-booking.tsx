@@ -6,7 +6,7 @@ import { useQueryClient } from "@tanstack/react-query";
 
 import { Header } from "@/src/components/Header";
 import { Card, Field, Button, SectionTitle, Loading, ChipRow, useToast } from "@/src/components/ui";
-import { DateField } from "@/src/components/DateField";
+import { DateField } from "@/src/components/CalendarLazy";
 import { makeStyles } from "@/src/theme";
 import { fonts, spacing } from "@/src/lib/typography";
 import { useAuth } from "@/src/lib/auth";

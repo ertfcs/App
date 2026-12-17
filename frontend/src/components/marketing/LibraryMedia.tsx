@@ -7,7 +7,7 @@ import { Button, useToast } from "@/src/components/ui";
 import { Icon } from "@/src/components/Icon";
 import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
-import { api } from "@/src/lib/api";
+import { api, mediaUri } from "@/src/lib/api";
 import { usePhotos } from "@/src/lib/queries";
 
 // Per-post media tools: AI image (based on a real gallery photo if chosen) and real photos to attach.
@@ -56,7 +56,7 @@ export function LibraryMedia({ item }: { item: any }) {
       {item.image ? <Image source={{ uri: item.image }} style={s.ai} contentFit="cover" testID={`mkt-img-${item.id}`} /> : null}
       {attached.length ? (
         <View style={s.thumbs}>
-          {attached.map((p) => <Image key={p.id} source={{ uri: p.data_url }} style={s.thumb} contentFit="cover" />)}
+          {attached.map((p) => <Image key={p.id} source={{ uri: mediaUri(p.data_url) }} style={s.thumb} contentFit="cover" />)}
         </View>
       ) : null}
       <View style={s.row}>
@@ -79,7 +79,7 @@ export function LibraryMedia({ item }: { item: any }) {
                 const on = sel.includes(p.id);
                 return (
                   <Pressable key={p.id} testID={`attach-photo-${p.id}`} onPress={() => setSel((v) => (on ? v.filter((x) => x !== p.id) : [...v, p.id]))} style={[s.cell, on && { borderColor: colors.brandPrimary }]}>
-                    <Image source={{ uri: p.data_url }} style={{ width: "100%", height: "100%" }} contentFit="cover" />
+                    <Image source={{ uri: mediaUri(p.data_url) }} style={{ width: "100%", height: "100%" }} contentFit="cover" />
                   </Pressable>
                 );
               })}

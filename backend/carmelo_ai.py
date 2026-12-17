@@ -18,23 +18,20 @@ import json
 import logging
 from typing import Dict, List, Optional, Tuple
 
-from emergentintegrations.llm.chat import LlmChat, UserMessage, TextDelta, StreamDone
+from llm_client import LlmChat, UserMessage, TextDelta, StreamDone
 
 logger = logging.getLogger("carmelo")
 
 # ============================================================
 # Modelli disponibili
 # ============================================================
+# Solo Claude (chiave propria ANTHROPIC_API_KEY, modello in CLAUDE_MODEL).
 MODELS = {
-    "claude": ("anthropic", "claude-sonnet-4-5-20250929"),
-    "openai": ("openai", "gpt-4o"),
-    "gemini": ("gemini", "gemini-2.5-flash"),
+    "claude": ("anthropic", "claude"),
 }
 
 MODEL_LABELS = {
-    "claude": "Claude Sonnet 4.5",
-    "openai": "GPT-4o",
-    "gemini": "Gemini 2.5 Flash",
+    "claude": "Claude",
 }
 
 
@@ -44,7 +41,7 @@ def resolve_models(selection: Optional[List[str]] | Optional[str]) -> List[str]:
         return ["claude"]
     if isinstance(selection, str):
         if selection == "all":
-            return ["claude", "openai", "gemini"]
+            return ["claude"]
         selection = [selection]
     out = [m for m in selection if m in MODELS]
     return out or ["claude"]
@@ -74,8 +71,8 @@ Ridotto 18-25 anni UE nei musei statali. Gratis prima domenica del mese in molti
   Orari lun-sab 8:30-16:30, dom e festivi 8:30-12:30 (verificare chiusure infrasettimanali).
 - **Teatro Massimo** — Piazza Verdi. Visita guidata (40 min) 14 € intero, 7 € under 26, famiglia 36 €.
   9:30-18:00 (apr-ott fino alle 19:00).
-- **Quattro Canti e Piazza Pretoria** — GRATIS, sempre accessibili.
-  Fontana Pretoria visibile dalla piazza. Bellissimi al tramonto.
+- **Quattro Canti** — GRATIS, sempre accessibili. Bellissimi al tramonto.
+- **Piazza Pretoria e Fontana Pretoria** — GRATIS, a due passi dai Quattro Canti. Fontana visibile dalla piazza.
 - **Mercato di Ballarò** — Via Ballarò. GRATIS. Mattina 7:00-14:00 lun-sab.
   Street food: panelle, sfincione, arancine, frittola.
 - **Mercato della Vucciria** — Piazza Caracciolo. Di giorno è un mercato modesto;

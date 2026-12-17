@@ -34,7 +34,7 @@ POI_TICKETS = {
     },
     "Duomo di Cefalù": {
         "price": "Chiesa gratis · Itinerario completo €13 · Torri e tetti €10 · Tesoro e chiostro €10",
-        "notes": "I biglietti includono l'Osterio Magno.",
+        "notes": "L'Osterio Magno è incluso in tutti e tre gli itinerari a pagamento; si può visitare anche da solo con un biglietto da €2.",
     },
     "La Rocca di Cefalù": {
         "price": "€5 (6–14 anni e over 65 €2,50)",
@@ -63,10 +63,10 @@ POI_TICKETS = {
         "ticket_url": "https://parchiarcheologici.regione.sicilia.it/selinunte-cave-cusa-pantelleria/biglietti/",
         "duration": "mezza giornata",
     },
-    "Cave di Cusa": {"price": "€2 (ridotto €1)", "hours": "Ora legale 9:00–19:00 (biglietteria fino alle 18:00)", "discount": FREE_SUNDAY},
+    "Cave di Cusa": {"price": "€2 (ridotto €1)", "hours": "Ora legale 9:00–19:00 (biglietteria fino alle 18:00) · in inverno orario ridotto: verificalo sul sito ufficiale prima di andare", "discount": FREE_SUNDAY},
     "Museo del Satiro Danzante": {"price": "€8 (ridotto €4)", "discount": FREE_SUNDAY},
-    "Area archeologica di Solunto": {"price": "€6 (ridotto €3)", "discount": FREE_SUNDAY},
-    "Himera - Parco archeologico": {"price": "€6 (ridotto €3)", "discount": FREE_SUNDAY},
+    "Scavi di Solunto": {"price": "€6 (ridotto €3)", "discount": FREE_SUNDAY},
+    "Scavi di Himera": {"price": "€6 (ridotto €3)", "discount": FREE_SUNDAY},
     "Palazzo Abatellis (Galleria Regionale)": {"price": "€10", "discount": FREE_SUNDAY},
     "Museo Archeologico Salinas": {"price": "€8", "discount": FREE_SUNDAY},
     "Palazzo della Zisa": {"price": "€8", "discount": FREE_SUNDAY},
@@ -116,8 +116,8 @@ POI_TICKETS = {
         "hours": "10:00–18:00; dal 1 maggio al 31 agosto 10:00–20:00",
         "ticket_url": "https://www.liveticket.it/grottamangiapane",
     },
-    "Spiaggia di Scopello e Faraglioni": {
-        "notes": "Da fine settembre 2026 la Tonnara di Scopello non accoglie visitatori e la balneazione ai Faraglioni è vietata da ordinanza: verificare prima di andare.",
+    "Faraglioni di Scopello": {
+        "notes": "Da fine settembre 2026 la Tonnara di Scopello è chiusa al pubblico; per il bagno ai Faraglioni potrebbero esserci divieti: verifica con il Comune o la Capitaneria prima di andare.",
     },
 }
 

@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { View, Text } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
-import { Calendar } from "react-native-calendars";
+import { Calendar } from "@/src/components/CalendarLazy";
 import { router } from "expo-router";
 import { useQueryClient } from "@tanstack/react-query";
 
