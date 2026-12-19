@@ -8,7 +8,7 @@ import { Button } from "@/src/components/ui";
 import { Icon, IconName } from "@/src/components/Icon";
 import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
-import { usePois, Poi , poiText, useItineraries } from "@/src/lib/queries";
+import { usePois, Poi , poiText } from "@/src/lib/queries";
 import { useItinerary } from "@/src/lib/itinerary";
 import { ItinerarySwitcher } from "@/src/components/ItinerarySwitcher";
 import { ItineraryPlanner } from "@/src/components/ItineraryPlanner";
@@ -26,17 +26,15 @@ const CAT_TINT: Record<string, (c: any) => string> = {
 export default function MapScreen() {
   const layout = useLayout();
   const { t, i18n } = useTranslation();
-  const suggested = useItineraries(i18n.language);
   const s = useStyles();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const pois = usePois();
   const { toggle, has, ids } = useItinerary();
-  // Two tabs once Matteo has published suggested itineraries: the guest's own, and his. Until the guest
-  // picks one, it opens on their own itinerary if it has stops, otherwise on Matteo's tips.
-  const hasTips = (suggested.data ?? []).length > 0;
+  // Two tabs: the guest's own itinerary, and Matteo's guides (his brochures and any itineraries he publishes).
+  // Until the guest picks one, it opens on their own itinerary if it has stops, otherwise on Matteo's guides.
   const [tab, setTab] = useState<"mine" | "tips" | null>(null);
-  const shown = !hasTips ? "mine" : tab ?? (ids.length ? "mine" : "tips");
+  const shown = tab ?? (ids.length ? "mine" : "tips");
 
   const access = useGuestAccess();
   const unlocked = access.unlocked;
@@ -55,7 +53,6 @@ export default function MapScreen() {
     <View style={s.screen}>
       <Header title={t("guest.map_title")} kicker={t("guest.map_kicker")} />
       <ScrollView contentContainerStyle={[{ padding: spacing.md, paddingBottom: insets.bottom + 24, gap: spacing.md }, layout.content]} showsVerticalScrollIndicator={false}>
-        {hasTips ? (
           <View style={s.seg} accessibilityRole="tablist">
             {(["mine", "tips"] as const).map((k) => (
               <Pressable
@@ -71,10 +68,9 @@ export default function MapScreen() {
               </Pressable>
             ))}
           </View>
-        ) : null}
 
-        {/* Matteo's suggested itineraries (only once he has published some) */}
-        {hasTips && shown === "tips" ? (
+        {/* Matteo's guides: brochures and suggested itineraries */}
+        {shown === "tips" ? (
           <>
             <View style={{ gap: 4 }}>
               <Text style={s.kicker}>{t("itin.suggested_kicker")}</Text>
@@ -86,7 +82,7 @@ export default function MapScreen() {
 
         {/* The guest's own itinerary */}
         {shown === "mine" ? (
-        <View style={[s.createCard, hasTips && { marginTop: 0 }]} testID="create-itinerary">
+        <View style={[s.createCard, { marginTop: 0 }]} testID="create-itinerary">
           <Text style={s.kicker}>{t("itin.create_kicker")}</Text>
           <Text style={s.h2}>{t("itin.create_title")}</Text>
           {/* beaches have their own section, so they get their own button */}

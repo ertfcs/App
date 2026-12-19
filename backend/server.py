@@ -2989,6 +2989,21 @@ async def submit_guest_question(body: GuestQuestionIn, request: Request):
 # ============================================================
 # PUBLIC: itineraries library
 # ============================================================
+# Matteo's brochures (UNESCO Palermo, archaeological sites): free PDFs shown with his itineraries.
+BROCHURE_DIR = ROOT_DIR / "assets" / "brochures"
+BROCHURES = {"palermo-arabo-normanna": "Palermo arabo-normanna - Appartamento Matteo.pdf",
+             "sicilia-antica": "Sicilia antica - Appartamento Matteo.pdf"}
+
+
+@api.get("/brochures/{slug}.pdf")
+async def get_brochure(slug: str):
+    if slug not in BROCHURES:
+        raise HTTPException(404, "Brochure non trovata")
+    return FileResponse(path=str(BROCHURE_DIR / f"{slug}.pdf"), media_type="application/pdf",
+                        headers={"Content-Disposition": f'inline; filename="{BROCHURES[slug]}"',
+                                 "Cache-Control": "public, max-age=3600"})
+
+
 @api.get("/itineraries")
 async def list_public_itineraries(lang: str = "it"):
     cur = db.carmelo_itineraries.find(
