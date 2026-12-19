@@ -6,15 +6,16 @@ import { Icon } from "./Icon";
 import { useToast } from "./ui";
 import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
-import { useItineraries } from "@/src/lib/queries";
+import { useItineraries, useBrochures, Brochure } from "@/src/lib/queries";
 import { API_BASE } from "@/src/lib/api";
 import i18n from "@/src/i18n";
 
-// Matteo's brochures: free PDFs (Italian), served by the backend from backend/assets/brochures.
-const BROCHURES = [
-  { slug: "palermo-arabo-normanna", title: "Palermo arabo-normanna", key: "unesco", pages: 15, cover: require("../../assets/images/brochures/palermo-arabo-normanna.jpg") },
-  { slug: "sicilia-antica", title: "Sicilia antica", key: "archeo", pages: 13, cover: require("../../assets/images/brochures/sicilia-antica.jpg") },
-];
+// Matteo's brochures (Italian PDFs served by the backend); he picks in the admin who can open them.
+export const BROCHURE_COVERS: Record<string, any> = {
+  "palermo-arabo-normanna": require("../../assets/images/brochures/palermo-arabo-normanna.jpg"),
+  "sicilia-antica": require("../../assets/images/brochures/sicilia-antica.jpg"),
+};
+const BROCHURE_KEY: Record<string, string> = { "palermo-arabo-normanna": "unesco", "sicilia-antica": "archeo" };
 
 // Public library of ready-made itineraries curated by Matteo (PDF downloads), after his brochures.
 export function SuggestedItineraries({ code, hideTitle }: { code: string; hideTitle?: boolean }) {
@@ -24,7 +25,14 @@ export function SuggestedItineraries({ code, hideTitle }: { code: string; hideTi
   const toast = useToast();
   const list = useItineraries(i18n.language);
   const items = list.data ?? [];
+  const brochures = (useBrochures().data ?? []).filter((b) => BROCHURE_KEY[b.slug]);
   const lang = (i18n.language || "it").slice(0, 2);
+
+  const openBrochure = (b: Brochure) => {
+    if (b.visibility === "code_only" && !code) return toast.show(t("guest.code_required"), "error");
+    const q = code ? `?code=${encodeURIComponent(code)}` : "";
+    Linking.openURL(`${API_BASE}/brochures/${b.slug}.pdf${q}`).catch(() => {});
+  };
 
   const download = (it: any) => {
     if (!it.has_pdf) return;
@@ -36,25 +44,28 @@ export function SuggestedItineraries({ code, hideTitle }: { code: string; hideTi
   return (
     <View style={{ gap: spacing.sm }} testID="suggested-itineraries">
       {hideTitle ? null : <Text style={s.title}>{t("guest.suggested_title")}</Text>}
-      {BROCHURES.map((b) => (
+      {brochures.map((b) => (
         <Pressable
           key={b.slug}
           testID={`brochure-${b.slug}`}
           style={s.card}
           accessibilityRole="link"
           accessibilityLabel={`${b.title}, ${t("itin.brochure_open")}`}
-          onPress={() => Linking.openURL(`${API_BASE}/brochures/${b.slug}.pdf`).catch(() => {})}
+          onPress={() => openBrochure(b)}
         >
-          <Image source={b.cover} style={s.cover} accessibilityIgnoresInvertColors />
+          <Image source={BROCHURE_COVERS[b.slug]} style={s.cover} accessibilityIgnoresInvertColors />
           <View style={{ flex: 1 }}>
-            <Text style={s.kick}>{t(`itin.brochure_${b.key}_kicker`)}</Text>
+            <Text style={s.kick}>{t(`itin.brochure_${BROCHURE_KEY[b.slug]}_kicker`)}</Text>
             <Text style={s.name}>{b.title}</Text>
-            <Text style={s.preview} numberOfLines={3}>{t(`itin.brochure_${b.key}_desc`)}</Text>
+            <Text style={s.preview} numberOfLines={3}>{t(`itin.brochure_${BROCHURE_KEY[b.slug]}_desc`)}</Text>
             <Text style={s.meta}>{t("itin.brochure_meta", { count: b.pages })}{lang !== "it" ? ` · ${t("itin.brochure_lang")}` : ""}</Text>
           </View>
-          <Icon name="file-pdf-box" size={24} color={colors.brandPrimary} />
+          <Icon name={b.visibility === "public" || code ? "file-pdf-box" : "lock-outline"} size={24} color={colors.brandPrimary} />
         </Pressable>
       ))}
+      {items.length === 0 && brochures.length === 0 && hideTitle ? (
+        <Text style={s.empty} testID="suggested-empty">{t("itin.suggested_empty")}</Text>
+      ) : null}
       {items.map((it: any) => (
         <Pressable key={it.id} testID={`sugg-${it.slug}`} style={s.card} onPress={() => download(it)}>
           <View style={{ flex: 1 }}>

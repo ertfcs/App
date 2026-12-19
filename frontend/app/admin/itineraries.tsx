@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { View, Text, ScrollView, Pressable, Modal, Switch, RefreshControl } from "react-native";
+import { View, Text, ScrollView, Pressable, Modal, Switch, RefreshControl, Image } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { router } from "expo-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -13,6 +13,7 @@ import { useAuth } from "@/src/lib/auth";
 import { api } from "@/src/lib/api";
 import { downloadAuthedFile, uploadAuthedFile } from "@/src/lib/adminFiles";
 import { confirmAction } from "@/src/lib/confirm";
+import { BROCHURE_COVERS } from "@/src/components/SuggestedItineraries";
 
 type Itin = {
   id?: string; title: string; subtitle?: string; days: number; theme?: string; preview_text?: string;
@@ -22,6 +23,12 @@ const VIS = [
   { key: "public", label: "Pubblico" },
   { key: "preview", label: "Anteprima" },
   { key: "code_only", label: "Solo con codice" },
+];
+type Broch = { slug: string; title: string; pages: number; filename: string; visibility: string };
+const BVIS = [
+  { key: "public", label: "Pubblica" },
+  { key: "code_only", label: "Solo con codice" },
+  { key: "hidden", label: "Nascosta" },
 ];
 const EMPTY: Itin = { title: "", days: 3, visibility: "code_only", published: false };
 
@@ -43,7 +50,24 @@ export default function AdminItineraries() {
     enabled: !!token,
     queryFn: async () => (await api.get("/admin/itineraries")).data.itineraries as Itin[],
   });
+  const broch = useQuery({
+    queryKey: ["admin-brochures"],
+    enabled: !!token,
+    queryFn: async () => (await api.get("/admin/brochures")).data.brochures as Broch[],
+  });
+  const setBrochVis = async (b: Broch, visibility: string) => {
+    if (visibility === b.visibility) return;
+    try {
+      await api.put(`/admin/brochures/${b.slug}`, { visibility });
+      toast.show(`${b.title}: ${BVIS.find((v) => v.key === visibility)?.label}`, "success");
+      qc.invalidateQueries({ queryKey: ["admin-brochures"] });
+      qc.invalidateQueries({ queryKey: ["brochures"] });
+    } catch (e: any) {
+      toast.show(e?.response?.data?.detail || "Errore", "error");
+    }
+  };
   const refresh = () => {
+    qc.invalidateQueries({ queryKey: ["admin-brochures"] });
     qc.invalidateQueries({ queryKey: ["admin-itineraries"] });
     qc.invalidateQueries({ queryKey: ["itineraries"] });
   };
@@ -100,7 +124,25 @@ export default function AdminItineraries() {
         contentContainerStyle={{ padding: spacing.md, gap: spacing.sm, paddingBottom: spacing.xxl }}
         refreshControl={<RefreshControl refreshing={false} onRefresh={refresh} tintColor={colors.brandPrimary} />}
       >
-        <Text style={s.hint}>Gli itinerari pubblicati compaiono agli ospiti nella sezione Itinerario. Il PDF si scarica liberamente (Pubblico) o con il codice di prenotazione.</Text>
+        <Text style={s.label}>BROCHURE DI MATTEO</Text>
+        <Text style={s.hint}>Le brochure compaiono agli ospiti in "Itinerari di Matteo". Pubblica: tutti la aprono. Solo con codice: serve il codice di prenotazione. Nascosta: non compare.</Text>
+        {broch.isLoading ? <Loading /> : (broch.data ?? []).map((b) => (
+          <Card key={b.slug} testID={`broch-${b.slug}`} style={{ gap: 8 }}>
+            <View style={{ flexDirection: "row", gap: spacing.sm, alignItems: "center" }}>
+              {BROCHURE_COVERS[b.slug] ? <Image source={BROCHURE_COVERS[b.slug]} style={s.cover} accessibilityIgnoresInvertColors /> : null}
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text style={s.name}>{b.title}</Text>
+                <Text style={s.meta}>PDF · {b.pages} pagine · {BVIS.find((v) => v.key === b.visibility)?.label}</Text>
+                <View style={[s.actions, { marginTop: 4 }]}>
+                  <Act icon="file-pdf-box" label="Apri PDF" testID={`broch-dl-${b.slug}`} onPress={() => act(() => downloadAuthedFile(`/admin/brochures/${b.slug}.pdf`, b.filename, token), "PDF scaricato")} c={colors.olive} s={s} />
+                </View>
+              </View>
+            </View>
+            <ChipRow items={BVIS} selected={b.visibility} onSelect={(k) => setBrochVis(b, k)} />
+          </Card>
+        ))}
+        <Text style={[s.label, { marginTop: spacing.md }]}>ITINERARI PRONTI</Text>
+        <Text style={s.hint}>Gli itinerari pubblicati compaiono agli ospiti in "Itinerari di Matteo". Il PDF si scarica liberamente (Pubblico) o con il codice di prenotazione.</Text>
         {list.isLoading ? <Loading /> : items.length === 0 ? (
           <EmptyState icon="book-open-page-variant-outline" title="Nessun itinerario" subtitle="Tocca + per crearne uno." />
         ) : items.map((it) => (
@@ -166,6 +208,7 @@ function Act({ icon, label, onPress, c, s, testID }: any) {
 }
 
 const useStyles = makeStyles((c) => ({
+  cover: { width: 52, height: 74, borderRadius: 4, backgroundColor: c.border },
   screen: { flex: 1, backgroundColor: c.surface },
   addBtn: { width: 40, height: 40, borderRadius: radius.pill, backgroundColor: c.brandPrimary, alignItems: "center", justifyContent: "center" },
   hint: { color: c.muted, fontSize: 13, lineHeight: 19, fontFamily: fonts.body, marginBottom: spacing.xs },

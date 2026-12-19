@@ -164,6 +164,13 @@ export const useFaqs = (lang: string) =>
     queryFn: async () => (await api.get<{ faqs: Faq[] }>(`/faqs?lang=${lang}`)).data.faqs,
   });
 
+export type Brochure = { slug: string; title: string; pages: number; visibility: "public" | "code_only" | "hidden" };
+export const useBrochures = () =>
+  useQuery({
+    queryKey: ["brochures"],
+    queryFn: async () => (await api.get<{ brochures: Brochure[] }>("/brochures")).data.brochures,
+  });
+
 export const useItineraries = (lang: string) =>
   useQuery({
     queryKey: ["itineraries", lang],

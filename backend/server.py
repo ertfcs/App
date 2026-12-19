@@ -2989,19 +2989,78 @@ async def submit_guest_question(body: GuestQuestionIn, request: Request):
 # ============================================================
 # PUBLIC: itineraries library
 # ============================================================
-# Matteo's brochures (UNESCO Palermo, archaeological sites): free PDFs shown with his itineraries.
+# Matteo's brochures (UNESCO Palermo, archaeological sites): fixed PDFs shown with his itineraries.
+# From the admin he chooses for each one: public, only with the booking code, or hidden.
 BROCHURE_DIR = ROOT_DIR / "assets" / "brochures"
-BROCHURES = {"palermo-arabo-normanna": "Palermo arabo-normanna - Appartamento Matteo.pdf",
-             "sicilia-antica": "Sicilia antica - Appartamento Matteo.pdf"}
+BROCHURES = [
+    {"slug": "palermo-arabo-normanna", "title": "Palermo arabo-normanna", "pages": 15,
+     "filename": "Palermo arabo-normanna - Appartamento Matteo.pdf"},
+    {"slug": "sicilia-antica", "title": "Sicilia antica", "pages": 13,
+     "filename": "Sicilia antica - Appartamento Matteo.pdf"},
+]
+BROCHURE_VIS = ("public", "code_only", "hidden")
+
+
+async def _brochure_visibility() -> dict:
+    doc = await db.app_meta.find_one({"_id": "brochures"}) or {}
+    saved = doc.get("visibility") or {}
+    return {b["slug"]: saved.get(b["slug"], "public") for b in BROCHURES}
+
+
+def _brochure(slug: str) -> dict:
+    b = next((b for b in BROCHURES if b["slug"] == slug), None)
+    if not b:
+        raise HTTPException(404, "Brochure non trovata")
+    return b
+
+
+def _brochure_pdf(b: dict) -> FileResponse:
+    return FileResponse(path=str(BROCHURE_DIR / f"{b['slug']}.pdf"), media_type="application/pdf",
+                        headers={"Content-Disposition": f'inline; filename="{b["filename"]}"',
+                                 "Cache-Control": "private, max-age=600"})
+
+
+@api.get("/brochures")
+async def list_brochures():
+    vis = await _brochure_visibility()
+    return {"brochures": [{"slug": b["slug"], "title": b["title"], "pages": b["pages"], "visibility": vis[b["slug"]]}
+                          for b in BROCHURES if vis[b["slug"]] != "hidden"]}
 
 
 @api.get("/brochures/{slug}.pdf")
-async def get_brochure(slug: str):
-    if slug not in BROCHURES:
+async def get_brochure(slug: str, code: Optional[str] = None):
+    b = _brochure(slug)
+    vis = (await _brochure_visibility())[slug]
+    if vis == "hidden":
         raise HTTPException(404, "Brochure non trovata")
-    return FileResponse(path=str(BROCHURE_DIR / f"{slug}.pdf"), media_type="application/pdf",
-                        headers={"Content-Disposition": f'inline; filename="{BROCHURES[slug]}"',
-                                 "Cache-Control": "public, max-age=3600"})
+    if vis == "code_only" and not await _is_valid_unlock_code(code or ""):
+        raise HTTPException(403, "Codice prenotazione richiesto")
+    return _brochure_pdf(b)
+
+
+@api.get("/admin/brochures")
+async def admin_list_brochures(_: str = Depends(get_current_admin)):
+    vis = await _brochure_visibility()
+    return {"brochures": [{"slug": b["slug"], "title": b["title"], "pages": b["pages"], "visibility": vis[b["slug"]]}
+                          for b in BROCHURES]}
+
+
+class BrochureVisIn(BaseModel):
+    visibility: str
+
+
+@api.put("/admin/brochures/{slug}")
+async def admin_set_brochure(slug: str, body: BrochureVisIn, _: str = Depends(get_current_admin)):
+    _brochure(slug)
+    if body.visibility not in BROCHURE_VIS:
+        raise HTTPException(400, "Visibilità non valida")
+    await db.app_meta.update_one({"_id": "brochures"}, {"$set": {f"visibility.{slug}": body.visibility}}, upsert=True)
+    return {"ok": True, "slug": slug, "visibility": body.visibility}
+
+
+@api.get("/admin/brochures/{slug}.pdf")
+async def admin_get_brochure(slug: str, _: str = Depends(get_current_admin)):
+    return _brochure_pdf(_brochure(slug))
 
 
 @api.get("/itineraries")
