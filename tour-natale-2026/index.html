@@ -10647,13 +10647,14 @@
                                 "startTime": "09:07",
                                 "durationMin": 198,
                                 "time": "09:07 - 12:25",
-                                "notes": "09:15–10:00 State Apartments (22 stanze; finestra di ingresso 09:15–09:30, se arrivi dopo le 09:30 il biglietto non vale più) • 10:00–10:45 parco fino alla Gloriette • 10:45–11:30 pausa al Café Gloriette con vista su Vienna (apertura del 25 da verificare) • 11:30–11:45 discesa • 11:45–12:25 mercatino nel cortile (aperto 10–19).",
+                                "notes": "Biglietti acquistati: ingresso tra le 09:30 e le 09:45 (se arrivi dopo le 09:45 il biglietto non vale più). Arrivo alle 09:07: c'è tempo per controlli e guardaroba. • 09:30–10:15 State Apartments (22 stanze; audioguida gratuita) • 10:15–11:00 parco fino alla Gloriette • 11:00–11:40 pausa al Café Gloriette con vista su Vienna (apertura del 25 da verificare) • 11:40–11:55 discesa • 11:55–12:25 mercatino nel cortile (aperto 10–19). Vietati i bastoni per selfie e il flash.",
                                 "transitFromPrev": "08:30 ➔ 09:07 • 🚶 6 min a piedi + 🚇 U3 (direzione Ottakring) 5 fermate + 🚇 U4 (direzione Hütteldorf) 8 fermate + 🚶 7 min a piedi",
                                 "travelMinFromPrev": 37,
                                 "booking": {
-                                        "status": "todo",
+                                        "status": "done",
                                         "price": "€30 a persona (State Apartments)",
-                                        "slot": "ingresso 09:15–09:30"
+                                        "slot": "ingresso 09:30–09:45",
+                                        "title": "Ingresso tra le 09:30 e le 09:45 (State Apartments)"
                                 },
                                 "isTransit": false
                         },
@@ -10684,9 +10685,10 @@
                                 "transitFromPrev": "14:15 ➔ 14:44 • 🚶 5 min a piedi + 🚇 U3 (direzione Simmering) 3 fermate + 🚶 7 min a piedi + 🚋 Tram D (direzione Absberggasse) 6 fermate + 🚶 2 min a piedi",
                                 "travelMinFromPrev": 29,
                                 "booking": {
-                                        "status": "todo",
+                                        "status": "done",
                                         "price": "€23 a persona",
-                                        "slot": "15:00"
+                                        "slot": "15:00",
+                                        "title": "Ingresso alle 15:00 (biglietto per Upper Belvedere)"
                                 },
                                 "isTransit": false
                         },
@@ -12203,6 +12205,36 @@
                 saveState();
             } catch (e) {
                 console.warn('Errore aggiornamento itinerario v29:', e);
+            }
+        }
+
+
+        // Aggiornamento una tantum v30 dell'itinerario
+        // (orario di partenza e arrivo, linea con direzione e fermate, minuti a piedi).
+        const ITINERARY_V30_KEY = 'tour_natale_2026_itinerary_v30';
+        function applyItineraryV30Once() {
+            try {
+                if (localStorage.getItem(ITINERARY_V30_KEY) === '1') return;
+                state.itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+                localStorage.setItem(ITINERARY_V30_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento itinerario v30:', e);
+            }
+        }
+
+
+        // Aggiornamento una tantum v31 dell'itinerario
+        // (orario di partenza e arrivo, linea con direzione e fermate, minuti a piedi).
+        const ITINERARY_V31_KEY = 'tour_natale_2026_itinerary_v31';
+        function applyItineraryV31Once() {
+            try {
+                if (localStorage.getItem(ITINERARY_V31_KEY) === '1') return;
+                state.itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+                localStorage.setItem(ITINERARY_V31_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento itinerario v31:', e);
             }
         }
 
@@ -14127,6 +14159,8 @@
                 applyItineraryV27Once();
                 applyItineraryV28Once();
                 applyItineraryV29Once();
+                applyItineraryV30Once();
+                applyItineraryV31Once();
                 applyLogisticsV2Once();
                 applyOutboundTimesOnce();
                 applyReturnTimesOnce();
