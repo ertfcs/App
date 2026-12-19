@@ -85,16 +85,20 @@ async def split_quattro_canti(db) -> bool:
     return True
 
 
-CORRECTIONS = Path(__file__).parent / "assets" / "poi" / "corrections_2026_12.json"
+CORRECTIONS_DIR = Path(__file__).parent / "assets" / "poi"
 
 
 async def apply_poi_corrections(db) -> int:
-    """Once: bring outdated hours/prices up to date (December 2026 check against official sources).
-    A field is replaced only while it still holds the old text, so changes made in the admin are kept.
-    Fields confirmed by official sources leave the "Da verificare" list."""
-    if not CORRECTIONS.exists():
-        return 0
-    data = json.loads(CORRECTIONS.read_text(encoding="utf-8"))
+    """Bring outdated hours/prices up to date after each check against official sources (corrections_*.json,
+    each file applied once). A field is replaced only while it still holds the old text ("" = still empty),
+    so changes made in the admin are kept. Fields confirmed by official sources leave the "Da verificare" list."""
+    total = 0
+    for path in sorted(CORRECTIONS_DIR.glob("corrections_*.json")):
+        total += await _apply_corrections_file(db, json.loads(path.read_text(encoding="utf-8")))
+    return total
+
+
+async def _apply_corrections_file(db, data: dict) -> int:
     marker = f"poi_corrections_{data['date']}"
     if await db.app_meta.find_one({"_id": marker}):
         return 0
@@ -108,7 +112,7 @@ async def apply_poi_corrections(db) -> int:
         if (doc.get(it["field"]) or "") == it["old"] and doc.get(it["field"]) != new:
             await db.pois.update_one({"name": it["name"]}, {"$set": {it["field"]: new}})
             touched.add(it["name"])
-    for name, fields in data["verified"].items():
+    for name, fields in data.get("verified", {}).items():
         doc = await db.pois.find_one({"name": name}, {"_id": 0, "to_verify": 1})
         if doc is None:
             continue
