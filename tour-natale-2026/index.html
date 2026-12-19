@@ -11115,8 +11115,8 @@
                                 "name": "📸 Batthyány tér: la vista più famosa del Parlamento",
                                 "attractionId": "bud-18",
                                 "startTime": "12:36",
-                                "durationMin": 19,
-                                "time": "12:36 - 12:55",
+                                "durationMin": 36,
+                                "time": "12:36 - 13:12",
                                 "notes": "Dall'altra riva del Danubio: il Parlamento intero sul fiume. C'è tempo anche per un caffè al caldo prima di pranzo.",
                                 "transitFromPrev": "12:25 ➔ 12:36 • 🚶 5 min a piedi + 🚇 M2 (direzione Déli pályaudvar) 1 fermata + 🚶 2 min a piedi",
                                 "travelMinFromPrev": 11,
@@ -11126,15 +11126,15 @@
                                 "id": "v3-28-8",
                                 "name": "🍽️ Pranzo: Vigadó Étterem és Söröző (Buda, accanto a Batthyány tér)",
                                 "mapQuery": "Vigadó Étterem és Söröző, Markovits Iván utca 4, 1011 Budapest, Hungary",
-                                "startTime": "12:58",
-                                "durationMin": 62,
-                                "time": "12:58 - 14:00",
-                                "notes": "✅ Prenotato alle 13:00. Trattoria-birreria ungherese: gulyás, pörkölt, lángos. Per la persona intollerante: pörkölt con patate, gulyás senza csipetke, carne alla griglia; evitare lángos, nokedli, impanati.",
-                                "transitFromPrev": "12:55 ➔ 12:58 • 🚶 3 min a piedi",
+                                "startTime": "13:15",
+                                "durationMin": 60,
+                                "time": "13:15 - 14:15",
+                                "notes": "✅ Prenotato dalle 13:15 alle 15:15 (prenotazione n. 0148), sala birreria. Trattoria-birreria ungherese: gulyás, pörkölt, lángos. Per la persona intollerante: pörkölt con patate, gulyás senza csipetke, carne alla griglia; evitare lángos, nokedli, impanati.",
+                                "transitFromPrev": "13:12 ➔ 13:15 • 🚶 3 min a piedi",
                                 "travelMinFromPrev": 3,
                                 "booking": {
                                         "status": "done",
-                                        "slot": "13:00"
+                                        "slot": "13:15"
                                 },
                                 "isTransit": false
                         },
@@ -11143,11 +11143,11 @@
                                 "name": "🛒 Mercato Centrale (Nagy Vásárcsarnok, Fővám tér)",
                                 "attractionId": "bud-9",
                                 "mapQuery": "Central Market Hall, Vámház krt. 1-3, 1093 Budapest, Hungary",
-                                "startTime": "14:25",
-                                "durationMin": 80,
-                                "time": "14:25 - 15:45",
+                                "startTime": "14:40",
+                                "durationMin": 65,
+                                "time": "14:40 - 15:45",
                                 "notes": "Il grande mercato coperto con il tetto di maioliche: al piano terra paprika, salami, Tokaji e pálinka per i souvenir. Dopo le feste riapre proprio il 28; il lunedì di solito chiude verso le 17 (ricontrollare). Il momento per i pensierini. Al piano di sopra banchi di cibo, poco adatti senza glutine.",
-                                "transitFromPrev": "14:00 ➔ 14:25 • 🚶 4 min a piedi + 🚇 M2 (direzione Örs vezér tere) 2 fermate + 🚋 Tram 47 o 49 3 fermate + 🚶 5 min a piedi",
+                                "transitFromPrev": "14:15 ➔ 14:40 • 🚶 4 min a piedi + 🚇 M2 (direzione Örs vezér tere) 2 fermate + 🚋 Tram 47 o 49 3 fermate + 🚶 5 min a piedi",
                                 "travelMinFromPrev": 25,
                                 "isTransit": false
                         },
@@ -12158,6 +12158,21 @@
                 saveState();
             } catch (e) {
                 console.warn('Errore aggiornamento itinerario v26:', e);
+            }
+        }
+
+
+        // Aggiornamento una tantum v27 dell'itinerario
+        // (orario di partenza e arrivo, linea con direzione e fermate, minuti a piedi).
+        const ITINERARY_V27_KEY = 'tour_natale_2026_itinerary_v27';
+        function applyItineraryV27Once() {
+            try {
+                if (localStorage.getItem(ITINERARY_V27_KEY) === '1') return;
+                state.itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+                localStorage.setItem(ITINERARY_V27_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento itinerario v27:', e);
             }
         }
 
@@ -14079,6 +14094,7 @@
                 applyItineraryV24Once();
                 applyItineraryV25Once();
                 applyItineraryV26Once();
+                applyItineraryV27Once();
                 applyLogisticsV2Once();
                 applyOutboundTimesOnce();
                 applyReturnTimesOnce();
