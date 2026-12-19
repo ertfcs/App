@@ -10789,10 +10789,11 @@
                                 "transitFromPrev": "11:15 ➔ 11:19 • 🚶 4 min a piedi",
                                 "travelMinFromPrev": 4,
                                 "booking": {
-                                        "status": "todo",
+                                        "status": "done",
                                         "price": "€12 a persona",
-                                        "slot": "senza orario (valido tutto il giorno)",
-                                        "extra": "audioguida sul telefono €3 (da 2 in su €2,50 l'una, anche in italiano)"
+                                        "slot": "senza orario (un solo ingresso, nessuna scadenza)",
+                                        "extra": "audioguida sul telefono €3 (da 2 in su €2,50 l'una, anche in italiano)",
+                                        "title": "Biglietto Prunksaal acquistato: si va direttamente all’ingresso, senza passare dalla cassa"
                                 },
                                 "isTransit": false
                         },
@@ -12235,6 +12236,21 @@
                 saveState();
             } catch (e) {
                 console.warn('Errore aggiornamento itinerario v31:', e);
+            }
+        }
+
+
+        // Aggiornamento una tantum v32 dell'itinerario
+        // (orario di partenza e arrivo, linea con direzione e fermate, minuti a piedi).
+        const ITINERARY_V32_KEY = 'tour_natale_2026_itinerary_v32';
+        function applyItineraryV32Once() {
+            try {
+                if (localStorage.getItem(ITINERARY_V32_KEY) === '1') return;
+                state.itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+                localStorage.setItem(ITINERARY_V32_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento itinerario v32:', e);
             }
         }
 
@@ -14161,6 +14177,7 @@
                 applyItineraryV29Once();
                 applyItineraryV30Once();
                 applyItineraryV31Once();
+                applyItineraryV32Once();
                 applyLogisticsV2Once();
                 applyOutboundTimesOnce();
                 applyReturnTimesOnce();
