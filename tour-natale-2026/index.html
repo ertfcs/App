@@ -9691,7 +9691,7 @@
                 "desc": "Navigazione panoramica di 1 ora dal molo Vigadó tér sotto i ponti illuminati davanti al Parlamento dorato.",
                 "hours": "Partenze serali frequenti (17:00 - 22:00)",
                 "duration": "1 ora",
-                "price": "€18,92 a persona (GetYourGuide, 50 min, drink di benvenuto)",
+                "price": "€17,64 a persona pagati (GetYourGuide, 50 min, drink di benvenuto)",
                 "transit": "🚋 Tram 2 Fermata Vigadó tér / M1 Vörösmarty tér",
                 "tips": "Esperienza imperdibile a Budapest, soprattutto dopo il tramonto.",
                 "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQK-FVKQGYsgyi5RbrwDqpfWRcUONaDV4znUbGO8YgCaH6Q4VyWNKq8r6U&s=10",
@@ -10999,14 +10999,14 @@
                                 "startTime": "16:27",
                                 "durationMin": 83,
                                 "time": "16:27 - 17:50",
-                                "notes": "GetYourGuide «Da Vigadó tér: crociera turistica con drink di benvenuto», 50 min, punto d'incontro Vigadó tér 5 (sotto il Marriott). ✅ Prenotata per le 17:00. Arrivo 16:27, imbarco 15 min prima. Già buio: Parlamento, Castello e ponti illuminati.",
+                                "notes": "✅ Prenotata con GetYourGuide (Mahart Cruises), 27/12 alle 17:00, 50 min. Punto d'incontro: Vigadó tér, molo 5, il piccolo edificio giallo sul pontile. Presentarsi alle 16:40 (20 min prima): arrivo previsto alle 16:27. Niente biglietteria: si mostra il QR code dall'app GetYourGuide all'imbarco. Posti liberi, chi arriva prima sceglie (ponte panoramico all'aperto o sala riscaldata sotto). Incluso un bicchiere di prosecco o succo d'arancia. Audioguida in italiano sul telefono (QR a bordo o mahart.info): portare auricolari e telefono carico, e vestiti caldi. Si torna allo stesso molo alle 17:50. Disdetta gratuita fino alle 17:00 del 26/12.",
                                 "transitFromPrev": "16:05 ➔ 16:27 • 🚶 22 min • Discesa dal Castello e Ponte delle Catene",
                                 "travelMinFromPrev": 22,
                                 "booking": {
                                         "status": "done",
                                         "title": "Crociera delle 17:00",
-                                        "price": "€18,92 a persona",
-                                        "slot": "imbarco Vigadó tér 5, pontile n. 5, 15 min prima",
+                                        "price": "€17,64 a persona (pagati)",
+                                        "slot": "presentarsi alle 16:40 a Vigadó tér, molo 5, con il QR dell'app GetYourGuide",
                                         "extra": "audioguida gratuita sul telefono (QR a bordo, portare auricolari) · drink di benvenuto: prosecco o succo"
                                 },
                                 "isTransit": false
@@ -11419,7 +11419,7 @@
         },
         {
                 "id": "chk-v3-11",
-                "label": "🚢 Crociera GetYourGuide da Vigadó tér 5, 27/12 ore 17:00 (€18,92 a persona)",
+                "label": "🚢 Crociera GetYourGuide da Vigadó tér 5, 27/12 ore 17:00 (€17,64 a persona, pagati)",
                 "tip": "Opzione «Da Vigadó tér: crociera turistica con drink di benvenuto»; impostare 6 adulti. Cancellazione gratuita fino alle 17:00 del 26/12. Portare auricolari per l'audioguida.",
                 "done": false
         },
@@ -12251,6 +12251,21 @@
                 saveState();
             } catch (e) {
                 console.warn('Errore aggiornamento itinerario v32:', e);
+            }
+        }
+
+
+        // Aggiornamento una tantum v33 dell'itinerario
+        // (orario di partenza e arrivo, linea con direzione e fermate, minuti a piedi).
+        const ITINERARY_V33_KEY = 'tour_natale_2026_itinerary_v33';
+        function applyItineraryV33Once() {
+            try {
+                if (localStorage.getItem(ITINERARY_V33_KEY) === '1') return;
+                state.itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+                localStorage.setItem(ITINERARY_V33_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento itinerario v33:', e);
             }
         }
 
@@ -14178,6 +14193,7 @@
                 applyItineraryV30Once();
                 applyItineraryV31Once();
                 applyItineraryV32Once();
+                applyItineraryV33Once();
                 applyLogisticsV2Once();
                 applyOutboundTimesOnce();
                 applyReturnTimesOnce();
