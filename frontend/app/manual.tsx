@@ -399,6 +399,7 @@ export default function ManualScreen() {
       <Header title={t("manual.title")} kicker="Appartamento Matteo" showBack />
       <View style={s.tabsWrap}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={[s.tabs, layout.content]}>
+          <View style={s.tabRow} accessibilityRole="tablist">
           {["home", ...visible].map((k) => {
             const on = k === cur;
             const col = color(k);
@@ -413,6 +414,7 @@ export default function ManualScreen() {
               </Pressable>
             );
           })}
+          </View>
         </ScrollView>
       </View>
       <ScrollView ref={scroll} style={{ backgroundColor: cur === "home" ? colors.surface : tint(curColor, 0.1) }} contentContainerStyle={{ paddingBottom: spacing.xxl }}>
@@ -486,7 +488,8 @@ function Faq({ q, a }: { q: string; a: string }) {
 const useStyles = makeStyles((c) => ({
   screen: { flex: 1, backgroundColor: c.surface },
   tabsWrap: { borderBottomWidth: 1, borderBottomColor: c.border, backgroundColor: c.surface },
-  tabs: { paddingHorizontal: spacing.sm, paddingVertical: spacing.sm, gap: 2 },
+  tabs: { paddingHorizontal: spacing.sm, paddingVertical: spacing.sm },
+  tabRow: { flexDirection: "row", gap: 2 },
   tab: { width: 70, alignItems: "center", gap: 4, paddingVertical: 2 },
   tabIc: { width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center" },
   tabTxt: { fontSize: 12, color: c.muted, fontFamily: fonts.body },

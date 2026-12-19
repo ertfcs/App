@@ -256,7 +256,7 @@ export function Loading({ label }: { label?: string }) {
   const s = useStateStyles();
   return (
     <View style={s.center}>
-      <ActivityIndicator color={colors.brandPrimary} size="large" />
+      <ActivityIndicator color={colors.brandPrimary} size="large" accessibilityLabel={label || "Caricamento…"} />
       {label ? <Text style={s.stateTxt}>{label}</Text> : null}
     </View>
   );

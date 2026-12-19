@@ -449,6 +449,7 @@ export function ItineraryPlanner({
         </View>
         <Switch
           testID="smart-switch"
+          accessibilityLabel={t("plan.smart")}
           value={it.smart}
           onValueChange={(on) => it.setSmart(on, on ? compute() : undefined)}
           trackColor={{ true: colors.olive, false: colors.border }}

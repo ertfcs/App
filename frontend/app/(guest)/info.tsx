@@ -231,7 +231,7 @@ const useStyles = makeStyles((c) => ({
   screen: { flex: 1, backgroundColor: c.surface },
   adminBtn: { width: 40, height: 40, borderRadius: radius.pill, backgroundColor: c.surfaceTertiary, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: c.border },
   ctaTitle: { color: c.onBrandPrimary, fontSize: 12, fontWeight: "700", letterSpacing: 1.5, fontFamily: fonts.body },
-  ctaDesc: { color: "rgba(255,255,255,0.9)", fontSize: 14, lineHeight: 20, marginTop: 6, fontFamily: fonts.body },
+  ctaDesc: { color: "#FFFFFF", fontSize: 14, lineHeight: 20, marginTop: 6, fontFamily: fonts.body },
   sectionTitle: { color: c.onSurface, fontSize: 22, fontFamily: fonts.heading, marginTop: spacing.xl, marginBottom: spacing.md },
   faqHead: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing.sm },
   faqQ: { color: c.onSurface, fontSize: 15, fontFamily: fonts.body, fontWeight: "600", flex: 1 },

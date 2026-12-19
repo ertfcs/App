@@ -129,7 +129,7 @@ export function DateRangeCalendar({
           textMonthFontFamily: fonts.heading,
           textMonthFontSize: 18,
           dayTextColor: colors.onSurface,
-          textDisabledColor: colors.border,
+          textDisabledColor: "#7A736C",
           todayTextColor: colors.brandText,
           textSectionTitleColor: colors.muted,
           arrowColor: colors.brandPrimary,

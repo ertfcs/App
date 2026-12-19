@@ -65,7 +65,7 @@ const light = {
 
   success: "#4B7A52",
   onSuccess: "#FFFFFF",
-  warning: "#B45309",
+  warning: "#9C4A06",
   onWarning: "#FFFFFF",
   error: "#A6463A",
   onError: "#FFFFFF",
