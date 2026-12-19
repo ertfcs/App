@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { View, Text, ScrollView, Pressable, Modal, Switch, RefreshControl, Image } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { router } from "expo-router";
@@ -26,10 +26,45 @@ const VIS = [
 ];
 type Broch = { slug: string; title: string; pages: number; filename: string; visibility: string };
 const BVIS = [
-  { key: "public", label: "Pubblica" },
-  { key: "code_only", label: "Solo con codice" },
-  { key: "hidden", label: "Nascosta" },
-];
+  { key: "public", label: "Pubblica", icon: "earth" },
+  { key: "code_only", label: "Solo con codice", icon: "lock-outline" },
+  { key: "hidden", label: "Nascosta", icon: "eye-off-outline" },
+] as const;
+
+// Compact dropdown for a brochure's visibility: shows the current choice, opens a small menu under it.
+function VisMenu({ value, onSelect, testID }: { value: string; onSelect: (k: string) => void; testID?: string }) {
+  const s = useStyles();
+  const { colors } = useTheme();
+  const ref = useRef<View>(null);
+  const [pos, setPos] = useState<{ x: number; y: number; w: number } | null>(null);
+  const tone: Record<string, string> = { public: colors.success, code_only: colors.warning, hidden: colors.muted };
+  const cur = BVIS.find((v) => v.key === value) ?? BVIS[0];
+  const open = () => ref.current?.measureInWindow((x, y, w, h) => setPos({ x, y: y + h + 4, w }));
+  return (
+    <>
+      <Pressable ref={ref} testID={testID} onPress={open} style={[s.dd, { borderColor: tone[cur.key] }]} accessibilityRole="button" accessibilityLabel={`Visibilità: ${cur.label}`}>
+        <Icon name={cur.icon as any} size={16} color={tone[cur.key]} />
+        <Text style={[s.ddTxt, { color: tone[cur.key] }]}>{cur.label}</Text>
+        <Icon name="chevron-down" size={18} color={tone[cur.key]} />
+      </Pressable>
+      <Modal visible={!!pos} transparent animationType="fade" onRequestClose={() => setPos(null)}>
+        <Pressable style={{ flex: 1 }} onPress={() => setPos(null)}>
+          {pos ? (
+            <View style={[s.ddMenu, { left: pos.x, top: pos.y, minWidth: Math.max(pos.w, 200) }]} accessibilityRole="menu">
+              {BVIS.map((v) => (
+                <Pressable key={v.key} testID={`${testID}-${v.key}`} accessibilityRole="menuitem" style={s.ddItem} onPress={() => { setPos(null); onSelect(v.key); }}>
+                  <Icon name={v.icon as any} size={18} color={tone[v.key]} />
+                  <Text style={[s.ddItemTxt, v.key === value && { fontWeight: "700" }]}>{v.label}</Text>
+                  {v.key === value ? <Icon name="check" size={18} color={colors.brandPrimary} /> : null}
+                </Pressable>
+              ))}
+            </View>
+          ) : null}
+        </Pressable>
+      </Modal>
+    </>
+  );
+}
 const EMPTY: Itin = { title: "", days: 3, visibility: "code_only", published: false };
 
 export default function AdminItineraries() {
@@ -132,13 +167,13 @@ export default function AdminItineraries() {
               {BROCHURE_COVERS[b.slug] ? <Image source={BROCHURE_COVERS[b.slug]} style={s.cover} accessibilityIgnoresInvertColors /> : null}
               <View style={{ flex: 1, gap: 2 }}>
                 <Text style={s.name}>{b.title}</Text>
-                <Text style={s.meta}>PDF · {b.pages} pagine · {BVIS.find((v) => v.key === b.visibility)?.label}</Text>
-                <View style={[s.actions, { marginTop: 4 }]}>
+                <Text style={s.meta}>PDF · {b.pages} pagine</Text>
+                <View style={[s.actions, { marginTop: 6, alignItems: "center" }]}>
+                  <VisMenu value={b.visibility} onSelect={(k) => setBrochVis(b, k)} testID={`broch-vis-${b.slug}`} />
                   <Act icon="file-pdf-box" label="Apri PDF" testID={`broch-dl-${b.slug}`} onPress={() => act(() => downloadAuthedFile(`/admin/brochures/${b.slug}.pdf`, b.filename, token), "PDF scaricato")} c={colors.olive} s={s} />
                 </View>
               </View>
             </View>
-            <ChipRow items={BVIS} selected={b.visibility} onSelect={(k) => setBrochVis(b, k)} />
           </Card>
         ))}
         <Text style={[s.label, { marginTop: spacing.md }]}>ITINERARI PRONTI</Text>
@@ -208,6 +243,11 @@ function Act({ icon, label, onPress, c, s, testID }: any) {
 }
 
 const useStyles = makeStyles((c) => ({
+  dd: { flexDirection: "row", alignItems: "center", gap: 6, borderWidth: 1.5, borderRadius: radius.pill, paddingVertical: 6, paddingHorizontal: 12, backgroundColor: c.surface },
+  ddTxt: { fontSize: 14, fontFamily: fonts.body, fontWeight: "600" },
+  ddMenu: { position: "absolute", backgroundColor: c.surface, borderRadius: radius.md, borderWidth: 1, borderColor: c.border, paddingVertical: 4, shadowColor: "#000", shadowOpacity: 0.15, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 6 },
+  ddItem: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 10, paddingHorizontal: 14 },
+  ddItemTxt: { flex: 1, fontSize: 15, color: c.onSurface, fontFamily: fonts.body },
   cover: { width: 52, height: 74, borderRadius: 4, backgroundColor: c.border },
   screen: { flex: 1, backgroundColor: c.surface },
   addBtn: { width: 40, height: 40, borderRadius: radius.pill, backgroundColor: c.brandPrimary, alignItems: "center", justifyContent: "center" },
