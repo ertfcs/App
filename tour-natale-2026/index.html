@@ -12885,7 +12885,7 @@
             else { head = (noSlot ? '🎟️ Biglietto da comprare' : '🎟️ Da prenotare') + t; cls = 'bk-todo'; }
             const rows = [];
             if (b.price) rows.push(`<div><span class="bk-k">💶 Prezzo</span> <strong>${escapeHtml(b.price)}</strong></div>`);
-            if ((b.status !== 'done' || b.title) && slot) rows.push(`<div><span class="bk-k">🕘 ${noSlot || b.status === 'onsite' ? 'Orario' : (b.title ? 'Corsa' : 'Slot da prenotare')}</span> <strong>${escapeHtml(slot)}</strong></div>`);
+            if ((b.status !== 'done' || b.title) && slot) rows.push(`<div><span class="bk-k">🕘 ${noSlot ? 'Ingresso' : b.status === 'onsite' ? 'Orario' : (b.title ? (/treno|bus|flixbus|\b(EC|IC|RJX?)\s?\d/i.test(b.title) ? 'Corsa' : 'Orario') : 'Slot da prenotare')}</span> <strong>${escapeHtml(slot)}</strong></div>`);
             if (b.extra) rows.push(`<div class="bk-x">ℹ️ ${escapeHtml(b.extra)}</div>`);
             return `<div class="bk-box ${cls}"><div class="bk-h">${head}</div>${rows.join('')}</div>`;
         }
