@@ -740,5 +740,15 @@
     "delete_q": "¿Eliminar el itinerario «{{name}}»?",
     "clear_q": "¿Vaciar el itinerario «{{name}}»?",
     "saved_note": "Con el código, tus itinerarios también se guardan en nuestro servidor para que los encuentres en otros dispositivos. Se eliminan 5 días después del final de la estancia; solo guardamos recuentos anónimos de los lugares elegidos."
+  },
+  "wineries": {
+    "kicker": "El vino de la Sicilia occidental",
+    "title": "Bodegas: precios y horarios",
+    "intro": "Precios y horarios de las quince bodegas del folleto, siempre actualizados. Reserva siempre antes: plazas y horarios cambian según la temporada. Los detalles están en italiano.",
+    "book": "Reserva",
+    "official": "Web oficial de la bodega",
+    "verified": "Verificado en {{date}}",
+    "empty": "No hay bodegas disponibles en este momento.",
+    "note": "Precios orientativos por persona: confírmalos al reservar."
   }
 }

@@ -740,5 +740,15 @@
     "delete_q": "Eliminare l’itinerario «{{name}}»?",
     "clear_q": "Svuotare l’itinerario «{{name}}»?",
     "saved_note": "Con il codice i tuoi itinerari sono salvati anche sul nostro server, così li ritrovi su altri dispositivi. Vengono cancellati 5 giorni dopo la fine del soggiorno; teniamo solo conteggi anonimi dei luoghi scelti."
+  },
+  "wineries": {
+    "kicker": "Il vino della Sicilia occidentale",
+    "title": "Cantine: prezzi e orari",
+    "intro": "Prezzi e orari delle quindici cantine della brochure, tenuti aggiornati. Prenota sempre prima: posti e orari cambiano con la stagione.",
+    "book": "Prenotazione",
+    "official": "Sito ufficiale della cantina",
+    "verified": "Verificato a {{date}}",
+    "empty": "Nessuna cantina disponibile al momento.",
+    "note": "Prezzi indicativi a persona: confermali quando prenoti."
   }
 }

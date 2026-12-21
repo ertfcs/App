@@ -41,6 +41,7 @@ from poi_tickets import apply_poi_tickets
 from poi_content import apply_beach_roles, apply_poi_changes, apply_poi_content, apply_poi_corrections, split_quattro_canti
 import seo
 import bathing
+import price_watch
 from carmelo_ai import (
     MODELS as CARMELO_MODELS,
     MODEL_LABELS as CARMELO_MODEL_LABELS,
@@ -231,7 +232,7 @@ async def _send_whatsapp_raw(phone: str, api_key: str, text: str) -> dict:
 
 async def send_whatsapp_notification(event: str, text: str) -> None:
     """High-level fire-and-forget notification. event is one of:
-       'new_request' | 'approved' | 'rejected' | 'deleted' | 'manual' | 'test'.
+       'new_request' | 'approved' | 'rejected' | 'deleted' | 'manual' | 'price_watch' | 'test'.
        Looks up settings; if disabled or the event toggle is off, silently no-op."""
     cfg = await db.settings.find_one({"_id": "whatsapp"}, {"_id": 0})
     if not cfg or not cfg.get("enabled"):
@@ -246,6 +247,8 @@ async def send_whatsapp_notification(event: str, text: str) -> None:
         }
         key = toggle_map.get(event)
         if key and not cfg.get(key, False):
+            return
+        if event == "price_watch" and not cfg.get("notify_price_watch", True):
             return
     phone = cfg.get("phone", "")
     api_key = cfg.get("api_key", "")
@@ -529,6 +532,7 @@ class WhatsAppSettingsIn(BaseModel):
     notify_approved: bool = True
     notify_rejected: bool = False
     notify_deleted: bool = False
+    notify_price_watch: bool = True  # pagine di prezzi/orari cambiate (controllo mensile)
 
 
 class WhatsAppTestIn(BaseModel):
@@ -644,6 +648,10 @@ async def startup_event():
     await apply_poi_tourism()
     # official bathing-water data of every beach, re-read from the Ministry every 12 hours
     app.state.bathing_task = asyncio.create_task(bathing.refresh_loop(db))
+    # prices and hours of wineries/attractions: free page comparison, 1st of the month (and the 15th in Jun–Sep)
+    await price_watch.seed_wineries(db)
+    app.state.price_watch_task = asyncio.create_task(
+        price_watch.refresh_loop(db, lambda text: send_whatsapp_notification("price_watch", text)))
     n_anchor = await apply_beach_itinerary_anchors()
     if n_anchor:
         logger.info("Beaches that can now be added to the itinerary: %d", n_anchor)
@@ -4684,6 +4692,127 @@ async def whatsapp_test(body: WhatsAppTestIn, _: str = Depends(get_current_admin
             detail=f"CallMeBot ha risposto: {result.get('body') or 'errore sconosciuto'}",
         )
     return {"ok": True, "provider_response": result["body"]}
+
+
+# ============================================================
+# Verifiche prezzi e orari (cantine, attrazioni, spiagge)
+# ============================================================
+class WatchApplyIn(BaseModel):
+    price: Optional[str] = None
+    hours: Optional[str] = None
+
+
+class WatchExtraIn(BaseModel):
+    label: str
+    url: str
+    kind: str = "beach"  # beach | other
+    note: Optional[str] = ""
+
+
+@api.get("/wineries")
+async def public_wineries():
+    """Le cantine della brochure del vino, con prezzi e orari aggiornati dall'admin."""
+    states = {d["_id"]: d async for d in db.watch_state.find({"_id": {"$regex": "^winery:"}}, {"verified_at": 1, "checked_at": 1})}
+    out = []
+    async for w in db.wineries.find({}, {"_id": 0}).sort("n", 1):
+        st = states.get(f"winery:{w['key']}") or {}
+        out.append({**w, "verified_at": st.get("verified_at")})
+    return {"wineries": out}
+
+
+@api.get("/admin/watch")
+async def admin_watch(_: str = Depends(get_current_admin)):
+    from llm_client import ai_configured
+    sources = await price_watch.list_sources(db)
+    states = {d["_id"]: d async for d in db.watch_state.find({})}
+    items = []
+    for s_ in sources:
+        st = states.get(s_["id"]) or {}
+        status = "error" if st.get("error") else (st.get("status") or "pending")
+        items.append({**s_, "status": status, "checked_at": st.get("checked_at"), "changed_at": st.get("changed_at"),
+                      "verified_at": st.get("verified_at"), "error": st.get("error"),
+                      "added": st.get("added") or [], "removed": st.get("removed") or [], "proposal": st.get("proposal")})
+    meta = await db.app_meta.find_one({"_id": "price_watch"}, {"_id": 0}) or {}
+    return {"items": items, "last_run": meta.get("last_run"), "last_counts": meta.get("last_counts"),
+            "next_check": price_watch.next_check(datetime.now(timezone.utc)), "ai_available": ai_configured(),
+            "claude_cents_per_page": price_watch.CLAUDE_CENTS_PER_PAGE, "running": bool(getattr(app.state, "price_watch_running", False))}
+
+
+async def _run_watch_now():
+    app.state.price_watch_running = True
+    try:
+        await price_watch.run_check(db, lambda text: send_whatsapp_notification("price_watch", text))
+    except Exception as e:
+        logger.warning("Controllo prezzi manuale non riuscito: %s", e)
+    finally:
+        app.state.price_watch_running = False
+
+
+@api.post("/admin/watch/run")
+async def admin_watch_run(_: str = Depends(get_current_admin)):
+    if getattr(app.state, "price_watch_running", False):
+        return {"ok": True, "already_running": True}
+    app.state.price_watch_running = True
+    asyncio.create_task(_run_watch_now())
+    return {"ok": True}
+
+
+@api.post("/admin/watch/{sid}/analyze")
+async def admin_watch_analyze(sid: str, _: str = Depends(get_current_admin)):
+    from llm_client import ai_configured
+    if not ai_configured():
+        raise HTTPException(status_code=400, detail="Claude non è collegato: manca ANTHROPIC_API_KEY su Render.")
+    src = await price_watch.source_by_id(db, sid)
+    if not src:
+        raise HTTPException(status_code=404, detail="Pagina non trovata")
+    st = await db.watch_state.find_one({"_id": sid}) or {}
+    lines = st.get("lines") or []
+    if not lines:
+        raise HTTPException(status_code=400, detail="Nessun testo letto da questa pagina: controllala a mano.")
+    chat = LlmChat(session_id=f"watch-{sid}", system_message=price_watch.CLAUDE_SYSTEM).with_params(max_tokens=2000)
+    try:
+        text = await chat.send_message(UserMessage(text=price_watch.claude_prompt(src, lines)))
+        proposal = price_watch.parse_claude_json(text)
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"Analisi non riuscita: {str(e)[:200]}")
+    proposal["at"] = datetime.now(timezone.utc).isoformat()
+    await db.watch_state.update_one({"_id": sid}, {"$set": {"proposal": proposal}})
+    return proposal
+
+
+@api.post("/admin/watch/{sid}/apply")
+async def admin_watch_apply(sid: str, body: WatchApplyIn, _: str = Depends(get_current_admin)):
+    """Salva i valori (scritti a mano o proposti da Claude) e segna la pagina come verificata."""
+    src = await price_watch.source_by_id(db, sid)
+    if not src:
+        raise HTTPException(status_code=404, detail="Pagina non trovata")
+    await price_watch.apply_values(db, src, body.price, body.hours)
+    await price_watch.mark_verified(db, sid)
+    return {"ok": True}
+
+
+@api.post("/admin/watch/{sid}/verified")
+async def admin_watch_verified(sid: str, _: str = Depends(get_current_admin)):
+    """Controllata a mano: nessuna modifica da fare."""
+    await price_watch.mark_verified(db, sid)
+    return {"ok": True}
+
+
+@api.post("/admin/watch/extra")
+async def admin_watch_add_extra(body: WatchExtraIn, _: str = Depends(get_current_admin)):
+    if not re.match(r"^https?://", body.url.strip()) or not body.label.strip():
+        raise HTTPException(status_code=400, detail="Servono un nome e un indirizzo che inizia con https://")
+    kind = body.kind if body.kind in ("beach", "other") else "other"
+    doc = price_watch.new_extra(body.label, body.url, kind, body.note or "")
+    await db.watch_extra.insert_one(dict(doc))
+    return doc
+
+
+@api.delete("/admin/watch/extra/{eid}")
+async def admin_watch_del_extra(eid: str, _: str = Depends(get_current_admin)):
+    await db.watch_extra.delete_one({"id": eid})
+    await db.watch_state.delete_one({"_id": f"extra:{eid}"})
+    return {"ok": True}
 
 
 # ============================================================

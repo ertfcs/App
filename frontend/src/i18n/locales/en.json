@@ -740,5 +740,15 @@
     "delete_q": "Delete the itinerary “{{name}}”?",
     "clear_q": "Empty the itinerary “{{name}}”?",
     "saved_note": "With your code, your itineraries are also saved on our server so you can find them on other devices. They are deleted 5 days after your stay ends; we only keep anonymous counts of the places chosen."
+  },
+  "wineries": {
+    "kicker": "Wine of western Sicily",
+    "title": "Wineries: prices and hours",
+    "intro": "Prices and hours of the fifteen wineries in the brochure, kept up to date. Always book ahead: places and times change with the season. Details are in Italian.",
+    "book": "Booking",
+    "official": "Winery's official website",
+    "verified": "Checked {{date}}",
+    "empty": "No wineries available right now.",
+    "note": "Indicative prices per person: confirm them when you book."
   }
 }

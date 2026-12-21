@@ -740,5 +740,15 @@
     "delete_q": "Supprimer l’itinéraire « {{name}} » ?",
     "clear_q": "Vider l’itinéraire « {{name}} » ?",
     "saved_note": "Avec le code, vos itinéraires sont aussi enregistrés sur notre serveur pour les retrouver sur d’autres appareils. Ils sont supprimés 5 jours après la fin du séjour ; nous ne gardons que des comptages anonymes des lieux choisis."
+  },
+  "wineries": {
+    "kicker": "Le vin de la Sicile occidentale",
+    "title": "Caves : prix et horaires",
+    "intro": "Prix et horaires des quinze caves de la brochure, tenus à jour. Réservez toujours à l'avance : places et horaires changent selon la saison. Les détails sont en italien.",
+    "book": "Réservation",
+    "official": "Site officiel de la cave",
+    "verified": "Vérifié en {{date}}",
+    "empty": "Aucune cave disponible pour le moment.",
+    "note": "Prix indicatifs par personne : confirmez-les lors de la réservation."
   }
 }

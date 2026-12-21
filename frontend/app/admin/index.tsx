@@ -60,6 +60,7 @@ export default function AdminDashboard() {
         { icon: "silverware-fork-knife", label: "Guida culinaria", desc: "Piatti: foto, descrizione, ingredienti, curiosità", route: "/admin/food" },
         { icon: "beach", label: "Spiagge", desc: "Foto, descrizione, servizi, parcheggio, venti", route: "/admin/beaches" },
         { icon: "map-marker-multiple", label: "Attrazioni", desc: "Schede, foto, informazioni da verificare", route: "/admin/map-pois" },
+        { icon: "clipboard-check-outline", label: "Verifiche prezzi e orari", desc: "Cantine, attrazioni e spiagge: cosa è cambiato", route: "/admin/verifiche" },
       ],
     },
     {
@@ -77,7 +78,7 @@ export default function AdminDashboard() {
         { icon: "bullhorn-outline", label: "Marketing AI", desc: "Genera post e contenuti", route: "/admin/marketing" },
         { icon: "google", label: "Google Business", desc: "Recensioni e post GBP", route: "/admin/google-business" },
         { icon: "star-circle-outline", label: "Recensioni Booking e Google", desc: "Vetrina recensioni in Home", route: "/admin/booking-reviews" },
-        { icon: "whatsapp", label: "WhatsApp", desc: "Notifiche prenotazioni", route: "/admin/whatsapp" },
+        { icon: "whatsapp", label: "WhatsApp", desc: "Notifiche prenotazioni e verifiche", route: "/admin/whatsapp" },
       ],
     },
   ];

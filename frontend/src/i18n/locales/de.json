@@ -740,5 +740,15 @@
     "delete_q": "Route „{{name}}“ löschen?",
     "clear_q": "Route „{{name}}“ leeren?",
     "saved_note": "Mit dem Code werden deine Routen auch auf unserem Server gespeichert, damit du sie auf anderen Geräten wiederfindest. Sie werden 5 Tage nach Ende des Aufenthalts gelöscht; wir behalten nur anonyme Zählungen der gewählten Orte."
+  },
+  "wineries": {
+    "kicker": "Der Wein Westsiziliens",
+    "title": "Weingüter: Preise und Zeiten",
+    "intro": "Preise und Öffnungszeiten der fünfzehn Weingüter aus der Broschüre, laufend aktualisiert. Immer vorher buchen: Plätze und Zeiten ändern sich je nach Saison. Die Angaben sind auf Italienisch.",
+    "book": "Buchung",
+    "official": "Offizielle Website des Weinguts",
+    "verified": "Geprüft im {{date}}",
+    "empty": "Derzeit keine Weingüter verfügbar.",
+    "note": "Richtpreise pro Person: bei der Buchung bestätigen lassen."
   }
 }
