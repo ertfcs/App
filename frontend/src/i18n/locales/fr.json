@@ -573,6 +573,8 @@
     "brochure_unesco_desc": "Palerme, Monreale et Cefalù : histoires, anecdotes, horaires et prix vérifiés.",
     "brochure_archeo_kicker": "Archéologie · 9 sites",
     "brochure_archeo_desc": "Ségeste, Sélinonte, Motyé, Erice et plus : histoires, anecdotes, horaires et prix vérifiés.",
+    "brochure_vino_kicker": "Vin · 15 caves",
+    "brochure_vino_desc": "Grillo, Marsala et Pantelleria, quinze caves entre Palerme et Trapani : histoires, temps de trajet et réservations.",
     "brochure_meta": "PDF · {{count}} pages",
     "brochure_lang": "en italien",
     "brochure_open": "ouvrir le PDF",

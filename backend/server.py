@@ -2989,7 +2989,7 @@ async def submit_guest_question(body: GuestQuestionIn, request: Request):
 # ============================================================
 # PUBLIC: itineraries library
 # ============================================================
-# Matteo's brochures (UNESCO Palermo, archaeological sites): fixed PDFs shown with his itineraries.
+# Matteo's brochures (UNESCO Palermo, archaeological sites, wine): fixed PDFs shown with his itineraries.
 # From the admin he chooses for each one: public, only with the booking code, or hidden.
 BROCHURE_DIR = ROOT_DIR / "assets" / "brochures"
 BROCHURES = [
@@ -2997,6 +2997,8 @@ BROCHURES = [
      "filename": "Palermo arabo-normanna - Appartamento Matteo.pdf"},
     {"slug": "sicilia-antica", "title": "Sicilia antica", "pages": 13,
      "filename": "Sicilia antica - Appartamento Matteo.pdf"},
+    {"slug": "vino-sicilia-occidentale", "title": "Il vino della Sicilia occidentale", "pages": 29,
+     "filename": "Il vino della Sicilia occidentale - Appartamento Matteo.pdf"},
 ]
 BROCHURE_VIS = ("public", "code_only", "hidden")
 

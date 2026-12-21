@@ -14,8 +14,9 @@ import i18n from "@/src/i18n";
 export const BROCHURE_COVERS: Record<string, any> = {
   "palermo-arabo-normanna": require("../../assets/images/brochures/palermo-arabo-normanna.jpg"),
   "sicilia-antica": require("../../assets/images/brochures/sicilia-antica.jpg"),
+  "vino-sicilia-occidentale": require("../../assets/images/brochures/vino-sicilia-occidentale.jpg"),
 };
-const BROCHURE_KEY: Record<string, string> = { "palermo-arabo-normanna": "unesco", "sicilia-antica": "archeo" };
+const BROCHURE_KEY: Record<string, string> = { "palermo-arabo-normanna": "unesco", "sicilia-antica": "archeo", "vino-sicilia-occidentale": "vino" };
 
 // Public library of ready-made itineraries curated by Matteo (PDF downloads), after his brochures.
 export function SuggestedItineraries({ code, hideTitle }: { code: string; hideTitle?: boolean }) {
