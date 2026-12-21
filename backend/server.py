@@ -38,6 +38,7 @@ from llm_client import LlmChat, UserMessage, TextDelta, StreamDone, ImageContent
 
 # Carmelo IA helpers
 from poi_tickets import apply_poi_tickets
+from price_plan_2027 import apply_price_plan
 from poi_content import apply_beach_roles, apply_poi_changes, apply_poi_content, apply_poi_corrections, split_quattro_canti
 import seo
 import bathing
@@ -623,6 +624,10 @@ async def startup_event():
         await db.pois.insert_many(to_insert)
         logger.info("Seeded %d new POIs (total catalog now: %d)",
                     len(to_insert), len(existing_names) + len(to_insert))
+    await seed_booking_window()
+    n_plan = await apply_price_plan(db)
+    if n_plan:
+        logger.info("Listino 2027: %d giorni inseriti nel calendario prezzi", n_plan)
     n_tickets = await apply_poi_tickets(db)
     if n_tickets:
         logger.info("Ticket info filled for %d POIs", n_tickets)
@@ -1607,9 +1612,70 @@ async def get_blocked_dates(skip_booking_id: Optional[str] = None) -> set:
     return blocked
 
 
+# Booking window: guests can book only inside the open period (Admin → Prezzi).
+BOOKING_WINDOW_DEFAULT = {"open_from": "2027-04-01", "open_to": "2027-10-31"}
+CLOSED_HORIZON_DAYS = 800
+
+
+class BookingWindowIn(BaseModel):
+    open_from: Optional[str] = None  # YYYY-MM-DD, empty = no limit
+    open_to: Optional[str] = None
+
+
+async def get_booking_window() -> dict:
+    doc = await db.settings.find_one({"_id": "booking_window"}, {"_id": 0}) or {}
+    return {"open_from": doc.get("open_from") or None, "open_to": doc.get("open_to") or None}
+
+
+async def get_closed_dates() -> set:
+    """Dates outside the open period, from today for about two years (closed to guests)."""
+    w = await get_booking_window()
+    if not w["open_from"] and not w["open_to"]:
+        return set()
+    start = date.fromisoformat(w["open_from"]) if w["open_from"] else None
+    end = date.fromisoformat(w["open_to"]) if w["open_to"] else None
+    today = now_utc().date()
+    closed = set()
+    for i in range(CLOSED_HORIZON_DAYS):
+        d = today + timedelta(days=i)
+        if (start and d < start) or (end and d > end):
+            closed.add(d.isoformat())
+    return closed
+
+
+async def seed_booking_window():
+    if await db.app_meta.find_one({"_id": "booking_window_seeded"}):
+        return
+    if not await db.settings.find_one({"_id": "booking_window"}):
+        await db.settings.insert_one({"_id": "booking_window", **BOOKING_WINDOW_DEFAULT})
+    await db.app_meta.update_one({"_id": "booking_window_seeded"}, {"$set": {"done": True}}, upsert=True)
+
+
+@api.get("/admin/booking-window")
+async def admin_get_booking_window(_: str = Depends(get_current_admin)):
+    return await get_booking_window()
+
+
+@api.put("/admin/booking-window")
+async def admin_set_booking_window(body: BookingWindowIn, _: str = Depends(get_current_admin)):
+    vals = {}
+    for k in ("open_from", "open_to"):
+        v = (getattr(body, k) or "").strip()
+        if v:
+            try:
+                date.fromisoformat(v)
+            except ValueError:
+                raise HTTPException(status_code=400, detail="Data non valida (usa AAAA-MM-GG)")
+        vals[k] = v or None
+    if vals["open_from"] and vals["open_to"] and vals["open_to"] < vals["open_from"]:
+        raise HTTPException(status_code=400, detail="La data di fine è prima di quella di inizio")
+    await db.settings.update_one({"_id": "booking_window"}, {"$set": vals}, upsert=True)
+    return vals
+
+
 @api.get("/availability")
 async def availability():
-    blocked = await get_blocked_dates()
+    blocked = await get_blocked_dates() | await get_closed_dates()
     prices_cur = db.price_overrides.find({}, {"_id": 0})
     rows = await prices_cur.to_list(2000)
     prices = {p["date"]: p["price"] for p in rows if p.get("price") is not None}
@@ -1759,8 +1825,8 @@ async def create_booking(body: BookingIn, request: Request):
         raise HTTPException(status_code=400, detail="Il numero di telefono è obbligatorio")
     if not body.guest_email or "@" not in body.guest_email or "." not in body.guest_email.split("@")[-1]:
         raise HTTPException(status_code=400, detail="L'email è obbligatoria")
-    # Validate availability
-    blocked = await get_blocked_dates()
+    # Validate availability (approved bookings + dates outside the open period)
+    blocked = await get_blocked_dates() | await get_closed_dates()
     ci = date.fromisoformat(body.check_in)
     co = date.fromisoformat(body.check_out)
     if co <= ci:
