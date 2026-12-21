@@ -59,12 +59,12 @@ POI_TICKETS = {
         "ticket_url": "https://parchiarcheologici.regione.sicilia.it/segesta/biglietti/",
     },
     "Parco archeologico di Selinunte": {
-        "price": "€17 (ridotto €10), incluso supplemento mostra €3",
+        "price": "€14 (ridotto €7)",
         "discount": FREE_SUNDAY,
         "ticket_url": "https://parchiarcheologici.regione.sicilia.it/selinunte-cave-cusa-pantelleria/biglietti/",
         "duration": "mezza giornata",
     },
-    "Cave di Cusa": {"ticket_url": "https://parchiarcheologici.regione.sicilia.it/selinunte-cave-cusa-pantelleria/biglietti/", "price": "€2 (ridotto €1)", "hours": "Ora legale 9:00–19:00 (biglietteria fino alle 18:00) · in inverno orario ridotto: verificalo sul sito ufficiale prima di andare", "discount": FREE_SUNDAY},
+    "Cave di Cusa": {"ticket_url": "https://parchiarcheologici.regione.sicilia.it/selinunte-cave-cusa-pantelleria/biglietti/", "price": "€4 (ridotto €2)", "hours": "Ora legale 9:00–19:00 (biglietteria fino alle 18:00) · in inverno orario ridotto: verificalo sul sito ufficiale prima di andare", "discount": FREE_SUNDAY},
     "Museo del Satiro Danzante": {"price": "€8 (ridotto €4)", "discount": FREE_SUNDAY},
     "Scavi di Solunto": {"price": "€6 (ridotto €3)", "discount": FREE_SUNDAY, "ticket_url": "https://parchiarcheologici.regione.sicilia.it/himera-solunto-iato/"},
     "Scavi di Himera": {"price": "€6 (ridotto €3)", "discount": FREE_SUNDAY, "ticket_url": "https://parchiarcheologici.regione.sicilia.it/himera-solunto-iato/"},
@@ -74,7 +74,7 @@ POI_TICKETS = {
     "Palazzo della Zisa": {"price": "€8", "discount": FREE_SUNDAY,
                            "ticket_url": "https://www.coopculture.it/en/products/ticket-of-zisa-palace/"},
     "San Giovanni degli Eremiti": {"price": "€8", "discount": FREE_SUNDAY},
-    "Chiesa della Martorana": {"price": "€4 (€3 con il Circuito del Sacro)"},
+    "Chiesa della Martorana": {"price": "€2 (€1 con il Circuito del Sacro)"},
     "Palazzo Chiaramonte-Steri": {"price": "€8 (ridotto €5) · con Orto Botanico €12", "ticket_url": "https://www.coopculture.it"},
     "Orto Botanico di Palermo": {"price": "€8 · con Steri €12 · con Salinas e Museo Doderlein €13", "ticket_url": "https://www.coopculture.it"},
     "Museo del Carretto Siciliano (Terrasini)": {
@@ -88,7 +88,7 @@ POI_TICKETS = {
         "notes": "La funivia è chiusa il lunedì mattina per manutenzione.",
     },
     "Castello di Venere (Erice)": {
-        "price": "€5 · Integrato €10 (Museo Cordici, Torretta Pepoli, Quartiere Spagnolo, Erice in Miniatura) · Erice Card €15",
+        "price": "€5 · Integrato €10 (Museo Cordici, Torretta Pepoli, Quartiere Spagnolo, Erice in Miniatura) · Erice Card €16 (ridotto €10)",
         "hours": "Apr–ott 10:00–18:00 (lug e set fino alle 19:00, ago fino alle 20:00); nov–mar solo sabato e festivi",
     },
     "Isola di Mozia (Mothia)": {
@@ -125,6 +125,19 @@ POI_TICKETS = {
     },
 }
 
+# Correzioni di valori già salvati nel database (dic 2026): si applicano solo se
+# il campo contiene ancora il vecchio valore, così non si toccano modifiche fatte da Admin.
+PRICE_FIXES = {
+    "Parco archeologico di Selinunte": ("€17 (ridotto €10), incluso supplemento mostra €3", "€14 (ridotto €7)"),
+    "Parco Archeologico di Selinunte": ("€17 (ridotto €10)", "€14 (ridotto €7)"),
+    "Chiesa della Martorana": ("€4 (€3 con il Circuito del Sacro)", "€2 (€1 con il Circuito del Sacro)"),
+    "Cave di Cusa": ("€2 (ridotto €1)", "€4 (ridotto €2)"),
+    "Castello di Venere (Erice)": (
+        "€5 · Integrato €10 (Museo Cordici, Torretta Pepoli, Quartiere Spagnolo, Erice in Miniatura) · Erice Card €15",
+        "€5 · Integrato €10 (Museo Cordici, Torretta Pepoli, Quartiere Spagnolo, Erice in Miniatura) · Erice Card €16 (ridotto €10)",
+    ),
+}
+
 TICKET_FIELDS = ("price", "hours", "discount", "ticket_url", "notes", "duration")
 
 
@@ -138,4 +151,7 @@ async def apply_poi_tickets(db) -> int:
         if patch:
             await db.pois.update_one({"name": name}, {"$set": patch})
             updated += 1
+    for name, (old, new) in PRICE_FIXES.items():
+        res = await db.pois.update_one({"name": name, "price": old}, {"$set": {"price": new}})
+        updated += res.modified_count
     return updated
