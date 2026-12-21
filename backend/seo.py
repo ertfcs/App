@@ -167,6 +167,18 @@ T = {
         "de": ("Appartamento Matteo in Trappeto buchen: Preise und Verfügbarkeit",
                "Wähle deine Daten und buche das Appartamento Matteo in Trappeto direkt, ohne Gebühren. Mit der Buchung erhältst du den Code für den ganzen Guide."),
     },
+    "cantine": {
+        "it": ("Cantine della Sicilia occidentale: prezzi e orari delle visite",
+               "Prezzi, orari e prenotazione delle degustazioni in quindici cantine tra Palermo e Trapani, aggiornati dall'Appartamento Matteo a Trappeto."),
+        "en": ("Wineries of western Sicily: tasting prices and hours",
+               "Prices, hours and booking for tastings at fifteen wineries between Palermo and Trapani, kept up to date by Appartamento Matteo in Trappeto."),
+        "es": ("Bodegas de la Sicilia occidental: precios y horarios de las visitas",
+               "Precios, horarios y reservas de catas en quince bodegas entre Palermo y Trapani, actualizados por Appartamento Matteo en Trappeto."),
+        "fr": ("Caves de la Sicile occidentale : prix et horaires des visites",
+               "Prix, horaires et réservation des dégustations dans quinze caves entre Palerme et Trapani, tenus à jour par Appartamento Matteo à Trappeto."),
+        "de": ("Weingüter Westsiziliens: Preise und Zeiten der Verkostungen",
+               "Preise, Zeiten und Buchung von Verkostungen in fünfzehn Weingütern zwischen Palermo und Trapani, aktuell gehalten vom Appartamento Matteo in Trappeto."),
+    },
 }
 PAGE_TEMPLATES = {
     "place": {"it": "{name} ({town}): orari, prezzi e come arrivare", "en": "{name} ({town}): hours, prices and how to get there",
