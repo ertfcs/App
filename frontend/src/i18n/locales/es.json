@@ -62,7 +62,9 @@
     "total": "Total",
     "dates_title": "Elige las fechas",
     "submit_short": "Enviar solicitud",
-    "change_dates": "Cambiar fechas"
+    "change_dates": "Cambiar fechas",
+    "tourist_tax_note": "Tasa turística: {{rate}} por persona y noche, {{amount}} para esta estancia. No incluida en el total, se paga aparte.",
+    "tourist_tax_footer": "+ tasa turística {{amount}}, aparte"
   },
   "calendar": {
     "kicker": "Calendario",

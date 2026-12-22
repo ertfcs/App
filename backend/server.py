@@ -267,6 +267,10 @@ def _format_booking_message(title: str, b: dict) -> str:
     co = b.get("check_out") or "—"
     guests = b.get("guests") or "—"
     total = ((b.get("quote") or {}).get("total")) or 0
+    q = b.get("quote") or {}
+    tax_line = None
+    if q.get("tourist_tax") and q.get("tourist_tax_included") is False:
+        tax_line = f"🏛️ Tassa di soggiorno a parte: € {float(q['tourist_tax']):.2f}"
     source = b.get("source") or "site"
     src_label = "Booking.com" if source == "booking" else "Sito"
     code = b.get("confirmation_code") or ""
@@ -281,6 +285,10 @@ def _format_booking_message(title: str, b: dict) -> str:
         f"📅 {ci} → {co}",
         f"👥 {guests} ospiti",
         f"💰 € {total:.2f}",
+    ]
+    if tax_line:
+        lines.append(tax_line)
+    lines += [
         f"🌐 Sorgente: {src_label}",
         f"📧 {email}",
         f"📞 {phone}",
@@ -1751,11 +1759,12 @@ async def calculate_quote(check_in: str, check_out: str, guests: int,
             discount_amount = round(subtotal * dc["percent"] / 100.0, 2)
             discount_info = {"code": dc["code"], "percent": dc["percent"]}
 
-    total = subtotal - discount_amount + tourist_tax
+    # Tourist tax is shown apart and is NOT part of the total (paid separately)
+    total = subtotal - discount_amount
 
     # Booking total mirrors the site total but uses booking nightly prices and no discount code
     booking_subtotal = booking_nightly_total + extra_guest_fees + ac_fee + cleaning + custom_fees_total
-    booking_total = booking_subtotal + tourist_tax if booking_nightly_total > 0 else 0
+    booking_total = booking_subtotal if booking_nightly_total > 0 else 0
     savings = round(booking_total - total, 2) if booking_total > 0 else 0
 
     return {
@@ -1768,6 +1777,8 @@ async def calculate_quote(check_in: str, check_out: str, guests: int,
         "custom_fees": custom_fees_breakdown,
         "custom_fees_total": round(custom_fees_total, 2),
         "tourist_tax": round(tourist_tax, 2),
+        "tourist_tax_per_person_per_night": round(float(fees_doc["tourist_tax_per_person_per_night"]), 2),
+        "tourist_tax_included": False,
         "subtotal": round(subtotal, 2),
         "discount_amount": round(discount_amount, 2),
         "discount_info": discount_info,

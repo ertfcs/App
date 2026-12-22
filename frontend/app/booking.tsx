@@ -201,7 +201,6 @@ export default function BookingScreen() {
             {q.extra_guest_fees > 0 ? <QuoteRow label={t("booking.extra_guests")} value={euro(q.extra_guest_fees)} /> : null}
             {q.ac_fee > 0 ? <QuoteRow label={t("booking.ac")} value={euro(q.ac_fee)} /> : null}
             <QuoteRow label={t("booking.cleaning")} value={euro(q.cleaning_fee)} />
-            <QuoteRow label={t("booking.tourist_tax")} value={euro(q.tourist_tax)} />
             {(q.custom_fees ?? []).map((cf: any) => (
               <QuoteRow key={cf.name} label={cf.name} value={euro(cf.cost)} />
             ))}
@@ -217,6 +216,14 @@ export default function BookingScreen() {
               <Text style={s.totalLabel}>{t("booking.site_total")}</Text>
               <Text style={s.totalVal}>{euro(q.total)}</Text>
             </View>
+            {q.tourist_tax > 0 ? (
+              <Text style={s.taxNote} testID="tourist-tax-note">
+                {t("booking.tourist_tax_note", {
+                  rate: euro(q.tourist_tax_per_person_per_night ?? 0),
+                  amount: euro(q.tourist_tax),
+                })}
+              </Text>
+            ) : null}
             {q.savings > 0 ? (
               <View style={s.savings}>
                 <Icon name="tag-heart" size={15} color={colors.success} />
@@ -247,6 +254,9 @@ export default function BookingScreen() {
                 {t("booking.total")} · {t(nights === 1 ? "calendar.night_one" : "calendar.night_other", { n: nights })}
               </Text>
               <Text style={s.footerTotal} testID="footer-total">{euro(q.total)}</Text>
+              {q.tourist_tax > 0 ? (
+                <Text style={s.footerLabel}>{t("booking.tourist_tax_footer", { amount: euro(q.tourist_tax) })}</Text>
+              ) : null}
             </>
           ) : (
             <Text style={s.footerLabel}>{t("booking.toast_select_dates")}</Text>
@@ -310,6 +320,7 @@ const useStyles = makeStyles((c) => ({
   totalRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   totalLabel: { color: c.onSurface, fontSize: 18, fontFamily: fonts.heading },
   totalVal: { color: c.brandText, fontSize: 24, fontFamily: fonts.heading },
+  taxNote: { color: c.muted, fontSize: 13, lineHeight: 18, fontFamily: fonts.body },
   savings: { flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: c.surfaceTertiary, padding: spacing.sm, borderRadius: radius.md },
   savingsTxt: { color: c.success, fontSize: 13, fontWeight: "600", fontFamily: fonts.body },
   giftCard: { marginTop: spacing.md, backgroundColor: c.surfaceTertiary, borderColor: c.olive, borderWidth: 1, gap: spacing.sm },

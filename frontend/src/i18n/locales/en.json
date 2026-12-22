@@ -62,7 +62,9 @@
     "total": "Total",
     "dates_title": "Choose your dates",
     "submit_short": "Send request",
-    "change_dates": "Change dates"
+    "change_dates": "Change dates",
+    "tourist_tax_note": "Tourist tax: {{rate}} per person per night, {{amount}} for this stay. Not included in the total, paid separately.",
+    "tourist_tax_footer": "+ tourist tax {{amount}}, paid separately"
   },
   "calendar": {
     "kicker": "Calendar",

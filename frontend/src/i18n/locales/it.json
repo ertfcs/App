@@ -62,7 +62,9 @@
     "total": "Totale",
     "dates_title": "Scegli le date",
     "submit_short": "Invia richiesta",
-    "change_dates": "Cambia date"
+    "change_dates": "Cambia date",
+    "tourist_tax_note": "Tassa di soggiorno: {{rate}} a persona a notte, {{amount}} per questo soggiorno. Non inclusa nel totale, si paga a parte.",
+    "tourist_tax_footer": "+ tassa di soggiorno {{amount}}, a parte"
   },
   "calendar": {
     "kicker": "Calendario",
