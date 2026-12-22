@@ -35,7 +35,7 @@ export default function BeachDetail() {
     queryFn: () => fetchPointWeather(all),
     staleTime: 30 * 60 * 1000,
     retry: 1,
-    enabled: all.length > 0,
+    enabled: beaches.isSuccess && all.length > 0,
   });
   const here = beach ? points.data?.get(pointKey(beach.lat, beach.lng)) : undefined;
   // the card shows the name under its photo: the top bar shows it only once that has scrolled away

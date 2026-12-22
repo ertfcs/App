@@ -49,7 +49,8 @@ export default function BeachesScreen() {
     queryFn: () => fetchPointWeather(beaches),
     staleTime: 30 * 60 * 1000,
     retry: 1,
-    enabled: beaches.length > 0,
+    // only once the final list has arrived (the built-in list first would cost a second request)
+    enabled: beachData.isSuccess && beaches.length > 0,
   });
   const pts = points.data;
 
