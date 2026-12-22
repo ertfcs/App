@@ -67,3 +67,59 @@ async def apply_price_plan_v2(db) -> int:
         changed += res.modified_count
     await db.app_meta.update_one({"_id": META_V2}, {"$set": {"applied": True, "days_changed": changed}}, upsert=True)
     return changed
+
+
+# Dicembre 2026, listino Booking definitivo. Su Booking è attivo uno sconto del 20%:
+# sul sito il prezzo Booking mostrato è quello scontato e il prezzo sito è 10 € in meno.
+# (inizio, fine incluse, listino Booking senza sconti)
+LISTINO_BOOKING_2027 = [
+    ("2027-04-01", "2027-05-31", 85),
+    ("2027-06-01", "2027-06-20", 95),
+    ("2027-06-21", "2027-06-30", 105),
+    ("2027-07-01", "2027-07-12", 115),
+    ("2027-07-13", "2027-07-31", 125),
+    ("2027-08-01", "2027-08-08", 130),
+    ("2027-08-09", "2027-08-22", 150),
+    ("2027-08-23", "2027-08-31", 130),
+    ("2027-09-01", "2027-09-05", 115),
+    ("2027-09-06", "2027-09-12", 100),
+    ("2027-09-13", "2027-09-30", 90),
+    ("2027-10-01", "2027-10-31", 85),
+]
+BOOKING_DISCOUNT = 0.20
+META_V3 = "price_plan_2027_booking_minus_20"
+
+
+def _days(start, end):
+    d, last = date.fromisoformat(start), date.fromisoformat(end)
+    while d <= last:
+        yield d.isoformat()
+        d += timedelta(days=1)
+
+
+def plan_v3_days():
+    for start, end, listino in LISTINO_BOOKING_2027:
+        booking = int(listino * (1 - BOOKING_DISCOUNT))  # prezzo che l'ospite paga su Booking
+        for day in _days(start, end):
+            yield day, float(booking - 10), float(booking)
+
+
+async def apply_price_plan_v3(db) -> int:
+    """Sostituisce i prezzi dei piani precedenti; i giorni modificati a mano da Admin restano."""
+    if await db.app_meta.find_one({"_id": META_V3}):
+        return 0
+    previous = {}  # giorno -> coppie (sito, booking) scritte dai piani precedenti
+    for (start, end, site, booking), old in zip(PLAN_2027, OLD_SITE_PRICES):
+        for day in _days(start, end):
+            previous[day] = {(float(site), float(booking)), (float(old), float(booking))}
+    changed = 0
+    for day, site, booking in plan_v3_days():
+        doc = await db.price_overrides.find_one({"date": day}, {"_id": 0})
+        if doc and (doc.get("price"), doc.get("booking_price")) not in previous.get(day, set()):
+            continue  # prezzo messo a mano: non toccarlo
+        await db.price_overrides.update_one(
+            {"date": day}, {"$set": {"date": day, "price": site, "booking_price": booking}}, upsert=True
+        )
+        changed += 1
+    await db.app_meta.update_one({"_id": META_V3}, {"$set": {"applied": True, "days_changed": changed}}, upsert=True)
+    return changed
