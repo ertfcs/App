@@ -148,6 +148,11 @@ export default function AdminDashboard() {
                     <Text style={s.tileLabel}>{tile.label}</Text>
                     <Text style={s.tileDesc}>{tile.desc}</Text>
                   </View>
+                  {tile.route === "/admin/bookings" && (st?.pending_bookings ?? 0) > 0 ? (
+                    <View style={s.badge} testID="tile-bookings-badge">
+                      <Text style={s.badgeTxt}>{st.pending_bookings} da vedere</Text>
+                    </View>
+                  ) : null}
                   <Icon name="chevron-right" size={20} color={colors.muted} />
                 </Pressable>
               ))}
@@ -167,6 +172,8 @@ const useStyles = makeStyles((c) => ({
   kpiDivider: { borderLeftWidth: 1, borderLeftColor: c.border },
   kpiVal: { color: c.onSurface, fontSize: 20, fontFamily: fonts.heading, fontVariant: ["tabular-nums"] },
   kpiLabel: { color: c.muted, fontSize: 11.5, fontFamily: fonts.body },
+  badge: { backgroundColor: c.brandPrimary, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 },
+  badgeTxt: { color: c.onBrand, fontSize: 12, fontWeight: "700", fontFamily: fonts.body },
   pendingBtn: { flexDirection: "row", alignItems: "center", gap: spacing.sm, backgroundColor: c.brandPrimary, borderRadius: radius.md, paddingVertical: 12, paddingHorizontal: spacing.md, marginTop: spacing.sm },
   pendingTxt: { flex: 1, color: c.onBrand, fontSize: 15, fontWeight: "600", fontFamily: fonts.body },
   noPending: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: spacing.sm },

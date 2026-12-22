@@ -114,7 +114,7 @@ export default function AdminBookings() {
         </View>
         <View style={s.metaRow}>
           <Icon name="account-group" size={16} color={colors.olive} />
-          <Text style={s.metaTxt}>{item.guests} ospiti · {item.quote?.on_request ? "fuori periodo, prezzo da decidere" : euro(item.quote?.total ?? 0)}</Text>
+          <Text style={s.metaTxt}>n. {String(item.id ?? "").slice(0, 8).toUpperCase()} · {item.guests} ospiti · {item.quote?.on_request ? "fuori periodo, prezzo da decidere" : euro(item.quote?.total ?? 0)}</Text>
         </View>
         {item.guest_phone ? (
           <View style={s.metaRow}>

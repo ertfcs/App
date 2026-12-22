@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { View, Text, Pressable, Switch, Linking } from "react-native";
+import { View, Text, Pressable, Switch, Linking, Platform } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useLocalSearchParams, router } from "expo-router";
@@ -109,6 +109,10 @@ export default function BookingScreen() {
         ? t("booking.sent_whatsapp_request", base)
         : t("booking.sent_whatsapp", { ...base, total: euro(bq.total ?? 0), tax: euro(bq.tourist_tax ?? 0) });
       setSent({ text });
+      // Straight to WhatsApp with the message ready (same tab: not stopped by popup blockers).
+      const wa = `https://wa.me/393881611514?text=${encodeURIComponent(text)}`;
+      if (Platform.OS === "web" && typeof window !== "undefined") window.location.assign(wa);
+      else Linking.openURL(wa);
     } catch (e: any) {
       toast.show(apiErrorText(e, t, t("booking.toast_error")), "error");
     } finally {
