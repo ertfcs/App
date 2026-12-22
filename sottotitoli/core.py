@@ -320,14 +320,37 @@ def process(source_video: str | Path, folder: Path, update) -> dict:
     return {"title": info.get("title") or "Video", "language": lang, "source": source, "video": video.name}
 
 
-def burn(folder: Path, video: str) -> Path:
-    out = folder / "sottotitolato.mp4"
+PAGE_BYTES = 45_000_000
+# lato corto al massimo 480 pixel, dimensioni pari
+PAGE_SCALE = ("scale=w='if(gt(iw,ih),-2,trunc(min(480,iw)/2)*2)'"
+              ":h='if(gt(iw,ih),trunc(min(480,ih)/2)*2,-2)'")
+
+
+def _duration(path: Path) -> float:
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                       capture_output=True, text=True)
+    try:
+        return max(1.0, float(r.stdout))
+    except ValueError:
+        return 600.0
+
+
+def burn(folder: Path, video: str, light: bool = False) -> Path:
+    """Imprime i sottotitoli. light: versione piccola, da mostrare dentro una pagina."""
+    out = folder / ("anteprima.mp4" if light else "sottotitolato.mp4")
     if not out.exists():
-        tmp = folder / "sottotitolato.tmp.mp4"
+        tmp = out.with_suffix(".tmp.mp4")
+        filters, quality, audio = "subtitles=italiano.srt", ["-crf", "22"], []
+        if light:
+            kbps = int(PAGE_BYTES * 8 / 1000 / _duration(folder / video)) - 64
+            kbps = max(200, min(1200, kbps))
+            filters = f"{PAGE_SCALE},{filters}"
+            quality = ["-crf", "25", "-maxrate", f"{kbps}k", "-bufsize", f"{2 * kbps}k"]
+            audio = ["-b:a", "64k"]
         r = subprocess.run(
-            ["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-vf", "subtitles=italiano.srt",
-             "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
-             "-c:a", "aac", "-movflags", "+faststart", tmp.name],
+            ["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", video, "-vf", filters,
+             "-c:v", "libx264", "-preset", "veryfast", *quality, "-pix_fmt", "yuv420p",
+             "-c:a", "aac", *audio, "-movflags", "+faststart", tmp.name],
             cwd=folder, capture_output=True, text=True,
         )
         if r.returncode:

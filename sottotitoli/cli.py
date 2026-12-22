@@ -1,4 +1,8 @@
-"""python cli.py <link o file> <cartella>: crea video sottotitolato e .srt nella cartella."""
+"""Usato dal notebook per telefono.
+
+python cli.py <link o file> <cartella>   crea i sottotitoli e anteprima.mp4, da vedere nella pagina
+python cli.py --salva <cartella>         crea sottotitolato.mp4 a qualità piena
+"""
 import re
 import shutil
 import sys
@@ -25,7 +29,7 @@ def main(source: str, folder: Path) -> int:
             shutil.copy(original, source)
         result = core.process(source, folder, update)
         print("Scrivo i sottotitoli sul video…", flush=True)
-        core.burn(folder, result["video"])
+        core.burn(folder, result["video"], light=True)
     except Exception as e:
         print("ERRORE:", re.sub(r"\x1b\[[0-9;]*m|^ERROR: ", "", str(e)), flush=True)
         return 1
@@ -33,5 +37,17 @@ def main(source: str, folder: Path) -> int:
     return 0
 
 
+def save(folder: Path) -> int:
+    video = next(p for p in folder.glob("video.*") if p.suffix != ".srt")
+    try:
+        core.burn(folder, video.name)
+    except Exception as e:
+        print("ERRORE:", e, flush=True)
+        return 1
+    return 0
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "--salva":
+        sys.exit(save(Path(sys.argv[2])))
     sys.exit(main(sys.argv[1], Path(sys.argv[2])))
