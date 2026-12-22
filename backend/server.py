@@ -284,7 +284,7 @@ def _format_booking_message(title: str, b: dict) -> str:
         f"👤 *{name}*",
         f"📅 {ci} → {co}",
         f"👥 {guests} ospiti",
-        f"💰 € {total:.2f}",
+        f"❓ Fuori periodo: prezzo da decidere" if q.get("on_request") else f"💰 € {total:.2f}",
     ]
     if tax_line:
         lines.append(tax_line)
@@ -1687,9 +1687,37 @@ async def admin_set_booking_window(body: BookingWindowIn, _: str = Depends(get_c
     return vals
 
 
+MIN_NIGHTS = 6  # minimo per ogni prenotazione dal sito
+
+
+async def on_request_nights(check_in: str, check_out: str) -> bool:
+    """True when at least one night falls outside the open period: no price, the host decides."""
+    closed = await get_closed_dates()
+    ci, co = date.fromisoformat(check_in), date.fromisoformat(check_out)
+    return any(d.isoformat() in closed for d in daterange(ci, co))
+
+
+async def on_request_quote(check_in: str, check_out: str, guests: int) -> dict:
+    nights = (date.fromisoformat(check_out) - date.fromisoformat(check_in)).days
+    fees_doc = await db.settings.find_one({"_id": "fees"}, {"_id": 0}) or FeesIn().model_dump()
+    rate = float(fees_doc["tourist_tax_per_person_per_night"])
+    return {
+        "nights": nights,
+        "on_request": True,
+        "tourist_tax": round(rate * guests * nights, 2),
+        "tourist_tax_per_person_per_night": round(rate, 2),
+        "tourist_tax_included": False,
+        "total": 0,
+        "booking_total": 0,
+        "savings": 0,
+    }
+
+
 @api.get("/availability")
 async def availability():
-    blocked = await get_blocked_dates() | await get_closed_dates()
+    # Days outside the open period can still be chosen: price on request, host decides.
+    blocked = await get_blocked_dates()
+    request_dates = await get_closed_dates() - blocked
     prices_cur = db.price_overrides.find({}, {"_id": 0})
     rows = await prices_cur.to_list(2000)
     prices = {p["date"]: p["price"] for p in rows if p.get("price") is not None}
@@ -1697,6 +1725,8 @@ async def availability():
     fees = await db.settings.find_one({"_id": "fees"}, {"_id": 0}) or FeesIn().model_dump()
     return {
         "blocked_dates": sorted(blocked),
+        "request_dates": sorted(request_dates),
+        "min_nights": MIN_NIGHTS,
         "prices": prices,
         "booking_prices": booking_prices,
         "base_price": fees["base_price_per_night"],
@@ -1812,6 +1842,8 @@ async def validate_guest_request(body: "BookingIn") -> None:
     nights = (co - ci).days
     if nights < 1 or nights > BOOKING_MAX_NIGHTS:
         raise _bad("nights_range", f"Il soggiorno può durare da 1 a {BOOKING_MAX_NIGHTS} notti.", max=BOOKING_MAX_NIGHTS)
+    if nights < MIN_NIGHTS:
+        raise _bad("min_nights", f"Soggiorno minimo {MIN_NIGHTS} notti.", min=MIN_NIGHTS)
     prop = await db.settings.find_one({"_id": "property"}, {"_id": 0, "max_guests": 1}) or {}
     max_guests = int(prop.get("max_guests") or 5)
     if body.guests < 1 or body.guests > max_guests:
@@ -1824,6 +1856,8 @@ async def validate_guest_request(body: "BookingIn") -> None:
 @api.post("/quote")
 async def quote(body: BookingIn):
     await validate_guest_request(body)
+    if await on_request_nights(body.check_in, body.check_out):
+        return await on_request_quote(body.check_in, body.check_out, body.guests)
     return await calculate_quote(
         body.check_in, body.check_out, body.guests,
         body.extras or {}, body.discount_code,
@@ -1842,8 +1876,8 @@ async def create_booking(body: BookingIn, request: Request):
         raise HTTPException(status_code=400, detail="Il numero di telefono è obbligatorio")
     if not body.guest_email or "@" not in body.guest_email or "." not in body.guest_email.split("@")[-1]:
         raise HTTPException(status_code=400, detail="L'email è obbligatoria")
-    # Validate availability (approved bookings + dates outside the open period)
-    blocked = await get_blocked_dates() | await get_closed_dates()
+    # Validate availability (approved bookings). Dates outside the open period are a request without price.
+    blocked = await get_blocked_dates()
     ci = date.fromisoformat(body.check_in)
     co = date.fromisoformat(body.check_out)
     if co <= ci:
@@ -1852,10 +1886,14 @@ async def create_booking(body: BookingIn, request: Request):
         if d.isoformat() in blocked:
             raise HTTPException(status_code=400, detail=f"Data {d.isoformat()} non disponibile")
 
-    quote_data = await calculate_quote(
-        body.check_in, body.check_out, body.guests,
-        body.extras or {}, body.discount_code,
-    )
+    on_request = await on_request_nights(body.check_in, body.check_out)
+    if on_request:
+        quote_data = await on_request_quote(body.check_in, body.check_out, body.guests)
+    else:
+        quote_data = await calculate_quote(
+            body.check_in, body.check_out, body.guests,
+            body.extras or {}, body.discount_code,
+        )
 
     doc = {
         "id": str(uuid.uuid4()),
@@ -1869,6 +1907,7 @@ async def create_booking(body: BookingIn, request: Request):
         "discount_code": body.discount_code,
         "message": body.message,
         "quote": quote_data,
+        "on_request": on_request,
         "source": "site",
         "status": "pending",
         "confirmation_code": None,

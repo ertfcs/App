@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { View, Text, Pressable, Switch } from "react-native";
+import { View, Text, Pressable, Switch, Linking } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useLocalSearchParams, router } from "expo-router";
@@ -38,6 +38,8 @@ export default function BookingScreen() {
 
   const availability = useAvailability();
   const blocked = useMemo(() => new Set(availability.data?.blocked_dates ?? []), [availability.data]);
+  const requestDates = useMemo(() => new Set(availability.data?.request_dates ?? []), [availability.data]);
+  const minNights = availability.data?.min_nights ?? 6;
   const [range, setRange] = useState<DateRange>({ start: params.start || null, end: params.end || null });
   const start = range.start || "";
   const end = range.end || "";
@@ -108,6 +110,11 @@ export default function BookingScreen() {
   };
 
   const q = quote.data;
+  const onRequest = !!q?.on_request;
+  const whatsappHost = () => {
+    const txt = t("booking.on_request_whatsapp", { start: fmtDate(start), end: fmtDate(end), nights, guests });
+    Linking.openURL(`https://wa.me/393881611514?text=${encodeURIComponent(txt)}`);
+  };
 
   return (
     <View style={s.screen}>
@@ -127,7 +134,7 @@ export default function BookingScreen() {
             <View style={{ paddingHorizontal: spacing.sm, paddingTop: spacing.xs }}>
               <SectionTitle title={t("booking.dates_title")} />
             </View>
-            <DateRangeCalendar blocked={blocked} value={range} onChange={setRange} testID="booking-calendar" />
+            <DateRangeCalendar blocked={blocked} requestDates={requestDates} minNights={minNights} onAskHost={canQuote ? whatsappHost : undefined} value={range} onChange={setRange} testID="booking-calendar" />
             <View style={{ paddingHorizontal: spacing.sm }}>
               <RangeHint value={range} onClear={() => setRange({ start: null, end: null })} />
             </View>
@@ -194,7 +201,15 @@ export default function BookingScreen() {
         </View>
 
         {/* Quote breakdown */}
-        {canQuote && q ? (
+        {canQuote && q && onRequest ? (
+          <Card style={{ marginTop: spacing.md, gap: spacing.sm }} testID="on-request-card">
+            <SectionTitle title={t("booking.on_request_title")} />
+            <Text style={s.taxNote}>{t("booking.on_request_text")}</Text>
+            <Button testID="on-request-whatsapp" label={t("booking.on_request_whatsapp_btn")} icon="whatsapp" variant="secondary" onPress={whatsappHost} />
+            <Text style={s.taxNote}>{t("booking.on_request_form")}</Text>
+          </Card>
+        ) : null}
+        {canQuote && q && !onRequest ? (
           <Card style={{ marginTop: spacing.md, gap: spacing.sm }}>
             <SectionTitle title={t("booking.site_total")} />
             <QuoteRow label={t("booking.n_nights", { n: q.nights })} value={euro(q.nightly_total)} />
@@ -253,8 +268,8 @@ export default function BookingScreen() {
               <Text style={s.footerLabel}>
                 {t("booking.total")} · {t(nights === 1 ? "calendar.night_one" : "calendar.night_other", { n: nights })}
               </Text>
-              <Text style={s.footerTotal} testID="footer-total">{euro(q.total)}</Text>
-              {q.tourist_tax > 0 ? (
+              <Text style={s.footerTotal} testID="footer-total">{onRequest ? t("booking.on_request_short") : euro(q.total)}</Text>
+              {q.tourist_tax > 0 && !onRequest ? (
                 <Text style={s.footerLabel}>{t("booking.tourist_tax_footer", { amount: euro(q.tourist_tax) })}</Text>
               ) : null}
             </>

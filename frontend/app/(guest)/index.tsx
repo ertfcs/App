@@ -88,6 +88,7 @@ export default function HomeScreen() {
 
   const av = availability.data;
   const blocked = useMemo(() => new Set(av?.blocked_dates ?? []), [av]);
+  const requestDates = useMemo(() => new Set(av?.request_dates ?? []), [av]);
   const seeAvailability = () =>
     range.start && range.end
       ? router.push({ pathname: "/booking", params: { start: range.start, end: range.end } })
@@ -171,7 +172,7 @@ export default function HomeScreen() {
     <>
               <View style={s.calWrap} nativeID="home-calendar-wrap">
                 <Text style={s.perksTitle}>{t("home_new.pick_dates")}</Text>
-                <DateRangeCalendar blocked={blocked} value={range} onChange={setRange} testID="home-calendar" />
+                <DateRangeCalendar blocked={blocked} requestDates={requestDates} minNights={av?.min_nights ?? 6} value={range} onChange={setRange} testID="home-calendar" />
                 <RangeHint value={range} onClear={() => setRange({ start: null, end: null })} />
               </View>
               <Button testID="home-book-cta" label={t("home_new.see_availability")} icon="calendar-check" onPress={seeAvailability} />

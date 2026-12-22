@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Linking, Platform, Pressable, Text, View } from "react-native";
 import { Calendar, LocaleConfig } from "react-native-calendars";
 import { useTranslation } from "react-i18next";
 import { router } from "expo-router";
@@ -48,11 +48,19 @@ function setupCalendarLocale(lng: string) {
 // Festival days are selectable like any other day; their festivals are listed below.
 export function DateRangeCalendar({
   blocked,
+  requestDates,
+  minNights = 1,
+  onAskHost,
   value,
   onChange,
   testID = "availability-calendar",
 }: {
   blocked: Set<string>;
+  /** Days outside the open period: selectable, price on request. */
+  requestDates?: Set<string>;
+  minNights?: number;
+  /** Opens WhatsApp to the host for dates without a price (default: message with the dates only). */
+  onAskHost?: () => void;
   value: DateRange;
   onChange: (r: DateRange) => void;
   testID?: string;
@@ -63,14 +71,40 @@ export function DateRangeCalendar({
   const toast = useToast();
   const festMap = useMemo(() => festivalDateSet(), []);
   const [lastDay, setLastDay] = useState<string | null>(null);
+  // Month shown; changing jumpKey redraws the calendar on that month (after a date typed in the fields).
+  const [month, setMonth] = useState<string>(value.start || toISODate(new Date()));
+  const [jumpKey, setJumpKey] = useState(0);
+  const jumpTo = (iso: string) => {
+    setMonth(iso);
+    setJumpKey((k) => k + 1);
+  };
+  const today = toISODate(new Date());
+  const maxDay = (() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 730);
+    return toISODate(d);
+  })();
 
   const marked = useMemo(() => {
     const marks: Record<string, any> = {};
     Object.keys(festMap).forEach((iso) => {
       marks[iso] = { marked: true, dotColor: colors.olive };
     });
+    // Booked days: a grey band over the whole stay (no dot). Days without a price look like any other day.
+    const isBooked = (iso: string) => blocked.has(iso);
+    const shift = (iso: string, n: number) => {
+      const x = new Date(iso + "T00:00:00");
+      x.setDate(x.getDate() + n);
+      return toISODate(x);
+    };
     for (const d of blocked) {
-      marks[d] = { disabled: true, marked: true, dotColor: colors.error };
+      marks[d] = {
+        disabled: true,
+        color: colors.borderStrong,
+        textColor: colors.onSurfaceSecondary,
+        startingDay: !isBooked(shift(d, -1)),
+        endingDay: !isBooked(shift(d, 1)),
+      };
     }
     const sel = value.start && value.end ? daysBetween(value.start, value.end) : value.start ? [value.start] : [];
     sel.forEach((iso, i) => {
@@ -83,7 +117,7 @@ export function DateRangeCalendar({
       };
     });
     return marks;
-  }, [blocked, value, festMap, colors]);
+  }, [blocked, requestDates, value, festMap, colors]);
 
   const onDayPress = (day: { dateString: string }) => {
     const d = day.dateString;
@@ -99,6 +133,11 @@ export function DateRangeCalendar({
       onChange({ start: d, end: null });
       return;
     }
+    setCheckout(start, d);
+  };
+
+  // Departure after the arrival: only the nights in between must be free, and at least minNights.
+  const setCheckout = (start: string, d: string) => {
     // Check-out day itself may be the next guest's check-in, so only the nights in between must be free.
     const nights = daysBetween(start, d).slice(0, -1);
     if (nights.some((n) => blocked.has(n))) {
@@ -106,16 +145,72 @@ export function DateRangeCalendar({
       onChange(blocked.has(d) ? { start: null, end: null } : { start: d, end: null });
       return;
     }
+    if (nights.length < minNights) {
+      toast.show(t("booking.toast_min_nights", { n: minNights }), "error");
+      return;
+    }
     onChange({ start, end: d });
   };
 
+  // Dates typed or chosen in the "Arrival" / "Departure" fields.
+  const onArrivalField = (d: string) => {
+    if (!d) return;
+    jumpTo(d);
+    if (d < today || d > maxDay) return;
+    if (blocked.has(d)) {
+      toast.show(t("booking.toast_date_blocked"), "error");
+      return;
+    }
+    setLastDay(d);
+    onChange({ start: d, end: null });
+  };
+  const onDepartureField = (d: string) => {
+    if (!d) return;
+    jumpTo(d);
+    if (!value.start) {
+      toast.show(t("calendar.pick_checkin"), "error");
+      return;
+    }
+    if (d <= value.start) {
+      toast.show(t("booking.toast_min_nights", { n: minNights }), "error");
+      return;
+    }
+    setCheckout(value.start, d);
+  };
+
   const fests = lastDay ? festMap[lastDay] ?? [] : [];
+  // The chosen dates (or the arrival alone) include days without a price: say so right under the calendar.
+  const onRequestPicked = (() => {
+    if (!requestDates || !value.start) return false;
+    const nights = value.end ? daysBetween(value.start, value.end).slice(0, -1) : [value.start];
+    return nights.some((d) => requestDates.has(d));
+  })();
   const calLocale = setupCalendarLocale(i18n.language);
 
   return (
     <View>
+      <View style={s.fields}>
+        <DateInput
+          label={t("calendar.arrival")}
+          value={value.start ?? ""}
+          min={today}
+          max={maxDay}
+          onChange={onArrivalField}
+          testID={`${testID}-arrival`}
+        />
+        <DateInput
+          label={t("calendar.departure")}
+          value={value.end ?? ""}
+          min={value.start ?? today}
+          max={maxDay}
+          onChange={onDepartureField}
+          testID={`${testID}-departure`}
+        />
+      </View>
       <Calendar
-        key={calLocale}
+        key={`${calLocale}-${jumpKey}`}
+        current={month}
+        onMonthChange={(m: { dateString: string }) => setMonth(m.dateString)}
         testID={testID}
         markingType="period"
         markedDates={marked}
@@ -139,9 +234,34 @@ export function DateRangeCalendar({
       />
       <View style={s.legend}>
         <Legend color={colors.brandPrimary} label={t("calendar.selected")} />
-        <Legend color={colors.error} label={t("calendar.booked")} />
+        <Legend color={colors.borderStrong} label={t("calendar.booked")} />
         <Legend color={colors.olive} label={t("calendar.festivals")} />
       </View>
+      {onRequestPicked ? (
+        <View style={s.reqNote} testID="calendar-on-request-note">
+          <Icon name="message-text-outline" size={20} color={colors.brandText} />
+          <View style={{ flex: 1 }}>
+            <Text style={s.reqTitle}>{t("booking.on_request_title")}</Text>
+            <Text style={s.reqTxt}>{t("calendar.on_request_note")}</Text>
+            <Pressable
+              testID="calendar-on-request-whatsapp"
+              accessibilityRole="button"
+              style={s.reqBtn}
+              onPress={() => {
+                if (onAskHost) return onAskHost();
+                const fmt = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString(i18n.language, { day: "numeric", month: "long", year: "numeric" });
+                const txt = value.end
+                  ? t("calendar.on_request_whatsapp_dates", { start: fmt(value.start!), end: fmt(value.end) })
+                  : t("calendar.on_request_whatsapp_from", { start: fmt(value.start!) });
+                Linking.openURL(`https://wa.me/393881611514?text=${encodeURIComponent(txt)}`);
+              }}
+            >
+              <Icon name="whatsapp" size={18} color={colors.onBrandPrimary} />
+              <Text style={s.reqBtnTxt}>{t("booking.on_request_whatsapp_btn")}</Text>
+            </Pressable>
+          </View>
+        </View>
+      ) : null}
       {fests.length > 0 ? (
         <Pressable testID="calendar-fest-note" style={s.festNote} onPress={() => router.push("/festivals")}>
           <Text style={s.festTitle}>{t("calendar.festivals_that_day")}</Text>
@@ -186,6 +306,39 @@ function MonthHeader({ month, addMonth, testID }: { month: { getMonth: () => num
   );
 }
 
+// Day / month / year field. On the web it is the browser's own date picker (typing or choosing).
+function DateInput({ label, value, min, max, onChange, testID }: { label: string; value: string; min: string; max: string; onChange: (d: string) => void; testID?: string }) {
+  const s = useStyles();
+  const { colors } = useTheme();
+  if (Platform.OS !== "web") return null;
+  return (
+    <View style={s.field}>
+      <Text style={s.fieldLabel}>{label}</Text>
+      {React.createElement("input", {
+        type: "date",
+        value,
+        min,
+        max,
+        "aria-label": label,
+        "data-testid": testID,
+        onChange: (e: any) => onChange(e.target.value),
+        style: {
+          fontSize: 16,
+          fontFamily: "inherit",
+          color: colors.onSurface,
+          background: colors.surfaceTertiary,
+          border: `1px solid ${colors.border}`,
+          borderRadius: 10,
+          padding: "10px 10px",
+          minHeight: 46,
+          width: "100%",
+          boxSizing: "border-box",
+        },
+      })}
+    </View>
+  );
+}
+
 function Legend({ color, label }: { color: string; label: string }) {
   const s = useStyles();
   return (
@@ -224,6 +377,9 @@ export function RangeHint({ value, onClear }: { value: DateRange; onClear: () =>
 }
 
 const useStyles = makeStyles((c) => ({
+  fields: { flexDirection: "row", gap: spacing.sm, paddingHorizontal: spacing.sm, paddingTop: spacing.xs, paddingBottom: spacing.sm },
+  field: { flex: 1, minWidth: 0, gap: 4 },
+  fieldLabel: { color: c.onSurfaceSecondary, fontSize: 13, fontWeight: "600", fontFamily: fonts.body },
   mhRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: spacing.sm, marginTop: 6, marginBottom: 6 },
   mhArrow: { padding: 6 },
   mhTitle: { color: c.onSurface, fontFamily: fonts.heading, fontSize: 18 },
@@ -233,6 +389,11 @@ const useStyles = makeStyles((c) => ({
   legendItem: { flexDirection: "row", alignItems: "center", gap: 6 },
   legendDot: { width: 10, height: 10, borderRadius: 5 },
   legendTxt: { color: c.onSurfaceSecondary, fontSize: 12, fontFamily: fonts.body },
+  reqNote: { flexDirection: "row", gap: spacing.sm, marginTop: spacing.sm, marginHorizontal: spacing.sm, padding: spacing.md, borderRadius: radius.md, backgroundColor: c.terracottaSoft, borderWidth: 1, borderColor: c.brand },
+  reqTitle: { color: c.brandText, fontSize: 16, fontWeight: "700", fontFamily: fonts.body },
+  reqBtn: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, alignSelf: "flex-start", marginTop: spacing.sm, paddingVertical: 10, paddingHorizontal: 16, borderRadius: 999, backgroundColor: c.brandPrimary },
+  reqBtnTxt: { color: c.onBrandPrimary, fontSize: 15, fontWeight: "700", fontFamily: fonts.body },
+  reqTxt: { color: c.onSurface, fontSize: 14, lineHeight: 20, fontFamily: fonts.body, marginTop: 2 },
   festNote: { marginTop: spacing.sm, marginHorizontal: spacing.sm, padding: spacing.sm, borderRadius: radius.md, backgroundColor: c.surfaceTertiary, gap: 2 },
   festTitle: { color: c.olive, fontSize: 12, fontWeight: "700", letterSpacing: 0.5, fontFamily: fonts.body, textTransform: "uppercase" },
   festItem: { color: c.onSurface, fontSize: 14, fontFamily: fonts.body },

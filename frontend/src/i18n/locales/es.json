@@ -64,7 +64,14 @@
     "submit_short": "Enviar solicitud",
     "change_dates": "Cambiar fechas",
     "tourist_tax_note": "Tasa turística: {{rate}} por persona y noche, {{amount}} para esta estancia. No incluida en el total, se paga aparte.",
-    "tourist_tax_footer": "+ tasa turística {{amount}}, aparte"
+    "tourist_tax_footer": "+ tasa turística {{amount}}, aparte",
+    "toast_min_nights": "Estancia mínima {{n}} noches",
+    "on_request_title": "Precio bajo petición",
+    "on_request_text": "Para estas fechas contacta directamente con el anfitrión: revisará tu solicitud y te responderá con el precio.",
+    "on_request_whatsapp_btn": "Escribir al anfitrión por WhatsApp",
+    "on_request_form": "O rellena tus datos abajo y envía la solicitud: el anfitrión te contactará.",
+    "on_request_short": "Bajo petición",
+    "on_request_whatsapp": "Hola, quisiera saber el precio del apartamento del {{start}} al {{end}} ({{nights}} noches, {{guests}} personas). ¡Gracias!"
   },
   "calendar": {
     "kicker": "Calendario",
@@ -92,7 +99,12 @@
     "night_one": "{{n}} noche",
     "night_other": "{{n}} noches",
     "prev_month": "Mes anterior",
-    "next_month": "Mes siguiente"
+    "next_month": "Mes siguiente",
+    "arrival": "Llegada",
+    "departure": "Salida",
+    "on_request_note": "Para estas fechas el precio hay que pedírselo al anfitrión. Elige tus fechas y envía la solicitud: te responderá con el precio.",
+    "on_request_whatsapp_dates": "Hola, quisiera saber el precio del apartamento del {{start}} al {{end}}. ¡Gracias!",
+    "on_request_whatsapp_from": "Hola, quisiera saber el precio del apartamento con llegada el {{start}}. ¡Gracias!"
   },
   "property": {
     "kicker": "El apartamento",

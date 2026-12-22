@@ -23,7 +23,7 @@ type Booking = {
   guests: number;
   status: "pending" | "approved" | "rejected";
   confirmation_code?: string | null;
-  quote?: { total: number };
+  quote?: { total: number; on_request?: boolean };
   source?: string;
 };
 
@@ -114,7 +114,7 @@ export default function AdminBookings() {
         </View>
         <View style={s.metaRow}>
           <Icon name="account-group" size={16} color={colors.olive} />
-          <Text style={s.metaTxt}>{item.guests} ospiti · {euro(item.quote?.total ?? 0)}</Text>
+          <Text style={s.metaTxt}>{item.guests} ospiti · {item.quote?.on_request ? "fuori periodo, prezzo da decidere" : euro(item.quote?.total ?? 0)}</Text>
         </View>
         {item.guest_phone ? (
           <View style={s.metaRow}>

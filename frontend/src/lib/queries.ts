@@ -18,6 +18,9 @@ export type Photo = { id: string; data_url: string; filename?: string; order?: n
 
 export type Availability = {
   blocked_dates: string[];
+  /** Days outside the open period: selectable, price on request. */
+  request_dates?: string[];
+  min_nights?: number;
   prices: Record<string, number>;
   booking_prices: Record<string, number>;
   base_price: number;
