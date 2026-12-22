@@ -524,6 +524,11 @@ class VisitIn(BaseModel):
     session_id: str
     path: Optional[str] = "/"
     referrer: Optional[str] = None
+    code: Optional[str] = None  # guest code remembered on the device (staff test codes are not counted)
+
+
+class StaffDeviceIn(BaseModel):
+    session_id: str
 
 
 class CommissionRatesIn(BaseModel):
@@ -642,6 +647,9 @@ async def startup_event():
     n_plan3 = await apply_price_plan_v3(db)
     if n_plan3:
         logger.info("Listino 2027: prezzi aggiornati su %d giorni (Booking −20%%, sito −10 €)", n_plan3)
+    n_reset = await reset_visits_once()
+    if n_reset:
+        logger.info("Statistiche: %d visite azzerate (copiate in visits_archive)", n_reset)
     n_tickets = await apply_poi_tickets(db)
     if n_tickets:
         logger.info("Ticket info filled for %d POIs", n_tickets)
@@ -4445,12 +4453,59 @@ async def itinerary_pdf(body: ItineraryPdfIn, request: Request):
 # ============================================================
 # Visits tracking (public)
 # ============================================================
+STAFF_GUEST_CODES = {"MATTEO26"}  # the host's test code
+_BOT_UA = re.compile(r"bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|whatsapp|python|curl|wget", re.I)
+# The same as a MongoDB filter: visits counted in the statistics.
+REAL_VISITS = {"staff": {"$ne": True}, "ua": {"$not": _BOT_UA}}
+
+
+async def _mark_staff_session(sid: str) -> int:
+    """Remember a device of the host: its visits (also the earlier ones) are left out of the statistics."""
+    await db.staff_sessions.update_one({"session_id": sid}, {"$set": {"session_id": sid, "at": now_utc().isoformat()}}, upsert=True)
+    r = await db.visits.update_many({"session_id": sid}, {"$set": {"staff": True}})
+    return r.modified_count
+
+
+VISITS_RESET = "visits_reset_2026_12_22"  # asked by the host: statistics start again from zero
+
+
+async def reset_visits_once() -> int:
+    """Once: move every visit recorded so far to visits_archive (kept, not counted) and start from zero."""
+    if await db.app_meta.find_one({"_id": VISITS_RESET}):
+        return 0
+    old = await db.visits.find({}).to_list(None)
+    if old:
+        at = now_utc().isoformat()
+        await db.visits_archive.insert_many([{**{k: v for k, v in d.items() if k != "_id"}, "archived_at": at} for d in old])
+        await db.visits.delete_many({"_id": {"$in": [d["_id"] for d in old]}})
+    await db.app_meta.update_one({"_id": VISITS_RESET}, {"$set": {"done": True, "moved": len(old), "at": now_utc().isoformat()}}, upsert=True)
+    return len(old)
+
+
+@api.post("/admin/visits/staff-device")
+async def mark_staff_device(body: StaffDeviceIn, _: str = Depends(get_current_admin)):
+    """Called by the admin's device (at login and when opening the site logged in)."""
+    sid = body.session_id.strip()[:128]
+    if not sid:
+        raise HTTPException(status_code=400, detail="Sessione mancante")
+    return {"ok": True, "removed_visits": await _mark_staff_session(sid)}
+
+
 @api.post("/track/visit")
 async def track_visit(body: VisitIn, request: Request):
     """Record a unique visit per session_id (deduplicated per day)."""
     sid = body.session_id.strip()[:128]
     if not sid:
         return {"ok": False, "reason": "missing session id"}
+
+    # Never count the host: devices that logged into the admin, the staff test code, robots.
+    if (body.code or "").strip().upper() in STAFF_GUEST_CODES:
+        await _mark_staff_session(sid)
+        return {"ok": True, "staff": True}
+    if await db.staff_sessions.find_one({"session_id": sid}):
+        return {"ok": True, "staff": True}
+    if _BOT_UA.search(request.headers.get("user-agent", "")):
+        return {"ok": True, "bot": True}
 
     today = now_utc().date().isoformat()
     # Deduplicate: same session id within the same UTC day counts as 1 visit
@@ -6170,7 +6225,7 @@ async def gb_generate_description(body: GBDescriptionIn, _: str = Depends(get_cu
 @api.get("/admin/stats")
 async def get_stats(_: str = Depends(get_current_admin)):
     # Total unique visits (deduplicated by session/day already at insert time)
-    total_visits = await db.visits.count_documents({})
+    total_visits = await db.visits.count_documents(REAL_VISITS)
 
     # Total bookings
     total_bookings = await db.bookings.count_documents({})
@@ -6187,7 +6242,7 @@ async def get_stats(_: str = Depends(get_current_admin)):
 
     # Visits in last 30 days (daily breakdown)
     from collections import defaultdict
-    cur = db.visits.find({}, {"_id": 0, "day": 1})
+    cur = db.visits.find(REAL_VISITS, {"_id": 0, "day": 1})
     by_day = defaultdict(int)
     async for v in cur:
         by_day[v["day"]] = by_day[v["day"]] + 1

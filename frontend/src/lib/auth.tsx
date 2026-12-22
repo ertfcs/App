@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
 import { storage } from "@/src/utils/storage";
 import { api, TOKEN_KEY } from "./api";
+import { markStaffDevice } from "./visits";
 
 type AuthState = {
   token: string | null;
@@ -37,6 +38,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
       setToken(saved || null);
       setLoading(false);
+      if (saved) markStaffDevice();
     })();
   }, []);
 
@@ -45,6 +47,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const t = res.data.token as string;
     await storage.secureSet(TOKEN_KEY, t);
     setToken(t);
+    markStaffDevice(); // the host's own visits are never counted
   }, []);
 
   const logout = useCallback(async () => {
