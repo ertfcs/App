@@ -198,6 +198,7 @@ export function DishCard({ dish: raw, image, credit, compact }: { dish: MergedDi
 export function BeachCard({
   beach,
   windName,
+  wave,
   image,
   credit,
   extra,
@@ -206,6 +207,8 @@ export function BeachCard({
 }: {
   beach: Beach & { zone?: string };
   windName: string;
+  /** Wave height (m) in the beach's zone, when known. */
+  wave?: number | null;
   image?: number | { uri: string };
   credit?: string;
   extra?: { desc?: string; howTo?: string; tip?: string; mustSee?: boolean };
@@ -228,7 +231,7 @@ export function BeachCard({
   const itinId = link?.itinPoi?.id;
   const added = itinId ? itin.has(itinId) : false;
   const bl = beachText(beach, i18n.language);
-  const st = windName ? analyzeBeach(beach, windName) : "neutral";
+  const st = windName ? analyzeBeach(beach, windName, wave) : "neutral";
   const status =
     st === "recommended"
       ? { text: t("ui.ex.rec_today"), color: colors.success }

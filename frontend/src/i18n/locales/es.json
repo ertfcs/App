@@ -378,7 +378,19 @@
       "swim": "Bañarse aquí: viento, aparcamiento y consejos",
       "not_found": "Playa no encontrada",
       "all_beaches": "Todas las playas",
-      "weather_unavailable": "El tiempo en directo no está disponible en este momento. Todas las playas están aquí abajo: vuelve a intentarlo en unos minutos para ver las recomendadas con el viento de hoy."
+      "weather_unavailable": "El tiempo en directo no está disponible en este momento. Todas las playas están aquí abajo: vuelve a intentarlo en unos minutos para ver las recomendadas con el viento de hoy.",
+      "weather_in": "Tiempo y mar en",
+      "sea": "Mar",
+      "sea_calm": "en calma",
+      "sea_slight": "poco agitado",
+      "sea_moderate": "agitado",
+      "sea_rough": "muy agitado",
+      "rec_list": "Con el viento y el mar de hoy: {{list}}.",
+      "rec_none": "Hoy ninguna playa tiene a la vez mar en calma y viento favorable: mira las playas marcadas en gris o elige otra zona.",
+      "avoid_list": "Mar agitado o viento en contra: {{list}}.",
+      "avoid_none": "Hoy no hay playas que evitar.",
+      "zone_ph": "Escribe un pueblo (p. ej. Cefalù)",
+      "zone_none": "No hay playas en ese pueblo: prueba un pueblo de las provincias de Palermo o Trapani."
     },
     "food": {
       "title": "Guía gastronómica",

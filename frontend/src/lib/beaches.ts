@@ -91,7 +91,10 @@ export function windFromDegrees(deg: number): { name: string; label: string } {
 }
 
 export type BeachStatus = "recommended" | "avoid" | "neutral";
-export function analyzeBeach(beach: Beach, windName: string): BeachStatus {
+export function analyzeBeach(beach: Beach, windName: string, wave?: number | null): BeachStatus {
+  // Waves in front of the beach, when known, count before the wind direction.
+  if (wave != null && wave >= 1.25) return "avoid";
+  if (wave != null && wave < 0.5) return beach.wind_bad.includes(windName) ? "neutral" : "recommended";
   if (beach.wind_bad.includes(windName)) return "avoid";
   if (beach.wind_good.includes(windName)) return "recommended";
   return "neutral";

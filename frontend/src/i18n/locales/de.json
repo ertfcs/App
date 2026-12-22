@@ -378,7 +378,19 @@
       "swim": "Hier baden: Wind, Parken und Tipps",
       "not_found": "Strand nicht gefunden",
       "all_beaches": "Alle Strände",
-      "weather_unavailable": "Das Live-Wetter ist gerade nicht verfügbar. Alle Strände stehen unten: Versuche es in ein paar Minuten erneut, um die für den heutigen Wind empfohlenen zu sehen."
+      "weather_unavailable": "Das Live-Wetter ist gerade nicht verfügbar. Alle Strände stehen unten: Versuche es in ein paar Minuten erneut, um die für den heutigen Wind empfohlenen zu sehen.",
+      "weather_in": "Wetter und Meer in",
+      "sea": "Meer",
+      "sea_calm": "ruhig",
+      "sea_slight": "leicht bewegt",
+      "sea_moderate": "bewegt",
+      "sea_rough": "stark bewegt",
+      "rec_list": "Bei Wind und Meer von heute: {{list}}.",
+      "rec_none": "Heute hat kein Strand ruhiges Meer und günstigen Wind zugleich: Schau dir die grau markierten Strände an oder wähle eine andere Gegend.",
+      "avoid_list": "Bewegtes Meer oder auflandiger Wind: {{list}}.",
+      "avoid_none": "Heute keine Strände zu meiden.",
+      "zone_ph": "Ort eingeben (z. B. Cefalù)",
+      "zone_none": "Kein Strand in diesem Ort: Versuche einen Ort in den Provinzen Palermo oder Trapani."
     },
     "food": {
       "title": "Kulinarischer Führer",

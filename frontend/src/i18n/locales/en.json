@@ -378,7 +378,19 @@
       "swim": "Swimming here: wind, parking and tips",
       "not_found": "Beach not found",
       "all_beaches": "All beaches",
-      "weather_unavailable": "Live weather isn't available right now. All the beaches are listed below: try again in a few minutes to see the ones recommended for today's wind."
+      "weather_unavailable": "Live weather isn't available right now. All the beaches are listed below: try again in a few minutes to see the ones recommended for today's wind.",
+      "weather_in": "Weather and sea at",
+      "sea": "Sea",
+      "sea_calm": "calm",
+      "sea_slight": "slight",
+      "sea_moderate": "moderate",
+      "sea_rough": "rough",
+      "rec_list": "With today's wind and sea: {{list}}.",
+      "rec_none": "Today no beach has both a calm sea and a favourable wind: look at the beaches marked in grey, or choose another area.",
+      "avoid_list": "Rough sea or onshore wind: {{list}}.",
+      "avoid_none": "No beaches to avoid today.",
+      "zone_ph": "Type a town (e.g. Cefalù)",
+      "zone_none": "No beach in that town: try a town in the provinces of Palermo or Trapani."
     },
     "food": {
       "title": "Food guide",

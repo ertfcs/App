@@ -6599,13 +6599,67 @@ class BeachIn(BaseModel):
 
 _WEATHER_URL = ("https://api.open-meteo.com/v1/forecast?latitude=38.0667&longitude=13.0333"
                 "&current_weather=true&daily=sunset,uv_index_max&timezone=Europe%2FRome")
+# Weather zones of the provinces of Palermo and Trapani: wind is read on land near the beaches,
+# waves at a point in the sea in front of them (the wave model has no values on land).
+# (id, name, lat, lng, sea_lat, sea_lng)
+WEATHER_ZONES = [
+    ("golfo", "Trappeto e Golfo di Castellammare", 38.0667, 13.0333, 38.10, 12.98),
+    ("palermo", "Terrasini, Mondello e Palermo", 38.19, 13.28, 38.24, 13.30),
+    ("palermo_est", "Bagheria, Altavilla e Trabia", 38.08, 13.55, 38.12, 13.62),
+    ("cefalu", "Cefalù e Pollina", 38.035, 14.015, 38.07, 14.02),
+    ("trapani", "San Vito, Erice e Trapani", 38.10, 12.65, 38.14, 12.62),
+    ("egadi", "Isole Egadi", 37.92, 12.33, 37.89, 12.26),
+    ("sud", "Marsala, Mazara e Selinunte", 37.65, 12.59, 37.59, 12.60),
+]
+_ZONES_WIND_URL = (
+    "https://api.open-meteo.com/v1/forecast?latitude=" + ",".join(str(z[2]) for z in WEATHER_ZONES)
+    + "&longitude=" + ",".join(str(z[3]) for z in WEATHER_ZONES)
+    + "&current=temperature_2m,wind_speed_10m,wind_direction_10m&timezone=Europe%2FRome&forecast_days=1"
+)
+_ZONES_WAVE_URL = (
+    "https://marine-api.open-meteo.com/v1/marine?latitude=" + ",".join(str(z[4]) for z in WEATHER_ZONES)
+    + "&longitude=" + ",".join(str(z[5]) for z in WEATHER_ZONES) + "&current=wave_height"
+)
 _weather_cache: dict = {"at": 0.0, "data": None}
 _weather_lock = asyncio.Lock()
 
 
+async def _zones_weather(client: "httpx.AsyncClient") -> list:
+    """Wind and temperature for every zone, plus wave height when the marine model answers (else null)."""
+    r = await client.get(_ZONES_WIND_URL)
+    r.raise_for_status()
+    winds = r.json()
+    if isinstance(winds, dict):
+        winds = [winds]
+    waves: list = []
+    try:
+        rw = await client.get(_ZONES_WAVE_URL)
+        rw.raise_for_status()
+        waves = rw.json()
+        if isinstance(waves, dict):
+            waves = [waves]
+    except Exception as e:  # waves are a plus: the zones keep their wind without them
+        logger.warning("Wave heights not available: %s", e)
+    out = []
+    for i, (zid, name, lat, lng, _slat, _slng) in enumerate(WEATHER_ZONES):
+        cur = (winds[i] if i < len(winds) else {}).get("current") or {}
+        wave = ((waves[i] if i < len(waves) else {}).get("current") or {}).get("wave_height")
+        if not isinstance(cur.get("wind_direction_10m"), (int, float)):
+            continue
+        out.append({
+            "id": zid, "name": name, "lat": lat, "lng": lng,
+            "temp": round(cur["temperature_2m"]) if isinstance(cur.get("temperature_2m"), (int, float)) else None,
+            "wind_speed": round(cur.get("wind_speed_10m") or 0),
+            "wind_dir": cur["wind_direction_10m"],
+            "wave_height": round(wave, 1) if isinstance(wave, (int, float)) else None,
+        })
+    return out
+
+
 @api.get("/beaches/weather")
 async def beaches_weather():
-    """Weather at Trappeto for the beach compass, asked to Open-Meteo at most every 10 minutes for all guests.
+    """Weather at Trappeto for the beach compass, plus wind and waves for each zone of the provinces of
+    Palermo and Trapani. Asked to Open-Meteo at most every 10 minutes for all guests.
     If Open-Meteo does not answer, the last reading (up to 3 hours old) is returned; never invented values."""
     now = time.time()
     async with _weather_lock:
@@ -6616,6 +6670,11 @@ async def beaches_weather():
                 r = await client.get(_WEATHER_URL)
                 r.raise_for_status()
                 d = r.json()
+                try:
+                    zones = await _zones_weather(client)
+                except Exception as e:
+                    logger.warning("Zone weather not available: %s", e)
+                    zones = []
             cw = d["current_weather"]
             daily = d.get("daily") or {}
             uv = (daily.get("uv_index_max") or [None])[0]
@@ -6626,6 +6685,7 @@ async def beaches_weather():
                 "wind_dir": cw["winddirection"],
                 "uv": round(uv) if isinstance(uv, (int, float)) else None,
                 "sunset": sunset.split("T")[1] if isinstance(sunset, str) and "T" in sunset else None,
+                "zones": zones,
                 "read_at": datetime.now(timezone.utc).isoformat(),
             }
             _weather_cache.update(at=now, data=data)
@@ -6635,6 +6695,83 @@ async def beaches_weather():
             if _weather_cache["data"] and now - _weather_cache["at"] < 3 * 3600:
                 return _weather_cache["data"]
             raise HTTPException(status_code=503, detail="Meteo non disponibile")
+
+
+_points_cache: dict = {}  # normalized points -> {"at": time, "data": list}
+_points_lock = asyncio.Lock()
+POINTS_MAX = 120
+# Provinces of Palermo and Trapani, with the Egadi islands (a little margin around).
+_PT_LAT = (37.4, 38.4)
+_PT_LNG = (11.8, 14.4)
+
+
+@api.get("/beaches/weather/points")
+async def beaches_weather_points(pts: str = ""):
+    """Wind and waves at each beach: pts = "lat,lng;lat,lng;..." (provinces of Palermo and Trapani only).
+    One request to Open-Meteo for all points, at most every 30 minutes for the same list of beaches
+    (each point counts as one call in Open-Meteo's free daily limit).
+    Waves come from a coarser sea model (cells of a few km): nearby beaches can share the same value.
+    Missing values stay null (never invented)."""
+    points: list = []
+    for part in pts.split(";"):
+        try:
+            la, lo = (round(float(x), 3) for x in part.split(","))
+        except ValueError:
+            continue
+        if _PT_LAT[0] <= la <= _PT_LAT[1] and _PT_LNG[0] <= lo <= _PT_LNG[1] and (la, lo) not in points:
+            points.append((la, lo))
+        if len(points) >= POINTS_MAX:
+            break
+    if not points:
+        raise HTTPException(status_code=400, detail="Nessun punto valido")
+    key = ";".join(f"{la},{lo}" for la, lo in points)
+    now = time.time()
+    async with _points_lock:
+        hit = _points_cache.get(key)
+        if hit and now - hit["at"] < 1800:
+            return hit["data"]
+        lats = ",".join(str(p[0]) for p in points)
+        lngs = ",".join(str(p[1]) for p in points)
+        try:
+            async with httpx.AsyncClient(timeout=10.0) as client:
+                r = await client.get(
+                    f"https://api.open-meteo.com/v1/forecast?latitude={lats}&longitude={lngs}"
+                    "&current=temperature_2m,wind_speed_10m,wind_direction_10m&timezone=Europe%2FRome&forecast_days=1"
+                )
+                r.raise_for_status()
+                winds = r.json()
+                winds = [winds] if isinstance(winds, dict) else winds
+                waves: list = []
+                try:
+                    rw = await client.get(
+                        f"https://marine-api.open-meteo.com/v1/marine?latitude={lats}&longitude={lngs}&current=wave_height"
+                    )
+                    rw.raise_for_status()
+                    waves = rw.json()
+                    waves = [waves] if isinstance(waves, dict) else waves
+                except Exception as e:  # waves are a plus
+                    logger.warning("Beach wave heights not available: %s", e)
+        except Exception as e:
+            logger.warning("Beach point weather not available: %s", e)
+            if hit and now - hit["at"] < 3 * 3600:
+                return hit["data"]
+            raise HTTPException(status_code=503, detail="Meteo non disponibile")
+        data = []
+        for i, (la, lo) in enumerate(points):
+            cur = (winds[i] if i < len(winds) else {}).get("current") or {}
+            wave = ((waves[i] if i < len(waves) else {}).get("current") or {}).get("wave_height")
+            wd = cur.get("wind_direction_10m")
+            data.append({
+                "lat": la, "lng": lo,
+                "temp": round(cur["temperature_2m"]) if isinstance(cur.get("temperature_2m"), (int, float)) else None,
+                "wind_speed": round(cur["wind_speed_10m"]) if isinstance(cur.get("wind_speed_10m"), (int, float)) else None,
+                "wind_dir": wd if isinstance(wd, (int, float)) else None,
+                "wave_height": round(wave, 1) if isinstance(wave, (int, float)) else None,
+            })
+        if len(_points_cache) > 20:
+            _points_cache.clear()
+        _points_cache[key] = {"at": now, "data": data}
+        return data
 
 
 @api.get("/beaches/overrides")

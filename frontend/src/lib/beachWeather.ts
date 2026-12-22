@@ -12,12 +12,29 @@ export type Weather = {
   windLabel: string;
   uv: number | null;
   sunset: string | null;
+  /** Wind (and waves when known) in each zone of the provinces of Palermo and Trapani. Empty if not available. */
+  zones: ZoneWeather[];
 };
+
+export type ZoneWeather = {
+  id: string;
+  name: string;
+  lat: number;
+  lng: number;
+  temp: number | null;
+  windSpeed: number;
+  windName: string;
+  windLabel: string;
+  /** Significant wave height in metres; null when the sea model did not answer. */
+  wave: number | null;
+};
+
+type RawZone = { id: string; name: string; lat: number; lng: number; temp: number | null; wind_speed: number; wind_dir: number; wave_height: number | null };
 
 const OPEN_METEO =
   "https://api.open-meteo.com/v1/forecast?latitude=38.0667&longitude=13.0333&current_weather=true&daily=sunset,uv_index_max&timezone=Europe%2FRome";
 
-type Raw = { temp: number; wind_speed: number; wind_dir: number; uv: number | null; sunset: string | null };
+type Raw = { temp: number; wind_speed: number; wind_dir: number; uv: number | null; sunset: string | null; zones?: RawZone[] };
 
 async function fromServer(): Promise<Raw> {
   const { data } = await api.get<Raw>("/beaches/weather");
@@ -49,5 +66,64 @@ export async function fetchWeather(): Promise<Weather> {
     data = await fromBrowser();
   }
   const w = windFromDegrees(data.wind_dir);
-  return { temp: data.temp, windSpeed: data.wind_speed, windName: w.name, windLabel: w.label, uv: data.uv, sunset: data.sunset };
+  const zones: ZoneWeather[] = (data.zones ?? []).map((z) => {
+    const zw = windFromDegrees(z.wind_dir);
+    return { id: z.id, name: z.name, lat: z.lat, lng: z.lng, temp: z.temp, windSpeed: z.wind_speed, windName: zw.name, windLabel: zw.label, wave: z.wave_height };
+  });
+  return { temp: data.temp, windSpeed: data.wind_speed, windName: w.name, windLabel: w.label, uv: data.uv, sunset: data.sunset, zones };
+}
+
+/** The zone whose weather point is closest to a beach or town. */
+export function nearestZone(zones: ZoneWeather[], lat: number, lng: number): ZoneWeather | undefined {
+  if (!zones.length || !lat || !lng) return undefined;
+  const k = Math.cos((lat * Math.PI) / 180);
+  let best = zones[0];
+  let bestD = Infinity;
+  for (const z of zones) {
+    const d = (z.lat - lat) ** 2 + ((z.lng - lng) * k) ** 2;
+    if (d < bestD) {
+      bestD = d;
+      best = z;
+    }
+  }
+  return best;
+}
+
+/** Sea state from the wave height (Douglas scale, simplified): key for the "ui.beaches.sea_*" texts. */
+export function seaState(wave: number | null): "calm" | "slight" | "moderate" | "rough" | null {
+  if (wave == null) return null;
+  if (wave < 0.1) return "calm";
+  if (wave < 0.5) return "slight";
+  if (wave < 1.25) return "moderate";
+  return "rough";
+}
+
+/** Wind and waves at one beach (its own coordinates). Missing values stay null. */
+export type PointWeather = {
+  temp: number | null;
+  windSpeed: number | null;
+  windName: string;
+  windLabel: string;
+  /** Wave height in metres from the sea model (cells of a few km); null when not available. */
+  wave: number | null;
+};
+
+type RawPoint = { lat: number; lng: number; temp: number | null; wind_speed: number | null; wind_dir: number | null; wave_height: number | null };
+
+/** Key of a point, rounded to 3 decimals (about 100 m), the same on the server. */
+export function pointKey(lat: number, lng: number): string {
+  return `${Number(lat.toFixed(3))},${Number(lng.toFixed(3))}`;
+}
+
+/** Wind and waves at every beach, in one request to our server (cached there for 10 minutes). */
+export async function fetchPointWeather(points: { lat: number; lng: number }[]): Promise<Map<string, PointWeather>> {
+  const keys = [...new Set(points.filter((p) => p.lat && p.lng).map((p) => pointKey(p.lat, p.lng)))].sort();
+  const out = new Map<string, PointWeather>();
+  if (!keys.length) return out;
+  const { data } = await api.get<RawPoint[]>("/beaches/weather/points", { params: { pts: keys.join(";") } });
+  for (const r of data ?? []) {
+    const w = r.wind_dir != null ? windFromDegrees(r.wind_dir) : { name: "", label: "" };
+    out.set(pointKey(r.lat, r.lng), { temp: r.temp, windSpeed: r.wind_speed, windName: w.name, windLabel: w.label, wave: r.wave_height });
+  }
+  return out;
 }

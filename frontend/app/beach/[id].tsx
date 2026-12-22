@@ -12,7 +12,7 @@ import { BathingBox, BeachPlaces } from "@/src/components/BeachZone";
 import { makeStyles } from "@/src/theme";
 import { spacing } from "@/src/lib/typography";
 import { useBeaches, useBeachLinks } from "@/src/lib/beachData";
-import { fetchWeather } from "@/src/lib/beachWeather";
+import { fetchPointWeather, fetchWeather, nearestZone, pointKey } from "@/src/lib/beachWeather";
 import { usePois } from "@/src/lib/queries";
 import { useLayout } from "@/src/lib/layout";
 
@@ -27,6 +27,17 @@ export default function BeachDetail() {
   const links = useBeachLinks(pois.data);
   const weather = useQuery({ queryKey: ["beach-weather"], queryFn: fetchWeather, staleTime: 10 * 60 * 1000, retry: 1 });
   const beach = beaches.data?.find((b) => b.id === id);
+  // Wind and waves at each beach: same request (and cache) as the beaches page.
+  const all = beaches.data ?? [];
+  const pointsKey = all.map((b) => pointKey(b.lat, b.lng)).sort().join(";");
+  const points = useQuery({
+    queryKey: ["beach-points", pointsKey],
+    queryFn: () => fetchPointWeather(all),
+    staleTime: 30 * 60 * 1000,
+    retry: 1,
+    enabled: all.length > 0,
+  });
+  const here = beach ? points.data?.get(pointKey(beach.lat, beach.lng)) : undefined;
   // the card shows the name under its photo: the top bar shows it only once that has scrolled away
   const nameAt = useRef(0);
   const [pastName, setPastName] = useState(false);
@@ -54,7 +65,11 @@ export default function BeachDetail() {
         showsVerticalScrollIndicator={false}
       >
         <View onLayout={(e) => { nameAt.current = (e.nativeEvent.layout.width * 9) / 16 + 30; }}>
-        <BeachCard beach={beach} windName={weather.data?.windName ?? ""} link={links.get(beach.id)} {...beachExtras(beach, t)} />
+        <BeachCard
+          beach={beach}
+          windName={here?.windName || nearestZone(weather.data?.zones ?? [], beach.lat, beach.lng)?.windName || weather.data?.windName || ""}
+          wave={here?.windName ? here.wave : nearestZone(weather.data?.zones ?? [], beach.lat, beach.lng)?.wave}
+          link={links.get(beach.id)} {...beachExtras(beach, t)} />
         </View>
         <BathingBox beachId={beach.id} />
         <BeachPlaces beach={beach} />
