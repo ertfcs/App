@@ -71,7 +71,14 @@
     "on_request_whatsapp_btn": "Dem Gastgeber auf WhatsApp schreiben",
     "on_request_form": "Oder gib unten deine Daten ein und sende die Anfrage: Der Gastgeber meldet sich.",
     "on_request_short": "Auf Anfrage",
-    "on_request_whatsapp": "Hallo, ich möchte den Preis für die Wohnung vom {{start}} bis {{end}} wissen ({{nights}} Nächte, {{guests}} Personen). Danke!"
+    "on_request_whatsapp": "Hallo, ich möchte den Preis für die Wohnung vom {{start}} bis {{end}} wissen ({{nights}} Nächte, {{guests}} Personen). Danke!",
+    "sent_title": "Anfrage gespeichert",
+    "sent_text": "Letzter Schritt: Tippe auf den Button unten und dann in WhatsApp auf „Senden“. So erhält der Gastgeber deine Anfrage sofort und antwortet im Chat.",
+    "sent_whatsapp_btn": "Gastgeber auf WhatsApp benachrichtigen",
+    "sent_note": "Wenn du WhatsApp nicht nutzt, kein Problem: Die Anfrage ist bereits angekommen und der Gastgeber meldet sich.",
+    "sent_home": "Zur Startseite",
+    "sent_whatsapp": "Hallo, ich habe gerade eine Buchungsanfrage über die Website gesendet.\n{{name}}\n{{start}} → {{end}} ({{nights}} Nächte, {{guests}} Personen)\nGesamt {{total}} + Kurtaxe {{tax}}\nAnfrage Nr. {{ref}}",
+    "sent_whatsapp_request": "Hallo, ich habe gerade eine Anfrage über die Website gesendet.\n{{name}}\n{{start}} → {{end}} ({{nights}} Nächte, {{guests}} Personen)\nIch möchte den Preis für diese Daten wissen.\nAnfrage Nr. {{ref}}"
   },
   "calendar": {
     "kicker": "Kalender",

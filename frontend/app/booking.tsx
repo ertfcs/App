@@ -35,6 +35,8 @@ export default function BookingScreen() {
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  // After sending: the request is saved; last step is the guest's own WhatsApp message to the host.
+  const [sent, setSent] = useState<null | { text: string }>(null);
 
   const availability = useAvailability();
   const blocked = useMemo(() => new Set(availability.data?.blocked_dates ?? []), [availability.data]);
@@ -88,7 +90,7 @@ export default function BookingScreen() {
     if (!phone.trim()) return toast.show(t("booking.toast_need_phone"), "error");
     setSubmitting(true);
     try {
-      await api.post("/bookings", {
+      const res = await api.post("/bookings", {
         guest_name: name,
         guest_email: email,
         guest_phone: phone,
@@ -99,9 +101,14 @@ export default function BookingScreen() {
         discount_code: discount || null,
         message: message || null,
       });
-      toast.show(t("booking.toast_sent"), "success");
-      if (router.canGoBack()) router.back();
-      else router.replace("/");
+      const b = res.data || {};
+      const bq = b.quote || {};
+      const ref = String(b.id || "").slice(0, 8).toUpperCase();
+      const base = { name: name.trim(), start: fmtDate(start), end: fmtDate(end), nights, guests, ref };
+      const text = bq.on_request
+        ? t("booking.sent_whatsapp_request", base)
+        : t("booking.sent_whatsapp", { ...base, total: euro(bq.total ?? 0), tax: euro(bq.tourist_tax ?? 0) });
+      setSent({ text });
     } catch (e: any) {
       toast.show(apiErrorText(e, t, t("booking.toast_error")), "error");
     } finally {
@@ -115,6 +122,28 @@ export default function BookingScreen() {
     const txt = t("booking.on_request_whatsapp", { start: fmtDate(start), end: fmtDate(end), nights, guests });
     Linking.openURL(`https://wa.me/393881611514?text=${encodeURIComponent(txt)}`);
   };
+
+  const openWhatsApp = (text: string) => Linking.openURL(`https://wa.me/393881611514?text=${encodeURIComponent(text)}`);
+
+  if (sent) {
+    return (
+      <View style={s.screen}>
+        <Header title={t("booking.title")} showBack showLang={false} />
+        <View style={[{ padding: spacing.md, paddingTop: spacing.xl }, layout.content]}>
+          <Card style={{ gap: spacing.md }} testID="booking-sent">
+            <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.sm }}>
+              <Icon name="check-circle" size={28} color={colors.success} />
+              <Text style={s.sentTitle}>{t("booking.sent_title")}</Text>
+            </View>
+            <Text style={s.sentTxt}>{t("booking.sent_text")}</Text>
+            <Button testID="booking-sent-whatsapp" label={t("booking.sent_whatsapp_btn")} icon="whatsapp" onPress={() => openWhatsApp(sent.text)} />
+            <Text style={s.taxNote}>{t("booking.sent_note")}</Text>
+            <Button testID="booking-sent-home" label={t("booking.sent_home")} variant="outline" onPress={() => router.replace("/")} />
+          </Card>
+        </View>
+      </View>
+    );
+  }
 
   return (
     <View style={s.screen}>
@@ -335,6 +364,8 @@ const useStyles = makeStyles((c) => ({
   totalRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   totalLabel: { color: c.onSurface, fontSize: 18, fontFamily: fonts.heading },
   totalVal: { color: c.brandText, fontSize: 24, fontFamily: fonts.heading },
+  sentTitle: { flex: 1, color: c.onSurface, fontSize: 22, fontFamily: fonts.heading },
+  sentTxt: { color: c.onSurface, fontSize: 16, lineHeight: 23, fontFamily: fonts.body },
   taxNote: { color: c.muted, fontSize: 13, lineHeight: 18, fontFamily: fonts.body },
   savings: { flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: c.surfaceTertiary, padding: spacing.sm, borderRadius: radius.md },
   savingsTxt: { color: c.success, fontSize: 13, fontWeight: "600", fontFamily: fonts.body },

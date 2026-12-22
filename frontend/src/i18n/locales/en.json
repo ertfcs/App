@@ -71,7 +71,14 @@
     "on_request_whatsapp_btn": "Message the host on WhatsApp",
     "on_request_form": "Or fill in your details below and send the request: the host will get back to you.",
     "on_request_short": "On request",
-    "on_request_whatsapp": "Hello, I'd like to know the price for the apartment from {{start}} to {{end}} ({{nights}} nights, {{guests}} guests). Thank you!"
+    "on_request_whatsapp": "Hello, I'd like to know the price for the apartment from {{start}} to {{end}} ({{nights}} nights, {{guests}} guests). Thank you!",
+    "sent_title": "Request saved",
+    "sent_text": "Last step: tap the button below and then “Send” in WhatsApp, so the host gets your request right away and replies in the chat.",
+    "sent_whatsapp_btn": "Notify the host on WhatsApp",
+    "sent_note": "If you don't use WhatsApp, no problem: the request has already arrived and the host will get back to you.",
+    "sent_home": "Back to home",
+    "sent_whatsapp": "Hello, I've just sent a booking request from the website.\n{{name}}\n{{start}} → {{end}} ({{nights}} nights, {{guests}} guests)\nTotal {{total}} + tourist tax {{tax}}\nRequest no. {{ref}}",
+    "sent_whatsapp_request": "Hello, I've just sent a request from the website.\n{{name}}\n{{start}} → {{end}} ({{nights}} nights, {{guests}} guests)\nI'd like to know the price for these dates.\nRequest no. {{ref}}"
   },
   "calendar": {
     "kicker": "Calendar",
