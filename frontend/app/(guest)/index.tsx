@@ -206,7 +206,7 @@ export default function HomeScreen() {
           <LinearGradient colors={["rgba(44,42,40,0.1)", "rgba(44,42,40,0.75)"]} style={s.heroOverlay} />
           <View style={[s.heroContent, wide && s.heroContentWide]}>
             <View style={wide ? { paddingHorizontal: 40, paddingRight: 460 } : [tabletCol, isTablet && { paddingHorizontal: spacing.md }]}>
-              <Text style={[s.heroTitle, wide && s.heroTitleWide, isTablet && s.heroTitleTablet]}>
+              <Text role="heading" aria-level={1} style={[s.heroTitle, wide && s.heroTitleWide, isTablet && s.heroTitleTablet]}>
                 {t("hero.title_line1")} {t("hero.title_line2")}
               </Text>
             </View>

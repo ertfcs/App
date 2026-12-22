@@ -290,7 +290,7 @@ function MonthHeader({ month, addMonth, testID }: { month: { getMonth: () => num
         <Pressable onPress={() => addMonth(-1)} accessibilityRole="button" accessibilityLabel={t("calendar.prev_month")} hitSlop={12} style={s.mhArrow} testID={`${testID}.leftArrow`}>
           <Icon name="chevron-left" size={26} color={colors.brandPrimary} />
         </Pressable>
-        <Text style={s.mhTitle} accessibilityRole="header" testID={`${testID}.title`}>
+        <Text style={s.mhTitle} role="heading" aria-level={3} testID={`${testID}.title`}>
           {loc.monthNames[month.getMonth()]} {month.getFullYear()}
         </Text>
         <Pressable onPress={() => addMonth(1)} accessibilityRole="button" accessibilityLabel={t("calendar.next_month")} hitSlop={12} style={s.mhArrow} testID={`${testID}.rightArrow`}>

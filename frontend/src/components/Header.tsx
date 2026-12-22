@@ -113,6 +113,9 @@ export function Header({
             <Text
               style={[s.title, wide && s.titleWide, titleHidden && !wide && { opacity: 0 }]}
               numberOfLines={1}
+              // The page's main heading, unless the page shows its own (home hero, name on the photo).
+              role={hideTitleOnWide || titleHidden ? undefined : "heading"}
+              aria-level={hideTitleOnWide || titleHidden ? undefined : 1}
               accessibilityElementsHidden={titleHidden && !wide}
               importantForAccessibility={titleHidden && !wide ? "no-hide-descendants" : "auto"}
             >

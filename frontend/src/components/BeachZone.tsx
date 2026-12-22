@@ -36,7 +36,7 @@ function LinkRows({ title, rows, testID }: { title: string; rows: Row[]; testID:
   if (!hydrated || !rows.length) return null;
   return (
     <Card testID={testID} style={{ gap: spacing.xs }}>
-      <Text style={s.title} accessibilityRole="header">{title}</Text>
+      <Text style={s.title} role="heading" aria-level={2}>{title}</Text>
       {rows.map((r) => (
         <Pressable key={r.key} testID={`${testID}-${r.key}`} onPress={r.onPress} accessibilityRole="link" style={({ pressed }) => [s.row, pressed && { opacity: 0.6 }]}>
           <Icon name={r.icon} size={18} color={colors.olive} />
@@ -218,7 +218,7 @@ export function BathingBox({ beachId }: { beachId: string }) {
     <Card testID="bathing" style={{ gap: spacing.sm }}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: spacing.sm }}>
         <Icon name="water-check-outline" size={20} color={anyBan ? colors.error : colors.success} />
-        <Text style={[s.title, { flex: 1 }]} accessibilityRole="header">{t("ui.bathing.title")}</Text>
+        <Text style={[s.title, { flex: 1 }]} role="heading" aria-level={2}>{t("ui.bathing.title")}</Text>
       </View>
       <Text style={s.rowSub}>
         {d.match === "near" ? t("ui.bathing.near_intro") : d.areas.length > 1 ? t("ui.bathing.same_many") : t("ui.bathing.same_one")}

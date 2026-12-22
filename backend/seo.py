@@ -12,6 +12,7 @@ import html
 import json
 import os
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
@@ -85,15 +86,15 @@ T = {
     },
     "beaches": {
         "it": ("Spiagge tra Palermo e Trapani consigliate in base al vento",
-               "48 spiagge vicino a Trappeto, da Mondello a San Vito Lo Capo e Favignana: quali scegliere oggi in base al vento, parcheggio, fondale e servizi."),
+               "{n} spiagge vicino a Trappeto, da Mondello a San Vito Lo Capo e Favignana: quali scegliere oggi in base al vento, parcheggio, fondale e servizi."),
         "en": ("Beaches between Palermo and Trapani, picked by today's wind",
-               "48 beaches near Trappeto, from Mondello to San Vito Lo Capo and Favignana: which to choose today based on the wind, parking, seabed and facilities."),
+               "{n} beaches near Trappeto, from Mondello to San Vito Lo Capo and Favignana: which to choose today based on the wind, parking, seabed and facilities."),
         "es": ("Playas entre Palermo y Trapani según el viento de hoy",
-               "48 playas cerca de Trappeto, de Mondello a San Vito Lo Capo y Favignana: cuál elegir hoy según el viento, aparcamiento, fondo y servicios."),
+               "{n} playas cerca de Trappeto, de Mondello a San Vito Lo Capo y Favignana: cuál elegir hoy según el viento, aparcamiento, fondo y servicios."),
         "fr": ("Plages entre Palerme et Trapani selon le vent du jour",
-               "48 plages près de Trappeto, de Mondello à San Vito Lo Capo et Favignana : laquelle choisir aujourd'hui selon le vent, le parking, le fond et les services."),
+               "{n} plages près de Trappeto, de Mondello à San Vito Lo Capo et Favignana : laquelle choisir aujourd'hui selon le vent, le parking, le fond et les services."),
         "de": ("Strände zwischen Palermo und Trapani je nach Wind",
-               "48 Strände nahe Trappeto, von Mondello bis San Vito Lo Capo und Favignana: welcher heute je nach Wind passt, mit Parken, Meeresgrund und Service."),
+               "{n} Strände nahe Trappeto, von Mondello bis San Vito Lo Capo und Favignana: welcher heute je nach Wind passt, mit Parken, Meeresgrund und Service."),
     },
     "festivals": {
         "it": ("Sagre e feste in provincia di Palermo e Trapani",
@@ -266,7 +267,7 @@ async def beach_page(db, beach_id: str, lang: str) -> Optional[dict]:
         any_poi = poi or await db.pois.find_one({"beach_id": beach_id, "image_url": {"$nin": [None, ""]}}, {"_id": 0, "image_url": 1})
         b["image"] = (any_poi or {}).get("image_url")
     return {"kind": "beach", "beach": b, "poi": poi, "title": beach_title(b, lang),
-            "desc": cut(b["tx"].get("desc", "")) or T["beaches"][lang][1], "canonical_path": f"beach/{beach_id}"}
+            "desc": cut(b["tx"].get("desc", "")) or T["beaches"][lang][1].replace("{n}", str(len(await beach_list(db)))), "canonical_path": f"beach/{beach_id}"}
 
 
 def dish_title(d: dict, lang: str) -> str:
@@ -409,6 +410,8 @@ async def resolve(db, path: str, lang: str):
     """Return a page dict or None (404). path has no leading/trailing slash."""
     if path in STATIC:
         title, desc = T[path][lang]
+        if "{n}" in desc:  # number of beaches, counted live
+            desc = desc.replace("{n}", str(len(await beach_list(db))))
         return {"kind": path or "home", "title": title, "desc": desc}
     m = re.fullmatch(r"place/([A-Za-z0-9-]{8,64})", path)
     if m:
@@ -486,6 +489,8 @@ async def body_html(db, page: dict, lang: str, base: str, explicit: bool) -> str
         parts.append(f"<p>{link('food', NAV['food'][lang])}</p>")
     elif kind == "404":
         parts.append(f"<h1>{e(page['title'])}</h1><p>{e(LABELS['notfound'][lang])}</p>")
+    else:  # home and list pages: their title as the main heading, then the description
+        parts.append(f"<h1>{e(page['title'])}</h1><p>{e(page['desc'])}</p>")
     nav = " · ".join(link(k, NAV[k][lang]) for k in ("", "services", "places", "beaches", "food", "festivals", "map", "photos", "info", "booking"))
     return f'<div class="seo"><main>{"".join(parts)}<nav>{nav}</nav></main></div>'
 
@@ -526,6 +531,20 @@ async def head_html(db, page: dict, path: str, lang: str, explicit: bool, base: 
     return "".join(tags)
 
 
+async def published_prices(db) -> dict:
+    """Lowest nightly price on the site and on Booking.com among the dates still to come, and the
+    first and last date with a price (the bookable season). Empty when no price is published."""
+    today = datetime.now(timezone.utc).date().isoformat()
+    rows = await db.price_overrides.find({"date": {"$gte": today}, "price": {"$gt": 0}},
+                                         {"_id": 0, "date": 1, "price": 1, "booking_price": 1}).to_list(2000)
+    if not rows:
+        return {}
+    bk = [r["booking_price"] for r in rows if (r.get("booking_price") or 0) > 0]
+    return {"min": min(r["price"] for r in rows), "max": max(r["price"] for r in rows),
+            "booking_min": min(bk) if bk else None,
+            "first": min(r["date"] for r in rows), "last": max(r["date"] for r in rows)}
+
+
 async def json_ld(db, page: dict, lang: str, base: str, url: str, image: str):
     kind = page["kind"]
     if kind == "home":
@@ -539,6 +558,8 @@ async def json_ld(db, page: dict, lang: str, base: str, url: str, image: str):
             "geo": {"@type": "GeoCoordinates", "latitude": HOME_GEO[0], "longitude": HOME_GEO[1]},
             "sameAs": BUSINESS["sameAs"],
             "numberOfRooms": prop.get("rooms") or None,
+            "occupancy": {"@type": "QuantitativeValue", "maxValue": prop["max_guests"]} if prop.get("max_guests") else None,
+            "priceRange": f"€{pp['min']:g}–€{pp['max']:g}" if (pp := await published_prices(db)) else None,
             "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": a, "value": True} for a in amen] or None,
         }
         site = {"@type": "WebSite", "@id": f"{base}/#website", "name": "Appartamento Matteo", "url": f"{base}/",
@@ -573,9 +594,12 @@ SITE_VERIFICATION = [
 ]
 
 
+MIN_STAY_NIGHTS = 6  # same as MIN_NIGHTS in server.py
+
+
 def inject(index_html: str, head: str, body: str, lang: str, noindex: bool = False) -> str:
     out = re.sub(r"<title[^>]*>.*?</title>", "", index_html, flags=re.S)
-    out = re.sub(r'<html lang="[^"]*"', f'<html lang="{lang}"', out, count=1)
+    out = re.sub(r'<html\s+lang="[^"]*"', f'<html lang="{lang}"', out, count=1)
     # The readable content below replaces the default English "enable JavaScript" notice.
     out = re.sub(r"<noscript>.*?</noscript>", "", out, count=1, flags=re.S)
     if noindex:
@@ -695,6 +719,7 @@ async def llms_txt(db, request: Request) -> Response:
     prop = await db.settings.find_one({"_id": "property"}, {"_id": 0}) or {}
     fees = await db.settings.find_one({"_id": "fees"}, {"_id": 0}) or {}
     n_pois = await db.pois.count_documents({"beach_role": {"$ne": "beach"}})
+    pp = await published_prices(db)
     eur = lambda v: f"€{float(v):g}"  # noqa: E731
     amen = ", ".join(AMENITIES.get(a, {}).get("en", a) for a in (prop.get("amenities") or []))
     lines = [
@@ -708,15 +733,20 @@ async def llms_txt(db, request: Request) -> Response:
         f"- Address: {BUSINESS['streetAddress']}, {BUSINESS['postalCode']} Trappeto (PA), Italy",
         f"- Phone and WhatsApp: {BUSINESS['telephone']}",
         f"- Email: {BUSINESS['email']}",
+        "- National ID code (CIN): IT082074C2NA6HPQMB; regional code (CIR): 19082074C252260",
         f"- Guests: up to {prop.get('max_guests') or 5}; bedrooms: {prop.get('rooms') or 2}; bathrooms: {prop.get('bathrooms') or 1}",
         f"- Amenities: {amen}" if amen else "",
         "- Languages of the site: Italian, English, Spanish, French, German (add ?lang=it|en|es|fr|de to any page)",
         "",
         "## Prices (direct booking)",
-        f"- From {eur(fees.get('base_price_per_night', 80))} per night for {int(fees.get('base_guests', 2))} guests"
-        + (f"; on Booking.com from {eur(fees['base_booking_price_per_night'])}" if fees.get("base_booking_price_per_night") else ""),
-        f"- Extra guest: {eur(fees.get('extra_person_per_night', 15))} per night; cleaning: {eur(fees.get('cleaning_fee', 40))} per stay",
-        f"- Air conditioning: {eur(fees.get('ac_per_night', 5))} per night; tourist tax: {eur(fees.get('tourist_tax_per_person_per_night', 2))} per person per night",
+        (f"- From {eur(pp['min'])} to {eur(pp['max'])} per night for {int(fees.get('base_guests', 2))} guests"
+         f" (season {pp['first']} to {pp['last']}; other dates on request)"
+         + (f"; on Booking.com from {eur(pp['booking_min'])}" if pp.get("booking_min") else ""))
+        if pp else "- Prices on request: write to the host on WhatsApp",
+        f"- Minimum stay: {MIN_STAY_NIGHTS} nights",
+        f"- Extra guest: {eur(fees.get('extra_person_per_night', 15))} per night; "
+        + (f"cleaning: {eur(fees['cleaning_fee'])} per stay" if fees.get("cleaning_fee") else "no cleaning fee"),
+        f"- Air conditioning: {eur(fees.get('ac_per_night', 5))} per night; tourist tax: {eur(fees.get('tourist_tax_per_person_per_night', 2))} per person per night, paid apart (not in the price)",
         "- Prices vary by date: check availability and the exact quote on the booking page.",
         "",
         "## Pages",
