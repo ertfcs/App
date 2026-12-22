@@ -38,7 +38,7 @@ from llm_client import LlmChat, UserMessage, TextDelta, StreamDone, ImageContent
 
 # Carmelo IA helpers
 from poi_tickets import apply_poi_tickets
-from price_plan_2027 import apply_price_plan
+from price_plan_2027 import apply_price_plan, apply_price_plan_v2
 from poi_content import apply_beach_roles, apply_poi_changes, apply_poi_content, apply_poi_corrections, split_quattro_canti
 import seo
 import bathing
@@ -628,6 +628,9 @@ async def startup_event():
     n_plan = await apply_price_plan(db)
     if n_plan:
         logger.info("Listino 2027: %d giorni inseriti nel calendario prezzi", n_plan)
+    n_plan2 = await apply_price_plan_v2(db)
+    if n_plan2:
+        logger.info("Listino 2027: prezzo sito aggiornato su %d giorni (Genius − 10 €)", n_plan2)
     n_tickets = await apply_poi_tickets(db)
     if n_tickets:
         logger.info("Ticket info filled for %d POIs", n_tickets)
