@@ -3,7 +3,12 @@
 Incolli il link di un video e ottieni i sottotitoli in italiano: sul video, come file `.srt`
 o impressi in un nuovo MP4. Gira tutto sul tuo computer, senza chiavi o abbonamenti.
 
-## Installazione
+## Dal telefono, senza installare nulla
+
+Apri [il notebook su Google Colab](https://colab.research.google.com/github/ertfcs/App/blob/ccr-eaff56d6-l44ot8/sottotitoli/telefono.ipynb),
+accedi con un account Google e premi ▶. In questo caso il video viene elaborato sui computer di Google.
+
+## Installazione sul computer
 
 Servono Python 3.10 o successivo, [ffmpeg](https://ffmpeg.org/download.html) e, per YouTube,
 [Node.js 22+](https://nodejs.org) o [Deno](https://deno.com).

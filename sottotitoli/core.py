@@ -283,18 +283,24 @@ def translate(cues: list[Cue], lang: str, progress, engine=_nllb) -> list[Cue]:
 
 # ---------- tutto insieme ----------
 
-def process(url: str, folder: Path, update) -> dict:
-    """update(fase, avanzamento 0-1) viene chiamata man mano."""
+def process(source_video: str | Path, folder: Path, update) -> dict:
+    """source_video: un link (str) o un file già dentro folder (Path).
+
+    update(fase, avanzamento 0-1) viene chiamata man mano.
+    """
     folder.mkdir(parents=True, exist_ok=True)
-    update("Scarico il video", 0)
-    video, info = download(url, folder, lambda p: update("Scarico il video", p))
+    if isinstance(source_video, Path):
+        video, info = source_video, {"title": source_video.stem}
+    else:
+        update("Scarico il video", 0)
+        video, info = download(source_video, folder, lambda p: update("Scarico il video", p))
 
     cues, lang, source = [], None, "trascrizione"
     sub_lang = pick_subtitle(info)
     if sub_lang:
         update("Leggo i sottotitoli esistenti", 0)
         try:
-            cues, lang, source = existing_subtitles(url, folder, sub_lang), sub_lang, "sottotitoli del video"
+            cues, lang, source = existing_subtitles(source_video, folder, sub_lang), sub_lang, "sottotitoli del video"
         except Exception as e:  # non bloccante: si passa alla trascrizione
             print(f"Sottotitoli {sub_lang} non scaricati: {e}")
     if not cues:
