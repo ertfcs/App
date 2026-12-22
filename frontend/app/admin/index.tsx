@@ -52,6 +52,7 @@ export default function AdminDashboard() {
     {
       title: "Il tuo alloggio",
       tiles: [
+        { icon: "home-edit-outline", label: "La casa", desc: "Camere, descrizione e servizi", route: "/admin/house" },
         { icon: "cash-multiple", label: "Prezzi & Calendario", desc: "Tariffe e disponibilità", route: "/admin/prices" },
         { icon: "percent-outline", label: "Costi & tariffe", desc: "Commissioni Booking.com", route: "/admin/commissions" },
         { icon: "book-open-variant", label: "Manuale ospiti", desc: "Testi della casa, link e QR per gli ospiti", route: "/admin/manual" },

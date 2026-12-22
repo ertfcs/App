@@ -979,18 +979,81 @@ async def get_property(lang: str = "it"):
         }
         await db.settings.insert_one(info)
     info.pop("_id", None)
+    saved_tr = info.pop("i18n", None) or {}
     lang = (lang or "it")[:2].lower()
-    if lang != "it":  # the host writes in Italian; ready translations from assets/owner_i18n.json
-        info["description"] = owner_text(info.get("description") or "", lang)
-        info["amenities"] = [owner_text(a, lang) for a in info.get("amenities") or []]
+    if lang != "it":  # the host writes in Italian; translations made when saved, else the ready ones in assets/owner_i18n.json
+        tr = lambda t: (saved_tr.get(lang) or {}).get(t) or owner_text(t, lang)  # noqa: E731
+        info["description"] = tr(info.get("description") or "")
+        info["amenities"] = [tr(a) for a in info.get("amenities") or []]
     return info
+
+
+PROPERTY_LANGS = ("en", "es", "fr", "de")
+
+
+def _property_untranslated(texts: list, saved_tr: dict) -> list:
+    """Italian texts of the house that still miss a translation in some language."""
+    from house_manual import OWNER_I18N
+    # very short words like "TV" are the same in every language
+    return [t for t in texts if t and len(t) > 4 and any(
+        not ((saved_tr.get(lg) or {}).get(t) or (OWNER_I18N.get(lg) or {}).get(t)) for lg in PROPERTY_LANGS)]
+
+
+async def _translate_property_texts(texts: list) -> dict:
+    """Translate the host's Italian texts (description, amenities) into en/es/fr/de with Claude: {lang: {it: tr}}."""
+    chat = LlmChat(
+        api_key=LLM_API_KEY,
+        session_id=f"property-i18n-{uuid.uuid4()}",
+        system_message=(
+            "You translate short Italian texts of a holiday apartment's website (description, amenities). "
+            "Reply ONLY with a JSON object: {\"en\": {\"<italian text>\": \"<translation>\", ...}, \"es\": {...}, \"fr\": {...}, \"de\": {...}}, "
+            "with every Italian text as a key in every language. Keep meaning and tone; keep names of people and places; "
+            "do not add or remove information."
+        ),
+    )
+    raw = (await chat.send_message(UserMessage(text=json.dumps(texts, ensure_ascii=False))) or "").strip()
+    out = json.loads(raw[raw.find("{"): raw.rfind("}") + 1])
+    return {lg: {k: str(v) for k, v in (out.get(lg) or {}).items() if k in texts and str(v).strip()} for lg in PROPERTY_LANGS}
 
 
 @api.put("/property")
 async def update_property(body: PropertyIn, _: str = Depends(get_current_admin)):
     data = body.model_dump()
+    data["description"] = data["description"].strip()
+    data["amenities"] = [a.strip() for a in data["amenities"] if a.strip()]
+    old = await db.settings.find_one({"_id": "property"}, {"_id": 0, "i18n": 1}) or {}
+    saved_tr = old.get("i18n") or {}
+    todo = _property_untranslated([data["description"], *data["amenities"]], saved_tr)
+    error = None
+    if todo:
+        from llm_client import ai_configured
+        if not ai_configured():
+            error = "Traduzione automatica non disponibile (manca la chiave di Claude su Render)"
+        else:
+            try:
+                new = await _translate_property_texts(todo)
+                for lg in PROPERTY_LANGS:
+                    saved_tr.setdefault(lg, {}).update(new.get(lg) or {})
+            except Exception as e:  # the Italian text is saved anyway
+                logger.warning("Property translation failed: %s", e)
+                error = "Traduzione automatica non riuscita: riprova a salvare più tardi"
+    # keep only translations of texts still in use
+    in_use = {data["description"], *data["amenities"]}
+    data["i18n"] = {lg: {k: v for k, v in (saved_tr.get(lg) or {}).items() if k in in_use} for lg in PROPERTY_LANGS}
     await db.settings.update_one({"_id": "property"}, {"$set": data}, upsert=True)
+    data.pop("i18n")
+    data["untranslated"] = _property_untranslated([data["description"], *data["amenities"]], saved_tr)
+    data["translation_error"] = error
     return data
+
+
+@api.get("/admin/property")
+async def admin_property(_: str = Depends(get_current_admin)):
+    """The house as written by the host (Italian), with the texts that still miss a translation."""
+    info = await get_property("it")
+    doc = await db.settings.find_one({"_id": "property"}, {"_id": 0, "i18n": 1}) or {}
+    info["untranslated"] = _property_untranslated([info.get("description") or "", *(info.get("amenities") or [])], doc.get("i18n") or {})
+    return info
 
 
 # ============================================================
