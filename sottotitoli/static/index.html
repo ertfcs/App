@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sottotitoli in italiano</title>
+<style>
+  :root { color-scheme: light dark; --bg: light-dark(#f6f5f1, #17191a); --ink: light-dark(#1d2321, #ecebe6);
+    --muted: light-dark(#5c6562, #a0a8a5); --line: light-dark(#cfd2cb, #3b4140); --accent: light-dark(#0b6250, #6fcbb2);
+    --on: light-dark(#fff, #10201b); --bad: light-dark(#a3271d, #ff9c8f); }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 system-ui, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: clamp(28px, 7vh, 72px) 20px; }
+  h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.15; margin: 0 0 24px; }
+  form { display: flex; gap: 10px; flex-wrap: wrap; }
+  label { flex-basis: 100%; }
+  input { flex: 1 1 260px; min-width: 0; font: inherit; padding: 12px 14px; color: inherit; background: transparent;
+    border: 1px solid var(--muted); border-radius: 6px; }
+  button, .btn { font: inherit; font-weight: 600; padding: 12px 20px; border-radius: 6px; cursor: pointer;
+    border: 1px solid var(--accent); background: var(--accent); color: var(--on); text-decoration: none; }
+  .btn.alt { background: transparent; color: var(--accent); }
+  button:disabled { opacity: .55; cursor: default; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  section { margin-top: 32px; }
+  progress { width: 100%; height: 10px; accent-color: var(--accent); }
+  #error { color: var(--bad); overflow-wrap: anywhere; }
+  video { width: 100%; max-height: 75vh; background: #000; border-radius: 6px; display: block; }
+  h2 { font-size: 1.2rem; margin: 16px 0 2px; overflow-wrap: anywhere; }
+  .muted { color: var(--muted); margin: 0 0 16px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sottotitoli in italiano</h1>
+  <form id="form">
+    <label for="url">Link del video</label>
+    <input id="url" type="url" required placeholder="https://…" autocomplete="off" autofocus>
+    <button id="go">Crea sottotitoli</button>
+  </form>
+  <section id="work" hidden>
+    <p id="phase" role="status"></p>
+    <progress id="bar" max="1" aria-labelledby="phase"></progress>
+  </section>
+  <section id="error" role="alert" hidden></section>
+  <section id="done" hidden>
+    <video id="video" controls playsinline></video>
+    <h2 id="title"></h2>
+    <p class="muted" id="meta"></p>
+    <div class="actions">
+      <a class="btn" id="srt" download>Scarica .srt</a>
+      <a class="btn alt" id="burned" download>Scarica il video sottotitolato</a>
+    </div>
+    <p class="muted" style="margin-top:12px">Il video sottotitolato viene creato al momento: il download può partire dopo qualche minuto.</p>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const show = (id, on) => { $(id).hidden = !on; };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+async function api(path, options) {
+  let r;
+  try { r = await fetch(path, options); }
+  catch { throw new Error("L'app non risponde. Controlla che sia ancora avviata."); }
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Errore " + r.status);
+  return data;
+}
+
+function languageName(code) {
+  try { return new Intl.DisplayNames("it", { type: "language" }).of(code); } catch { return code; }
+}
+
+function render(job) {
+  const base = "/api/jobs/" + job.id;
+  const video = $("video");
+  video.innerHTML = "";
+  video.src = base + "/video";
+  const track = document.createElement("track");
+  Object.assign(track, { kind: "subtitles", srclang: "it", label: "Italiano", src: base + "/vtt", default: true });
+  video.append(track);
+  track.track.mode = "showing";
+  $("title").textContent = job.title;
+  $("meta").textContent = `Lingua di partenza: ${languageName(job.language)}. Testo da: ${job.source}.`;
+  $("srt").href = base + "/srt";
+  $("burned").href = base + "/burned";
+  show("done", true);
+}
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("go").disabled = true;
+  $("video").pause();
+  show("error", false); show("done", false); show("work", true);
+  $("phase").textContent = "Avvio"; $("bar").removeAttribute("value");
+  try {
+    let job = await api("/api/jobs", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url: $("url").value }) });
+    while (job.status === "working") {
+      $("phase").textContent = job.phase + (job.progress ? ` (${Math.round(job.progress * 100)}%)` : "");
+      if (job.progress) $("bar").value = job.progress; else $("bar").removeAttribute("value");
+      await wait(1000);
+      job = await api("/api/jobs/" + job.id);
+    }
+    if (job.status === "error") throw new Error(job.error);
+    render(job);
+  } catch (err) {
+    $("error").textContent = err.message; show("error", true);
+  } finally {
+    show("work", false); $("go").disabled = false;
+  }
+});
+</script>
+</body>
+</html>
