@@ -651,6 +651,7 @@ async def startup_event():
     n_faq = await apply_faq_drafts(db)
     n_faq += await apply_faq_fixes(db)
     n_faq += await apply_host_fixes(db)
+    asyncio.create_task(translate_published_faqs())
     if n_faq:
         logger.info("FAQ: %d bozze preparate per l'host", n_faq)
     n_reset = await reset_visits_once()
@@ -3333,6 +3334,77 @@ async def download_itinerary_pdf(slug: str, code: Optional[str] = None):
 # ============================================================
 # ADMIN: FAQ CRUD
 # ============================================================
+# ---- FAQ translations: shown in the language the guest chose on the site ----
+FAQ_LANGS = ("en", "es", "fr", "de")
+# Ready translations of the FAQs as published in December 2026, keyed by the exact Italian text.
+try:
+    _FAQ_READY = {(o["it"][0], o["it"][1]): o for o in json.loads((ROOT_DIR / "assets" / "faq_i18n.json").read_text("utf-8"))}
+except Exception:  # the site works without them: the FAQ is then shown in Italian
+    _FAQ_READY = {}
+
+
+async def _translate_faq_all(question: str, answer: str) -> dict:
+    """One Claude call: the Italian FAQ in en/es/fr/de -> {lang: {question, answer}}."""
+    chat = LlmChat(
+        api_key=LLM_API_KEY,
+        session_id=f"faq-i18n-{uuid.uuid4()}",
+        system_message=(
+            "You translate a FAQ of a holiday apartment's website in Trappeto, Sicily, from Italian. "
+            "Reply ONLY with a JSON object: {\"en\": {\"question\": \"...\", \"answer\": \"...\"}, \"es\": {...}, \"fr\": {...}, \"de\": {...}}. "
+            "Keep meaning and friendly tone; keep names of places, prices, times and phone numbers; do not add or remove information."
+        ),
+    )
+    raw = (await chat.send_message(UserMessage(text=json.dumps({"question": question, "answer": answer}, ensure_ascii=False))) or "").strip()
+    out = json.loads(raw[raw.find("{"): raw.rfind("}") + 1])
+    return {lg: {"question": str(v.get("question", "")).strip(), "answer": str(v.get("answer", "")).strip()}
+            for lg, v in out.items() if lg in FAQ_LANGS and isinstance(v, dict) and v.get("question") and v.get("answer")}
+
+
+async def _ensure_faq_translations(doc: dict, use_ai: bool = True) -> Optional[str]:
+    """Fill the missing languages of a published FAQ (ready texts first, then Claude). Returns an error text or None."""
+    q, a = (doc.get("question_it") or "").strip(), (doc.get("answer_it") or "").strip()
+    if not doc.get("published") or not q or not a:
+        return None
+    tr = dict(doc.get("translations") or {})
+    missing = [lg for lg in FAQ_LANGS if not (tr.get(lg) or {}).get("answer")]
+    if not missing:
+        return None
+    now = now_utc().isoformat()
+    ready = _FAQ_READY.get((q, a))
+    if ready:
+        for lg in missing:
+            tr[lg] = {"question": ready[lg][0], "answer": ready[lg][1], "translated_at": now}
+    missing = [lg for lg in FAQ_LANGS if not (tr.get(lg) or {}).get("answer")]
+    error = None
+    if missing and use_ai:
+        from llm_client import ai_configured
+        if not ai_configured():
+            error = "Traduzione automatica non disponibile (manca la chiave di Claude su Render): nelle altre lingue la FAQ si vede in italiano"
+        else:
+            try:
+                new = await _translate_faq_all(q, a)
+                for lg in missing:
+                    if lg in new:
+                        tr[lg] = {**new[lg], "translated_at": now}
+            except Exception as e:  # the Italian FAQ is saved anyway
+                logger.warning("FAQ translation failed: %s", e)
+                error = "Traduzione automatica non riuscita: riprova a salvare più tardi"
+    if tr != (doc.get("translations") or {}):
+        await db.carmelo_faqs.update_one({"id": doc["id"]}, {"$set": {"translations": tr}})
+        doc["translations"] = tr
+    return error
+
+
+async def translate_published_faqs() -> None:
+    """At startup: give every published FAQ its translations (ready texts, then Claude if the key is set)."""
+    try:
+        docs = await db.carmelo_faqs.find({"published": True}, {"_id": 0}).to_list(500)
+        for d in docs:
+            await _ensure_faq_translations(d)
+    except Exception as e:
+        logger.warning("FAQ translations at startup: %s", e)
+
+
 @api.get("/admin/faqs")
 async def admin_list_faqs(_: str = Depends(get_current_admin)):
     cur = db.carmelo_faqs.find({}, {"_id": 0}).sort(
@@ -3359,6 +3431,7 @@ async def admin_create_faq(body: FaqIn, _: str = Depends(get_current_admin)):
     }
     await db.carmelo_faqs.insert_one(doc)
     doc.pop("_id", None)
+    doc["translation_error"] = await _ensure_faq_translations(doc)
     return doc
 
 
@@ -3383,6 +3456,7 @@ async def admin_update_faq(faq_id: str, body: FaqIn,
         update["translations"] = {}
     await db.carmelo_faqs.update_one({"id": faq_id}, {"$set": update})
     doc = await db.carmelo_faqs.find_one({"id": faq_id}, {"_id": 0})
+    doc["translation_error"] = await _ensure_faq_translations(doc)
     return doc
 
 

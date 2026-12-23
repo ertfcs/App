@@ -53,9 +53,10 @@ export default function AdminFaqs() {
       published: editing.published ?? true,
     };
     try {
-      if (editing.id) await api.put(`/admin/faqs/${editing.id}`, payload);
-      else await api.post("/admin/faqs", payload);
-      toast.show("FAQ salvata", "success");
+      const r = editing.id ? await api.put(`/admin/faqs/${editing.id}`, payload) : await api.post("/admin/faqs", payload);
+      const trErr: string | null = r?.data?.translation_error ?? null;
+      if (trErr) toast.show(`FAQ salvata. ${trErr}`, "info");
+      else toast.show(payload.published ? "FAQ salvata e tradotta in inglese, spagnolo, francese e tedesco" : "FAQ salvata come bozza", "success");
       qc.invalidateQueries({ queryKey: ["admin-faqs"] });
       qc.invalidateQueries({ queryKey: ["faqs"] });
       setEditing(null);
