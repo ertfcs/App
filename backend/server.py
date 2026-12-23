@@ -39,7 +39,7 @@ from llm_client import LlmChat, UserMessage, TextDelta, StreamDone, ImageContent
 # Carmelo IA helpers
 from poi_tickets import apply_poi_tickets
 from price_plan_2027 import apply_price_plan, apply_price_plan_v2, apply_price_plan_v3
-from faq_drafts import apply_faq_drafts
+from faq_drafts import apply_faq_drafts, apply_faq_fixes, apply_host_fixes
 from poi_content import apply_beach_roles, apply_poi_changes, apply_poi_content, apply_poi_corrections, split_quattro_canti
 import seo
 import bathing
@@ -649,6 +649,8 @@ async def startup_event():
     if n_plan3:
         logger.info("Listino 2027: prezzi aggiornati su %d giorni (Booking −20%%, sito −10 €)", n_plan3)
     n_faq = await apply_faq_drafts(db)
+    n_faq += await apply_faq_fixes(db)
+    n_faq += await apply_host_fixes(db)
     if n_faq:
         logger.info("FAQ: %d bozze preparate per l'host", n_faq)
     n_reset = await reset_visits_once()
@@ -1772,6 +1774,10 @@ async def on_request_nights(check_in: str, check_out: str) -> bool:
     return any(d.isoformat() in closed for d in daterange(ci, co))
 
 
+# The tourist tax of Trappeto is paid for at most this many nights of a stay.
+TOURIST_TAX_MAX_NIGHTS = 6
+
+
 async def on_request_quote(check_in: str, check_out: str, guests: int) -> dict:
     nights = (date.fromisoformat(check_out) - date.fromisoformat(check_in)).days
     fees_doc = await db.settings.find_one({"_id": "fees"}, {"_id": 0}) or FeesIn().model_dump()
@@ -1779,7 +1785,8 @@ async def on_request_quote(check_in: str, check_out: str, guests: int) -> dict:
     return {
         "nights": nights,
         "on_request": True,
-        "tourist_tax": round(rate * guests * nights, 2),
+        "tourist_tax": round(rate * guests * min(nights, TOURIST_TAX_MAX_NIGHTS), 2),
+        "tourist_tax_max_nights": TOURIST_TAX_MAX_NIGHTS,
         "tourist_tax_per_person_per_night": round(rate, 2),
         "tourist_tax_included": False,
         "total": 0,
@@ -1837,7 +1844,7 @@ async def calculate_quote(check_in: str, check_out: str, guests: int,
     extra_guests = max(0, guests - fees_doc["base_guests"])
     extra_guest_fees = extra_guests * fees_doc["extra_person_per_night"] * nights
     ac_fee = fees_doc["ac_per_night"] * nights if (extras or {}).get("ac") else 0
-    tourist_tax = fees_doc["tourist_tax_per_person_per_night"] * guests * nights
+    tourist_tax = fees_doc["tourist_tax_per_person_per_night"] * guests * min(nights, TOURIST_TAX_MAX_NIGHTS)
     cleaning = fees_doc["cleaning_fee"]
 
     # Custom fees
@@ -1886,6 +1893,7 @@ async def calculate_quote(check_in: str, check_out: str, guests: int,
         "custom_fees_total": round(custom_fees_total, 2),
         "tourist_tax": round(tourist_tax, 2),
         "tourist_tax_per_person_per_night": round(float(fees_doc["tourist_tax_per_person_per_night"]), 2),
+        "tourist_tax_max_nights": TOURIST_TAX_MAX_NIGHTS,
         "tourist_tax_included": False,
         "subtotal": round(subtotal, 2),
         "discount_amount": round(discount_amount, 2),

@@ -63,7 +63,7 @@
     "dates_title": "Wähle deine Daten",
     "submit_short": "Anfrage senden",
     "change_dates": "Daten ändern",
-    "tourist_tax_note": "Kurtaxe: {{rate}} pro Person und Nacht, {{amount}} für diesen Aufenthalt. Nicht im Gesamtpreis enthalten, wird separat bezahlt.",
+    "tourist_tax_note": "Kurtaxe: {{rate}} pro Person und Nacht (max. 6 Nächte), {{amount}} für diesen Aufenthalt. Nicht im Gesamtpreis enthalten, wird separat bezahlt.",
     "tourist_tax_footer": "+ Kurtaxe {{amount}}, separat",
     "toast_min_nights": "Mindestaufenthalt {{n}} Nächte",
     "on_request_title": "Preis auf Anfrage",

@@ -25,7 +25,7 @@ FAQ_DRAFTS = [
      "Sì, il soggiorno minimo è di 6 notti."),
     ("pratico", 96, "Si può prenotare fuori da aprile–ottobre?",
      "Sì. Per le date fuori da aprile–ottobre il prezzo non è pubblicato: scegli le date nella pagina Prenota e "
-     "invia la richiesta, l'host ti risponde con il prezzo. Il soggiorno minimo resta di 6 notti."),
+     "invia la richiesta: l'host ti risponderà con il prezzo. Il soggiorno minimo resta di 6 notti."),
     ("pratico", 95, "Bisogna pagare la tassa di soggiorno? Quanto?",
      "Sì: 1 € a persona a notte, per un massimo di 6 notti, da pagare in contanti all'arrivo. Non è compresa nel prezzo della prenotazione."),
     ("pratico", 94, "Ci sono costi di pulizia?",
@@ -41,14 +41,15 @@ FAQ_DRAFTS = [
     ("arrivo", 99, "Qual è l'indirizzo esatto dell'appartamento?",
      "Via Gioacchino Rossini 40, 90040 Trappeto (PA), Sicilia."),
     ("arrivo", 98, "C'è la possibilità di parcheggio? È custodito?",
-     "Puoi parcheggiare sulle strisce bianche di fronte all'appartamento."),
+     "Puoi parcheggiare sulle strisce bianche di fronte all'appartamento. " + TODO + "scrivi se è sempre facile trovare posto."),
     # La casa
     ("casa", 100, "Quante persone può ospitare l'appartamento?",
      "Fino a 5 persone."),
     ("casa", 99, "Quante camere da letto e bagni ci sono?",
      "2 camere da letto e 1 bagno, più cucina e soggiorno."),
     ("casa", 98, "Cosa c'è nell'appartamento?",
-     "Wi-Fi gratuito, aria condizionata, cucina attrezzata, TV, lavatrice e terrazza. In soggiorno ci sono anche dei giochi da tavolo."),
+     "Wi-Fi gratuito, cucina attrezzata, TV, lavatrice e aria condizionata (a pagamento). In soggiorno ci sono anche dei giochi "
+     "per le serate. Per la sicurezza ci sono un estintore e un rilevatore di fumo e gas."),
     ("casa", 97, "C'è l'aria condizionata in tutte le stanze?",
      "L'aria condizionata c'è ed è a pagamento: 5 € a notte, in contanti all'arrivo, solo se decidi di usarla. "
      + TODO + "indica in quali stanze si trova."),
@@ -67,7 +68,7 @@ FAQ_DRAFTS = [
      "L'appartamento è a pochi passi dal mare. " + TODO + "aggiungi la distanza a piedi (minuti o metri)."),
     ("spiaggia", 99, "Quali altre spiagge belle ci sono nei dintorni?",
      "Nella pagina Spiagge trovi 47 spiagge tra Palermo e Trapani, da Mondello a San Vito Lo Capo e Favignana. "
-     "Ogni giorno il sito consiglia quali scegliere in base al vento e al mare del giorno."),
+     "Con il codice della prenotazione, ogni giorno il sito ti consiglia quali scegliere in base al vento e al mare."),
     # Guida per gli ospiti
     ("servizi", 100, "Cosa ricevo dopo la prenotazione?",
      "Un codice personale che sblocca la guida del sito: luoghi da visitare con orari e biglietti, spiagge consigliate "
@@ -101,4 +102,93 @@ async def apply_faq_drafts(db) -> int:
                 "created_at": now, "updated_at": now})
         n += 1
     await db.app_meta.update_one({"_id": META_ID}, {"$set": {"done": True, "count": n, "at": now}}, upsert=True)
+    return n
+
+
+# Second pass (same month): fixes to the first texts. A draft is changed only while its answer is still
+# exactly the first text, so whatever the host already edited stays as it is.
+META_FIX = "faq_drafts_2026_12_fix1"
+FIXES = {
+    "Cosa c'è nell'appartamento?": (
+        "Wi-Fi gratuito, aria condizionata, cucina attrezzata, TV, lavatrice e terrazza. In soggiorno ci sono anche dei giochi da tavolo.",
+        None),
+    "Si può prenotare fuori da aprile–ottobre?": (
+        "Sì. Per le date fuori da aprile–ottobre il prezzo non è pubblicato: scegli le date nella pagina Prenota e "
+        "invia la richiesta, l'host ti risponde con il prezzo. Il soggiorno minimo resta di 6 notti.", None),
+    "Quali altre spiagge belle ci sono nei dintorni?": (
+        "Nella pagina Spiagge trovi 47 spiagge tra Palermo e Trapani, da Mondello a San Vito Lo Capo e Favignana. "
+        "Ogni giorno il sito consiglia quali scegliere in base al vento e al mare del giorno.", None),
+}
+RENAMED = {"Il WiFi è incluso? Qual è la velocità?": "Il Wi-Fi è incluso? Qual è la velocità?",
+           "Il WiFi è incluso?": "Il Wi-Fi è incluso?"}
+
+
+async def apply_faq_fixes(db) -> int:
+    if await db.app_meta.find_one({"_id": META_FIX}):
+        return 0
+    new = {q: a for _c, _p, q, a in FAQ_DRAFTS}
+    now = datetime.now(timezone.utc).isoformat()
+    n = 0
+    for q, (old, _) in FIXES.items():
+        res = await db.carmelo_faqs.update_one({"question_it": q, "answer_it": old},
+                                               {"$set": {"answer_it": new[q], "translations": {}, "updated_at": now}})
+        n += res.modified_count
+    for old_q, new_q in RENAMED.items():
+        res = await db.carmelo_faqs.update_one({"question_it": old_q}, {"$set": {"question_it": new_q, "updated_at": now}})
+        n += res.modified_count
+    await db.app_meta.update_one({"_id": META_FIX}, {"$set": {"done": True, "count": n, "at": now}}, upsert=True)
+    return n
+
+
+# Third pass: spelling and punctuation in the answers the host wrote and published (asked by the host).
+# Each one changes only while the text is still exactly as the host left it.
+META_HOST_FIX = "faq_host_typos_2026_12"
+HOST_FIXES = [  # (question, answer as written, new question or None, corrected answer)
+    ('A che ora è il check-in e a che ora il check-out?',
+     'Check-in dalle 15:00, check-out entro le 10:00',
+     None,
+     'Check-in dalle 15:00, check-out entro le 10:00.'),
+    ('Chi posso contattare in caso di guasti o problemi?',
+     'su WhatsApp il +39 388 161 1514.',
+     None,
+     "Scrivi o chiama l'host su WhatsApp al +39 388 161 1514."),
+    ('Conviene prenotare sul sito invece che su Booking?',
+     "Sì: prenotando direttamente sul sito paghi meno ispetto a Booking.com e parli direttamente con l'host, oltre a beneficiare di tutti i servizi presenti sul sito : itinerari,guida gastronomica locale,informazioni su spiaggie e attrazioni.",
+     None,
+     "Sì: prenotando direttamente sul sito paghi meno rispetto a Booking.com e parli direttamente con l'host. In più hai tutti i servizi del sito: itinerari, guida gastronomica locale, informazioni su spiagge e attrazioni."),
+    ("C'è l'aria condizionata in tutte le stanze?",
+     "L'aria condizionata c'è  in cucina e in salotto ed è a pagamento: 5 € a notte, in contanti all'arrivo, solo se decidi di usarla.",
+     None,
+     "L'aria condizionata c'è in cucina e in soggiorno ed è a pagamento: 5 € a notte, in contanti all'arrivo, solo se decidi di usarla."),
+    ('Lenzuola e asciugamani sono inclusi?',
+     'Si, lenzuola e asciugamani sono inclusi e anche i teli mare.',
+     None,
+     'Sì, lenzuola e asciugamani sono inclusi, e anche i teli mare.'),
+    ('Sono ammessi animali domestici?',
+     'Si, ma solo di piccola taglia',
+     None,
+     'Sì, ma solo di piccola taglia.'),
+    ("Si può fumare nell'appartamento o in terrazza?",
+     'In casa è vietato fumare. La casa non é dorata di terrazza in quanto si trova al primo piano',
+     "Si può fumare nell'appartamento?",
+     "In casa è vietato fumare. L'appartamento non ha la terrazza perché si trova al primo piano."),
+    ('Quali metodi di pagamento sono accettati?',
+     "Caparra tramite bonifico per bloccare la prenotazione . All'arrivo salda il resto della prenotazione la tassa di soggiorno e, se usata, l'aria condizionata (5 € a notte).",
+     None,
+     "Per bloccare la prenotazione si versa una caparra con bonifico. All'arrivo si salda il resto, insieme alla tassa di soggiorno e, se usata, all'aria condizionata (5 € a notte)."),
+]
+
+
+async def apply_host_fixes(db) -> int:
+    if await db.app_meta.find_one({"_id": META_HOST_FIX}):
+        return 0
+    now = datetime.now(timezone.utc).isoformat()
+    n = 0
+    for q, old, new_q, new_a in HOST_FIXES:
+        upd = {"answer_it": new_a, "translations": {}, "updated_at": now}
+        if new_q:
+            upd["question_it"] = new_q
+        res = await db.carmelo_faqs.update_one({"question_it": q, "answer_it": old}, {"$set": upd})
+        n += res.modified_count
+    await db.app_meta.update_one({"_id": META_HOST_FIX}, {"$set": {"done": True, "count": n, "at": now}}, upsert=True)
     return n

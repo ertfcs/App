@@ -63,7 +63,7 @@
     "dates_title": "Choose your dates",
     "submit_short": "Send request",
     "change_dates": "Change dates",
-    "tourist_tax_note": "Tourist tax: {{rate}} per person per night, {{amount}} for this stay. Not included in the total, paid separately.",
+    "tourist_tax_note": "Tourist tax: {{rate}} per person per night (max 6 nights), {{amount}} for this stay. Not included in the total, paid separately.",
     "tourist_tax_footer": "+ tourist tax {{amount}}, paid separately",
     "toast_min_nights": "Minimum stay {{n}} nights",
     "on_request_title": "Price on request",
