@@ -146,6 +146,32 @@
             .bg-gradient-to-r.from-tortora-900,.bg-gradient-to-br.from-tortora-900,.bg-gradient-to-r.from-tortora-950:not(header){background:var(--fir2)!important;background-image:none!important;border-color:transparent!important}
         .bg-gradient-to-r.from-terracotta-50{background:#f6f6f4!important;background-image:none!important;border-color:var(--line)!important;box-shadow:none!important}
         header nav{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.12)!important;backdrop-filter:none!important}
+        .tp-head h3{font-family:'DM Serif Display',Georgia,serif;font-size:1.45rem;line-height:1.1;color:#141413}
+        .tp-head p{font-size:.85rem;color:#5e5e5a;margin-top:6px;line-height:1.7}
+        .tp-legs{display:grid;gap:14px}
+        .tp-leg{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fafaf8}
+        .tp-lh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline;margin-bottom:10px}
+        .tp-lh h4{font-weight:800;font-size:1rem;color:#141413}
+        .tp-when{font-size:.8rem;font-weight:700;color:var(--red)}
+        .tp-steps{display:grid;gap:0}
+        .tp-steps li{display:grid;grid-template-columns:3.2rem 5.4rem minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;border-top:1px solid var(--line);font-size:.85rem;line-height:1.4}
+        .tp-steps li:first-child{border-top:0}
+        .tp-t{font-weight:800;font-variant-numeric:tabular-nums;color:#141413}
+        .tp-m{display:inline-block;font-size:.72rem;font-weight:800;padding:3px 7px;border-radius:7px;text-align:center;white-space:nowrap}
+        .tp-m.pass{background:#e2efe8;color:#0f3b2e}.tp-m.buy{background:var(--red);color:#fff}.tp-m.walk{background:#ededea;color:#464643}
+        .tp-d{color:#323230;min-width:0}
+        .tp-steps .tp-m{justify-self:start}
+        .tp-note{font-size:.8rem;color:#5e5e5a;margin-top:8px}
+        .tp-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+        .tp-link{display:flex;flex-direction:column;min-height:44px;justify-content:center;padding:6px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);text-decoration:none;font-size:.85rem}
+        .tp-link b{color:#141413}.tp-link span{font-size:.75rem;color:var(--red);font-weight:700}
+        .tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+        .tp-box{border:1px solid var(--line);border-radius:16px;padding:14px}
+        .tp-box h4{font-weight:800;font-size:1rem;color:var(--fir);margin-bottom:6px}
+        .tp-box li,.tp-closed li{display:grid;gap:2px;padding:8px 0;border-top:1px solid var(--line);font-size:.85rem;line-height:1.45}
+        .tp-box li:first-child,.tp-closed li:first-child{border-top:0}
+        .tp-box li b,.tp-closed li b{color:#141413}.tp-box li span,.tp-closed li span{color:#464643}
+        @media(max-width:480px){.tp-steps li{grid-template-columns:2.9rem minmax(0,1fr)}.tp-steps .tp-d{grid-column:2}}
 </style>
 </head>
 <body class="text-tortora-900 min-h-screen flex flex-col selection:bg-terracotta-200 selection:text-tortora-950">
@@ -7500,9 +7526,9 @@
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-tortora-200/80 pb-4">
                     <div>
                         <h2 class="text-xl sm:text-2xl font-bold text-tortora-950 flex items-center gap-2">
-                            🎟️ Pass Trasporti, Musei, Valuta &amp; Consigli Natalizi
+                            Consigli per il viaggio
                         </h2>
-                        <p class="text-sm text-tortora-600 mt-1">Tutto ciò che serve per risparmiare, evitare code alle biglietterie e gestire le chiusure festive dal 24 al 29 dicembre.</p>
+                        <p class="text-sm text-tortora-600 mt-1">Treni e bus da comprare, come risparmiare e quali trappole evitare dal 24 al 29 dicembre.</p>
                     </div>
 
                     <!-- Mini Convertitore Valuta Rapido EUR <-> HUF -->
@@ -7521,259 +7547,29 @@
                     </div>
                 </div>
 
-                <!-- 1. TABELLA COMPARATIVA PASS: TRASPORTI VS PASS TURISTICI -->
-                <div class="space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h3 class="font-bold text-lg text-tortora-950 flex items-center gap-2">
-                            💳 Quale Pass Conviene Davvero? (Confronto Reale)
-                        </h3>
-
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div class="bg-tortora-50 border border-tortora-200 rounded-2xl p-3.5 space-y-2 text-xs sm:text-sm">
-                            <div class="font-bold text-tortora-950 text-base">🇦🇹 Vienna <span class="text-xs font-normal text-tortora-500">24 – 27 Dic</span></div>
-                            <div><span class="font-bold text-terracotta-700">✅ 7 Tage Digital WIEN • €25,20</span> <span class="text-xs font-bold text-emerald-700">· già acquistati (6)</span><br><span class="text-xs text-tortora-600">Metro, tram, bus e S-Bahn illimitati nella zona centrale. Il biglietto 72 ore non esiste più dal 1/1/2026.</span></div>
-                            <div class="text-xs bg-terracotta-50 text-terracotta-900 p-2 rounded-xl border border-terracotta-200/80">⚠️ <strong>Al momento dell'acquisto imposta l'inizio validità al 24/12</strong>, NON «oggi» (vale fino al 30/12). Nessuna convalida. Nominativo: ai controlli telefono + documento.</div>
-                            <div class="text-xs text-tortora-700">📱 <strong>Dove:</strong> app <strong>WienMobil</strong>. Non copre il FlixBus del 24 né il treno per Budapest.</div>
-                            <div class="text-xs text-tortora-600">❌ <strong>Da evitare:</strong> City Card (solo sconti) e Vienna Pass (oltre €100).</div>
-                        </div>
-                        <div class="bg-tortora-50 border border-tortora-200 rounded-2xl p-3.5 space-y-2 text-xs sm:text-sm">
-                            <div class="font-bold text-tortora-950 text-base">🇭🇺 Budapest <span class="text-xs font-normal text-tortora-500">27 – 29 Dic</span></div>
-                            <div><span class="font-bold text-terracotta-700">✅ BKK 72 ore • 5.750 Ft (circa €14,60)</span> <span class="text-xs font-bold text-emerald-700">· già acquistati (6)</span><br><span class="text-xs text-tortora-600">Metro M1–M4, tram 4/6, bus 105 e 16.</span><br><span class="text-xs font-bold text-terracotta-800">⚠️ Al momento dell'acquisto imposta l'inizio validità al 27/12 ore 12:00, NON «oggi». Vale fino al 30/12 alle 12:00. Serve il numero del documento di chi lo usa.</span></div>
-                            <div class="text-xs bg-terracotta-50 text-terracotta-900 p-2 rounded-xl border border-terracotta-200/80">📍 <strong>Attivalo prima di entrare in metro a Kelenföld</strong>: ai varchi ci sono i controllori.</div>
-                            <div class="text-xs text-tortora-700">📱 <strong>Dove:</strong> app <strong>BudapestGO</strong> o macchinette BKK.</div>
-                            <div class="text-xs text-tortora-600">❌ <strong>Da evitare:</strong> Budapest Card (circa €75): non include le terme.</div>
-                        </div>
-                        <div class="bg-tortora-50 border border-tortora-200 rounded-2xl p-3.5 space-y-2 text-xs sm:text-sm">
-                            <div class="font-bold text-tortora-950 text-base">🇸🇰 Bratislava <span class="text-xs font-normal text-tortora-500">29 Dic</span></div>
-                            <div><span class="font-bold text-terracotta-700">✅ Biglietto singolo • circa €1–2</span><br><span class="text-xs text-tortora-600">Solo se prendete il tram 1 o il bus 61. Con il Bolt XL fino all'aeroporto non serve.</span></div>
-                            <div class="text-xs text-tortora-700">📱 <strong>Dove:</strong> <strong>carta contactless o telefono</strong> sul lettore a bordo, app <strong>IDS BK</strong> o macchinetta (il biglietto di carta va convalidato).</div>
-                            <div class="text-xs text-tortora-600">❌ <strong>Da evitare:</strong> Bratislava Card: inutile per mezza giornata.</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 2. CHECKLIST PRENOTAZIONI OBBLIGATORIE + COLLEGAMENTI INTER-CITTÀ -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- Checklist Prenotazioni -->
-                <div class="soft-card rounded-3xl p-6 space-y-4">
-
-                    <!-- Link ufficiali per prenotare -->
-                    <div class="space-y-3">
-                        <div>
-                            <h4 class="font-bold text-sm sm:text-base text-tortora-950">🔗 Prenota sui siti ufficiali</h4>
-                            <p class="text-xs text-tortora-600 mt-0.5">Un tocco e apri la biglietteria ufficiale. ⚠️ Esistono molti siti falsi o rivenditori con prezzi maggiorati: compra solo da questi indirizzi. Schönbrunn e Sisi vendono online solo tramite imperialtickets.com.</p>
-                        </div>
-                        <div class="space-y-1.5">
-                            <div class="text-[11px] font-bold uppercase tracking-wider text-terracotta-600">🇦🇹 Vienna</div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                                <a href="https://www.imperialtickets.com/en/all-tickets" target="_blank" rel="noopener noreferrer" onclick="return openExternalMapLink(event, 'https://www.imperialtickets.com/en/all-tickets')" class="flex items-center gap-2 p-2.5 rounded-xl border border-tortora-200 bg-white hover:border-terracotta-300 hover:bg-terracotta-50 transition min-w-0">
-                                    <span class="text-base leading-none shrink-0">🏰</span>
-                                    <span class="min-w-0 flex-1">
-                                        <span class="block text-xs sm:text-sm font-bold text-tortora-900 truncate">Schönbrunn</span>
-                                        <span class="block text-[11px] text-terracotta-700 truncate">imperialtickets.com ↗</span>
-                                    </span>
-                                </a>
-                                <a href="https://www.sisimuseum-hofburg.at/en/tickets/" target="_blank" rel="noopener noreferrer" onclick="return openExternalMapLink(event, 'https://www.sisimuseum-hofburg.at/en/tickets/')" class="flex items-center gap-2 p-2.5 rounded-xl border border-tortora-200 bg-white hover:border-terracotta-300 hover:bg-terracotta-50 transition min-w-0">
-                                    <span class="text-base leading-none shrink-0">👑</span>
-                                    <span class="min-w-0 flex-1">
-                                        <span class="block text-xs sm:text-sm font-bold text-tortora-900 truncate">Hofburg & Museo di Sisi</span>
-                                        <span class="block text-[11px] text-terracotta-700 truncate">sisimuseum-hofburg.at ↗</span>
-                                    </span>
-                                </a>
-                                <a href="https://www.belvedere.at/en/tickets" target="_blank" rel="noopener noreferrer" onclick="return openExternalMapLink(event, 'https://www.belvedere.at/en/tickets')" class="flex items-center gap-2 p-2.5 rounded-xl border border-tortora-200 bg-white hover:border-terracotta-300 hover:bg-terracotta-50 transition min-w-0">
-                                    <span class="text-base leading-none shrink-0">🎨</span>
-                                    <span class="min-w-0 flex-1">
-                                        <span class="block text-xs sm:text-sm font-bold text-tortora-900 truncate">Belvedere (slot orario)</span>
-                                        <span class="block text-[11px] text-terracotta-700 truncate">belvedere.at ↗</span>
-                                    </span>
-                                </a>
-                                <a href="https://www.wienerriesenrad.com/en/tickets/" target="_blank" rel="noopener noreferrer" onclick="return openExternalMapLink(event, 'https://www.wienerriesenrad.com/en/tickets/')" class="flex items-center gap-2 p-2.5 rounded-xl border border-tortora-200 bg-white hover:border-terracotta-300 hover:bg-terracotta-50 transition min-w-0">
-                                    <span class="text-base leading-none shrink-0">🎡</span>
-                                    <span class="min-w-0 flex-1">
-                                        <span class="block text-xs sm:text-sm font-bold text-tortora-900 truncate">Riesenrad (Prater)</span>
-                                        <span class="block text-[11px] text-terracotta-700 truncate">wienerriesenrad.com ↗</span>
-                                    </span>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="space-y-1.5">
-                            <div class="text-[11px] font-bold uppercase tracking-wider text-terracotta-600">🇭🇺 Budapest</div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                                <a href="https://www.szechenyibath.hu" target="_blank" rel="noopener noreferrer" onclick="return openExternalMapLink(event, 'https://www.szechenyibath.hu')" class="flex items-center gap-2 p-2.5 rounded-xl border border-tortora-200 bg-white hover:border-terracotta-300 hover:bg-terracotta-50 transition min-w-0">
-                                    <span class="text-base leading-none shrink-0">♨️</span>
-                                    <span class="min-w-0 flex-1">
-                                        <span class="block text-xs sm:text-sm font-bold text-tortora-900 truncate">Terme Széchenyi</span>
-                                        <span class="block text-[11px] text-terracotta-700 truncate">szechenyibath.hu ↗</span>
-                                    </span>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="space-y-1.5">
-                            <div class="text-[11px] font-bold uppercase tracking-wider text-terracotta-600">🚆 Treni & Bus</div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                                <a href="https://www.oebb.at/en/" target="_blank" rel="noopener noreferrer" onclick="return openExternalMapLink(event, 'https://www.oebb.at/en/')" class="flex items-center gap-2 p-2.5 rounded-xl border border-tortora-200 bg-white hover:border-terracotta-300 hover:bg-terracotta-50 transition min-w-0">
-                                    <span class="text-base leading-none shrink-0">🚆</span>
-                                    <span class="min-w-0 flex-1">
-                                        <span class="block text-xs sm:text-sm font-bold text-tortora-900 truncate">ÖBB – Vienna ➔ Budapest</span>
-                                        <span class="block text-[11px] text-terracotta-700 truncate">oebb.at ↗</span>
-                                    </span>
-                                </a>
-                                <a href="https://jegy.mav.hu" target="_blank" rel="noopener noreferrer" onclick="return openExternalMapLink(event, 'https://jegy.mav.hu')" class="flex items-center gap-2 p-2.5 rounded-xl border border-tortora-200 bg-white hover:border-terracotta-300 hover:bg-terracotta-50 transition min-w-0">
-                                    <span class="text-base leading-none shrink-0">🚆</span>
-                                    <span class="min-w-0 flex-1">
-                                        <span class="block text-xs sm:text-sm font-bold text-tortora-900 truncate">MÁV – Budapest ➔ Bratislava</span>
-                                        <span class="block text-[11px] text-terracotta-700 truncate">jegy.mav.hu ↗</span>
-                                    </span>
-                                </a>
-                                <a href="https://www.flixbus.it" target="_blank" rel="noopener noreferrer" onclick="return openExternalMapLink(event, 'https://www.flixbus.it')" class="flex items-center gap-2 p-2.5 rounded-xl border border-tortora-200 bg-white hover:border-terracotta-300 hover:bg-terracotta-50 transition min-w-0">
-                                    <span class="text-base leading-none shrink-0">🚌</span>
-                                    <span class="min-w-0 flex-1">
-                                        <span class="block text-xs sm:text-sm font-bold text-tortora-900 truncate">FlixBus – BTS ➔ Vienna, 24/12</span>
-                                        <span class="block text-[11px] text-terracotta-700 truncate">flixbus.it ↗</span>
-                                    </span>
-                                </a>
-                                <a href="https://www.slovaklines.sk/en/destinations/vienna" target="_blank" rel="noopener noreferrer" onclick="return openExternalMapLink(event, 'https://www.slovaklines.sk/en/destinations/vienna')" class="flex items-center gap-2 p-2.5 rounded-xl border border-tortora-200 bg-white hover:border-terracotta-300 hover:bg-terracotta-50 transition min-w-0">
-                                    <span class="text-base leading-none shrink-0">🚌</span>
-                                    <span class="min-w-0 flex-1">
-                                        <span class="block text-xs sm:text-sm font-bold text-tortora-900 truncate">Slovak Lines (piano B del 24)</span>
-                                        <span class="block text-[11px] text-terracotta-700 truncate">slovaklines.sk ↗</span>
-                                    </span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
                 </div>
 
-                <!-- Trasferimenti Tra Città & Deposito Bagagli -->
-                <div class="soft-card rounded-3xl p-6 space-y-4">
-                    <div class="border-b border-tortora-200 pb-3">
-                        <h3 class="font-bold text-lg text-tortora-950 flex items-center gap-2">
-                            🚆 Biglietti dei mezzi non compresi nei pass
-                        </h3>
-                        <p class="text-xs text-tortora-600 mt-0.5">I mezzi del viaggio da comprare a parte, giorno per giorno, con il link per il biglietto.</p>
-                    </div>
-                    <div class="space-y-3 text-xs sm:text-sm">
-                        <div class="bg-tortora-50 border border-tortora-200 rounded-2xl p-3.5 space-y-1">
-                            <div class="font-bold text-terracotta-800 flex items-center justify-between">
-                                <span>1️⃣ 24 Dic • FlixBus 901 BTS ➔ Vienna VIB (Erdberg)</span>
-                                <span class="bg-white px-2 py-0.5 rounded-lg border border-tortora-200 text-xs">15:45 ➔ 17:25 • circa €10,98</span>
-                            </div>
-                            <p class="text-tortora-700 text-xs leading-relaxed">Dall'aeroporto di Bratislava (4 min a piedi dal terminal) a <strong>Vienna Erdberg (VIB)</strong>, 4 fermate senza cambi, poi 12 min a piedi fino all'hotel. ✅ Corsa del 24 confermata su flixbus.it. Prendi il biglietto con l'opzione di cambio.<br><strong>Piano B se il volo ritarda:</strong> Bolt XL fino a Bratislava Nivy, poi Slovak Lines delle 16:00 (o 16:08 da Most SNP) ➔ Wien Hbf 17:25, da circa €9,90.</p>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"><a href="https://www.flixbus.it/" target="_blank" rel="noopener noreferrer" onclick="return openExternalMapLink(event, 'https://www.flixbus.it/')" class="flex items-center gap-2 p-2.5 rounded-xl border border-tortora-200 bg-white hover:border-terracotta-300 hover:bg-terracotta-50 transition min-w-0">
-                                    <span class="text-base leading-none shrink-0">🚌</span>
-                                    <span class="min-w-0 flex-1">
-                                        <span class="block text-xs sm:text-sm font-bold text-tortora-900 truncate">FlixBus</span>
-                                        <span class="block text-[11px] text-terracotta-700 truncate">flixbus.it ↗</span>
-                                    </span>
-                                </a><a href="https://www.slovaklines.sk/en/destinations/vienna" target="_blank" rel="noopener noreferrer" onclick="return openExternalMapLink(event, 'https://www.slovaklines.sk/en/destinations/vienna')" class="flex items-center gap-2 p-2.5 rounded-xl border border-tortora-200 bg-white hover:border-terracotta-300 hover:bg-terracotta-50 transition min-w-0">
-                                    <span class="text-base leading-none shrink-0">🚌</span>
-                                    <span class="min-w-0 flex-1">
-                                        <span class="block text-xs sm:text-sm font-bold text-tortora-900 truncate">Slovak Lines (piano B)</span>
-                                        <span class="block text-[11px] text-terracotta-700 truncate">slovaklines.sk ↗</span>
-                                    </span>
-                                </a></div>
-                        </div>
-                        <div class="bg-tortora-50 border border-tortora-200 rounded-2xl p-3.5 space-y-1">
-                            <div class="font-bold text-terracotta-800 flex items-center justify-between">
-                                <span>2️⃣ 27 Dic • Treno EC 143 Vienna ➔ Budapest</span>
-                                <span class="bg-white px-2 py-0.5 rounded-lg border border-tortora-200 text-xs">10:42 ➔ 13:02</span>
-                            </div>
-                            <p class="text-tortora-700 text-xs leading-relaxed">Da Wien Hauptbahnhof a <strong>Budapest-Kelenföld</strong> (non Keleti). Conviene la prenotazione del posto. Da Kelenföld: M4 ➔ Kálvin tér, M3 ➔ Deák Ferenc tér (con il BKK 72 ore).</p>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"><a href="https://www.oebb.at/en/" target="_blank" rel="noopener noreferrer" onclick="return openExternalMapLink(event, 'https://www.oebb.at/en/')" class="flex items-center gap-2 p-2.5 rounded-xl border border-tortora-200 bg-white hover:border-terracotta-300 hover:bg-terracotta-50 transition min-w-0">
-                                    <span class="text-base leading-none shrink-0">🚆</span>
-                                    <span class="min-w-0 flex-1">
-                                        <span class="block text-xs sm:text-sm font-bold text-tortora-900 truncate">ÖBB</span>
-                                        <span class="block text-[11px] text-terracotta-700 truncate">oebb.at ↗</span>
-                                    </span>
-                                </a><a href="https://jegy.mav.hu" target="_blank" rel="noopener noreferrer" onclick="return openExternalMapLink(event, 'https://jegy.mav.hu')" class="flex items-center gap-2 p-2.5 rounded-xl border border-tortora-200 bg-white hover:border-terracotta-300 hover:bg-terracotta-50 transition min-w-0">
-                                    <span class="text-base leading-none shrink-0">🚆</span>
-                                    <span class="min-w-0 flex-1">
-                                        <span class="block text-xs sm:text-sm font-bold text-tortora-900 truncate">MÁV</span>
-                                        <span class="block text-[11px] text-terracotta-700 truncate">jegy.mav.hu ↗</span>
-                                    </span>
-                                </a></div>
-                        </div>
-                        <div class="bg-tortora-50 border border-tortora-200 rounded-2xl p-3.5 space-y-1">
-                            <div class="font-bold text-terracotta-800 flex items-center justify-between">
-                                <span>3️⃣ 29 Dic • Treno EC 278 Budapest ➔ Bratislava</span>
-                                <span class="bg-white px-2 py-0.5 rounded-lg border border-tortora-200 text-xs">09:30 ➔ 11:55 • €18</span>
-                            </div>
-                            <p class="text-tortora-700 text-xs leading-relaxed">Da <strong>Budapest-Nyugati</strong> (non Keleti) a Bratislava hlavná stanica, 2ª classe €18 a persona. Aggiungi la prenotazione del posto; biglietto PDF o app MÁV.</p>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"><a href="https://jegy.mav.hu" target="_blank" rel="noopener noreferrer" onclick="return openExternalMapLink(event, 'https://jegy.mav.hu')" class="flex items-center gap-2 p-2.5 rounded-xl border border-tortora-200 bg-white hover:border-terracotta-300 hover:bg-terracotta-50 transition min-w-0">
-                                    <span class="text-base leading-none shrink-0">🚆</span>
-                                    <span class="min-w-0 flex-1">
-                                        <span class="block text-xs sm:text-sm font-bold text-tortora-900 truncate">MÁV – EC 278</span>
-                                        <span class="block text-[11px] text-terracotta-700 truncate">jegy.mav.hu ↗</span>
-                                    </span>
-                                </a></div>
-                        </div>
-                        <div class="bg-tortora-50 border border-tortora-200 rounded-2xl p-3.5 space-y-1">
-                            <div class="font-bold text-terracotta-800 flex items-center justify-between">
-                                <span>4️⃣ 29 Dic • Bratislava: deposito valigie, tram e aeroporto</span>
-                                <span class="bg-white px-2 py-0.5 rounded-lg border border-tortora-200 text-xs">Bolt XL circa €25</span>
-                            </div>
-                            <p class="text-tortora-700 text-xs leading-relaxed">Valigie al <strong>Safestay / DREAM Hostel, Leškova 9A</strong> (6 min a piedi dalla stazione, aperto 24/7, da prenotare su Booking). Tram 1 facoltativo (biglietto urbano contactless). Alle 15:00 <strong>Bolt XL</strong> da 6 posti: Castello ➔ fermata in Leškova 9A ➔ aeroporto (circa €24,90 in tutto). In alternativa bus 61 con biglietto urbano.</p>
-                            
-                        </div>
-                        <div class="bg-tortora-50 border border-tortora-200 rounded-2xl p-3.5 space-y-1">
-                            <div class="font-bold text-terracotta-800 flex items-center justify-between">
-                                <span>⛸️ Consiglio: pattinaggio al Városliget (facoltativo)</span>
-                                <span class="bg-white px-2 py-0.5 rounded-lg border border-tortora-200 text-xs">Budapest</span>
-                            </div>
-                            <p class="text-tortora-700 text-xs leading-relaxed">Pista all'aperto davanti al Castello di Vajdahunyad, accanto alle terme. <strong>Domenica 27</strong> (orario di punta): 10:00–14:00 e 16:00–20:00, ingresso adulto 4.500 Ft (circa €11,40). <strong>Lunedì 28</strong> (fuori punta): 09:00–13:00 e 17:00–21:00, ingresso adulto 3.500 Ft (circa €8,90). Noleggio pattini 3.500 Ft (circa €8,90) a turno + cauzione 2.000 Ft (circa €5, restituita). Totale circa €20,30 il 27, circa €17,80 il 28. Verifica su mujegpalya.hu.</p>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"><a href="https://mujegpalya.hu/it/prezzi-dei-biglietti/" target="_blank" rel="noopener noreferrer" onclick="return openExternalMapLink(event, 'https://mujegpalya.hu/it/prezzi-dei-biglietti/')" class="flex items-center gap-2 p-2.5 rounded-xl border border-tortora-200 bg-white hover:border-terracotta-300 hover:bg-terracotta-50 transition min-w-0">
-                                    <span class="text-base leading-none shrink-0">⛸️</span>
-                                    <span class="min-w-0 flex-1">
-                                        <span class="block text-xs sm:text-sm font-bold text-tortora-900 truncate">Városligeti Műjégpálya</span>
-                                        <span class="block text-[11px] text-terracotta-700 truncate">mujegpalya.hu ↗</span>
-                                    </span>
-                                </a></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 3. CALENDARIO CHIUSURE NATALIZIE & TRUCCHI DA INSIDER -->
+            <!-- TRENI E BUS DA COMPRARE -->
             <div class="soft-card rounded-3xl p-6 space-y-4">
-                <div class="border-b border-tortora-200 pb-3">
-                    <h3 class="font-bold text-lg text-tortora-950 flex items-center gap-2">
-                        🎄 Calendario Festivo (24 – 29 Dicembre) &amp; Trucchi Anti-Imprevisti
-                    </h3>
-                    <p class="text-xs text-tortora-600 mt-0.5">Cosa chiude davvero durante le feste e come organizzarsi al meglio in ogni capitale.</p>
-                </div>
+                <div class="tp-head"><h3>Treni e bus ancora da comprare</h3><p>Dalla porta dell'hotel alla porta dell'arrivo. <span class="tp-m pass">pass</span> compreso nel pass già fatto • <span class="tp-m buy">biglietto</span> da comprare • <span class="tp-m walk">a piedi</span></p></div>
+                <div class="tp-legs"><div class="tp-leg"><div class="tp-lh"><h4>24 dic • Aeroporto di Bratislava ➔ hotel a Vienna</h4><span class="tp-when">FlixBus 901 • circa €10,98 a persona</span></div><ol class="tp-steps"><li><span class="tp-t">15:41</span><span class="tp-m walk">A piedi</span><span class="tp-d">4 min, 240 m dal terminal alla fermata FlixBus</span></li><li><span class="tp-t">15:45</span><span class="tp-m buy">FlixBus 901</span><span class="tp-d">4 fermate, senza cambi • scendi a <b>Wien Erdberg (VIB)</b> alle 17:25</span></li><li><span class="tp-t">17:25</span><span class="tp-m walk">A piedi</span><span class="tp-d">12 min, 900 m fino a Paragonstraße 1 (hotel)</span></li></ol><p class="tp-note">Prendi la tariffa con <b>opzione di cambio</b>: se il volo ritarda sposti la corsa.</p><div class="tp-links"><a class="tp-link" href="https://www.flixbus.it/" target="_blank" rel="noopener noreferrer" onclick="return openExternalMapLink(event, 'https://www.flixbus.it/')"><b>Biglietto FlixBus</b><span>flixbus.it ↗</span></a></div></div><div class="tp-leg"><div class="tp-lh"><h4>27 dic • Hotel a Vienna ➔ appartamento a Budapest</h4><span class="tp-when">Treno EC 143 • da €53,70 a persona</span></div><ol class="tp-steps"><li><span class="tp-t">09:30</span><span class="tp-m walk">A piedi</span><span class="tp-d">6 min fino a <b>U3 Gasometer</b>, ingresso Rosa-Fischer-Gasse, binario 2</span></li><li><span class="tp-t">09:39</span><span class="tp-m pass">U3</span><span class="tp-d">direzione <b>Ottakring</b>, 7 fermate ➔ <b>Stephansplatz</b> (09:47) • cambio 150 m</span></li><li><span class="tp-t">09:52</span><span class="tp-m pass">U1</span><span class="tp-d">direzione <b>Oberlaa</b>, 3 fermate ➔ <b>Südtiroler Platz-Hauptbahnhof</b> (09:58)</span></li><li><span class="tp-t">09:58</span><span class="tp-m walk">A piedi</span><span class="tp-d">7 min fino ai binari <b>12A–B</b> (alle 10:05 sei al binario)</span></li><li><span class="tp-t">10:42</span><span class="tp-m buy">EC 143</span><span class="tp-d">Wien Hbf ➔ <b>Budapest-Kelenföld</b> (13:02) • scendi a Kelenföld, non a Keleti</span></li><li><span class="tp-t">13:17</span><span class="tp-m pass">IC 865</span><span class="tp-d">1 fermata ➔ <b>Budapest-Déli</b> (13:24) • valido col BKK 72 ore (va bene anche S10, S40 o Z30)</span></li><li><span class="tp-t">13:24</span><span class="tp-m walk">A piedi</span><span class="tp-d">10 min, 650 m fino a Logodi utca 28 (arrivo 13:34)</span></li></ol><p class="tp-note">Lo stesso treno su jegy.mav.hu a volte costa meno: controlla entrambi prima di pagare.</p><div class="tp-links"><a class="tp-link" href="https://www.oebb.at/it/" target="_blank" rel="noopener noreferrer" onclick="return openExternalMapLink(event, 'https://www.oebb.at/it/')"><b>EC 143 su ÖBB</b><span>oebb.at ↗</span></a><a class="tp-link" href="https://jegy.mav.hu" target="_blank" rel="noopener noreferrer" onclick="return openExternalMapLink(event, 'https://jegy.mav.hu')"><b>Confronta il prezzo su MÁV</b><span>jegy.mav.hu ↗</span></a></div></div><div class="tp-leg"><div class="tp-lh"><h4>29 dic • Appartamento a Budapest ➔ Bratislava</h4><span class="tp-when">Treno EC 278 • €18 a persona (2ª classe)</span></div><ol class="tp-steps"><li><span class="tp-t">08:41</span><span class="tp-m walk">A piedi</span><span class="tp-d">3 min fino alla fermata <b>Mikó utca</b></span></li><li><span class="tp-t">08:44</span><span class="tp-m pass">Bus 5</span><span class="tp-d">direzione <b>Rákospalota, Kossuth utca</b>, 5 fermate ➔ <b>Ferenciek tere</b> (08:51)</span></li><li><span class="tp-t">08:51</span><span class="tp-m walk">A piedi</span><span class="tp-d">4 min fino all'ingresso C della metro</span></li><li><span class="tp-t">08:58</span><span class="tp-m pass">M3</span><span class="tp-d">direzione <b>Újpest-központ</b>, 3 fermate ➔ <b>Nyugati pályaudvar</b> (09:03) • uscita G</span></li><li><span class="tp-t">09:30</span><span class="tp-m buy">EC 278</span><span class="tp-d">Budapest-Nyugati ➔ <b>Bratislava hlavná stanica</b> (11:55) • parte da Nyugati, non da Keleti</span></li><li><span class="tp-t">11:55</span><span class="tp-m walk">A piedi</span><span class="tp-d">6 min fino al deposito valigie in Leškova 9A</span></li></ol><p class="tp-note">Sul tabellone cerca «EC 278» e l'orario 09:30. All'aeroporto di Bratislava si va col Bolt XL (orario nel giorno 29 dell'itinerario).</p><div class="tp-links"><a class="tp-link" href="https://jegy.mav.hu" target="_blank" rel="noopener noreferrer" onclick="return openExternalMapLink(event, 'https://jegy.mav.hu')"><b>Biglietto EC 278</b><span>jegy.mav.hu ↗</span></a></div></div></div>
+            </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs sm:text-sm">
-                    <div class="bg-terracotta-50/70 border border-terracotta-200 rounded-2xl p-4 space-y-2">
-                        <div class="font-bold text-terracotta-900 text-base">⚠️ Attenzione alle Chiusure!</div>
-                        <ul class="space-y-2 text-tortora-800 text-xs leading-relaxed">
-                            <li>• <strong>Vigilia (24 Dic):</strong> A Vienna negozi, supermercati e quasi tutti i mercatini (Stephansplatz, Belvedere) chiudono tra le <strong>14:00 e le 16:00</strong> (Rathausplatz alle 18:30).</li>
-                            <li>• <strong>25 &amp; 26 Dicembre a Vienna:</strong> I supermercati sono chiusi (aperti solo quelli nelle grandi stazioni come <em>Wien Hauptbahnhof</em> e <em>Wien Mitte</em>).</li>
-                            <li>• <strong>Mercato Centrale Budapest:</strong> chiuso la domenica (27 Dic); lunedì 28 di solito aperto 6–17.</li>
-                            <li>• <strong>Da ricontrollare verso il 20 dicembre:</strong> aperture di McDonald's Universitätsring (sera del 24), Café Sperl e Café Gloriette (25), Demel e Sing Your Song (26), Gerbeaud e Szimpla (27), Enjoy Bistro e museo del Castello di Bratislava (29).</li>
-                        </ul>
-                    </div>
+            <!-- RISPARMIO E TRAPPOLE -->
+            <div class="soft-card rounded-3xl p-6 space-y-4">
+                <div class="tp-head"><h3>Risparmiare ed evitare le trappole per turisti</h3><p>Le cose che fanno spendere di più a chi non conosce queste città.</p></div>
+                <div class="tp-grid"><div class="tp-box"><h4>Soldi e pagamenti</h4><ul><li><b>Al POS scegli sempre la moneta del posto</b><span>In Ungheria, se il terminale chiede EUR o HUF, premi <b>HUF</b>. Con EUR paghi un cambio peggiore del 7–10%.</span></li><li><b>Niente bancomat Euronet</b><span>Quelli blu e gialli in centro hanno commissioni alte. Se serve contante usa lo sportello di una banca (OTP, K&H) e rifiuta la «conversione».</span></li><li><b>Niente cambiavalute in aeroporto o in Váci utca</b><span>Il cambio è pessimo. A Budapest si paga tutto con carta o telefono, anche ai mercatini.</span></li><li><b>Controlla il servizio sul conto</b><span>In Ungheria spesso c'è già il 10–15% di servizio («szervízdíj»). Se c'è, non aggiungere mancia.</span></li></ul></div><div class="tp-box"><h4>Al ristorante e ai mercatini</h4><ul><li><b>A Vienna il pane nel cestino si paga</b><span>Se non lo volete, fatelo togliere subito: ogni pezzo mangiato finisce sul conto.</span></li><li><b>Acqua del rubinetto</b><span>È buona in tutte e tre le città. Mostra al cameriere: <b>«Leitungswasser, bitte»</b> a Vienna, <b>«Csapvizet kérek»</b> a Budapest.</span></li><li><b>Cauzione della tazza</b><span>Ai mercatini il vin brulé costa €5–6 più €4–5 di cauzione: riporta la tazza e ti ridanno la cauzione, oppure tienila come ricordo.</span></li><li><b>Lontano dalle vie turistiche si spende meno</b><span>Váci utca a Budapest e la piazza principale di Bratislava hanno prezzi più alti. Guarda sempre il menu con i prezzi prima di sedervi.</span></li><li><b>Senza glutine, da mostrare</b><span><b>«Glutenfrei, bitte»</b> (Vienna e Bratislava capiscono il tedesco) • <b>«Gluténmentes, kérem»</b> (Budapest).</span></li></ul></div><div class="tp-box"><h4>Trappole da evitare</h4><ul><li><b>Venditori di concerti in costume da Mozart</b><span>A Stephansplatz vendono concerti per turisti a prezzi alti. Ignorateli.</span></li><li><b>Taxi presi per strada</b><span>A Budapest e Bratislava usa solo l'app <b>Bolt</b>: il prezzo lo vedi prima di partire.</span></li><li><b>Borseggiatori</b><span>Attenzione nella folla di Stephansplatz, dei mercatini e della metro. Telefono e portafoglio nelle tasche davanti.</span></li><li><b>Bastione dei Pescatori</b><span>La vista dalle terrazze gratuite è quasi uguale a quella della parte a pagamento.</span></li></ul></div><div class="tp-box"><h4>In tasca e in valigia</h4><ul><li><b>Pass già attivi</b><span>Vienna: sempre col nominativo e un documento ai controlli. Budapest: il BKK deve essere attivo <b>prima</b> dei varchi a Kelenföld.</span></li><li><b>Bagni pubblici</b><span>Costano circa €0,50: usate quelli di musei, caffè e stazioni quando ci passate.</span></li><li><b>Freddo</b><span>Da −2 a +4 °C con vento sul Danubio: guanti per il telefono, berretto e scarpe antiscivolo.</span></li><li><b>Terme Széchenyi</b><span>Portate da casa ciabatte, costume, cuffia e telo: il noleggio sul posto costa €12–15 in più.</span></li></ul></div></div>
+            </div>
 
-                    <div class="bg-tortora-50 border border-tortora-200 rounded-2xl p-4 space-y-2">
-                        <div class="font-bold text-tortora-950 text-base">💳 Pagamenti, Mance &amp; Cashless</div>
-                        <ul class="space-y-2 text-tortora-800 text-xs leading-relaxed">
-                            <li>• <strong>Niente cambio valuta in aeroporto:</strong> A Budapest paga ovunque con carta/Apple Pay/Google Pay (Revolut, Wise, Visa, Mastercard). Anche i chioschi dei mercatini di Natale sono 100% cashless!</li>
-                            <li>• <strong>Attenzione al DCC:</strong> Quando il POS in Ungheria chiede se pagare in <em>EUR</em> o <em>HUF</em>, scegli sempre <strong>HUF (Fiorini)</strong> per evitare commissioni nascoste del 7-10%.</li>
-                            <li>• <strong>Mance &amp; Cauzione Tazze:</strong> Al ristorante il servizio (10-12%) è spesso già incluso nel conto; ai mercatini paghi ~€4-€5 di cauzione per la tazza del vin brulé (rimborsabile alla riconsegna).</li>
-                        </ul>
-                    </div>
-
-                    <div class="bg-tortora-50 border border-tortora-200 rounded-2xl p-4 space-y-2">
-                        <div class="font-bold text-tortora-950 text-base">🧣 Clima, Terme &amp; App Utili</div>
-                        <ul class="space-y-2 text-tortora-800 text-xs leading-relaxed">
-                            <li>• <strong>Temperature:</strong> Tra <strong>-2°C e +4°C</strong> con vento sul Danubio: indispensabili guanti touch, berretto e scarpe termiche antiscivolo.</li>
-                            <li>• <strong>Kit Terme Széchenyi:</strong> Porta da casa <strong>ciabatte, costume e cuffia</strong> (obbligatoria nelle vasche nuoto) + accappatoio/telo, altrimenti il noleggio in loco costa €12-€15 extra.</li>
-                            <li>• <strong>App da scaricare prima:</strong> <em>WienMobil</em> (Vienna), <em>BudapestGO</em> (Budapest), <em>IDS BK</em> (Bratislava), <em>Bolt</em> (taxi economici a Budapest e Bratislava).</li>
-                        </ul>
-                    </div>
-                </div>
+            <!-- CHIUSURE -->
+            <div class="soft-card rounded-3xl p-6 space-y-4">
+                <div class="tp-head"><h3>Cosa è chiuso durante le feste</h3></div>
+                <ul class="tp-closed">
+                    <li><b>24 dic, Vienna</b><span>Negozi, supermercati e quasi tutti i mercatini chiudono tra le 14:00 e le 16:00 (Rathausplatz alle 18:30).</span></li>
+                    <li><b>25 e 26 dic, Vienna</b><span>Supermercati chiusi: aperti solo quelli delle grandi stazioni (Wien Hauptbahnhof, Wien Mitte). Comprate acqua e snack il 24 mattina.</span></li>
+                    <li><b>27 dic, Budapest</b><span>Mercato Centrale chiuso (domenica). Lunedì 28 di solito aperto 6–17.</span></li>
+                    <li><b>Da ricontrollare</b><span>McDonald's Universitätsring (sera del 24), Café Sperl e Café Gloriette (25), Demel (26), Gerbeaud (27), Enjoy Bistro (29).</span></li>
+                </ul>
             </div>
         </section>
 
