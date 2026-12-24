@@ -34,7 +34,12 @@ export default function AdminFaqs() {
     queryFn: async () => (await api.get("/admin/faqs")).data,
   });
 
-  const categories: string[] = faqs.data?.categories ?? ["generale", "casa", "checkin", "dintorni"];
+  // The server sends the categories as {key, label_it, ...}; older answers were plain names.
+  const catList: { key: string; label: string }[] = (faqs.data?.categories ?? []).map((c: any) =>
+    typeof c === "string" ? { key: c, label: c } : { key: String(c?.key ?? ""), label: String(c?.label_it ?? c?.key ?? "") },
+  ).filter((c: { key: string }) => c.key);
+  const categories: string[] = catList.length ? catList.map((c) => c.key) : ["casa"];
+  const catLabel = (k?: string) => catList.find((c) => c.key === k)?.label ?? k ?? "";
 
   const save = async () => {
     if (!editing?.question_it?.trim()) return toast.show("Scrivi la domanda", "error");
@@ -48,9 +53,10 @@ export default function AdminFaqs() {
       published: editing.published ?? true,
     };
     try {
-      if (editing.id) await api.put(`/admin/faqs/${editing.id}`, payload);
-      else await api.post("/admin/faqs", payload);
-      toast.show("FAQ salvata", "success");
+      const r = editing.id ? await api.put(`/admin/faqs/${editing.id}`, payload) : await api.post("/admin/faqs", payload);
+      const trErr: string | null = r?.data?.translation_error ?? null;
+      if (trErr) toast.show(`FAQ salvata. ${trErr}`, "info");
+      else toast.show(payload.published ? "FAQ salvata e tradotta in inglese, spagnolo, francese e tedesco" : "FAQ salvata come bozza", "success");
       qc.invalidateQueries({ queryKey: ["admin-faqs"] });
       qc.invalidateQueries({ queryKey: ["faqs"] });
       setEditing(null);
@@ -102,7 +108,7 @@ export default function AdminFaqs() {
             {list.map((it) => (
               <Card key={it.id} testID={`faq-${it.id}`} style={{ gap: 4 }}>
                 <View style={s.faqHead}>
-                  <Text style={s.faqCat}>{it.category?.toUpperCase()}</Text>
+                  <Text style={s.faqCat}>{catLabel(it.category).toUpperCase()}</Text>
                   {!it.published ? <Text style={s.draft}>bozza</Text> : null}
                 </View>
                 <Text style={s.faqQ}>{it.question_it}</Text>
@@ -129,7 +135,7 @@ export default function AdminFaqs() {
             <KeyboardAwareScrollView bottomOffset={20} showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm }}>
               <Text style={s.sheetTitle}>{editing?.id ? "Modifica FAQ" : "Nuova FAQ"}</Text>
               <Text style={s.miniLabel}>CATEGORIA</Text>
-              <ChipRow items={categories.map((cc) => ({ key: cc, label: cc }))} selected={editing?.category || categories[0]} onSelect={(k) => setEditing((e) => ({ ...e, category: k }))} />
+              <ChipRow items={categories.map((cc) => ({ key: cc, label: catLabel(cc) }))} selected={editing?.category || categories[0]} onSelect={(k) => setEditing((e) => ({ ...e, category: k }))} />
               <Field value={editing?.question_it || ""} onChangeText={(v) => setEditing((e) => ({ ...e, question_it: v }))} placeholder="Domanda" icon="help-circle-outline" multiline testID="faq-q" />
               <Field value={editing?.answer_it || ""} onChangeText={(v) => setEditing((e) => ({ ...e, answer_it: v }))} placeholder="Risposta" icon="reply" multiline testID="faq-a" />
               <View style={s.switchRow}>

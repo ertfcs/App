@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { Card, Field, Button, SectionTitle, ChipRow, EmptyState, useToast } from "@/src/components/ui";
 import { Icon } from "@/src/components/Icon";
-import { DateField } from "@/src/components/DateField";
+import { DateField } from "@/src/components/CalendarLazy";
 import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, spacing } from "@/src/lib/typography";
 import { api } from "@/src/lib/api";

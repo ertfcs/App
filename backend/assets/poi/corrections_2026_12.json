@@ -1,0 +1,276 @@
+{
+ "date": "2026-12-02",
+ "items": [
+  {
+   "name": "Palazzo dei Normanni e Cappella Palatina",
+   "field": "hours",
+   "old": "Lun–sab 8:30–16:30, dom e festivi 8:30–12:30 (verificare le chiusure infrasettimanali)"
+  },
+  {
+   "name": "Palazzo dei Normanni e Cappella Palatina",
+   "field": "price",
+   "old": "€19 (18–25 anni €17, over 65 €15,50, 14–17 anni €11)"
+  },
+  {
+   "name": "Palazzo della Zisa",
+   "field": "hours",
+   "old": "Tutti i giorni circa 9:00–19:00 (domenica e festivi fino alle 13:30)"
+  },
+  {
+   "name": "Chiesa della Martorana",
+   "field": "hours",
+   "old": "Lun–sab circa 9:30–13:00 e 15:30–17:30, dom 9:00–10:30"
+  },
+  {
+   "name": "Duomo di Monreale",
+   "field": "hours",
+   "old": "Lun–sab circa 8:30–12:45 e 14:30–17:00, dom 8:00–10:00 e 14:30–17:00 · terrazze e chiostro con orari propri"
+  },
+  {
+   "name": "Duomo di Monreale",
+   "field": "price",
+   "old": "Cattedrale + terrazze + museo €6 · Chiostro €8 (ridotto €4) · Cumulativo €12"
+  },
+  {
+   "name": "Catacombe dei Cappuccini",
+   "field": "hours",
+   "old": "9:00–12:30 e 15:00–17:30"
+  },
+  {
+   "name": "Catacombe dei Cappuccini",
+   "field": "price",
+   "old": "€5 (ridotto €3)"
+  },
+  {
+   "name": "Museo Archeologico Salinas",
+   "field": "hours",
+   "old": "Mar–sab circa 9:30–18:30, dom 9:30–13:30, lunedì chiuso"
+  },
+  {
+   "name": "Palazzo Chiaramonte-Steri",
+   "field": "hours",
+   "old": "Mar–dom circa 10:00–19:00, lunedì chiuso"
+  },
+  {
+   "name": "Palazzina Cinese e Museo Pitrè",
+   "field": "hours",
+   "old": "Aperture variabili, spesso mar–dom mattina"
+  },
+  {
+   "name": "Palazzina Cinese e Museo Pitrè",
+   "field": "price",
+   "old": "Circa €5"
+  },
+  {
+   "name": "Parco archeologico di Selinunte",
+   "field": "hours",
+   "old": "Tutti i giorni circa 9:00–19:00 (in inverno fino alle 17:00)"
+  },
+  {
+   "name": "Parco archeologico di Selinunte",
+   "field": "discount",
+   "old": "Gratis la 1ª domenica del mese (siti regionali)"
+  },
+  {
+   "name": "Tempio di Segesta",
+   "field": "discount",
+   "old": "Gratis la 1ª domenica del mese (siti regionali)"
+  },
+  {
+   "name": "Teatro greco di Segesta",
+   "field": "discount",
+   "old": "Gratis la 1ª domenica del mese (siti regionali)"
+  },
+  {
+   "name": "Riserva dello Zingaro",
+   "field": "hours",
+   "old": "Tutti i giorni, circa 7:00–19:30 in estate (in inverno 8:00–16:00)"
+  },
+  {
+   "name": "Riserva dello Zingaro",
+   "field": "price",
+   "old": "€5 (ridotto €3)"
+  },
+  {
+   "name": "Cattedrale di Palermo",
+   "field": "hours",
+   "old": "Apr–ott lun–sab 9:30–18:00, dom 10:00–18:00 (orari ridotti in inverno)"
+  },
+  {
+   "name": "Cattedrale di Palermo",
+   "field": "price",
+   "old": "Chiesa gratis · Tetti €7 (11–17 anni €4) · Area monumentale €8–13 · Pass completo fino a €18"
+  },
+  {
+   "name": "Stagnone di Marsala",
+   "field": "description",
+   "old": "Laguna salata con tramonti leggendari e kitesurf."
+  },
+  {
+   "name": "Isola di Mozia (Mothia)",
+   "field": "hours",
+   "old": "Barche e museo circa 9:30–18:30 in estate (ridotto in inverno)"
+  },
+  {
+   "name": "Isola di Mozia (Mothia)",
+   "field": "price",
+   "old": "Isola e museo €12 (ragazzi €6) + barca ~€3,50"
+  },
+  {
+   "name": "Isola di Mozia (Mothia)",
+   "field": "ticket_url",
+   "old": "https://www.fondazionewhitaker.it"
+  },
+  {
+   "name": "Villa Malfitano Whitaker",
+   "field": "hours",
+   "old": "Aperture variabili, spesso solo mattina"
+  },
+  {
+   "name": "Villa Malfitano Whitaker",
+   "field": "price",
+   "old": "Circa €6–8"
+  },
+  {
+   "name": "Villa Malfitano Whitaker",
+   "field": "ticket_url",
+   "old": ""
+  },
+  {
+   "name": "Borgo medievale di Erice",
+   "field": "hours",
+   "old": "Sempre accessibile"
+  },
+  {
+   "name": "Borgo medievale di Erice",
+   "field": "price",
+   "old": "Ingresso libero · Funivia da Trapani €9 corsa singola, €15 A/R"
+  },
+  {
+   "name": "Palazzo della Zisa",
+   "field": "ticket_url",
+   "old": ""
+  },
+  {
+   "name": "Museo Archeologico Salinas",
+   "field": "ticket_url",
+   "old": ""
+  },
+  {
+   "name": "Palazzo Chiaramonte-Steri",
+   "field": "ticket_url",
+   "old": "https://www.coopculture.it"
+  },
+  {
+   "name": "Orto Botanico di Palermo",
+   "field": "ticket_url",
+   "old": "https://www.coopculture.it"
+  },
+  {
+   "name": "Duomo di Monreale",
+   "field": "ticket_url",
+   "old": "https://www.coopculture.it"
+  },
+  {
+   "name": "Tempio di Segesta",
+   "field": "ticket_url",
+   "old": "https://parchiarcheologici.regione.sicilia.it/segesta/biglietti/"
+  },
+  {
+   "name": "Teatro greco di Segesta",
+   "field": "ticket_url",
+   "old": "https://parchiarcheologici.regione.sicilia.it/segesta/biglietti/"
+  },
+  {
+   "name": "Parco archeologico di Selinunte",
+   "field": "ticket_url",
+   "old": "https://parchiarcheologici.regione.sicilia.it/selinunte-cave-cusa-pantelleria/biglietti/"
+  },
+  {
+   "name": "Duomo di Cefalù",
+   "field": "ticket_url",
+   "old": ""
+  }
+ ],
+ "verified": {
+  "Palazzo dei Normanni e Cappella Palatina": [
+   "hours",
+   "price"
+  ],
+  "Palazzo della Zisa": [
+   "hours",
+   "price"
+  ],
+  "Chiesa della Martorana": [
+   "hours",
+   "price"
+  ],
+  "Duomo di Monreale": [
+   "hours",
+   "price"
+  ],
+  "Catacombe dei Cappuccini": [
+   "hours",
+   "price"
+  ],
+  "Museo Archeologico Salinas": [
+   "hours",
+   "price"
+  ],
+  "Palazzo Chiaramonte-Steri": [
+   "hours",
+   "price"
+  ],
+  "Palazzina Cinese e Museo Pitrè": [
+   "hours",
+   "price"
+  ],
+  "Parco archeologico di Selinunte": [
+   "hours",
+   "price",
+   "discount"
+  ],
+  "Tempio di Segesta": [
+   "price",
+   "discount"
+  ],
+  "Teatro greco di Segesta": [
+   "price",
+   "discount"
+  ],
+  "Cattedrale di Palermo": [
+   "hours",
+   "price"
+  ],
+  "San Giovanni degli Eremiti": [
+   "hours",
+   "price"
+  ],
+  "Palazzo Abatellis (Galleria Regionale)": [
+   "hours",
+   "price"
+  ],
+  "Orto Botanico di Palermo": [
+   "price"
+  ],
+  "Teatro Massimo": [
+   "hours",
+   "price"
+  ],
+  "Riserva dello Zingaro": [
+   "hours"
+  ],
+  "Isola di Mozia (Mothia)": [
+   "hours",
+   "price"
+  ],
+  "Villa Malfitano Whitaker": [
+   "hours",
+   "price"
+  ],
+  "Borgo medievale di Erice": [
+   "hours",
+   "price"
+  ]
+ }
+}

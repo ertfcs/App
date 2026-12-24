@@ -28,8 +28,8 @@ export default function AdminLogin() {
       await login(username.trim(), password);
       toast.show("Benvenuto!", "success");
       router.replace("/admin");
-    } catch {
-      toast.show("Credenziali non valide", "error");
+    } catch (e: any) {
+      toast.show(e?.response?.status === 429 ? e.response.data?.detail || "Troppi tentativi: riprova tra 15 minuti." : "Credenziali non valide", "error");
     } finally {
       setLoading(false);
     }

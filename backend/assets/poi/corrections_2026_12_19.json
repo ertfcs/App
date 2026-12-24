@@ -1,0 +1,236 @@
+{
+ "date": "2026-12-19",
+ "note": "Hours, prices and booking info checked against official sources for the UNESCO and archaeology brochures (December 2026).",
+ "items": [
+  {
+   "name": "Cattedrale di Palermo",
+   "field": "hours",
+   "old": "Chiesa: lun–sab 7:00–19:00 · Area monumentale (tesoro, cripta, tetti): apr–ott lun–sab 9:30–18:00, dom 10:00–18:00; nov–mar lun–ven 9:30–14:00, sab 9:30–17:30, dom 9:00–12:30"
+  },
+  {
+   "name": "Duomo di Monreale",
+   "field": "hours",
+   "old": "Cattedrale: lun–sab 9:00–12:45 e 14:00–16:45, dom e festivi 14:00–17:00 · Chiostro: lun–sab 9:00–18:30, dom e festivi 9:00–13:00"
+  },
+  {
+   "name": "Duomo di Monreale",
+   "field": "price",
+   "old": "Cattedrale gratis · Chiostro €8 · Biglietto integrato chiostro e percorsi del Duomo €12"
+  },
+  {
+   "name": "Duomo di Cefalù",
+   "field": "notes",
+   "old": "L'Osterio Magno è incluso in tutti e tre gli itinerari a pagamento; si può visitare anche da solo con un biglietto da €2."
+  },
+  {
+   "name": "Tempio di Segesta",
+   "field": "hours",
+   "old": "Tutti i giorni circa 9:00–19:30 (in inverno fino al tramonto)"
+  },
+  {
+   "name": "Tempio di Segesta",
+   "field": "discount",
+   "old": "Gratis la 1ª domenica del mese (siti regionali) · Archeopass Segesta + Selinunte + Gibellina €25,40 (ridotto €14,20), valido 7 giorni"
+  },
+  {
+   "name": "Tempio di Segesta",
+   "field": "price",
+   "old": "€14 (ridotto €7) · €16/€9 con mostre in corso"
+  },
+  {
+   "name": "Teatro greco di Segesta",
+   "field": "hours",
+   "old": "Tutti i giorni circa 9:00–19:30 (in inverno fino al tramonto)"
+  },
+  {
+   "name": "Teatro greco di Segesta",
+   "field": "discount",
+   "old": "Gratis la 1ª domenica del mese (siti regionali) · Archeopass Segesta + Selinunte + Gibellina €25,40 (ridotto €14,20), valido 7 giorni"
+  },
+  {
+   "name": "Parco archeologico di Selinunte",
+   "field": "discount",
+   "old": "Gratis la 1ª domenica del mese (siti regionali) · Archeopass Segesta + Selinunte + Gibellina €25,40 (ridotto €14,20), valido 7 giorni"
+  },
+  {
+   "name": "Parco archeologico di Selinunte",
+   "field": "hours",
+   "old": "Tutti i giorni dalle 9:00 · ultimo ingresso alle 16:00 dal 25 ottobre al 28 febbraio, più tardi nel resto dell'anno"
+  },
+  {
+   "name": "Parco archeologico di Selinunte",
+   "field": "price",
+   "old": "€17 (ridotto €10), incluso supplemento mostra €3"
+  },
+  {
+   "name": "Castello di Venere (Erice)",
+   "field": "hours",
+   "old": "Apr–ott 10:00–18:00 (lug e set fino alle 19:00, ago fino alle 20:00); nov–mar solo sabato e festivi"
+  },
+  {
+   "name": "Castello di Venere (Erice)",
+   "field": "price",
+   "old": "€5 · Integrato €10 (Museo Cordici, Torretta Pepoli, Quartiere Spagnolo, Erice in Miniatura) · Erice Card €15"
+  },
+  {
+   "name": "Castello di Venere (Erice)",
+   "field": "ticket_url",
+   "old": ""
+  },
+  {
+   "name": "Isola di Mozia (Mothia)",
+   "field": "hours",
+   "old": "Apr–ott 9:30–18:30 (il museo chiude 13:30–14:30) · nov–mar 9:00–15:00 · la barca si paga a parte"
+  },
+  {
+   "name": "Isola di Mozia (Mothia)",
+   "field": "notes",
+   "old": "Barche dagli imbarcaderi dello Stagnone ogni 30 minuti circa."
+  },
+  {
+   "name": "Palazzo della Zisa",
+   "field": "price",
+   "old": "€8"
+  },
+  {
+   "name": "Palazzo della Zisa",
+   "field": "discount",
+   "old": "Gratis la 1ª domenica del mese (siti regionali)"
+  },
+  {
+   "name": "Chiesa della Martorana",
+   "field": "hours",
+   "old": "Lun–sab 10:00–18:30 (in inverno fino alle 18:00) · dom 13:00–18:30"
+  },
+  {
+   "name": "Chiesa della Martorana",
+   "field": "price",
+   "old": "€4 (€3 con il Circuito del Sacro)"
+  },
+  {
+   "name": "Chiesa della Martorana",
+   "field": "notes",
+   "old": "È in Piazza Bellini, a due passi dai Quattro Canti: visitale insieme."
+  },
+  {
+   "name": "San Giovanni degli Eremiti",
+   "field": "hours",
+   "old": "Tutti i giorni circa 9:00–19:00 (domenica fino alle 13:30)"
+  },
+  {
+   "name": "Scavi di Solunto",
+   "field": "ticket_url",
+   "old": ""
+  },
+  {
+   "name": "Scavi di Solunto",
+   "field": "hours",
+   "old": "Mar–sab circa 9:00–19:00, dom 9:00–13:30"
+  },
+  {
+   "name": "Scavi di Himera",
+   "field": "ticket_url",
+   "old": ""
+  },
+  {
+   "name": "Scavi di Himera",
+   "field": "hours",
+   "old": "Mar–dom circa 9:00–19:00 (ridotto in inverno)"
+  },
+  {
+   "name": "Cave di Cusa",
+   "field": "ticket_url",
+   "old": ""
+  },
+  {
+   "name": "Cave di Cusa",
+   "field": "hours",
+   "old": "Ora legale 9:00–19:00 (biglietteria fino alle 18:00) · in inverno orario ridotto: verificalo sul sito ufficiale prima di andare"
+  },
+  {
+   "name": "Cave di Cusa",
+   "field": "price",
+   "old": "€2 (ridotto €1)"
+  },
+  {
+   "name": "Cave di Cusa",
+   "field": "notes",
+   "old": "Combina la visita con il Parco di Selinunte, a circa 15 minuti d'auto."
+  },
+  {
+   "name": "Grotta del Genovese (Levanzo)",
+   "field": "ticket_url",
+   "old": ""
+  },
+  {
+   "name": "Grotta del Genovese (Levanzo)",
+   "field": "hours",
+   "old": "Solo visite guidate su prenotazione"
+  },
+  {
+   "name": "Grotta del Genovese (Levanzo)",
+   "field": "price",
+   "old": "Circa €15–25 con trasporto dal paese"
+  },
+  {
+   "name": "Grotta del Genovese (Levanzo)",
+   "field": "notes",
+   "old": "Visita solo guidata e su prenotazione."
+  },
+  {
+   "name": "Chiesa di San Cataldo",
+   "field": "hours",
+   "old": "Tutti i giorni 10:00–13:30 e 14:00–18:00 (marzo–ottobre) · 9:00–13:30 e 14:00–17:00 (novembre–febbraio)"
+  },
+  {
+   "name": "Chiesa di San Cataldo",
+   "field": "price",
+   "old": "€2,50"
+  },
+  {
+   "name": "Isole Egadi - Levanzo",
+   "field": "notes",
+   "old": "Aliscafo da Trapani; pochi servizi, porta l'occorrente."
+  }
+ ],
+ "verified": {
+  "Scavi di Solunto": [
+   "hours",
+   "price",
+   "discount"
+  ],
+  "Scavi di Himera": [
+   "hours",
+   "price",
+   "discount"
+  ],
+  "Cave di Cusa": [
+   "hours",
+   "price",
+   "discount",
+   "notes"
+  ],
+  "Tempio di Segesta": [
+   "hours",
+   "notes"
+  ],
+  "Teatro greco di Segesta": [
+   "hours"
+  ],
+  "Palazzo della Zisa": [
+   "discount"
+  ],
+  "Duomo di Monreale": [
+   "discount"
+  ],
+  "San Giovanni degli Eremiti": [
+   "discount"
+  ],
+  "Isola di Mozia (Mothia)": [
+   "notes"
+  ],
+  "Grotta del Genovese (Levanzo)": [
+   "notes"
+  ]
+ }
+}

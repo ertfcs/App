@@ -34,14 +34,15 @@ POI_TICKETS = {
     },
     "Duomo di Cefalù": {
         "price": "Chiesa gratis · Itinerario completo €13 · Torri e tetti €10 · Tesoro e chiostro €10",
-        "notes": "I biglietti includono l'Osterio Magno.",
+        "notes": "L'Osterio Magno è incluso in tutti e tre gli itinerari a pagamento; si può visitare anche da solo con un biglietto da €2.",
+        "ticket_url": "https://www.duomocefalu.it/",
     },
     "La Rocca di Cefalù": {
         "price": "€5 (6–14 anni e over 65 €2,50)",
         "notes": "Biglietteria in Via Pitrè; vietati sandali e suole lisce.",
         "duration": "2 ore",
     },
-    "Villa Palagonia": {"price": "€6 (gruppi da 20 persone €3)", "duration": "1 ora"},
+    "Villa Palagonia": {"price": "€6 (gruppi da 20 persone €3)", "duration": "1 ora", "ticket_url": "https://www.villapalagonia.it/"},
     "Castello di Carini": {
         "price": "€5 (ridotto €3: 6–18 anni, over 65)",
         "hours": "Giu–set tutti i giorni 9:00–13:00 e 15:00–19:00",
@@ -58,20 +59,22 @@ POI_TICKETS = {
         "ticket_url": "https://parchiarcheologici.regione.sicilia.it/segesta/biglietti/",
     },
     "Parco archeologico di Selinunte": {
-        "price": "€17 (ridotto €10), incluso supplemento mostra €3",
+        "price": "€14 (ridotto €7)",
         "discount": FREE_SUNDAY,
         "ticket_url": "https://parchiarcheologici.regione.sicilia.it/selinunte-cave-cusa-pantelleria/biglietti/",
         "duration": "mezza giornata",
     },
-    "Cave di Cusa": {"price": "€2 (ridotto €1)", "hours": "Ora legale 9:00–19:00 (biglietteria fino alle 18:00)", "discount": FREE_SUNDAY},
+    "Cave di Cusa": {"ticket_url": "https://parchiarcheologici.regione.sicilia.it/selinunte-cave-cusa-pantelleria/biglietti/", "price": "€4 (ridotto €2)", "hours": "Ora legale 9:00–19:00 (biglietteria fino alle 18:00) · in inverno orario ridotto: verificalo sul sito ufficiale prima di andare", "discount": FREE_SUNDAY},
     "Museo del Satiro Danzante": {"price": "€8 (ridotto €4)", "discount": FREE_SUNDAY},
-    "Area archeologica di Solunto": {"price": "€6 (ridotto €3)", "discount": FREE_SUNDAY},
-    "Himera - Parco archeologico": {"price": "€6 (ridotto €3)", "discount": FREE_SUNDAY},
+    "Scavi di Solunto": {"price": "€6 (ridotto €3)", "discount": FREE_SUNDAY, "ticket_url": "https://parchiarcheologici.regione.sicilia.it/himera-solunto-iato/"},
+    "Scavi di Himera": {"price": "€6 (ridotto €3)", "discount": FREE_SUNDAY, "ticket_url": "https://parchiarcheologici.regione.sicilia.it/himera-solunto-iato/"},
     "Palazzo Abatellis (Galleria Regionale)": {"price": "€10", "discount": FREE_SUNDAY},
-    "Museo Archeologico Salinas": {"price": "€8", "discount": FREE_SUNDAY},
-    "Palazzo della Zisa": {"price": "€8", "discount": FREE_SUNDAY},
+    "Museo Archeologico Salinas": {"price": "€8", "discount": FREE_SUNDAY,
+                                   "ticket_url": "https://www.coopculture.it/en/poi/antonino-salinas-regional-archaeology-museum/"},
+    "Palazzo della Zisa": {"price": "€8", "discount": FREE_SUNDAY,
+                           "ticket_url": "https://www.coopculture.it/en/products/ticket-of-zisa-palace/"},
     "San Giovanni degli Eremiti": {"price": "€8", "discount": FREE_SUNDAY},
-    "Chiesa della Martorana": {"price": "€4 (€3 con il Circuito del Sacro)"},
+    "Chiesa della Martorana": {"price": "€2 (€1 con il Circuito del Sacro)"},
     "Palazzo Chiaramonte-Steri": {"price": "€8 (ridotto €5) · con Orto Botanico €12", "ticket_url": "https://www.coopculture.it"},
     "Orto Botanico di Palermo": {"price": "€8 · con Steri €12 · con Salinas e Museo Doderlein €13", "ticket_url": "https://www.coopculture.it"},
     "Museo del Carretto Siciliano (Terrasini)": {
@@ -85,7 +88,7 @@ POI_TICKETS = {
         "notes": "La funivia è chiusa il lunedì mattina per manutenzione.",
     },
     "Castello di Venere (Erice)": {
-        "price": "€5 · Integrato €10 (Museo Cordici, Torretta Pepoli, Quartiere Spagnolo, Erice in Miniatura) · Erice Card €15",
+        "price": "€5 · Integrato €10 (Museo Cordici, Torretta Pepoli, Quartiere Spagnolo, Erice in Miniatura) · Erice Card €16 (ridotto €10)",
         "hours": "Apr–ott 10:00–18:00 (lug e set fino alle 19:00, ago fino alle 20:00); nov–mar solo sabato e festivi",
     },
     "Isola di Mozia (Mothia)": {
@@ -105,6 +108,7 @@ POI_TICKETS = {
     "Cala dell'Uzzo (Zingaro)": {
         "price": "Ingresso Riserva dello Zingaro €5 (ridotto €3)",
         "notes": "Solo pagamento elettronico, niente contanti.",
+        "ticket_url": "https://www.riservanaturalezingaro.com/info-utili/",
     },
     "Torre di Ligny": {
         "price": "€3 (ridotto €2)",
@@ -116,9 +120,22 @@ POI_TICKETS = {
         "hours": "10:00–18:00; dal 1 maggio al 31 agosto 10:00–20:00",
         "ticket_url": "https://www.liveticket.it/grottamangiapane",
     },
-    "Spiaggia di Scopello e Faraglioni": {
-        "notes": "Da fine settembre 2026 la Tonnara di Scopello non accoglie visitatori e la balneazione ai Faraglioni è vietata da ordinanza: verificare prima di andare.",
+    "Faraglioni di Scopello": {
+        "notes": "Da fine settembre 2026 la Tonnara di Scopello è chiusa al pubblico; per il bagno ai Faraglioni potrebbero esserci divieti: verifica con il Comune o la Capitaneria prima di andare.",
     },
+}
+
+# Correzioni di valori già salvati nel database (dic 2026): si applicano solo se
+# il campo contiene ancora il vecchio valore, così non si toccano modifiche fatte da Admin.
+PRICE_FIXES = {
+    "Parco archeologico di Selinunte": ("€17 (ridotto €10), incluso supplemento mostra €3", "€14 (ridotto €7)"),
+    "Parco Archeologico di Selinunte": ("€17 (ridotto €10)", "€14 (ridotto €7)"),
+    "Chiesa della Martorana": ("€4 (€3 con il Circuito del Sacro)", "€2 (€1 con il Circuito del Sacro)"),
+    "Cave di Cusa": ("€2 (ridotto €1)", "€4 (ridotto €2)"),
+    "Castello di Venere (Erice)": (
+        "€5 · Integrato €10 (Museo Cordici, Torretta Pepoli, Quartiere Spagnolo, Erice in Miniatura) · Erice Card €15",
+        "€5 · Integrato €10 (Museo Cordici, Torretta Pepoli, Quartiere Spagnolo, Erice in Miniatura) · Erice Card €16 (ridotto €10)",
+    ),
 }
 
 TICKET_FIELDS = ("price", "hours", "discount", "ticket_url", "notes", "duration")
@@ -134,4 +151,7 @@ async def apply_poi_tickets(db) -> int:
         if patch:
             await db.pois.update_one({"name": name}, {"$set": patch})
             updated += 1
+    for name, (old, new) in PRICE_FIXES.items():
+        res = await db.pois.update_one({"name": name, "price": old}, {"$set": {"price": new}})
+        updated += res.modified_count
     return updated

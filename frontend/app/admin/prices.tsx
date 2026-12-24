@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { View, Text } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
-import { Calendar } from "react-native-calendars";
+import { Calendar } from "@/src/components/CalendarLazy";
 import { router } from "expo-router";
 import { useQueryClient } from "@tanstack/react-query";
 
@@ -26,6 +26,30 @@ export default function AdminPrices() {
   const [price, setPrice] = useState("");
   const [bookingPrice, setBookingPrice] = useState("");
   const [saving, setSaving] = useState(false);
+  const [openFrom, setOpenFrom] = useState("");
+  const [openTo, setOpenTo] = useState("");
+  const [savingWin, setSavingWin] = useState(false);
+
+  useEffect(() => {
+    if (!token) return;
+    api.get("/admin/booking-window").then((r) => {
+      setOpenFrom(r.data?.open_from ?? "");
+      setOpenTo(r.data?.open_to ?? "");
+    }).catch(() => {});
+  }, [token]);
+
+  const saveWindow = async () => {
+    setSavingWin(true);
+    try {
+      await api.put("/admin/booking-window", { open_from: openFrom.trim() || null, open_to: openTo.trim() || null });
+      toast.show("Periodo di apertura salvato", "success");
+      qc.invalidateQueries({ queryKey: ["availability"] });
+    } catch (e: any) {
+      toast.show(e?.response?.data?.detail || "Errore", "error");
+    } finally {
+      setSavingWin(false);
+    }
+  };
 
   useEffect(() => {
     if (!loading && !token) router.replace("/admin/login");
@@ -97,6 +121,16 @@ export default function AdminPrices() {
           </View>
         </Card>
 
+        <Card style={{ marginBottom: spacing.md }}>
+          <Text style={s.winTitle}>Periodo aperto alle prenotazioni</Text>
+          <Text style={s.winHint}>Fuori da queste date il calendario degli ospiti è chiuso. Lascia vuoto per non avere limiti. Formato AAAA-MM-GG.</Text>
+          <View style={{ gap: spacing.sm, marginTop: spacing.sm }}>
+            <Field value={openFrom} onChangeText={setOpenFrom} placeholder="Aperto dal (es. 2027-04-01)" icon="calendar-start" testID="window-from" />
+            <Field value={openTo} onChangeText={setOpenTo} placeholder="Aperto fino al (es. 2027-10-31)" icon="calendar-end" testID="window-to" />
+            <Button testID="save-window" label="Salva periodo" icon="content-save" onPress={saveWindow} loading={savingWin} />
+          </View>
+        </Card>
+
         <Card style={{ padding: spacing.sm }}>
           <Calendar
             testID="admin-price-calendar"
@@ -132,4 +166,6 @@ const useStyles = makeStyles((c) => ({
   baseRow: { flexDirection: "row", justifyContent: "space-between" },
   baseLabel: { color: c.muted, fontSize: 12, fontFamily: fonts.body },
   baseVal: { color: c.onSurface, fontSize: 22, fontFamily: fonts.heading, marginTop: 2 },
+  winTitle: { color: c.onSurface, fontSize: 16, fontFamily: fonts.heading },
+  winHint: { color: c.muted, fontSize: 13, fontFamily: fonts.body, marginTop: 4 },
 }));

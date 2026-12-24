@@ -1,73 +1,129 @@
 import React, { useMemo, useState } from "react";
-import { View, Text, Pressable, FlatList, Linking } from "react-native";
+import { View, Text, FlatList, Pressable } from "react-native";
+import { CARD_PHOTO_WIDTH, imgUri } from "@/src/lib/api";
+import { usePrefetchAhead } from "@/src/lib/prefetchAhead";
 import { LinearGradient } from "expo-linear-gradient";
 import { useQuery } from "@tanstack/react-query";
+import { townHaystack } from "@/src/lib/townSearch";
 
 import { Header } from "@/src/components/Header";
 import { ChipRow, Field, Loading } from "@/src/components/ui";
-import { Icon, IconName } from "@/src/components/Icon";
+import { IconName } from "@/src/components/Icon";
 import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
-import { beaches, windFromDegrees, analyzeBeach, Beach, BeachStatus } from "@/src/lib/beaches";
-import i18n from "@/src/i18n";
-
-type Weather = { temp: number; windSpeed: number; windName: string; windLabel: string; uv: number; sunset: string };
-
-async function fetchWeather(): Promise<Weather> {
-  const res = await fetch(
-    "https://api.open-meteo.com/v1/forecast?latitude=38.0667&longitude=13.0333&current_weather=true&daily=sunset,uv_index_max&timezone=Europe%2FRome",
-  );
-  const data = await res.json();
-  const w = windFromDegrees(data.current_weather.winddirection);
-  return {
-    temp: Math.round(data.current_weather.temperature),
-    windSpeed: Math.round(data.current_weather.windspeed),
-    windName: w.name,
-    windLabel: w.label,
-    uv: data.daily?.uv_index_max?.[0] ?? 6,
-    sunset: data.daily?.sunset?.[0]?.split("T")[1] ?? "20:15",
-  };
-}
-
-const NORTH = ["Tramontana", "Grecale", "Maestrale"];
-const SOUTH = ["Scirocco", "Ostro", "Libeccio"];
+import { analyzeBeach, BeachStatus, beaches as builtInBeaches } from "@/src/lib/beaches";
+import { fetchPointWeather, fetchWeather, nearestZone, pointKey, seaState } from "@/src/lib/beachWeather";
+import { usePois } from "@/src/lib/queries";
+import { useBeaches, useBeachLinks, type MergedBeach } from "@/src/lib/beachData";
+import { useGuestAccess } from "@/src/lib/guestAccess";
+import { LockedSection, UnlockedNote } from "@/src/components/LockedSection";
+import { ExampleBeachCard, FreeLabel, EXAMPLE_BEACH, beachExtras } from "@/src/components/GuestExamples";
+import { BeachCard } from "@/src/components/GuideCards";
+import { fillRows } from "@/src/lib/gridFill";
+import { useTranslation } from "react-i18next";
+import { useLayout, useScreenSize } from "@/src/lib/layout";
 
 export default function BeachesScreen() {
+  const layout = useLayout();
   const s = useStyles();
   const { colors } = useTheme();
-  const lang = i18n.language === "en" ? "en" : "it";
+  const { t } = useTranslation();
   const [cat, setCat] = useState("all");
   const [q, setQ] = useState("");
+  const { unlocked } = useGuestAccess();
+  const beachData = useBeaches();
+  const beaches: MergedBeach[] = beachData.data ?? builtInBeaches;
+  const pois = usePois();
+  const links = useBeachLinks(pois.data);
+  const { width } = useScreenSize();
+  const cols = width >= 1100 ? 3 : width >= 600 ? 2 : 1;
 
-  const weather = useQuery({ queryKey: ["beach-weather"], queryFn: fetchWeather, staleTime: 10 * 60 * 1000 });
+  const weather = useQuery({ queryKey: ["beach-weather"], queryFn: fetchWeather, staleTime: 10 * 60 * 1000, retry: 1 });
   const w = weather.data;
-  const windName = w?.windName ?? "";
+  const zones = w?.zones ?? [];
 
+  // Wind and waves at every beach (its own point), one request for all beaches.
+  const pointsKey = useMemo(() => beaches.map((b) => pointKey(b.lat, b.lng)).sort().join(";"), [beaches]);
+  const points = useQuery({
+    queryKey: ["beach-points", pointsKey],
+    queryFn: () => fetchPointWeather(beaches),
+    staleTime: 30 * 60 * 1000,
+    retry: 1,
+    // only once the final list has arrived (the built-in list first would cost a second request)
+    enabled: beachData.isSuccess && beaches.length > 0,
+  });
+  const pts = points.data;
+
+  // Each beach is judged with the wind and waves at its own point (fallback: its zone, then Trappeto).
+  const condOf = (b: { lat: number; lng: number }) => {
+    const p = pts?.get(pointKey(b.lat, b.lng));
+    if (p && p.windName) return { windName: p.windName, wave: p.wave };
+    const z = nearestZone(zones, b.lat, b.lng);
+    return z ? { windName: z.windName, wave: z.wave } : { windName: w?.windName ?? "", wave: null as number | null };
+  };
+
+  // Towns of the beaches (provinces of Palermo and Trapani): the guest writes one to see its wind and sea.
+  const towns = useMemo(() => {
+    const m = new Map<string, MergedBeach>();
+    for (const b of beaches) {
+      for (const town of b.location.split("/").map((x) => x.trim()).filter(Boolean)) if (!m.has(town)) m.set(town, b);
+    }
+    return [...m.entries()].map(([town, beach]) => ({ town, beach })).sort((a, b) => a.town.localeCompare(b.town, "it"));
+  }, [beaches]);
+  const [town, setTown] = useState("Trappeto");
+  const [place, setPlace] = useState("");
+  const placeHits = useMemo(() => {
+    const needle = place.trim().toLowerCase();
+    if (needle.length < 2) return [];
+    return towns.filter((x) => townHaystack(x.town).includes(needle)).slice(0, 5);
+  }, [place, towns]);
+  const townBeach = towns.find((x) => x.town === town)?.beach;
+
+  // Weather shown in the card: the beach of the chosen town; else the Trappeto zone; else Trappeto.
+  const golfo = zones.find((z) => z.id === "golfo");
+  const tp = townBeach ? pts?.get(pointKey(townBeach.lat, townBeach.lng)) : undefined;
+  const sel =
+    tp && tp.windName
+      ? { place: town, temp: tp.temp ?? w?.temp, windName: tp.windName, windSpeed: tp.windSpeed, wave: tp.wave }
+      : golfo
+        ? { place: golfo.name, temp: golfo.temp ?? w?.temp, windName: golfo.windName, windSpeed: golfo.windSpeed, wave: golfo.wave }
+        : w
+          ? { place: "Trappeto", temp: w.temp, windName: w.windName, windSpeed: w.windSpeed, wave: null as number | null }
+          : null;
+  const windName = sel?.windName ?? "";
+  const sea = seaState(sel?.wave ?? null);
+
+  // Advice from the real conditions of each beach, the beaches nearest to the chosen town first.
   const advice = useMemo(() => {
     if (!windName) return { rec: "", avoid: "" };
-    if (NORTH.includes(windName))
-      return {
-        rec: `Oggi soffia vento da NORD (${w!.windLabel}). Punta sulla Costa Sud (Mazara, Selinunte, Tre Fontane) o calette riparate: mare piatto e calmo!`,
-        avoid: "Evita la costa Nord esposta (Trappeto, Balestrate, Cefalù): mare mosso, onde e possibili alghe a riva.",
-      };
-    if (SOUTH.includes(windName))
-      return {
-        rec: `Oggi vento da SUD (${w!.windLabel}). Giornata perfetta vicino casa! La costa Nord (Trappeto, Balestrate, Terrasini) avrà acqua calma e cristallina.`,
-        avoid: "Attenzione alla Costa Sud (Mazara, Campobello): il mare spinge da fuori e porta moto ondoso.",
-      };
+    const ref = townBeach ?? { lat: 38.0667, lng: 13.0333 };
+    const k = Math.cos((ref.lat * Math.PI) / 180);
+    const dist = (b: MergedBeach) => (b.lat - ref.lat) ** 2 + ((b.lng - ref.lng) * k) ** 2;
+    const ordered = [...beaches].sort((a, b) => dist(a) - dist(b));
+    const pick = (want: BeachStatus) =>
+      ordered
+        .filter((b) => {
+          const c = condOf(b);
+          return c.windName && analyzeBeach(b, c.windName, c.wave) === want;
+        })
+        .slice(0, 6)
+        .map((b) => b.name.replace(/\s*\(.*\)$/, ""));
+    const rec = pick("recommended");
+    const avoid = pick("avoid");
     return {
-      rec: `Vento laterale di ${w!.windLabel}. Scegli le spiagge protette dai promontori per goderti la giornata.`,
-      avoid: `Evita le coste direttamente esposte a ${w!.windLabel}.`,
+      rec: rec.length ? t("ui.beaches.rec_list", { list: rec.join(", ") }) : t("ui.beaches.rec_none"),
+      avoid: avoid.length ? t("ui.beaches.avoid_list", { list: avoid.join(", ") }) : t("ui.beaches.avoid_none"),
     };
-  }, [windName, w]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [windName, townBeach, pts, zones, beaches, t]);
 
   const chips: { key: string; label: string; icon: IconName }[] = [
-    { key: "all", label: "Tutte", icon: "beach" },
-    { key: "kids", label: "Bambini", icon: "baby-face-outline" },
-    { key: "lidi", label: "Attrezzate", icon: "umbrella-outline" },
-    { key: "snorkel", label: "Snorkel", icon: "diving-snorkel" },
-    { key: "park", label: "Parcheggio", icon: "parking" },
-    { key: "park_free", label: "Park Gratis", icon: "cash-off" },
+    { key: "all", label: t("ui.beaches.chip_all"), icon: "beach" },
+    { key: "kids", label: t("ui.beaches.chip_kids"), icon: "baby-face-outline" },
+    { key: "lidi", label: t("ui.beaches.chip_lidi"), icon: "umbrella-outline" },
+    { key: "snorkel", label: t("ui.beaches.chip_snorkel"), icon: "diving-snorkel" },
+    { key: "park", label: t("ui.beaches.chip_park"), icon: "parking" },
+    { key: "park_free", label: t("ui.beaches.chip_park_free"), icon: "cash-off" },
   ];
 
   const filtered = useMemo(() => {
@@ -77,110 +133,57 @@ export default function BeachesScreen() {
     if (q.trim()) {
       const needle = q.toLowerCase();
       list = list.filter(
-        (b) => b.name.toLowerCase().includes(needle) || b.location.toLowerCase().includes(needle) || b.prov.toLowerCase().includes(needle),
+        (b) => b.name.toLowerCase().includes(needle) || townHaystack(b.location).includes(needle) || b.prov.toLowerCase().includes(needle),
       );
     }
     if (windName) {
       const score: Record<BeachStatus, number> = { recommended: 1, neutral: 2, avoid: 3 };
-      list.sort((a, b) => score[analyzeBeach(a, windName)] - score[analyzeBeach(b, windName)]);
+      const st = (b: MergedBeach) => {
+        const c = condOf(b);
+        return score[analyzeBeach(b, c.windName, c.wave)];
+      };
+      list.sort((a, b) => st(a) - st(b));
     }
     return list;
-  }, [cat, q, windName]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cat, q, windName, beaches, zones, pts]);
 
-  const statusMeta = (st: BeachStatus) => {
-    if (st === "recommended") return { color: colors.success, label: "✨ IDEALE OGGI" };
-    if (st === "avoid") return { color: colors.error, label: "⚠️ MARE MOSSO" };
-    return { color: colors.muted, label: "🌤️ ACCETTABILE" };
-  };
 
-  const parkingBadge = (type: Beach["parking_type"]) => {
-    if (type === "free") return { color: colors.success, label: "🆓 Gratis" };
-    if (type === "paid") return { color: colors.warning, label: "🪙 A pagamento" };
-    return { color: colors.info, label: "⚖️ Misto / Strisce blu" };
-  };
 
-  const openDir = (b: Beach) =>
-    Linking.openURL(`https://www.google.com/maps/dir/?api=1&origin=Trappeto,PA&destination=${b.lat},${b.lng}`).catch(() => {});
 
-  const renderItem = ({ item }: { item: Beach }) => {
-    const bl = item[lang];
-    const st = windName ? analyzeBeach(item, windName) : "neutral";
-    const meta = statusMeta(st);
-    const pk = parkingBadge(item.parking_type);
-    const ferry = item.dist.toLowerCase().includes("aliscafo");
-    const tags: { icon: IconName; on: boolean }[] = [
-      { icon: "baby-face-outline", on: item.kids },
-      { icon: "umbrella-outline", on: item.lidi },
-      { icon: "diving-snorkel", on: item.snorkel },
-      { icon: "parking", on: item.park },
-    ];
-    return (
-      <View style={s.card}>
-        <View style={s.cardHead}>
-          <View style={{ flex: 1 }}>
-            <Text style={s.name}>{item.name}</Text>
-            <View style={s.metaRow}>
-              <Icon name={ferry ? "ferry" : "car"} size={13} color={colors.olive} />
-              <Text style={s.metaTxt}>
-                {item.location} ({item.prov}) · {item.time} ({item.dist})
-              </Text>
-            </View>
-          </View>
-          <View style={[s.statusPill, { backgroundColor: meta.color + "22" }]}>
-            <Text style={[s.statusTxt, { color: meta.color }]}>{meta.label}</Text>
-          </View>
-        </View>
 
-        <Text style={s.desc}>{bl.desc}</Text>
+  const prefetch = usePrefetchAhead(
+    useMemo(() => (unlocked ? filtered : []).map((b) => (b.image ? imgUri(b.image, CARD_PHOTO_WIDTH) : null)), [filtered, unlocked]),
+  );
 
-        <View style={s.infoBox}>
-          <View style={s.infoLine}>
-            <Text style={s.infoKey}>Parcheggio</Text>
-            <View style={[s.pkBadge, { backgroundColor: pk.color + "22" }]}>
-              <Text style={[s.pkTxt, { color: pk.color }]}>{pk.label}</Text>
-            </View>
-          </View>
-          <Text style={s.infoVal}>{bl.parking_info}</Text>
-          <View style={s.infoGrid}>
-            <Text style={s.infoSmall}>👥 {bl.crowd}</Text>
-            <Text style={s.infoSmall}>🍹 {bl.food}</Text>
-            <Text style={s.infoSmall}>🌊 {bl.seabed}</Text>
-          </View>
-        </View>
-
-        {bl.tips ? (
-          <View style={s.tip}>
-            <Icon name="lightbulb-on-outline" size={14} color={colors.brand} />
-            <Text style={s.tipTxt}>{bl.tips}</Text>
-          </View>
-        ) : null}
-
-        <View style={s.cardFoot}>
-          <View style={s.tags}>
-            {tags.filter((tg) => tg.on).map((tg, i) => (
-              <Icon key={i} name={tg.icon} size={18} color={colors.oliveSoft} />
-            ))}
-          </View>
-          <Pressable testID={`beach-dir-${item.id}`} onPress={() => openDir(item)} style={s.dirBtn}>
-            <Icon name="directions" size={16} color={colors.onBrandPrimary} />
-            <Text style={s.dirTxt}>Portami lì</Text>
-          </Pressable>
-        </View>
-      </View>
-    );
-  };
+  const renderItem = ({ item }: { item: MergedBeach | null }) => (
+    <View style={{ flex: 1, paddingHorizontal: cols > 1 ? 0 : spacing.md }}>
+      {item ? <BeachCard beach={item} windName={condOf(item).windName} wave={condOf(item).wave} link={links.get(item.id)} openable {...beachExtras(item, t)} /> : null}
+    </View>
+  );
 
   return (
     <View style={s.screen}>
-      <Header title="Spiagge" kicker="Bussola dei venti" showBack />
+      <Header title={t("ui.beaches.title")} kicker={t("ui.beaches.kicker")} showBack />
       <FlatList
         testID="beaches-list"
-        data={filtered}
-        keyExtractor={(b) => b.id}
+        data={fillRows(unlocked ? filtered : [], cols)}
+        keyExtractor={(b, i) => b?.id ?? `empty-${i}`}
         renderItem={renderItem}
+        {...prefetch}
+        key={cols}
+        numColumns={cols}
+        columnWrapperStyle={cols > 1 ? { gap: spacing.md, paddingHorizontal: spacing.md } : undefined}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ paddingBottom: spacing.xxl, gap: spacing.md }}
+        contentContainerStyle={[{ paddingBottom: spacing.xxl, gap: spacing.md }, layout.content]}
         showsVerticalScrollIndicator={false}
+        ListFooterComponent={
+          unlocked ? null : (
+            <LockedSection
+              names={beaches.filter((b) => b.id !== EXAMPLE_BEACH.id).slice(0, 6).map((b) => `${b.name} · ${b.location}`)}
+              title={t("ui.beaches.lock_title", { n: beaches.length - 1 })} text={t("ui.beaches.lock_text")} />
+          )
+        }
         ListHeaderComponent={
           <View>
             {/* Live weather */}
@@ -188,37 +191,99 @@ export default function BeachesScreen() {
               <LinearGradient colors={[colors.brandPrimary, colors.olive]} style={s.weatherBg} />
               {weather.isLoading ? (
                 <View style={{ padding: spacing.lg }}>
-                  <Loading label="Meteo in tempo reale..." />
+                  <Loading label={t("ui.beaches.loading")} />
+                </View>
+              ) : weather.isError ? (
+                <View style={{ padding: spacing.lg }}>
+                  <Text style={s.weatherMissing}>{t("ui.beaches.weather_unavailable")}</Text>
                 </View>
               ) : (
-                <View style={s.weatherRow}>
-                  <WeatherCell icon="🌡️" label="Temp" value={`${w?.temp ?? "--"}°`} />
-                  <WeatherCell icon="🌬️" label="Vento" value={w?.windName ?? "--"} sub={`${w?.windSpeed ?? "--"} km/h`} />
-                  <WeatherCell icon="☀️" label="UV" value={`${w?.uv ?? "--"}`} />
-                  <WeatherCell icon="🌅" label="Tramonto" value={w?.sunset ?? "--"} />
+                <View>
+                  <Text style={s.zoneTitle} testID="weather-zone">
+                    📍 {t("ui.beaches.weather_in")} {sel?.place ?? "Trappeto"}
+                  </Text>
+                  <View style={s.weatherRow}>
+                    <WeatherCell icon="🌡️" label={t("ui.beaches.temp")} value={`${sel?.temp ?? "--"}°`} />
+                    <WeatherCell icon="🌬️" label={t("ui.beaches.wind")} value={sel?.windName ?? "--"} sub={`${sel?.windSpeed ?? "--"} km/h`} />
+                    {sea ? (
+                      <WeatherCell icon="🌊" label={t("ui.beaches.sea")} value={`${String(sel!.wave).replace(".", ",")} m`} sub={t(`ui.beaches.sea_${sea}`)} />
+                    ) : (
+                      <WeatherCell icon="☀️" label={t("ui.beaches.uv")} value={w?.uv != null ? `${w.uv}` : "--"} />
+                    )}
+                    <WeatherCell icon="🌅" label={t("ui.beaches.sunset")} value={w?.sunset ?? "--"} />
+                  </View>
                 </View>
               )}
             </View>
+
+            {/* Place of the weather: the guest writes a town (provinces of Palermo and Trapani) */}
+            {towns.length > 1 ? (
+              <View style={{ paddingHorizontal: spacing.md, gap: 6, marginBottom: spacing.sm }}>
+                <Field
+                  value={place}
+                  onChangeText={setPlace}
+                  placeholder={t("ui.beaches.zone_ph")}
+                  icon="map-marker-outline"
+                  testID="weather-place"
+                />
+                {placeHits.length > 0 ? (
+                  <View style={s.hits}>
+                    {placeHits.map((h) => (
+                      <Pressable
+                        key={h.town}
+                        testID={`weather-place-${h.town}`}
+                        accessibilityRole="button"
+                        style={({ pressed }) => [s.hit, pressed && { backgroundColor: colors.surfaceTertiary }]}
+                        onPress={() => {
+                          setTown(h.town);
+                          setPlace("");
+                        }}
+                      >
+                        <Text style={s.hitTxt}>📍 {h.town}</Text>
+                      </Pressable>
+                    ))}
+                  </View>
+                ) : place.trim().length >= 3 ? (
+                  <Text style={s.zoneHint}>{t("ui.beaches.zone_none")}</Text>
+                ) : null}
+              </View>
+            ) : null}
 
             {/* Advice */}
             {w ? (
               <View style={s.adviceWrap}>
                 <View style={[s.advice, { backgroundColor: colors.success + "18", borderColor: colors.success }]}>
-                  <Text style={[s.adviceTitle, { color: colors.success }]}>✨ Consigliate oggi</Text>
+                  <Text style={[s.adviceTitle, { color: colors.success }]}>{t("ui.beaches.rec_title")}</Text>
                   <Text style={s.adviceTxt}>{advice.rec}</Text>
                 </View>
                 <View style={[s.advice, { backgroundColor: colors.error + "14", borderColor: colors.error }]}>
-                  <Text style={[s.adviceTitle, { color: colors.error }]}>⚠️ Da evitare</Text>
+                  <Text style={[s.adviceTitle, { color: colors.error }]}>{t("ui.beaches.avoid_title")}</Text>
                   <Text style={s.adviceTxt}>{advice.avoid}</Text>
                 </View>
               </View>
             ) : null}
 
-            <View style={{ paddingHorizontal: spacing.md, paddingTop: spacing.sm }}>
-              <Field value={q} onChangeText={setQ} placeholder="Cerca (San Vito, Cefalù, Mondello...)" icon="magnify" testID="beach-search" />
-            </View>
-            <ChipRow items={chips} selected={cat} onSelect={setCat} />
-            <Text style={s.count}>{filtered.length} spiagge</Text>
+            {unlocked ? (
+              <>
+                <UnlockedNote />
+                <View style={{ paddingHorizontal: spacing.md, paddingTop: spacing.sm }}>
+                  <Field value={q} onChangeText={setQ} placeholder={t("ui.beaches.search_ph")} icon="magnify" testID="beach-search" />
+                </View>
+                <ChipRow items={chips} selected={cat} onSelect={setCat} />
+                <Text style={s.count}>{t("ui.beaches.count", { n: filtered.length })}</Text>
+              </>
+            ) : (
+              <View style={{ gap: spacing.md, paddingTop: spacing.md }}>
+                <View style={{ paddingHorizontal: spacing.md }}>
+                  <FreeLabel />
+                </View>
+                {beaches
+                  .filter((b) => b.id === EXAMPLE_BEACH.id)
+                  .map((b) => (
+                    <ExampleBeachCard key={b.id} beach={b} windName={condOf(b).windName} />
+                  ))}
+              </View>
+            )}
           </View>
         }
       />
@@ -243,11 +308,17 @@ const useStyles = makeStyles((c) => ({
   screen: { flex: 1, backgroundColor: c.surface },
   weatherWrap: { margin: spacing.md, borderRadius: radius.lg, overflow: "hidden", minHeight: 92 },
   weatherBg: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 },
+  zoneTitle: { color: "#fff", fontSize: 14, fontWeight: "700", fontFamily: fonts.body, paddingHorizontal: spacing.md, paddingTop: spacing.md },
+  hits: { backgroundColor: c.surfaceSecondary, borderRadius: radius.md, borderWidth: 1, borderColor: c.border, overflow: "hidden" },
+  hit: { paddingVertical: 12, paddingHorizontal: spacing.md, borderBottomWidth: 1, borderBottomColor: c.divider },
+  hitTxt: { color: c.onSurface, fontSize: 15, fontFamily: fonts.body },
+  zoneHint: { color: c.onSurfaceSecondary, fontSize: 13, fontFamily: fonts.body, paddingHorizontal: spacing.md },
   weatherRow: { flexDirection: "row", padding: spacing.md, gap: spacing.sm },
+  weatherMissing: { color: "#fff", fontSize: 15, lineHeight: 21, textAlign: "center" },
   wCell: { flex: 1, alignItems: "center" },
-  wLabel: { color: "rgba(255,255,255,0.8)", fontSize: 9, letterSpacing: 1, fontFamily: fonts.body, fontWeight: "700" },
+  wLabel: { color: "rgba(255,255,255,0.8)", fontSize: 12, letterSpacing: 1, fontFamily: fonts.body, fontWeight: "700" },
   wValue: { color: "#fff", fontSize: 15, fontFamily: fonts.heading, marginTop: 4, textAlign: "center" },
-  wSub: { color: "rgba(255,255,255,0.85)", fontSize: 11, fontFamily: fonts.body },
+  wSub: { color: "rgba(255,255,255,0.85)", fontSize: 12, fontFamily: fonts.body },
   adviceWrap: { paddingHorizontal: spacing.md, gap: spacing.sm },
   advice: { borderRadius: radius.md, borderWidth: 1, borderLeftWidth: 4, padding: spacing.md },
   adviceTitle: { fontSize: 13, fontWeight: "800", fontFamily: fonts.body, marginBottom: 4 },
@@ -257,15 +328,15 @@ const useStyles = makeStyles((c) => ({
   cardHead: { flexDirection: "row", alignItems: "flex-start", gap: spacing.sm },
   name: { color: c.onSurface, fontSize: 18, fontFamily: fonts.heading },
   metaRow: { flexDirection: "row", alignItems: "center", gap: 4, marginTop: 2 },
-  metaTxt: { color: c.muted, fontSize: 11, fontFamily: fonts.body, flexShrink: 1 },
+  metaTxt: { color: c.muted, fontSize: 12, fontFamily: fonts.body, flexShrink: 1 },
   statusPill: { paddingHorizontal: 8, paddingVertical: 5, borderRadius: radius.pill },
-  statusTxt: { fontSize: 10, fontWeight: "800", fontFamily: fonts.body },
+  statusTxt: { fontSize: 12, fontWeight: "800", fontFamily: fonts.body },
   desc: { color: c.onSurfaceSecondary, fontSize: 14, lineHeight: 20, fontFamily: fonts.body },
   infoBox: { backgroundColor: c.surfaceTertiary, borderRadius: radius.md, padding: spacing.sm, gap: 4 },
   infoLine: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   infoKey: { color: c.onSurface, fontSize: 12, fontWeight: "700", fontFamily: fonts.body },
   pkBadge: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: radius.sm },
-  pkTxt: { fontSize: 11, fontWeight: "700", fontFamily: fonts.body },
+  pkTxt: { fontSize: 12, fontWeight: "700", fontFamily: fonts.body },
   infoVal: { color: c.onSurfaceSecondary, fontSize: 12, lineHeight: 17, fontFamily: fonts.body },
   infoGrid: { gap: 2, marginTop: 2 },
   infoSmall: { color: c.onSurfaceTertiary, fontSize: 12, fontFamily: fonts.body },
