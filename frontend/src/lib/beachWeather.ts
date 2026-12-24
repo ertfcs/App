@@ -115,12 +115,57 @@ export function pointKey(lat: number, lng: number): string {
   return `${Number(lat.toFixed(3))},${Number(lng.toFixed(3))}`;
 }
 
-/** Wind and waves at every beach, in one request to our server (cached there for 10 minutes). */
+/** The guest's browser asks Open-Meteo directly (wind, then waves), when our server cannot answer. */
+async function pointsFromBrowser(keys: string[]): Promise<RawPoint[]> {
+  const ll = keys.map((k) => k.split(",").map(Number));
+  const lats = ll.map((p) => p[0]).join(",");
+  const lngs = ll.map((p) => p[1]).join(",");
+  const res = await fetch(
+    `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lngs}&current=temperature_2m,wind_speed_10m,wind_direction_10m&timezone=Europe%2FRome&forecast_days=1`,
+  );
+  if (!res.ok) throw new Error(`Open-Meteo ${res.status}`);
+  const w = await res.json();
+  const winds: any[] = Array.isArray(w) ? w : [w];
+  let waves: any[] = [];
+  try {
+    const rw = await fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${lats}&longitude=${lngs}&current=wave_height`);
+    if (rw.ok) {
+      const j = await rw.json();
+      waves = Array.isArray(j) ? j : [j];
+    }
+  } catch {
+    // waves are a plus: the beaches keep their wind without them
+  }
+  const num = (v: unknown) => (typeof v === "number" ? v : null);
+  return ll.map(([lat, lng], i) => {
+    const cur = winds[i]?.current ?? {};
+    const wave = num(waves[i]?.current?.wave_height);
+    const temp = num(cur.temperature_2m);
+    const speed = num(cur.wind_speed_10m);
+    return {
+      lat,
+      lng,
+      temp: temp == null ? null : Math.round(temp),
+      wind_speed: speed == null ? null : Math.round(speed),
+      wind_dir: num(cur.wind_direction_10m),
+      wave_height: wave == null ? null : Math.round(wave * 10) / 10,
+    };
+  });
+}
+
+/** Wind and waves at every beach: one request to our server (readings kept there for one hour);
+ *  if it cannot answer, the guest's browser asks Open-Meteo directly. */
 export async function fetchPointWeather(points: { lat: number; lng: number }[]): Promise<Map<string, PointWeather>> {
   const keys = [...new Set(points.filter((p) => p.lat && p.lng).map((p) => pointKey(p.lat, p.lng)))].sort();
   const out = new Map<string, PointWeather>();
   if (!keys.length) return out;
-  const { data } = await api.get<RawPoint[]>("/beaches/weather/points", { params: { pts: keys.join(";") } });
+  let data: RawPoint[];
+  try {
+    data = (await api.get<RawPoint[]>("/beaches/weather/points", { params: { pts: keys.join(";") } })).data ?? [];
+    if (!data.length) throw new Error("no data");
+  } catch {
+    data = await pointsFromBrowser(keys);
+  }
   for (const r of data ?? []) {
     const w = r.wind_dir != null ? windFromDegrees(r.wind_dir) : { name: "", label: "" };
     out.set(pointKey(r.lat, r.lng), { temp: r.temp, windSpeed: r.wind_speed, windName: w.name, windLabel: w.label, wave: r.wave_height });

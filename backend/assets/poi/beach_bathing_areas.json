@@ -69,18 +69,6 @@
     }
    ]
   },
-  "salinelle": {
-   "match": "same",
-   "areas": [
-    {
-     "code": 2376,
-     "name": "SPIAGGIA SALINELLE",
-     "comune": "Lascari",
-     "comune_code": "082044",
-     "dist_m": 0
-    }
-   ]
-  },
   "san-teodoro": {
    "match": "same",
    "areas": [

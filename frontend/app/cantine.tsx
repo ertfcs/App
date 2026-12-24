@@ -33,8 +33,8 @@ export default function WineriesScreen() {
   const [ys, setYs] = useState<Record<string, number>>({});
 
   const q = useQuery<{ wineries: Winery[] }>({
-    queryKey: ["wineries"],
-    queryFn: async () => (await api.get("/wineries")).data,
+    queryKey: ["wineries", (i18n.language || "it").slice(0, 2)],
+    queryFn: async () => (await api.get("/wineries", { params: { lang: (i18n.language || "it").slice(0, 2) } })).data,
   });
 
   // arrivando dal QR di una cantina, la pagina si apre su quella cantina

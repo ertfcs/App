@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { View, Text, Pressable, Switch, Linking, Platform } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -14,7 +14,7 @@ import { makeStyles, useTheme } from "@/src/theme";
 import { fonts, radius, spacing } from "@/src/lib/typography";
 import { api } from "@/src/lib/api";
 import { euro, nightsBetween } from "@/src/lib/format";
-import { useAvailability } from "@/src/lib/queries";
+import { useAvailability, useProperty } from "@/src/lib/queries";
 import { DateRangeCalendar, DateRange, RangeHint } from "@/src/components/CalendarLazy";
 import { useLayout } from "@/src/lib/layout";
 
@@ -46,8 +46,14 @@ export default function BookingScreen() {
   const start = range.start || "";
   const end = range.end || "";
   const nights = nightsBetween(start, end);
-  const canQuote = !!start && !!end && nights > 0;
+  // A stay shorter than the minimum (e.g. from a link) is not priced: the calendar opens and says why.
+  const tooShort = !!start && !!end && nights > 0 && nights < minNights;
+  const canQuote = !!start && !!end && nights > 0 && !tooShort;
   const [showCalendar, setShowCalendar] = useState(!(params.start && params.end));
+  useEffect(() => {
+    if (tooShort) setShowCalendar(true);
+  }, [tooShort]);
+  const maxGuests = useProperty().data?.max_guests || 5;
   const fmtDate = (iso: string) => (iso ? new Date(iso + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short" }) : "");
 
   const quoteBody = useMemo(
@@ -85,6 +91,7 @@ export default function BookingScreen() {
   });
 
   const submit = async () => {
+    if (tooShort) return toast.show(t("booking.toast_min_nights", { n: minNights }), "error");
     if (!canQuote) return toast.show(t("booking.toast_select_dates"), "error");
     if (!name.trim() || !email.trim()) return toast.show(t("booking.toast_need_name_email"), "error");
     if (!phone.trim()) return toast.show(t("booking.toast_need_phone"), "error");
@@ -201,7 +208,7 @@ export default function BookingScreen() {
                 <Icon name="minus" size={18} color={colors.onSurface} />
               </Pressable>
               <Text style={s.stepVal}>{guests}</Text>
-              <Pressable testID="guests-plus" onPress={() => setGuests((g) => Math.min(10, g + 1))} style={s.stepBtn}>
+              <Pressable testID="guests-plus" onPress={() => setGuests((g) => Math.min(maxGuests, g + 1))} style={s.stepBtn}>
                 <Icon name="plus" size={18} color={colors.onSurface} />
               </Pressable>
             </View>
@@ -307,7 +314,9 @@ export default function BookingScreen() {
               ) : null}
             </>
           ) : (
-            <Text style={s.footerLabel}>{t("booking.toast_select_dates")}</Text>
+            <Text style={[s.footerLabel, tooShort && { color: colors.error }]} testID="footer-hint">
+              {tooShort ? t("booking.toast_min_nights", { n: minNights }) : t("booking.toast_select_dates")}
+            </Text>
           )}
         </View>
         <View style={{ flexShrink: 0, minWidth: 150 }}>

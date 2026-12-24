@@ -652,6 +652,7 @@ async def startup_event():
     n_faq += await apply_faq_fixes(db)
     n_faq += await apply_host_fixes(db)
     asyncio.create_task(translate_published_faqs())
+    await remove_salinelle_once()
     if n_faq:
         logger.info("FAQ: %d bozze preparate per l'host", n_faq)
     n_reset = await reset_visits_once()
@@ -3334,6 +3335,20 @@ async def download_itinerary_pdf(slug: str, code: Optional[str] = None):
 # ============================================================
 # ADMIN: FAQ CRUD
 # ============================================================
+async def remove_salinelle_once() -> None:
+    """December 2026, asked by the host: the Salinelle (Lascari) place is removed for good. It pointed to a
+    beach the guide does not have, so its page said "beach not found"."""
+    if await db.app_meta.find_one({"_id": "salinelle_removed"}):
+        return
+    flt = {"$or": [{"beach_id": "salinelle"}, {"name": {"$regex": "^salinelle", "$options": "i"}, "category": "beach"}]}
+    ids = [d["id"] async for d in db.pois.find(flt, {"_id": 0, "id": 1})]
+    if ids:
+        await db.pois.delete_many({"id": {"$in": ids}})
+        await db.guest_place_counts.delete_many({"poi": {"$in": ids}})
+    await db.app_meta.update_one({"_id": "salinelle_removed"}, {"$set": {"ids": ids, "at": now_utc().isoformat()}}, upsert=True)
+    logger.info("Salinelle removed: %s", ids)
+
+
 # ---- FAQ translations: shown in the language the guest chose on the site ----
 FAQ_LANGS = ("en", "es", "fr", "de")
 # Ready translations of the FAQs as published in December 2026, keyed by the exact Italian text.
@@ -5035,14 +5050,71 @@ class WatchExtraIn(BaseModel):
     note: Optional[str] = ""
 
 
+# Wineries' texts in the guest's language: ready translations (assets/wineries_i18n.json), then the ones
+# Claude made for texts changed later (saved in winery_i18n). A text without translation stays Italian.
+try:
+    _WINERY_READY: dict = json.loads((ROOT_DIR / "assets" / "wineries_i18n.json").read_text("utf-8"))
+except Exception:
+    _WINERY_READY = {}
+_winery_tr_running = False
+
+
+async def _translate_winery_texts(texts: list) -> None:
+    """Background: translate the winery texts that have no translation yet (needs the Claude key)."""
+    global _winery_tr_running
+    from llm_client import ai_configured
+    if _winery_tr_running or not texts or not ai_configured():
+        return
+    _winery_tr_running = True
+    try:
+        chat = LlmChat(
+            api_key=LLM_API_KEY, session_id=f"winery-i18n-{uuid.uuid4()}",
+            system_message=(
+                "You translate short Italian texts about winery visits in Sicily (tours, prices, opening hours, booking). "
+                "Reply ONLY with a JSON object: {\"en\": {\"<italian text>\": \"<translation>\", ...}, \"es\": {...}, \"fr\": {...}, \"de\": {...}}. "
+                "Keep tour names in «», prices, times, emails, phone numbers and the ** marks exactly; do not add or remove information."),
+        )
+        raw = (await chat.send_message(UserMessage(text=json.dumps(texts[:40], ensure_ascii=False))) or "").strip()
+        out = json.loads(raw[raw.find("{"): raw.rfind("}") + 1])
+        for it_text in texts[:40]:
+            tr = {lg: str((out.get(lg) or {}).get(it_text) or "").strip() for lg in FAQ_LANGS}
+            tr = {lg: v for lg, v in tr.items() if v}
+            if tr:
+                await db.winery_i18n.update_one({"_id": it_text}, {"$set": {"tr": tr, "at": now_utc().isoformat()}}, upsert=True)
+    except Exception as e:
+        logger.warning("Winery translation failed: %s", e)
+    finally:
+        _winery_tr_running = False
+
+
 @api.get("/wineries")
-async def public_wineries():
-    """Le cantine della brochure del vino, con prezzi e orari aggiornati dall'admin."""
+async def public_wineries(lang: str = "it"):
+    """Le cantine della brochure del vino, con prezzi e orari aggiornati dall'admin, nella lingua dell'ospite."""
+    lang = (lang or "it")[:2].lower()
     states = {d["_id"]: d async for d in db.watch_state.find({"_id": {"$regex": "^winery:"}}, {"verified_at": 1, "checked_at": 1})}
     out = []
     async for w in db.wineries.find({}, {"_id": 0}).sort("n", 1):
         st = states.get(f"winery:{w['key']}") or {}
         out.append({**w, "verified_at": st.get("verified_at")})
+    if lang not in FAQ_LANGS:
+        return {"wineries": out}
+    texts = {x for w in out for x in [w.get("place"), w.get("when"), w.get("book"), *(w.get("experiences") or [])] if x}
+    saved = {d["_id"]: d.get("tr") or {} async for d in db.winery_i18n.find({"_id": {"$in": list(texts)}})}
+    missing = []
+
+    def tr(x):
+        if not x:
+            return x
+        v = (_WINERY_READY.get(x) or {}).get(lang) or (saved.get(x) or {}).get(lang)
+        if not v:
+            missing.append(x)
+        return v or x
+    for w in out:
+        for k in ("place", "when", "book"):
+            w[k] = tr(w.get(k))
+        w["experiences"] = [tr(x) for x in w.get("experiences") or []]
+    if missing:
+        asyncio.create_task(_translate_winery_texts(sorted(set(missing))))
     return {"wineries": out}
 
 
@@ -6826,6 +6898,24 @@ _ZONES_WAVE_URL = (
 )
 _weather_cache: dict = {"at": 0.0, "data": None}
 _weather_lock = asyncio.Lock()
+# Last answer from Open-Meteo, for the diagnosis page /api/beaches/weather/status.
+_weather_status: dict = {"ok_at": None, "error_at": None, "error": None}
+# After a refusal Open-Meteo is not asked again for a while (the page answers at once and the guest's
+# browser asks Open-Meteo itself): 1 hour after "daily limit exceeded", 10 minutes after other errors.
+_weather_pause = {"until": 0.0}
+WEATHER_FRESH = 3600          # seconds: weather and waves are asked again after one hour
+WEATHER_STALE_MAX = 3 * 3600  # seconds: an older reading is never shown (the guest's browser asks Open-Meteo itself)
+
+
+def _weather_failed(e: Exception) -> None:
+    resp = getattr(e, "response", None)
+    detail = f"HTTP {resp.status_code}: {resp.text[:160]}" if resp is not None else f"{type(e).__name__}: {str(e)[:160]}"
+    _weather_status.update(error_at=datetime.now(timezone.utc).isoformat(), error=detail)
+    _weather_pause["until"] = time.time() + (3600 if resp is not None and resp.status_code == 429 else 600)
+
+
+def _weather_ok() -> None:
+    _weather_status["ok_at"] = datetime.now(timezone.utc).isoformat()
 
 
 async def _zones_weather(client: "httpx.AsyncClient") -> list:
@@ -6863,14 +6953,23 @@ async def _zones_weather(client: "httpx.AsyncClient") -> list:
 @api.get("/beaches/weather")
 async def beaches_weather():
     """Weather at Trappeto for the beach compass, plus wind and waves for each zone of the provinces of
-    Palermo and Trapani. Asked to Open-Meteo at most every 10 minutes for all guests.
+    Palermo and Trapani. Asked to Open-Meteo at most once an hour for all guests; the last reading is kept
+    in the database too, so a restart of the server does not ask again.
     If Open-Meteo does not answer, the last reading (up to 3 hours old) is returned; never invented values."""
     now = time.time()
     async with _weather_lock:
-        if _weather_cache["data"] and now - _weather_cache["at"] < 600:
+        if not _weather_cache["data"]:
+            saved = await db.weather_cache.find_one({"_id": "zones"})
+            if saved and saved.get("data"):
+                _weather_cache.update(at=saved.get("at", 0.0), data=saved["data"])
+        if _weather_cache["data"] and now - _weather_cache["at"] < WEATHER_FRESH:
             return _weather_cache["data"]
+        if now < _weather_pause["until"]:
+            if _weather_cache["data"] and now - _weather_cache["at"] < WEATHER_STALE_MAX:
+                return _weather_cache["data"]
+            raise HTTPException(status_code=503, detail="Meteo non disponibile")
         try:
-            async with httpx.AsyncClient(timeout=8.0) as client:
+            async with httpx.AsyncClient(timeout=10.0) as client:
                 r = await client.get(_WEATHER_URL)
                 r.raise_for_status()
                 d = r.json()
@@ -6893,29 +6992,85 @@ async def beaches_weather():
                 "read_at": datetime.now(timezone.utc).isoformat(),
             }
             _weather_cache.update(at=now, data=data)
+            _weather_ok()
+            await db.weather_cache.update_one({"_id": "zones"}, {"$set": {"at": now, "data": data}}, upsert=True)
             return data
         except Exception as e:  # network, rate limit or unexpected answer
             logger.warning("Beach weather not available: %s", e)
-            if _weather_cache["data"] and now - _weather_cache["at"] < 3 * 3600:
+            _weather_failed(e)
+            if _weather_cache["data"] and now - _weather_cache["at"] < WEATHER_STALE_MAX:
                 return _weather_cache["data"]
             raise HTTPException(status_code=503, detail="Meteo non disponibile")
 
 
-_points_cache: dict = {}  # normalized points -> {"at": time, "data": list}
+@api.get("/beaches/weather/status")
+async def beaches_weather_status():
+    """When Open-Meteo last answered and the last error (no personal data): to check the beach weather."""
+    return {**_weather_status, "paused_until": datetime.fromtimestamp(_weather_pause["until"], timezone.utc).isoformat()
+            if _weather_pause["until"] > time.time() else None,
+            "zones_read_at": (_weather_cache.get("data") or {}).get("read_at"),
+            "points_known": len(_point_store)}
+
+
+# Wind and waves of each beach point: (lat, lng) -> {"at": time, "rec": {...}}; also saved in the database.
+_point_store: dict = {}
 _points_lock = asyncio.Lock()
+_points_loaded = False
 POINTS_MAX = 120
 # Provinces of Palermo and Trapani, with the Egadi islands (a little margin around).
 _PT_LAT = (37.4, 38.4)
 _PT_LNG = (11.8, 14.4)
 
 
+async def _fetch_points(points: list) -> dict:
+    """One request for wind and one for waves at all the given points -> {(lat, lng): rec}."""
+    lats = ",".join(str(p[0]) for p in points)
+    lngs = ",".join(str(p[1]) for p in points)
+    async with httpx.AsyncClient(timeout=12.0) as client:
+        r = await client.get(
+            f"https://api.open-meteo.com/v1/forecast?latitude={lats}&longitude={lngs}"
+            "&current=temperature_2m,wind_speed_10m,wind_direction_10m&timezone=Europe%2FRome&forecast_days=1"
+        )
+        r.raise_for_status()
+        winds = r.json()
+        winds = [winds] if isinstance(winds, dict) else winds
+        waves: list = []
+        try:
+            rw = await client.get(
+                f"https://marine-api.open-meteo.com/v1/marine?latitude={lats}&longitude={lngs}&current=wave_height"
+            )
+            rw.raise_for_status()
+            waves = rw.json()
+            waves = [waves] if isinstance(waves, dict) else waves
+        except Exception as e:  # waves are a plus
+            logger.warning("Beach wave heights not available: %s", e)
+    out = {}
+    read_at = datetime.now(timezone.utc).isoformat()
+    for i, (la, lo) in enumerate(points):
+        cur = (winds[i] if i < len(winds) else {}).get("current") or {}
+        wave = ((waves[i] if i < len(waves) else {}).get("current") or {}).get("wave_height")
+        wd = cur.get("wind_direction_10m")
+        out[(la, lo)] = {
+            "lat": la, "lng": lo,
+            "temp": round(cur["temperature_2m"]) if isinstance(cur.get("temperature_2m"), (int, float)) else None,
+            "wind_speed": round(cur["wind_speed_10m"]) if isinstance(cur.get("wind_speed_10m"), (int, float)) else None,
+            "wind_dir": wd if isinstance(wd, (int, float)) else None,
+            "wave_height": round(wave, 1) if isinstance(wave, (int, float)) else None,
+            "read_at": read_at,
+        }
+    return out
+
+
 @api.get("/beaches/weather/points")
 async def beaches_weather_points(pts: str = ""):
     """Wind and waves at each beach: pts = "lat,lng;lat,lng;..." (provinces of Palermo and Trapani only).
-    One request to Open-Meteo for all points, at most every 30 minutes for the same list of beaches
-    (each point counts as one call in Open-Meteo's free daily limit).
+    Each point is kept for one hour (in memory and in the database), so the list page and every beach page
+    share the same readings; only the points missing or older than one hour are asked to Open-Meteo, in one
+    request (each point counts as one call in Open-Meteo's free daily limit).
     Waves come from a coarser sea model (cells of a few km): nearby beaches can share the same value.
-    Missing values stay null (never invented)."""
+    If Open-Meteo does not answer, readings up to 3 hours old are used; otherwise 503 and the guest's browser
+    asks Open-Meteo directly. Missing values stay null (never invented)."""
+    global _points_loaded
     points: list = []
     for part in pts.split(";"):
         try:
@@ -6928,53 +7083,28 @@ async def beaches_weather_points(pts: str = ""):
             break
     if not points:
         raise HTTPException(status_code=400, detail="Nessun punto valido")
-    key = ";".join(f"{la},{lo}" for la, lo in points)
     now = time.time()
     async with _points_lock:
-        hit = _points_cache.get(key)
-        if hit and now - hit["at"] < 1800:
-            return hit["data"]
-        lats = ",".join(str(p[0]) for p in points)
-        lngs = ",".join(str(p[1]) for p in points)
-        try:
-            async with httpx.AsyncClient(timeout=10.0) as client:
-                r = await client.get(
-                    f"https://api.open-meteo.com/v1/forecast?latitude={lats}&longitude={lngs}"
-                    "&current=temperature_2m,wind_speed_10m,wind_direction_10m&timezone=Europe%2FRome&forecast_days=1"
-                )
-                r.raise_for_status()
-                winds = r.json()
-                winds = [winds] if isinstance(winds, dict) else winds
-                waves: list = []
-                try:
-                    rw = await client.get(
-                        f"https://marine-api.open-meteo.com/v1/marine?latitude={lats}&longitude={lngs}&current=wave_height"
-                    )
-                    rw.raise_for_status()
-                    waves = rw.json()
-                    waves = [waves] if isinstance(waves, dict) else waves
-                except Exception as e:  # waves are a plus
-                    logger.warning("Beach wave heights not available: %s", e)
-        except Exception as e:
-            logger.warning("Beach point weather not available: %s", e)
-            if hit and now - hit["at"] < 3 * 3600:
-                return hit["data"]
+        if not _points_loaded:
+            async for d in db.weather_cache.find({"_id": {"$regex": "^pt:"}}):
+                k = (d["rec"]["lat"], d["rec"]["lng"])
+                _point_store[k] = {"at": d.get("at", 0.0), "rec": d["rec"]}
+            _points_loaded = True
+        todo = [p for p in points if not (_point_store.get(p) and now - _point_store[p]["at"] < WEATHER_FRESH)]
+        if todo and now >= _weather_pause["until"]:
+            try:
+                fresh = await _fetch_points(todo)
+                _weather_ok()
+                for k, rec in fresh.items():
+                    _point_store[k] = {"at": now, "rec": rec}
+                    await db.weather_cache.update_one({"_id": f"pt:{k[0]},{k[1]}"}, {"$set": {"at": now, "rec": rec}}, upsert=True)
+            except Exception as e:
+                logger.warning("Beach point weather not available: %s", e)
+                _weather_failed(e)
+        data = [(_point_store.get(p) or {}).get("rec") for p in points
+                if _point_store.get(p) and now - _point_store[p]["at"] < WEATHER_STALE_MAX]
+        if not data:
             raise HTTPException(status_code=503, detail="Meteo non disponibile")
-        data = []
-        for i, (la, lo) in enumerate(points):
-            cur = (winds[i] if i < len(winds) else {}).get("current") or {}
-            wave = ((waves[i] if i < len(waves) else {}).get("current") or {}).get("wave_height")
-            wd = cur.get("wind_direction_10m")
-            data.append({
-                "lat": la, "lng": lo,
-                "temp": round(cur["temperature_2m"]) if isinstance(cur.get("temperature_2m"), (int, float)) else None,
-                "wind_speed": round(cur["wind_speed_10m"]) if isinstance(cur.get("wind_speed_10m"), (int, float)) else None,
-                "wind_dir": wd if isinstance(wd, (int, float)) else None,
-                "wave_height": round(wave, 1) if isinstance(wave, (int, float)) else None,
-            })
-        if len(_points_cache) > 20:
-            _points_cache.clear()
-        _points_cache[key] = {"at": now, "data": data}
         return data
 
 
