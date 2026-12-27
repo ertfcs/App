@@ -10761,8 +10761,8 @@
                         "name": "⛪ Chiesa di Mattia (da fuori)",
                         "attractionId": "bud-17",
                         "startTime": "15:23",
-                        "durationMin": 10,
-                        "time": "15:23 - 15:33",
+                        "durationMin": 7,
+                        "time": "15:23 - 15:30",
                         "notes": "Solo da fuori: tetto di maioliche colorate e piazza della Santissima Trinità. L'interno è a pagamento.",
                         "transitFromPrev": "15:15 ➔ 15:23 • 🚶 8 min a piedi",
                         "travelMinFromPrev": 8,
@@ -10772,24 +10772,37 @@
                         "id": "v3-27-7",
                         "name": "🏰 Bastione dei Pescatori",
                         "attractionId": "bud-3",
-                        "startTime": "15:34",
-                        "durationMin": 26,
-                        "time": "15:34 - 16:00",
-                        "notes": "Al tramonto (verso le 16:00): terrazze tutte gratis in questi giorni. Il Palazzo Reale oggi si salta: si può vedere da fuori il 28 mattina, uscendo un po' prima.",
-                        "transitFromPrev": "15:33 ➔ 15:34 • 🚶 1 min a piedi",
+                        "startTime": "15:31",
+                        "durationMin": 14,
+                        "time": "15:31 - 15:45",
+                        "notes": "Terrazze tutte gratis in questi giorni. Breve: alle 15:45 si riparte verso il Palazzo Reale.",
+                        "transitFromPrev": "15:30 ➔ 15:31 • 🚶 1 min a piedi",
                         "travelMinFromPrev": 1,
+                        "isTransit": false
+                },
+                {
+                        "id": "v3-27-8",
+                        "name": "👑 Palazzo Reale: terrazza e cortili (da fuori)",
+                        "attractionId": "bud-19",
+                        "mapQuery": "Buda Castle, Szent György tér 2, 1014 Budapest, Hungary",
+                        "startTime": "15:59",
+                        "durationMin": 11,
+                        "time": "15:59 - 16:10",
+                        "notes": "Da fuori: terrazza con vista su Danubio, Ponte delle Catene e Pest; statua del Turul. Dentro non vale la pena: gli interni reali originali sono stati quasi tutti distrutti nella Seconda guerra mondiale e il palazzo è stato ricostruito con interni moderni (oggi ospita Galleria Nazionale e Museo di Storia). Tramonto verso le 16:00: la luce migliore sul Danubio.",
+                        "transitFromPrev": "15:45 ➔ 15:59 • 🚶 14 min a piedi",
+                        "travelMinFromPrev": 14,
                         "isTransit": false
                 },
                 {
                         "id": "v3-27-9",
                         "name": "🚢 Crociera serale sul Danubio da Vigadó tér 5, ore 17:00 (50 min)",
                         "attractionId": "bud-7",
-                        "startTime": "16:35",
-                        "durationMin": 75,
-                        "time": "16:35 - 17:50",
+                        "startTime": "16:32",
+                        "durationMin": 78,
+                        "time": "16:32 - 17:50",
                         "notes": "✅ Prenotata con GetYourGuide (Mahart Cruises), 27/12 alle 17:00, 50 min. Punto d'incontro: Vigadó tér, molo 5, il piccolo edificio giallo sul pontile. Presentarsi alle 16:40 (20 min prima): arrivo previsto alle 16:27. Niente biglietteria: si mostra il QR code dall'app GetYourGuide all'imbarco. Posti liberi, chi arriva prima sceglie (ponte panoramico all'aperto o sala riscaldata sotto). Incluso un bicchiere di prosecco o succo d'arancia. Audioguida in italiano sul telefono (QR a bordo o mahart.info): portare auricolari e telefono carico, e vestiti caldi. Si torna allo stesso molo alle 17:50. Disdetta gratuita fino alle 17:00 del 26/12.",
-                        "transitFromPrev": "16:00 ➔ 16:35 • 🚶 circa 30 min a piedi: discesa dal Castello, Ponte delle Catene, Vigadó tér (in alternativa Bolt)",
-                        "travelMinFromPrev": 35,
+                        "transitFromPrev": "16:10 ➔ 16:32 • 🚶 22 min • Discesa dal Castello e Ponte delle Catene",
+                        "travelMinFromPrev": 22,
                         "booking": {
                                 "status": "done",
                                 "title": "Crociera delle 17:00",
@@ -12097,6 +12110,18 @@
                 saveState();
             } catch (e) {
                 console.warn('Errore aggiornamento itinerario v43:', e);
+            }
+        }
+
+        const ITINERARY_V44_KEY = 'tour_natale_2026_itinerary_v44';
+        function applyItineraryV44Once() {
+            try {
+                if (localStorage.getItem(ITINERARY_V44_KEY) === '1') return;
+                state.itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+                localStorage.setItem(ITINERARY_V44_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento itinerario v44:', e);
             }
         }
 
@@ -14105,6 +14130,7 @@
                 applyItineraryV41Once();
                 applyItineraryV42Once();
                 applyItineraryV43Once();
+                applyItineraryV44Once();
                 applyLogisticsV2Once();
                 applyOutboundTimesOnce();
                 applyReturnTimesOnce();
