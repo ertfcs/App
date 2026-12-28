@@ -10984,26 +10984,43 @@
                         "name": "🗿 Piazza degli Eroi, mercatino Varázsliget e Castello di Vajdahunyad",
                         "attractionId": "bud-10",
                         "startTime": "16:45",
-                        "durationMin": 55,
-                        "time": "16:45 - 17:40",
-                        "notes": "Monumento del Millennio, poi nel parco del Városliget il mercatino di Natale Varázsliget (aperto dal 4/12 al 1/1) con le giostre luminose davanti al Castello di Vajdahunyad, già tutto illuminato. Accanto la pista di pattinaggio: il lunedì apre alle 17:00 (facoltativo, ingresso circa €8,90 + pattini circa €8,90).",
+                        "durationMin": 27,
+                        "time": "16:45 - 17:12",
+                        "notes": "Monumento del Millennio, poi nel parco del Városliget il mercatino di Natale Varázsliget con le giostre luminose davanti al Castello di Vajdahunyad.",
                         "transitFromPrev": "16:30 ➔ 16:45 • 🚶 1 min a piedi + 🚇 M1 (direzione Mexikói út) 8 fermate",
                         "travelMinFromPrev": 15,
+                        "isTransit": false
+                },
+                {
+                        "id": "v3-28-ice",
+                        "name": "⛸️ Pista di pattinaggio del Városliget (facoltativa)",
+                        "mapQuery": "Városligeti Műjégpálya, Olof Palme sétány 5, 1146 Budapest, Hungary",
+                        "startTime": "17:15",
+                        "durationMin": 45,
+                        "time": "17:15 - 18:00",
+                        "notes": "La grande pista all'aperto davanti al Castello di Vajdahunyad, tutta illuminata. Il lunedì apre alle 17:00. Ingresso circa €8,90 e noleggio pattini circa €8,90 a persona, alla cassa (carta, in fiorini). Chi non pattina può guardare dalla terrazza o restare al mercatino accanto.",
+                        "transitFromPrev": "17:12 ➔ 17:15 • 🚶 3 min a piedi",
+                        "travelMinFromPrev": 3,
+                        "booking": {
+                                "status": "onsite",
+                                "title": "Ingresso e pattini",
+                                "slot": "alla cassa"
+                        },
                         "isTransit": false
                 },
                 {
                         "id": "v3-28-12",
                         "name": "☕ New York Café (Erzsébet körút 9–11)",
                         "attractionId": "bud-13",
-                        "startTime": "18:15",
-                        "durationMin": 85,
-                        "time": "18:15 - 19:40",
-                        "notes": "Caffè e dolce come merenda dopo lo shopping, tra stucchi dorati e lampadari. ⚠️ Prenotare subito il tavolo per 6 alle 18:15 sul sito newyorkcafe.hu: consigliano 2–3 settimane di anticipo. Arrivo 18:06: 9 min di margine.",
-                        "transitFromPrev": "17:40 ➔ 18:05 • 🚶 5 min a piedi + 🚇 M1 (direzione Vörösmarty tér) 5 fermate + 🚋 Tram 4 o 6 2 fermate + 🚶 2 min a piedi",
+                        "startTime": "18:25",
+                        "durationMin": 75,
+                        "time": "18:25 - 19:40",
+                        "notes": "Caffè e dolce come merenda dopo lo shopping, tra stucchi dorati e lampadari. ⚠️ Prenotare subito il tavolo per 6 alle 18:25 sul sito newyorkcafe.hu: consigliano 2–3 settimane di anticipo. Arrivo verso le 18:25 dopo la pista.",
+                        "transitFromPrev": "18:00 ➔ 18:25 • 🚶 5 min a piedi + 🚇 M1 (direzione Vörösmarty tér) 5 fermate + 🚋 Tram 4 o 6 2 fermate + 🚶 2 min a piedi",
                         "travelMinFromPrev": 25,
                         "booking": {
                                 "status": "todo",
-                                "slot": "18:15"
+                                "slot": "18:25"
                         },
                         "isTransit": false
                 },
@@ -12158,6 +12175,18 @@
                 saveState();
             } catch (e) {
                 console.warn('Errore aggiornamento itinerario v46:', e);
+            }
+        }
+
+        const ITINERARY_V47_KEY = 'tour_natale_2026_itinerary_v47';
+        function applyItineraryV47Once() {
+            try {
+                if (localStorage.getItem(ITINERARY_V47_KEY) === '1') return;
+                state.itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+                localStorage.setItem(ITINERARY_V47_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento itinerario v47:', e);
             }
         }
 
@@ -14169,6 +14198,7 @@
                 applyItineraryV44Once();
                 applyItineraryV45Once();
                 applyItineraryV46Once();
+                applyItineraryV47Once();
                 applyLogisticsV2Once();
                 applyOutboundTimesOnce();
                 applyReturnTimesOnce();
