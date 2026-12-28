@@ -10956,15 +10956,27 @@
                         "isTransit": false
                 },
                 {
+                        "id": "v3-28-fm",
+                        "name": "🥐 Füge & Mangó Free Bakery (forno senza glutine)",
+                        "mapQuery": "Füge & Mangó Free Bakery, Vitkovics Mihály utca 7, 1052 Budapest, Hungary",
+                        "startTime": "15:57",
+                        "durationMin": 15,
+                        "time": "15:57 - 16:12",
+                        "notes": "Forno tutto senza glutine (aperto fino alle 18:00): dolci, pane e beigli di Natale. Chi è intollerante può prendere tutto. Idea: un beigli o del pane per la colazione di domani.",
+                        "transitFromPrev": "15:45 ➔ 15:57 • 🚶 12 min a piedi lungo Váci utca fino a Ferenciek tere, poi a destra in Vitkovics Mihály utca",
+                        "travelMinFromPrev": 12,
+                        "isTransit": false
+                },
+                {
                         "id": "v3-28-10",
                         "name": "🛍️ Váci utca e Vörösmarty tér: negozi e sosta al caldo",
                         "mapQuery": "Váci utca, 1052 Budapest, Hungary",
-                        "startTime": "16:05",
-                        "durationMin": 25,
-                        "time": "16:05 - 16:30",
-                        "notes": "Shopping in Váci utca e in Deák Ferenc utca, poi il mercatino di Natale di Vörösmarty tér.",
-                        "transitFromPrev": "15:45 ➔ 16:05 • 🚶 20 min • Passeggiata in Váci utca",
-                        "travelMinFromPrev": 20,
+                        "startTime": "16:18",
+                        "durationMin": 12,
+                        "time": "16:18 - 16:30",
+                        "notes": "Ultimo tratto di Váci utca e il mercatino di Natale di Vörösmarty tér, poi metro M1 dalla piazza.",
+                        "transitFromPrev": "16:12 ➔ 16:18 • 🚶 6 min a piedi",
+                        "travelMinFromPrev": 6,
                         "isTransit": false
                 },
                 {
@@ -12134,6 +12146,18 @@
                 saveState();
             } catch (e) {
                 console.warn('Errore aggiornamento itinerario v45:', e);
+            }
+        }
+
+        const ITINERARY_V46_KEY = 'tour_natale_2026_itinerary_v46';
+        function applyItineraryV46Once() {
+            try {
+                if (localStorage.getItem(ITINERARY_V46_KEY) === '1') return;
+                state.itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+                localStorage.setItem(ITINERARY_V46_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento itinerario v46:', e);
             }
         }
 
@@ -14144,6 +14168,7 @@
                 applyItineraryV43Once();
                 applyItineraryV44Once();
                 applyItineraryV45Once();
+                applyItineraryV46Once();
                 applyLogisticsV2Once();
                 applyOutboundTimesOnce();
                 applyReturnTimesOnce();
