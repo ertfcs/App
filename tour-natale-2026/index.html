@@ -11026,18 +11026,14 @@
                 },
                 {
                         "id": "v3-28-13",
-                        "name": "🍽️ Cena: Bohémtanya Gluténmentes Vendéglő (Paulay Ede utca 6)",
-                        "mapQuery": "Bohémtanya, Paulay Ede utca 6, 1061 Budapest, Hungary",
-                        "startTime": "20:00",
-                        "durationMin": 75,
-                        "time": "20:00 - 21:15",
-                        "notes": "✅ Prenotato lun 28/12 alle 20:00 per 6 persone. Cucina ungherese tradizionale tutta senza glutine e senza lattosio (anche la birra): la persona intollerante può ordinare tutto. Da provare: gulyás, paprikás di pollo, Somlói galuska.",
-                        "transitFromPrev": "19:40 ➔ 19:56 • 🚶 4 min a piedi + 🚇 M2 (direzione Déli pályaudvar) 2 fermate + 🚶 7 min a piedi",
-                        "travelMinFromPrev": 16,
-                        "booking": {
-                                "status": "done",
-                                "slot": "20:00, 6 persone"
-                        },
+                        "name": "🎄 Cena al mercatino di Natale di Vörösmarty tér",
+                        "mapQuery": "Vörösmarty tér, 1051 Budapest, Hungary",
+                        "startTime": "19:55",
+                        "durationMin": 80,
+                        "time": "19:55 - 21:15",
+                        "notes": "Cena in piedi ai banchetti del mercatino di ieri sera, con vin brulé (forralt bor). Per la persona intollerante: salsicce e carne alla griglia SENZA pane, stinco, cavolo ripieno (töltött káposzta) da chiedere; evitare lángos, kürtőskalács, panini e tutto ciò che è impanato. Frase: \"Gluténérzékeny vagyok. Ez gluténmentes?\". ⚠️ Ricordarsi di disdire il Bohémtanya (era prenotato alle 20:00 per 6).",
+                        "transitFromPrev": "19:40 ➔ 19:55 • 🚶 3 min a piedi + 🚇 M2 (direzione Déli pályaudvar) 2 fermate fino a Deák Ferenc tér + 🚶 4 min a piedi",
+                        "travelMinFromPrev": 15,
                         "isTransit": false
                 }
         ]
@@ -12187,6 +12183,18 @@
                 saveState();
             } catch (e) {
                 console.warn('Errore aggiornamento itinerario v47:', e);
+            }
+        }
+
+        const ITINERARY_V48_KEY = 'tour_natale_2026_itinerary_v48';
+        function applyItineraryV48Once() {
+            try {
+                if (localStorage.getItem(ITINERARY_V48_KEY) === '1') return;
+                state.itinerary = JSON.parse(JSON.stringify(DEFAULT_ITINERARY));
+                localStorage.setItem(ITINERARY_V48_KEY, '1');
+                saveState();
+            } catch (e) {
+                console.warn('Errore aggiornamento itinerario v48:', e);
             }
         }
 
@@ -14199,6 +14207,7 @@
                 applyItineraryV45Once();
                 applyItineraryV46Once();
                 applyItineraryV47Once();
+                applyItineraryV48Once();
                 applyLogisticsV2Once();
                 applyOutboundTimesOnce();
                 applyReturnTimesOnce();
