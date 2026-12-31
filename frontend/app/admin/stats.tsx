@@ -40,6 +40,16 @@ export default function AdminStats() {
   ];
 
   const daily: { day: string; count: number }[] = st?.daily_visits ?? [];
+  const soc = st?.social;
+  const CH_LABEL: Record<string, string> = {
+    instagram: "Instagram", tiktok: "TikTok", facebook: "Facebook", google: "Google", booking: "Booking.com",
+    whatsapp: "WhatsApp", altro_sito: "Altri siti", diretto: "Diretto / link senza provenienza",
+    passaparola: "Passaparola", altro: "Altro",
+  };
+  const rows: { k: string; v: number; r: number }[] = soc
+    ? Object.keys(soc.visits).map((k) => ({ k, v: soc.visits[k] ?? 0, r: soc.requests_by_channel?.[k] ?? 0 })).filter((x) => x.v || x.r).sort((a, b) => b.v - a.v)
+    : [];
+  const found: [string, number][] = soc ? (Object.entries(soc.requests_found_via ?? {}) as [string, number][]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]) : [];
   const maxDay = Math.max(1, ...daily.map((d) => d.count));
 
   return (
@@ -83,6 +93,33 @@ export default function AdminStats() {
               </View>
             </Card>
 
+            <SectionTitle kicker="Ultimi 30 giorni" title="Da dove arrivano le persone" />
+            <Card style={{ marginBottom: spacing.lg, gap: 6 }} testID="stats-social">
+              {rows.length === 0 ? (
+                <Text style={s.emptyTxt}>Ancora nessun dato: la provenienza si registra dalle visite di oggi in poi.</Text>
+              ) : (
+                <>
+                  <View style={s.socRow}>
+                    <Text style={[s.socName, s.socHead]}>Provenienza</Text>
+                    <Text style={[s.socNum, s.socHead]}>Visite</Text>
+                    <Text style={[s.socNum, s.socHead]}>Richieste</Text>
+                  </View>
+                  {rows.map((x) => (
+                    <View key={x.k} style={s.socRow}>
+                      <Text style={s.socName}>{CH_LABEL[x.k] ?? x.k}</Text>
+                      <Text style={s.socNum}>{x.v}</Text>
+                      <Text style={s.socNum}>{x.r}</Text>
+                    </View>
+                  ))}
+                </>
+              )}
+              {found.length ? (
+                <Text style={s.chartHint}>
+                  «Come ci hai conosciuto?»: {found.map(([k, n]) => `${CH_LABEL[k] ?? k} ${n}`).join(" · ")}
+                </Text>
+              ) : null}
+            </Card>
+
             <SectionTitle title="Visite (ultimi 30 giorni)" />
             <Card>
               {daily.length === 0 ? (
@@ -123,5 +160,9 @@ const useStyles = makeStyles((c) => ({
   barCol: { flex: 1, justifyContent: "flex-end", alignItems: "center" },
   bar: { width: "70%", borderRadius: 3, minHeight: 4 },
   chartHint: { color: c.muted, fontSize: 11, fontFamily: fonts.body, marginTop: spacing.sm, textAlign: "center" },
+  socRow: { flexDirection: "row", alignItems: "center", paddingVertical: 2 },
+  socName: { flex: 1, color: c.onSurface, fontSize: 14, fontFamily: fonts.body },
+  socNum: { width: 72, textAlign: "right", color: c.onSurface, fontSize: 14, fontFamily: fonts.body },
+  socHead: { color: c.muted, fontSize: 12 },
   emptyTxt: { color: c.muted, fontSize: 14, fontFamily: fonts.body, textAlign: "center", paddingVertical: spacing.md },
 }));

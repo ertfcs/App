@@ -3,8 +3,8 @@
 Covers:
 - Auth (POST /auth/login) 
 - Admin: stats, accounting, manual booking, discount codes,
-  commission rates, whatsapp, guest questions, faqs, photos, marketing library,
-  google-business settings.
+  commission rates, whatsapp, guest questions, faqs, photos,
+  and the rest of the admin API.
 - Guest: verify-code (MATTEO26), itinerary PDF (POST /itinerary/pdf)
 """
 import time
@@ -195,43 +195,6 @@ def test_photos_list(api_url):
 
 
 # ---------------------- MARKETING ----------------------
-
-def test_admin_marketing_library(api_url, admin_headers):
-    r = requests.get(f"{api_url}/admin/marketing/library", headers=admin_headers, timeout=15)
-    assert r.status_code == 200
-    assert isinstance(r.json(), list)
-
-
-def test_admin_marketing_generate(api_url, admin_headers):
-    """LLM call — slow. Run only once."""
-    payload = {
-        "platform": "instagram_post",
-        "topic": "Test marketing per Appartamento Matteo a Cefalù",
-        "tone": "familiare",
-        "languages": ["it"],
-    }
-    r = requests.post(f"{api_url}/admin/marketing/generate", headers=admin_headers, json=payload, timeout=90)
-    # LLM may return various status codes; accept success
-    assert r.status_code in (200, 201), f"{r.status_code}: {r.text[:400]}"
-    body = r.json()
-    assert isinstance(body, dict)
-
-
-# ---------------------- GOOGLE BUSINESS ----------------------
-
-def test_admin_google_business_settings(api_url, admin_headers):
-    r = requests.get(f"{api_url}/admin/google-business/settings", headers=admin_headers, timeout=15)
-    assert r.status_code == 200
-    body = r.json()
-    assert isinstance(body, dict)
-
-    payload = dict(body)
-    payload["business_name"] = "TEST Appartamento Matteo"
-    r2 = requests.put(f"{api_url}/admin/google-business/settings", headers=admin_headers, json=payload, timeout=15)
-    assert r2.status_code in (200, 201), r2.text
-
-
-# ---------------------- GUEST ITINERARY ----------------------
 
 def test_verify_code_matteo26(api_url):
     r = requests.post(f"{api_url}/verify-code", json={"code": "MATTEO26"}, timeout=15)

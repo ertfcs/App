@@ -46,6 +46,8 @@
     "email_placeholder": "Correo electrónico",
     "phone_placeholder": "Teléfono (obligatorio)",
     "message_placeholder": "Notas (opcional)",
+    "found_via_q": "¿Cómo nos conociste? (opcional)",
+    "found_via": {"instagram": "Instagram", "tiktok": "TikTok", "facebook": "Facebook", "google": "Google", "booking": "Booking.com", "passaparola": "Boca a boca", "altro": "Otro"},
     "submit": "Enviar solicitud de reserva",
     "sending": "Enviando…",
     "toast_select_dates": "Selecciona las fechas en el calendario",

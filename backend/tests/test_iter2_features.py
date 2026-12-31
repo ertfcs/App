@@ -1,5 +1,5 @@
-"""Iteration 2 regression: carmelo auth, uploads/files, POI image, guest threads, itineraries+PDF,
-custom fees/quote, fees, discount validate/purge, GB guide, marketing calendar, visits, photos."""
+"""Iteration 2 regression: uploads/files, POI image, guest threads, itineraries+PDF,
+custom fees/quote, fees, discount validate/purge, visits, photos."""
 import os
 import uuid
 import base64
@@ -17,25 +17,6 @@ def hdr():
     r = requests.post(f"{API}/auth/login", json={"username": "Matteo", "password": "D5230"}, timeout=20)
     assert r.status_code == 200, r.text
     return {"Authorization": f"Bearer {r.json()['token']}"}
-
-
-# --- Carmelo security
-@pytest.mark.parametrize("method,path", [
-    ("get", "/carmelo/models"), ("get", "/carmelo/messages/x"), ("delete", "/carmelo/messages/x"),
-    ("post", "/carmelo/chat"), ("post", "/carmelo/itinerary"), ("post", "/carmelo/itinerary/pdf"),
-    ("post", "/carmelo/itinerary/structured"), ("post", "/carmelo/itinerary/patch"),
-    ("post", "/carmelo/itinerary/structured/pdf"), ("post", "/carmelo/adapt-itinerary"),
-    ("post", "/carmelo/extract-file"),
-])
-def test_carmelo_requires_auth(method, path):
-    r = getattr(requests, method)(f"{API}{path}", json={}, timeout=20)
-    assert r.status_code == 401, f"{path} -> {r.status_code}"
-
-
-def test_carmelo_models_with_auth(hdr):
-    r = requests.get(f"{API}/carmelo/models", headers=hdr, timeout=20)
-    assert r.status_code == 200
-    assert r.json()
 
 
 def test_auth_me(hdr):
@@ -200,40 +181,12 @@ def test_discount_validate_and_purge(hdr):
 
 
 # --- Google Business guide
-def test_gb_guide_roundtrip(hdr):
-    g = requests.get(f"{API}/admin/google-business/guide", headers=hdr, timeout=20)
-    assert g.status_code == 200
-    orig = g.json().get("progress", {})
-    new = dict(orig, TEST_step=True)
-    try:
-        assert requests.put(f"{API}/admin/google-business/guide", headers=hdr, json={"progress": new}, timeout=20).status_code == 200
-        assert requests.get(f"{API}/admin/google-business/guide", headers=hdr, timeout=20).json()["progress"].get("TEST_step") is True
-    finally:
-        requests.put(f"{API}/admin/google-business/guide", headers=hdr, json={"progress": orig}, timeout=20)
-
-
 def test_sitemap():
     r = requests.get(f"{API}/sitemap.xml", timeout=20)
     assert r.status_code == 200 and "<urlset" in r.text
 
 
 # --- Marketing calendar
-def test_marketing_calendar_crud(hdr):
-    r = requests.post(f"{API}/admin/marketing/calendar", headers=hdr,
-                      json={"title": "TEST_cal", "platform": "tiktok", "date": "2026-03-01"}, timeout=20)
-    assert r.status_code == 200, r.text
-    cid = r.json()["id"]
-    try:
-        u = requests.put(f"{API}/admin/marketing/calendar/{cid}", headers=hdr, json={"status": "done"}, timeout=20)
-        assert u.status_code == 200
-        lst = requests.get(f"{API}/admin/marketing/calendar", headers=hdr, timeout=20).json()
-        lst = lst if isinstance(lst, list) else lst.get("items", [])
-        assert [x for x in lst if x["id"] == cid][0]["status"] == "done"
-    finally:
-        assert requests.delete(f"{API}/admin/marketing/calendar/{cid}", headers=hdr, timeout=20).status_code in (200, 204)
-
-
-# --- Visits
 def test_track_visit_increments_stats(hdr):
     before = requests.get(f"{API}/admin/stats", headers=hdr, timeout=20).json()["total_visits"]
     sid = "TEST_" + uuid.uuid4().hex

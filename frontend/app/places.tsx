@@ -34,8 +34,8 @@ export default function PlacesScreen() {
   const [q, setQ] = useState("");
   const [level, setLevel] = useState("all"); // host only: show only the must-see places
   const { unlocked } = useGuestAccess();
-  const { token, role } = useAuth();
-  const isHost = !!token && role === "admin";
+  const { token } = useAuth();
+  const isHost = !!token;
   const levelChips = [
     { key: "all", label: "Tutti" },
     { key: "must", label: "⭐ Imperdibili" },

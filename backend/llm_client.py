@@ -155,3 +155,40 @@ class LlmChat:
 
     async def send_message_multimodal_response(self, msg: UserMessage):
         raise ChatError("La generazione di immagini AI non è disponibile (l'app usa solo Claude).")
+
+
+async def send_text(chat: "LlmChat", text: str, images: Optional[List[str]] = None) -> str:
+    """Send one message and return the whole answer. `images`: optional base64 strings (data URL or raw)."""
+    kwargs: Dict[str, Any] = {"text": text}
+    if images:
+        contents = [ImageContent(b.split(",", 1)[1] if b.startswith("data:") else b) for b in images if b]
+        if contents:
+            kwargs["file_contents"] = contents
+    resp = await chat.send_message(UserMessage(**kwargs))
+    return resp if isinstance(resp, str) else str(resp)
+
+
+def extract_json(text: str) -> Optional[dict]:
+    """The JSON object in an answer that may wrap it in ```json fences or extra words."""
+    import json
+    import re
+
+    if not text:
+        return None
+    text = text.strip()
+    if "```" in text:
+        start = text.find("```")
+        nl = text.find("\n", start)
+        if nl > 0:
+            end = text.find("```", nl)
+            if end > 0:
+                text = text[nl + 1:end].strip()
+    first, last = text.find("{"), text.rfind("}")
+    if first >= 0 and last > first:
+        candidate = text[first:last + 1]
+        for c in (candidate, re.sub(r",(\s*[}\]])", r"\1", candidate)):
+            try:
+                return json.loads(c)
+            except Exception:
+                pass
+    return None

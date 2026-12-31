@@ -17,6 +17,9 @@ import { euro, nightsBetween } from "@/src/lib/format";
 import { useAvailability, useProperty } from "@/src/lib/queries";
 import { DateRangeCalendar, DateRange, RangeHint } from "@/src/components/CalendarLazy";
 import { useLayout } from "@/src/lib/layout";
+import { firstChannel } from "@/src/lib/visits";
+
+const FOUND_VIA = ["instagram", "tiktok", "facebook", "google", "booking", "passaparola", "altro"];
 
 export default function BookingScreen() {
   const layout = useLayout();
@@ -34,6 +37,7 @@ export default function BookingScreen() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
+  const [foundVia, setFoundVia] = useState("");
   const [submitting, setSubmitting] = useState(false);
   // After sending: the request is saved; last step is the guest's own WhatsApp message to the host.
   const [sent, setSent] = useState<null | { text: string }>(null);
@@ -107,6 +111,8 @@ export default function BookingScreen() {
         extras: { ac },
         discount_code: discount || null,
         message: message || null,
+        found_via: foundVia || null,
+        channel: await firstChannel(),
       });
       const b = res.data || {};
       const bq = b.quote || {};
@@ -294,6 +300,20 @@ export default function BookingScreen() {
           <Field value={email} onChangeText={setEmail} placeholder={t("booking.email_placeholder")} icon="email-outline" keyboardType="email-address" autoCapitalize="none" testID="guest-email" />
           <Field value={phone} onChangeText={setPhone} placeholder={t("booking.phone_placeholder")} icon="phone-outline" keyboardType="phone-pad" testID="guest-phone" />
           <Field value={message} onChangeText={setMessage} placeholder={t("booking.message_placeholder")} icon="message-text-outline" multiline testID="guest-message" />
+          <Text style={s.foundQ}>{t("booking.found_via_q")}</Text>
+          <View style={s.foundRow} testID="found-via">
+            {FOUND_VIA.map((k) => (
+              <Pressable
+                key={k}
+                onPress={() => setFoundVia(foundVia === k ? "" : k)}
+                style={[s.foundChip, foundVia === k && s.foundChipOn]}
+                accessibilityRole="radio"
+                accessibilityState={{ checked: foundVia === k }}
+              >
+                <Text style={[s.foundTxt, foundVia === k && s.foundTxtOn]}>{t(`booking.found_via.${k}`)}</Text>
+              </Pressable>
+            ))}
+          </View>
         </View>
         </View>
         </View>
@@ -341,6 +361,12 @@ function QuoteRow({ label, value, highlight }: { label: string; value: string; h
 }
 
 const useStyles = makeStyles((c) => ({
+  foundQ: { fontFamily: fonts.body, fontSize: 14, color: c.onSurfaceSecondary, marginTop: spacing.xs },
+  foundRow: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
+  foundChip: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: radius.pill, borderWidth: 1, borderColor: c.border, backgroundColor: c.surfaceSecondary },
+  foundChipOn: { backgroundColor: c.brandPrimary, borderColor: c.brandPrimary },
+  foundTxt: { fontFamily: fonts.body, fontSize: 13, color: c.onSurface },
+  foundTxtOn: { color: c.onBrand },
   datesCard: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
   datesLabel: { color: c.muted, fontSize: 12, fontWeight: "700", letterSpacing: 0.6, textTransform: "uppercase", fontFamily: fonts.body },
   datesValue: { color: c.onSurface, fontSize: 16, fontFamily: fonts.heading, marginTop: 2 },

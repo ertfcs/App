@@ -52,38 +52,3 @@ api.interceptors.request.use(async (cfg) => {
   }
   return cfg;
 });
-
-// SSE streaming helper for Carmelo endpoints. React Native fetch buffers the
-// whole streamed body then resolves; we parse the accumulated `data:` events.
-export async function streamCarmelo(
-  path: string,
-  body: unknown,
-  onDelta: (chunk: string, full: string) => void,
-): Promise<string> {
-  const token = await storage.secureGet<string>(TOKEN_KEY, "");
-  const res = await fetch(`${API_BASE}${path}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-    body: JSON.stringify(body),
-  });
-  if (!res.ok) throw new Error(res.status === 401 ? "Accesso admin richiesto" : `Errore ${res.status}`);
-  const text = await res.text();
-  let full = "";
-  for (const line of text.split("\n")) {
-    const trimmed = line.trim();
-    if (!trimmed.startsWith("data:")) continue;
-    const raw = trimmed.slice(5).trim();
-    if (!raw) continue;
-    try {
-      const parsed = JSON.parse(raw);
-      const chunk = parsed?.data ?? "";
-      if (chunk) {
-        full += chunk;
-        onDelta(chunk, full);
-      }
-    } catch {
-      // ignore non-json keepalive lines
-    }
-  }
-  return full;
-}
