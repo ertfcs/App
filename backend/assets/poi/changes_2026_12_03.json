@@ -1,0 +1,30 @@
+{
+ "date": "2026-12-03",
+ "rename": {
+  "Capo Gallo - Cala Rossa": {
+   "new": "Riserva di Capo Gallo e Cala Rossa",
+   "lat": 38.22,
+   "lng": 13.287,
+   "category": "nature",
+   "old": {
+    "description": "Calette rocciose nella riserva di Capo Gallo, tra Mondello e Sferracavallo, con acqua limpidissima. Ideale per snorkeling.",
+    "hours": "Sempre accessibile",
+    "price": "Gratis",
+    "duration": "Mezza giornata",
+    "how_to": "🚗 In auto da Trappeto circa 40 min (circa 40 km)",
+    "notes": "Accesso su scogli: scarpette consigliate; poca ombra.",
+    "maps_query": "Capo Gallo - Cala Rossa, Palermo, Sicilia",
+    "to_verify": [
+     "how_to"
+    ],
+    "must_see": false
+   },
+   "old_default": "Cale rocciose nella riserva di Capo Gallo."
+  }
+ },
+ "remove": [
+  "Riserva di Capo Gallo",
+  "Antico Mercato del Borgo Vecchio",
+  "Quartiere della Kalsa (Piazza Magione)"
+ ]
+}

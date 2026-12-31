@@ -1,0 +1,206 @@
+{
+ "date": "2026-12-11",
+ "note": "Towns checked with Matteo (December 2026): important borghi under their own name (Mondello, Scopello, Aspra, Levanzo, Marettimo, Ficuzza; search by comune still finds them), full comune names, places on a border list both comuni. The Zingaro reserve lists both entrances (Scopello and San Vito Lo Capo). Cala Bianca is outside the Zingaro reserve, between Castellammare del Golfo and Guidaloca: renamed, moved to its real place and given its own beach card.",
+ "update": {
+  "Riserva dello Zingaro": {
+   "old": {
+    "how_to": "🚗 In auto da Trappeto circa 45 min (circa 35 km). 🥾 Dall'ingresso sud (Scopello) si prosegue solo a piedi",
+    "maps_query": "Riserva dello Zingaro, San Vito Lo Capo, Sicilia"
+   },
+   "set": {
+    "town": [
+     "San Vito Lo Capo",
+     "Scopello / San Vito Lo Capo"
+    ]
+   }
+  },
+  "Mondello": {
+   "set": {
+    "town": [
+     "Palermo",
+     "Mondello"
+    ]
+   }
+  },
+  "La Playa": {
+   "set": {
+    "town": [
+     "Castellammare",
+     "Castellammare del Golfo"
+    ]
+   }
+  },
+  "Cala Petrolo": {
+   "set": {
+    "town": [
+     "Castellammare",
+     "Castellammare del Golfo"
+    ]
+   }
+  },
+  "Campofelice di Roccella": {
+   "set": {
+    "town": [
+     "Campofelice",
+     "Campofelice di Roccella"
+    ]
+   }
+  },
+  "Faraglioni di Scopello": {
+   "set": {
+    "town": [
+     "Castellammare del Golfo",
+     "Scopello"
+    ]
+   }
+  },
+  "Spiaggia di Aspra": {
+   "set": {
+    "town": [
+     "Bagheria",
+     "Aspra"
+    ]
+   }
+  },
+  "Isole Egadi - Levanzo": {
+   "set": {
+    "town": [
+     "Favignana",
+     "Levanzo"
+    ]
+   }
+  },
+  "Grotta del Genovese (Levanzo)": {
+   "set": {
+    "town": [
+     "Favignana",
+     "Levanzo"
+    ]
+   }
+  },
+  "Marettimo (Isole Egadi)": {
+   "set": {
+    "town": [
+     "Favignana",
+     "Marettimo"
+    ]
+   }
+  },
+  "Riserva Foce del Belice": {
+   "set": {
+    "town": [
+     "Menfi",
+     "Castelvetrano / Menfi"
+    ]
+   }
+  },
+  "Saline e Mulini di Trapani": {
+   "set": {
+    "town": [
+     "Trapani",
+     "Trapani / Paceco"
+    ]
+   }
+  },
+  "Real Casina di Caccia e Bosco della Ficuzza": {
+   "set": {
+    "town": [
+     "Corleone",
+     "Ficuzza"
+    ]
+   }
+  },
+  "Cala Muletti": {
+   "set": {
+    "town": [
+     "Terrasini",
+     "Trappeto / Terrasini"
+    ]
+   }
+  },
+  "San Cataldo": {
+   "set": {
+    "town": [
+     "Trappeto/Terrasini",
+     "Trappeto / Terrasini"
+    ]
+   }
+  },
+  "Cala Bianca": {
+   "set": {
+    "beach_id": [
+     "zingaro",
+     "cala-bianca"
+    ],
+    "description": [
+     null,
+     "Piccola cala di ciottoli chiari sotto una scogliera di roccia rossastra, con acqua turchese."
+    ]
+   }
+  }
+ },
+ "rename": {
+  "Cala Bianca (Zingaro)": {
+   "new": "Cala Bianca",
+   "lat": 38.0483,
+   "lng": 12.8595,
+   "old_default": "Caletta di ciottoli bianchi dentro la Riserva dello Zingaro, con acqua turchese. Si raggiunge solo a piedi lungo il sentiero costiero.",
+   "old": {
+    "hours": "Riserva dello Zingaro: tutti i giorni, circa 8:00–16:00 in inverno e 7:00–19:30 in estate",
+    "price": "Biglietto della riserva circa €5",
+    "duration": "Mezza giornata",
+    "how_to": "🚗 In auto da Trappeto circa 45 min (circa 35 km). 🥾 Dall'ingresso sud (Scopello) si prosegue solo a piedi",
+    "notes": "Nessun servizio: porta acqua, cibo e scarpe da trekking. Ingresso alla riserva a pagamento.",
+    "maps_query": "Cala Bianca, Riserva dello Zingaro, Castellammare del Golfo, Sicilia",
+    "to_verify": [
+     "hours",
+     "how_to",
+     "notes",
+     "price"
+    ],
+    "i18n": {
+     "en": {
+      "description": "A white-pebble cove inside the Zingaro Reserve, with turquoise water. Reachable only on foot along the coastal path.",
+      "hours": "Zingaro Reserve: daily, approx. 8:00–16:00 in winter and 7:00–19:30 in summer",
+      "price": "Reserve ticket approx. €5",
+      "duration": "Half a day",
+      "notes": "No facilities: bring water, food and hiking shoes. Paid entry to the reserve.",
+      "how_to": "🚗 By car from Trappeto approx. 45 min (approx. 35 km). 🥾 From the south entrance (Scopello) you continue on foot only"
+     },
+     "es": {
+      "description": "Cala de guijarros blancos dentro de la Reserva del Zingaro, con agua turquesa. Solo se llega a pie por el sendero costero.",
+      "hours": "Reserva del Zingaro: todos los días, aprox. 8:00–16:00 en invierno y 7:00–19:30 en verano",
+      "price": "Entrada de la reserva aprox. 5 €",
+      "duration": "Medio día",
+      "notes": "Sin servicios: lleva agua, comida y calzado de trekking. Entrada a la reserva de pago.",
+      "how_to": "🚗 En coche desde Trappeto aprox. 45 min (aprox. 35 km). 🥾 Desde la entrada sur (Scopello) se sigue solo a pie"
+     },
+     "fr": {
+      "description": "Crique de galets blancs dans la réserve du Zingaro, à l'eau turquoise. Accessible uniquement à pied par le sentier côtier.",
+      "hours": "Réserve du Zingaro : tous les jours, env. 8h00–16h00 en hiver et 7h00–19h30 en été",
+      "price": "Billet de la réserve env. 5 €",
+      "duration": "Une demi-journée",
+      "notes": "Aucun service : apportez eau, nourriture et chaussures de randonnée. Entrée de la réserve payante.",
+      "how_to": "🚗 En voiture depuis Trappeto env. 45 min (env. 35 km). 🥾 Depuis l'entrée sud (Scopello), on continue uniquement à pied"
+     },
+     "de": {
+      "description": "Bucht mit weißen Kieseln im Zingaro-Reservat und türkisem Wasser. Nur zu Fuß über den Küstenpfad erreichbar.",
+      "hours": "Zingaro-Reservat: täglich, ca. 8:00–16:00 im Winter und 7:00–19:30 im Sommer",
+      "price": "Ticket für das Reservat ca. 5 €",
+      "duration": "Ein halber Tag",
+      "notes": "Kein Service: Wasser, Essen und Wanderschuhe mitbringen. Eintritt ins Reservat kostenpflichtig.",
+      "how_to": "🚗 Mit dem Auto ab Trappeto ca. 45 min (ca. 35 km). 🥾 Ab dem Südeingang (Scopello) geht es nur zu Fuß weiter"
+     }
+    },
+    "i18n_src": {
+     "description": "Caletta di ciottoli bianchi dentro la Riserva dello Zingaro, con acqua turchese. Si raggiunge solo a piedi lungo il sentiero costiero.",
+     "hours": "Riserva dello Zingaro: tutti i giorni, circa 8:00–16:00 in inverno e 7:00–19:30 in estate",
+     "price": "Biglietto della riserva circa €5",
+     "duration": "Mezza giornata",
+     "notes": "Nessun servizio: porta acqua, cibo e scarpe da trekking. Ingresso alla riserva a pagamento.",
+     "how_to": "🚗 In auto da Trappeto circa 45 min (circa 35 km). 🥾 Dall'ingresso sud (Scopello) si prosegue solo a piedi"
+    }
+   }
+  }
+ }
+}

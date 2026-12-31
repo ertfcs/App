@@ -30,7 +30,7 @@ ICONIC = [
     {"name": "Segesta — Tempio e Teatro", "category": "art", "lat": 37.9416, "lng": 12.8350, "town": "Calatafimi-Segesta", "province": "TP",
      "description": "Tempio dorico e teatro greco perfettamente conservati, immersi nella campagna.", "price": "€14 (ridotto €7)", "hours": "09:00–19:30", "duration": "2–3 ore"},
     {"name": "Parco Archeologico di Selinunte", "category": "art", "lat": 37.5836, "lng": 12.8255, "town": "Castelvetrano", "province": "TP",
-     "description": "Uno dei parchi archeologici più estesi del Mediterraneo, affacciato sul mare.", "price": "€17 (ridotto €10)", "duration": "mezza giornata"},
+     "description": "Uno dei parchi archeologici più estesi del Mediterraneo, affacciato sul mare.", "price": "€14 (ridotto €7)", "duration": "mezza giornata"},
     {"name": "Saline di Trapani e Paceco", "category": "nature", "lat": 37.9530, "lng": 12.4870, "town": "Trapani", "province": "TP",
      "description": "Saline con mulini a vento e fenicotteri: spettacolari al tramonto.", "duration": "1–2 ore"},
     {"name": "Favignana (Isole Egadi)", "category": "beach", "lat": 37.9320, "lng": 12.3290, "town": "Favignana", "province": "TP",

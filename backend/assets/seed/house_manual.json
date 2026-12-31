@@ -1,0 +1,118 @@
+{
+ "benvenuto": "Benvenuti! Vi abbiamo preparato un drink di benvenuto e qualcosa per la colazione del primo giorno.",
+ "casa": [
+  {
+   "p": "Nel frigo trovate acqua, succo e vino; ci sono anche le cialde per il caffè e qualcosa per la colazione del primo giorno.",
+   "t": "Kit di benvenuto"
+  },
+  {
+   "p": "È a pagamento: 5 € a notte, in contanti all'arrivo, solo se decidete di usarla.",
+   "t": "Aria condizionata"
+  },
+  {
+   "p": "In cucina, vicino alla macchina del caffè, ci sono una presa e un interruttore: non spegneteli, altrimenti il forno non si accende.",
+   "t": "Forno"
+  },
+  {
+   "p": "In soggiorno, dentro il mobile della TV, trovate dei giochi per trascorrere piacevoli serate.",
+   "t": "Giochi"
+  },
+  {
+   "p": "In cucina, dietro la porta accanto al divano.",
+   "t": "Estintore"
+  }
+ ],
+ "checkin": "15:00",
+ "checkout": "10:00",
+ "colori": {
+  "arrivo": "#3d6fa8",
+  "casa": "#4f7d63",
+  "dintorni": "#9e5d45",
+  "faq": "#8a6a3c",
+  "itinerari": "#2f4b6e",
+  "servizi": "#a5662a"
+ },
+ "dintorni": [
+  {
+   "p": "Supermercato più vicino, orari e distanza.",
+   "t": "Spesa"
+  },
+  {
+   "p": "Dove si trova e orari.",
+   "t": "Farmacia"
+  },
+  {
+   "p": "Il tuo consiglio e cosa ordinare.",
+   "t": "Ristorante consigliato"
+  },
+  {
+   "p": "Il tuo consiglio.",
+   "t": "Bar per la colazione"
+  }
+ ],
+ "entrare": "La chiave si trova nella keybox: il codice vi verrà comunicato il giorno del vostro arrivo.",
+ "faq": [
+  {
+   "a": "Check-in dalle 15:00, check-out entro le 10:00. Se vi serve un orario diverso, scriveteci prima.",
+   "q": "A che ora posso arrivare e ripartire?"
+  },
+  {
+   "a": "Trovate tutti i dettagli nella sezione Arrivo.",
+   "q": "Dove lascio l'auto?"
+  },
+  {
+   "a": "Sì, trovate tutto pronto in casa.",
+   "q": "Ci sono asciugamani e lenzuola?"
+  }
+ ],
+ "pagare": "In contanti:\n• Tassa di soggiorno: 1 € a persona a notte, per un massimo di 6 notti.\n• Aria condizionata, se la usate: 5 € a notte.",
+ "parcheggio": "Potete parcheggiare sulle strisce bianche di fronte all'appartamento.",
+ "partenza": [
+  "Lasciate le chiavi sul tavolo della cucina",
+  "Buttate i rifiuti del giorno",
+  "Chiudete le finestre e spegnete il clima",
+  "Controllate di non aver dimenticato nulla"
+ ],
+ "regole": [
+  {
+   "i": "fumo",
+   "t": "Vietato fumare in casa"
+  },
+  {
+   "i": "festa",
+   "t": "Non sono ammesse feste"
+  },
+  {
+   "i": "ospiti",
+   "t": "Possono pernottare solo gli ospiti della prenotazione"
+  }
+ ],
+ "rifiuti_cal": {
+  "0": [],
+  "1": [
+   "Organico"
+  ],
+  "2": [
+   "Plastica"
+  ],
+  "3": [
+   "Organico"
+  ],
+  "4": [
+   "Carta"
+  ],
+  "5": [
+   "Vetro"
+  ],
+  "6": [
+   "Organico",
+   "Indifferenziato"
+  ]
+ },
+ "rifiuti_dove": "In cucina, dietro la porta accanto al divano, trovate il contenitore della spazzatura e il calendario della raccolta differenziata.",
+ "saluto": "Il tuo messaggio di arrivederci per gli ospiti.",
+ "wifi_dove": "La password è scritta in cucina, sopra la TV.",
+ "wifi_rete": "AppartamentoMatteo",
+ "wifi_password": "",
+ "nascoste": []
+}

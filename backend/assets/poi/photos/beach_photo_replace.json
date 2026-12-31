@@ -1,0 +1,20 @@
+{
+ "sferracavallo": {
+  "file": "sferracavallo-hd.jpg",
+  "replaces": [
+   "/api/files/appartamento-matteo/photos/bf32d5a4-d883-467d-bc24-dcf06e5ffbcb.jpg"
+  ]
+ },
+ "lido-signorino": {
+  "file": "lido-signorino-hd.jpg",
+  "replaces": [
+   "/api/files/appartamento-matteo/photos/d894e710-c7cd-4923-89d0-08772275e149.jpg"
+  ]
+ },
+ "marinella-selinunte": {
+  "file": "marinella-selinunte-hd.jpg",
+  "replaces": [
+   "/api/files/appartamento-matteo/photos/a3e32304-b9c4-4505-b040-a27ad3e8aea3.jpg"
+  ]
+ }
+}

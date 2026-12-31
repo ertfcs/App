@@ -1,0 +1,11 @@
+{
+ "date": "2026-12-08",
+ "note": "Decided with Matteo: Favignana gets his photo of the harbour; the old one (Cala Rossa) moves to the Cala Rossa beach card. Replaced only while the attraction still has that exact old photo.",
+ "replace": {
+  "Isole Egadi - Favignana": {
+   "file": "favignana-porto.jpg",
+   "credit": null,
+   "replaces": ["/api/files/appartamento-matteo/photos/d9b71db1-ad63-4ee6-a0fd-d3f274dabf63.jpg"]
+  }
+ }
+}

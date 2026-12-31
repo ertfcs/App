@@ -126,7 +126,7 @@ export function SectionTitle({ kicker, title }: { kicker?: string; title: string
 }
 const useTitleStyles = makeStyles((c) => ({
   wrap: { marginBottom: spacing.md },
-  kicker: { color: c.brand, fontSize: 11, letterSpacing: 2.5, fontWeight: "700", fontFamily: fonts.body },
+  kicker: { color: c.brandText, fontSize: 12, letterSpacing: 2.5, fontWeight: "700", fontFamily: fonts.body },
   title: { color: c.onSurface, fontSize: 28, fontFamily: fonts.heading, marginTop: 4, lineHeight: 32 },
 }));
 
@@ -256,7 +256,7 @@ export function Loading({ label }: { label?: string }) {
   const s = useStateStyles();
   return (
     <View style={s.center}>
-      <ActivityIndicator color={colors.brandPrimary} size="large" />
+      <ActivityIndicator color={colors.brandPrimary} size="large" accessibilityLabel={label || "Caricamento…"} />
       {label ? <Text style={s.stateTxt}>{label}</Text> : null}
     </View>
   );

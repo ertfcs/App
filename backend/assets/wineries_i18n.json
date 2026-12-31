@@ -1,0 +1,458 @@
+{
+ "Partinico · Tenuta San Carlo": {
+  "en": "Partinico · Tenuta San Carlo estate",
+  "es": "Partinico · finca Tenuta San Carlo",
+  "fr": "Partinico · domaine Tenuta San Carlo",
+  "de": "Partinico · Weingut Tenuta San Carlo"
+ },
+ "«I tesori delle Tenute»: **€40** · 1 h 30 (ore 10:30 e 15:30)": {
+  "en": "«I tesori delle Tenute»: **€40** · 1 h 30 (at 10:30 and 15:30)",
+  "es": "«I tesori delle Tenute»: **40 €** · 1 h 30 (a las 10:30 y 15:30)",
+  "fr": "«I tesori delle Tenute» : **40 €** · 1 h 30 (à 10h30 et 15h30)",
+  "de": "«I tesori delle Tenute»: **40 €** · 1 Std. 30 (um 10:30 und 15:30 Uhr)"
+ },
+ "Percorsi più ricchi, con vini di punta e assaggi dello chef: **€70–90** · 2 h": {
+  "en": "Richer tours, with top wines and tastings by the chef: **€70–90** · 2 h",
+  "es": "Recorridos más completos, con vinos destacados y degustaciones del chef: **70–90 €** · 2 h",
+  "fr": "Parcours plus riches, avec les grands vins et des dégustations du chef : **70–90 €** · 2 h",
+  "de": "Umfangreichere Touren mit Spitzenweinen und Kostproben vom Koch: **70–90 €** · 2 Std."
+ },
+ "Enoteca lun–ven 9:30–12:30 e 15:00–18:00": {
+  "en": "Wine shop Mon–Fri 9:30–12:30 and 15:00–18:00",
+  "es": "Enoteca lun–vie 9:30–12:30 y 15:00–18:00",
+  "fr": "Caveau lun–ven 9h30–12h30 et 15h00–18h00",
+  "de": "Weinladen Mo–Fr 9:30–12:30 und 15:00–18:00 Uhr"
+ },
+ "Obbligatoria, online. Gruppi condivisi fino a circa 8 persone": {
+  "en": "Required, online. Shared groups of up to about 8 people",
+  "es": "Obligatoria, online. Grupos compartidos de hasta unas 8 personas",
+  "fr": "Obligatoire, en ligne. Groupes partagés jusqu'à environ 8 personnes",
+  "de": "Erforderlich, online. Gemeinsame Gruppen bis etwa 8 Personen"
+ },
+ "Alcamo · contrada Fiume, SS 113 km 335": {
+  "en": "Alcamo · contrada Fiume, SS 113 km 335",
+  "es": "Alcamo · contrada Fiume, SS 113 km 335",
+  "fr": "Alcamo · contrada Fiume, SS 113 km 335",
+  "de": "Alcamo · contrada Fiume, SS 113 km 335"
+ },
+ "Visita della cantina e degustazione dei vini, con il limoncello di casa per finire": {
+  "en": "Winery visit and wine tasting, finishing with the house limoncello",
+  "es": "Visita a la bodega y cata de vinos, terminando con el limoncello de la casa",
+  "fr": "Visite de la cave et dégustation des vins, avec le limoncello maison pour finir",
+  "de": "Kellerbesichtigung und Weinprobe, zum Abschluss der hauseigene Limoncello"
+ },
+ "In italiano o in inglese: prezzi e orari si concordano su WhatsApp": {
+  "en": "In Italian or English: prices and times are agreed on WhatsApp",
+  "es": "En italiano o en inglés: precios y horarios se acuerdan por WhatsApp",
+  "fr": "En italien ou en anglais : prix et horaires se fixent sur WhatsApp",
+  "de": "Auf Italienisch oder Englisch: Preise und Zeiten werden per WhatsApp vereinbart"
+ },
+ "Su WhatsApp al **+39 334 576 6433**, oppure info@vinicassara.it o tel. +39 0924 170 0621": {
+  "en": "On WhatsApp at **+39 334 576 6433**, or info@vinicassara.it or tel. +39 0924 170 0621",
+  "es": "Por WhatsApp al **+39 334 576 6433**, o info@vinicassara.it o tel. +39 0924 170 0621",
+  "fr": "Sur WhatsApp au **+39 334 576 6433**, ou info@vinicassara.it ou tél. +39 0924 170 0621",
+  "de": "Per WhatsApp unter **+39 334 576 6433**, oder info@vinicassara.it oder Tel. +39 0924 170 0621"
+ },
+ "Grisì (Monreale) · baglio del Seicento": {
+  "en": "Grisì (Monreale) · 17th-century baglio",
+  "es": "Grisì (Monreale) · baglio del siglo XVII",
+  "fr": "Grisì (Monreale) · baglio du XVIIe siècle",
+  "de": "Grisì (Monreale) · Baglio aus dem 17. Jahrhundert"
+ },
+ "«I Territoriali»: **€24** · 2 h (10:30 o 15:00, min. 2 persone)": {
+  "en": "«I Territoriali»: **€24** · 2 h (10:30 or 15:00, min. 2 people)",
+  "es": "«I Territoriali»: **24 €** · 2 h (10:30 o 15:00, mín. 2 personas)",
+  "fr": "«I Territoriali» : **24 €** · 2 h (10h30 ou 15h00, min. 2 personnes)",
+  "de": "«I Territoriali»: **24 €** · 2 Std. (10:30 oder 15:00 Uhr, mind. 2 Personen)"
+ },
+ "«I Tesori»: **€35** · 2 h 30 (min. 4)": {
+  "en": "«I Tesori»: **€35** · 2 h 30 (min. 4)",
+  "es": "«I Tesori»: **35 €** · 2 h 30 (mín. 4)",
+  "fr": "«I Tesori» : **35 €** · 2 h 30 (min. 4)",
+  "de": "«I Tesori»: **35 €** · 2 Std. 30 (mind. 4)"
+ },
+ "«Pranzo Monrealese»: **€45** · 3 h 30 (ore 11:00, min. 8)": {
+  "en": "«Pranzo Monrealese» (lunch): **€45** · 3 h 30 (at 11:00, min. 8)",
+  "es": "«Pranzo Monrealese» (almuerzo): **45 €** · 3 h 30 (a las 11:00, mín. 8)",
+  "fr": "«Pranzo Monrealese» (déjeuner) : **45 €** · 3 h 30 (à 11h00, min. 8)",
+  "de": "«Pranzo Monrealese» (Mittagessen): **45 €** · 3 Std. 30 (um 11:00 Uhr, mind. 8)"
+ },
+ "Prezzi IVA inclusa": {
+  "en": "Prices include VAT",
+  "es": "Precios con IVA incluido",
+  "fr": "Prix TVA incluse",
+  "de": "Preise inkl. MwSt."
+ },
+ "Su prenotazione, dal sito ufficiale": {
+  "en": "By booking, on the official website",
+  "es": "Con reserva, en la web oficial",
+  "fr": "Sur réservation, sur le site officiel",
+  "de": "Nach Reservierung, über die offizielle Website"
+ },
+ "Santa Cristina Gela · sopra Palermo": {
+  "en": "Santa Cristina Gela · above Palermo",
+  "es": "Santa Cristina Gela · sobre Palermo",
+  "fr": "Santa Cristina Gela · au-dessus de Palerme",
+  "de": "Santa Cristina Gela · oberhalb von Palermo"
+ },
+ "«In Purezza», 4 vini a scelta: **€35** · «Viafrancia», 3 vini: **€40**": {
+  "en": "«In Purezza», 4 wines of your choice: **€35** · «Viafrancia», 3 wines: **€40**",
+  "es": "«In Purezza», 4 vinos a elegir: **35 €** · «Viafrancia», 3 vinos: **40 €**",
+  "fr": "«In Purezza», 4 vins au choix : **35 €** · «Viafrancia», 3 vins : **40 €**",
+  "de": "«In Purezza», 4 Weine nach Wahl: **35 €** · «Viafrancia», 3 Weine: **40 €**"
+ },
+ "«Da Palermo all’Etna», 5 vini a confronto: **€50**": {
+  "en": "«Da Palermo all’Etna», 5 wines compared: **€50**",
+  "es": "«Da Palermo all’Etna», 5 vinos comparados: **50 €**",
+  "fr": "«Da Palermo all’Etna», 5 vins comparés : **50 €**",
+  "de": "«Da Palermo all’Etna», 5 Weine im Vergleich: **50 €**"
+ },
+ "Piana degli Albanesi e cantina, con pranzo: **€90**": {
+  "en": "Piana degli Albanesi and the winery, with lunch: **€90**",
+  "es": "Piana degli Albanesi y la bodega, con almuerzo: **90 €**",
+  "fr": "Piana degli Albanesi et la cave, avec déjeuner : **90 €**",
+  "de": "Piana degli Albanesi und Weingut, mit Mittagessen: **90 €**"
+ },
+ "Casteldaccia · a est di Palermo": {
+  "en": "Casteldaccia · east of Palermo",
+  "es": "Casteldaccia · al este de Palermo",
+  "fr": "Casteldaccia · à l'est de Palerme",
+  "de": "Casteldaccia · östlich von Palermo"
+ },
+ "«Duca’s Excellence»: **€60** · 1 h 30 (ore 11:00)": {
+  "en": "«Duca’s Excellence»: **€60** · 1 h 30 (at 11:00)",
+  "es": "«Duca’s Excellence»: **60 €** · 1 h 30 (a las 11:00)",
+  "fr": "«Duca’s Excellence» : **60 €** · 1 h 30 (à 11h00)",
+  "de": "«Duca’s Excellence»: **60 €** · 1 Std. 30 (um 11:00 Uhr)"
+ },
+ "Altre esperienze **da €25 a €180**": {
+  "en": "Other experiences **from €25 to €180**",
+  "es": "Otras experiencias **de 25 € a 180 €**",
+  "fr": "Autres expériences **de 25 € à 180 €**",
+  "de": "Weitere Erlebnisse **von 25 € bis 180 €**"
+ },
+ "Obbligatoria, online o visitaduca@duca.it": {
+  "en": "Required, online or visitaduca@duca.it",
+  "es": "Obligatoria, online o visitaduca@duca.it",
+  "fr": "Obligatoire, en ligne ou visitaduca@duca.it",
+  "de": "Erforderlich, online oder visitaduca@duca.it"
+ },
+ "Camporeale · DOC Alcamo e Monreale": {
+  "en": "Camporeale · DOC Alcamo and Monreale",
+  "es": "Camporeale · DOC Alcamo y Monreale",
+  "fr": "Camporeale · DOC Alcamo et Monreale",
+  "de": "Camporeale · DOC Alcamo und Monreale"
+ },
+ "«Passeggiata in tenuta», 4 vini: **€25** · 1 h 30 (lun–gio ore 10:00, min. 2)": {
+  "en": "«Passeggiata in tenuta» (estate walk), 4 wines: **€25** · 1 h 30 (Mon–Thu at 10:00, min. 2)",
+  "es": "«Passeggiata in tenuta» (paseo por la finca), 4 vinos: **25 €** · 1 h 30 (lun–jue a las 10:00, mín. 2)",
+  "fr": "«Passeggiata in tenuta» (balade dans le domaine), 4 vins : **25 €** · 1 h 30 (lun–jeu à 10h00, min. 2)",
+  "de": "«Passeggiata in tenuta» (Spaziergang durchs Gut), 4 Weine: **25 €** · 1 Std. 30 (Mo–Do um 10:00 Uhr, mind. 2)"
+ },
+ "«Merenda siciliana»: **€40** · 2 h (venerdì, min. 4)": {
+  "en": "«Merenda siciliana» (Sicilian snack): **€40** · 2 h (Friday, min. 4)",
+  "es": "«Merenda siciliana» (merienda siciliana): **40 €** · 2 h (viernes, mín. 4)",
+  "fr": "«Merenda siciliana» (goûter sicilien) : **40 €** · 2 h (vendredi, min. 4)",
+  "de": "«Merenda siciliana» (sizilianischer Imbiss): **40 €** · 2 Std. (freitags, mind. 4)"
+ },
+ "«Dejeuner nel baglio» con pranzo: **€70** · 3 h (mar–sab, min. 8)": {
+  "en": "«Dejeuner nel baglio» with lunch: **€70** · 3 h (Tue–Sat, min. 8)",
+  "es": "«Dejeuner nel baglio» con almuerzo: **70 €** · 3 h (mar–sáb, mín. 8)",
+  "fr": "«Dejeuner nel baglio» avec déjeuner : **70 €** · 3 h (mar–sam, min. 8)",
+  "de": "«Dejeuner nel baglio» mit Mittagessen: **70 €** · 3 Std. (Di–Sa, mind. 8)"
+ },
+ "Solo su prenotazione: rapitala@giv.it": {
+  "en": "By booking only: rapitala@giv.it",
+  "es": "Solo con reserva: rapitala@giv.it",
+  "fr": "Uniquement sur réservation : rapitala@giv.it",
+  "de": "Nur nach Reservierung: rapitala@giv.it"
+ },
+ "Camporeale · contrada Mandranova": {
+  "en": "Camporeale · contrada Mandranova",
+  "es": "Camporeale · contrada Mandranova",
+  "fr": "Camporeale · contrada Mandranova",
+  "de": "Camporeale · contrada Mandranova"
+ },
+ "Wine tour, 5 vini con assaggi: **€20** · 1 h 30": {
+  "en": "Wine tour, 5 wines with tastings: **€20** · 1 h 30",
+  "es": "Wine tour, 5 vinos con degustaciones: **20 €** · 1 h 30",
+  "fr": "Wine tour, 5 vins avec dégustations : **20 €** · 1 h 30",
+  "de": "Wine Tour, 5 Weine mit Kostproben: **20 €** · 1 Std. 30"
+ },
+ "«I territoriali della DOC Monreale»: **€30** · 1 h 30": {
+  "en": "«I territoriali della DOC Monreale»: **€30** · 1 h 30",
+  "es": "«I territoriali della DOC Monreale»: **30 €** · 1 h 30",
+  "fr": "«I territoriali della DOC Monreale» : **30 €** · 1 h 30",
+  "de": "«I territoriali della DOC Monreale»: **30 €** · 1 Std. 30"
+ },
+ "Pranzo in cantina con i piatti di famiglia: prezzo sul sito": {
+  "en": "Lunch at the winery with family dishes: price on the website",
+  "es": "Almuerzo en la bodega con platos de la familia: precio en la web",
+  "fr": "Déjeuner à la cave avec les plats de famille : prix sur le site",
+  "de": "Mittagessen im Weingut mit Familiengerichten: Preis auf der Website"
+ },
+ "Bambini fino a 6 anni gratis; per i ragazzi chiedi la tariffa quando prenoti": {
+  "en": "Children up to 6 free; for older kids ask for the rate when booking",
+  "es": "Niños hasta 6 años gratis; para los mayores pregunta la tarifa al reservar",
+  "fr": "Enfants jusqu'à 6 ans gratuits ; pour les plus grands, demandez le tarif en réservant",
+  "de": "Kinder bis 6 Jahre gratis; für ältere Kinder den Preis bei der Buchung erfragen"
+ },
+ "Almeno 24 ore prima, online. Valida dopo la conferma": {
+  "en": "At least 24 hours ahead, online. Valid after confirmation",
+  "es": "Al menos 24 horas antes, online. Válida tras la confirmación",
+  "fr": "Au moins 24 heures avant, en ligne. Valable après confirmation",
+  "de": "Mindestens 24 Stunden vorher, online. Gültig nach der Bestätigung"
+ },
+ "Contrada Sorìa (Trapani) · vicino a Paceco": {
+  "en": "Contrada Sorìa (Trapani) · near Paceco",
+  "es": "Contrada Sorìa (Trapani) · cerca de Paceco",
+  "fr": "Contrada Sorìa (Trapani) · près de Paceco",
+  "de": "Contrada Sorìa (Trapani) · bei Paceco"
+ },
+ "«Tramontana», 4 vini e olio extravergine bio: **€30** · 1 h": {
+  "en": "«Tramontana», 4 wines and organic extra virgin olive oil: **€30** · 1 h",
+  "es": "«Tramontana», 4 vinos y aceite de oliva virgen extra ecológico: **30 €** · 1 h",
+  "fr": "«Tramontana», 4 vins et huile d'olive vierge extra bio : **30 €** · 1 h",
+  "de": "«Tramontana», 4 Weine und Bio-Olivenöl extra vergine: **30 €** · 1 Std."
+ },
+ "«Grecale», 4 vini, olio e tagliere di prodotti tipici: **€45** · 1 h 40": {
+  "en": "«Grecale», 4 wines, olive oil and a board of local products: **€45** · 1 h 40",
+  "es": "«Grecale», 4 vinos, aceite y tabla de productos típicos: **45 €** · 1 h 40",
+  "fr": "«Grecale», 4 vins, huile et planche de produits locaux : **45 €** · 1 h 40",
+  "de": "«Grecale», 4 Weine, Olivenöl und ein Brett mit regionalen Produkten: **45 €** · 1 Std. 40"
+ },
+ "«Maestrale», il percorso più completo: **€75** · 2 h": {
+  "en": "«Maestrale», the most complete tour: **€75** · 2 h",
+  "es": "«Maestrale», el recorrido más completo: **75 €** · 2 h",
+  "fr": "«Maestrale», le parcours le plus complet : **75 €** · 2 h",
+  "de": "«Maestrale», die umfassendste Tour: **75 €** · 2 Std."
+ },
+ "Pagamento con carta per chi non alloggia nel resort": {
+  "en": "Card payment for those not staying at the resort",
+  "es": "Pago con tarjeta para quien no se aloja en el resort",
+  "fr": "Paiement par carte pour ceux qui ne logent pas au resort",
+  "de": "Kartenzahlung für alle, die nicht im Resort wohnen"
+ },
+ "Obbligatoria, dal sito del Baglio Sorìa": {
+  "en": "Required, on the Baglio Sorìa website",
+  "es": "Obligatoria, en la web del Baglio Sorìa",
+  "fr": "Obligatoire, sur le site du Baglio Sorìa",
+  "de": "Erforderlich, über die Website von Baglio Sorìa"
+ },
+ "Fulgatore-Torretta (Erice) · DOC Erice": {
+  "en": "Fulgatore-Torretta (Erice) · DOC Erice",
+  "es": "Fulgatore-Torretta (Erice) · DOC Erice",
+  "fr": "Fulgatore-Torretta (Erice) · DOC Erice",
+  "de": "Fulgatore-Torretta (Erice) · DOC Erice"
+ },
+ "«Discover Fazio»: visita guidata e 4 vini, dallo spumante ai rossi: **€25**": {
+  "en": "«Discover Fazio»: guided visit and 4 wines, from sparkling to reds: **€25**",
+  "es": "«Discover Fazio»: visita guiada y 4 vinos, del espumoso a los tintos: **25 €**",
+  "fr": "«Discover Fazio» : visite guidée et 4 vins, du mousseux aux rouges : **25 €**",
+  "de": "«Discover Fazio»: Führung und 4 Weine, vom Schaumwein bis zu den Roten: **25 €**"
+ },
+ "In estate «Aperivino» il venerdì alle 18:00: **€50** (min. 4)": {
+  "en": "In summer «Aperivino» on Fridays at 18:00: **€50** (min. 4)",
+  "es": "En verano «Aperivino» los viernes a las 18:00: **50 €** (mín. 4)",
+  "fr": "En été, «Aperivino» le vendredi à 18h00 : **50 €** (min. 4)",
+  "de": "Im Sommer «Aperivino» freitags um 18:00 Uhr: **50 €** (mind. 4)"
+ },
+ "Visite lun–ven alle 11:00 e 15:00, secondo disponibilità · shop lun–ven 9–13 e pomeriggio, sab 9–12": {
+  "en": "Visits Mon–Fri at 11:00 and 15:00, subject to availability · shop Mon–Fri 9–13 and afternoons, Sat 9–12",
+  "es": "Visitas lun–vie a las 11:00 y 15:00, según disponibilidad · tienda lun–vie 9–13 y por la tarde, sáb 9–12",
+  "fr": "Visites lun–ven à 11h00 et 15h00, selon disponibilité · boutique lun–ven 9h–13h et l'après-midi, sam 9h–12h",
+  "de": "Besichtigungen Mo–Fr um 11:00 und 15:00 Uhr, je nach Verfügbarkeit · Laden Mo–Fr 9–13 Uhr und nachmittags, Sa 9–12 Uhr"
+ },
+ "Modulo del sito, enoturismo@faziowines.it o tel. +39 0923 811700": {
+  "en": "Website form, enoturismo@faziowines.it or tel. +39 0923 811700",
+  "es": "Formulario de la web, enoturismo@faziowines.it o tel. +39 0923 811700",
+  "fr": "Formulaire du site, enoturismo@faziowines.it ou tél. +39 0923 811700",
+  "de": "Formular auf der Website, enoturismo@faziowines.it oder Tel. +39 0923 811700"
+ },
+ "Marsala · via Vincenzo Florio 1": {
+  "en": "Marsala · via Vincenzo Florio 1",
+  "es": "Marsala · via Vincenzo Florio 1",
+  "fr": "Marsala · via Vincenzo Florio 1",
+  "de": "Marsala · via Vincenzo Florio 1"
+ },
+ "Tour Marsala Gourmet: **€20** · 1 h 15": {
+  "en": "Marsala Gourmet tour: **€20** · 1 h 15",
+  "es": "Tour Marsala Gourmet: **20 €** · 1 h 15",
+  "fr": "Tour Marsala Gourmet : **20 €** · 1 h 15",
+  "de": "Tour Marsala Gourmet: **20 €** · 1 Std. 15"
+ },
+ "Tour Marsala Classic, 3 Marsala: **€35** · 1 h 30": {
+  "en": "Marsala Classic tour, 3 Marsalas: **€35** · 1 h 30",
+  "es": "Tour Marsala Classic, 3 Marsalas: **35 €** · 1 h 30",
+  "fr": "Tour Marsala Classic, 3 Marsala : **35 €** · 1 h 30",
+  "de": "Tour Marsala Classic, 3 Marsala: **35 €** · 1 Std. 30"
+ },
+ "Masterclass sul Marsala Vergine: **€40** · 1 h 45": {
+  "en": "Masterclass on Marsala Vergine: **€40** · 1 h 45",
+  "es": "Masterclass sobre el Marsala Vergine: **40 €** · 1 h 45",
+  "fr": "Masterclass sur le Marsala Vergine : **40 €** · 1 h 45",
+  "de": "Masterclass zum Marsala Vergine: **40 €** · 1 Std. 45"
+ },
+ "Enoteca lun–ven 9–13 e 15:30–18, sab 9–13. Arriva 10 minuti prima del tour": {
+  "en": "Wine shop Mon–Fri 9–13 and 15:30–18, Sat 9–13. Arrive 10 minutes before the tour",
+  "es": "Enoteca lun–vie 9–13 y 15:30–18, sáb 9–13. Llega 10 minutos antes del tour",
+  "fr": "Caveau lun–ven 9h–13h et 15h30–18h, sam 9h–13h. Arrivez 10 minutes avant le tour",
+  "de": "Weinladen Mo–Fr 9–13 und 15:30–18 Uhr, Sa 9–13 Uhr. 10 Minuten vor der Tour da sein"
+ },
+ "Obbligatoria: online o visitaflorio@cantineflorio.it": {
+  "en": "Required: online or visitaflorio@cantineflorio.it",
+  "es": "Obligatoria: online o visitaflorio@cantineflorio.it",
+  "fr": "Obligatoire : en ligne ou visitaflorio@cantineflorio.it",
+  "de": "Erforderlich: online oder visitaflorio@cantineflorio.it"
+ },
+ "Marsala · via Sebastiano Lipari 18": {
+  "en": "Marsala · via Sebastiano Lipari 18",
+  "es": "Marsala · via Sebastiano Lipari 18",
+  "fr": "Marsala · via Sebastiano Lipari 18",
+  "de": "Marsala · via Sebastiano Lipari 18"
+ },
+ "Esperienze **da €35 a €65**, dalla degustazione al brunch siciliano": {
+  "en": "Experiences **from €35 to €65**, from tastings to a Sicilian brunch",
+  "es": "Experiencias **de 35 € a 65 €**, de la cata al brunch siciliano",
+  "fr": "Expériences **de 35 € à 65 €**, de la dégustation au brunch sicilien",
+  "de": "Erlebnisse **von 35 € bis 65 €**, von der Weinprobe bis zum sizilianischen Brunch"
+ },
+ "Tour di solito alle 11:00, 13:00 e nel pomeriggio": {
+  "en": "Tours usually at 11:00, 13:00 and in the afternoon",
+  "es": "Tours normalmente a las 11:00, 13:00 y por la tarde",
+  "fr": "Tours en général à 11h00, 13h00 et l'après-midi",
+  "de": "Touren meist um 11:00, 13:00 Uhr und am Nachmittag"
+ },
+ "Tutto l’anno, lun–sab su prenotazione": {
+  "en": "All year, Mon–Sat by booking",
+  "es": "Todo el año, lun–sáb con reserva",
+  "fr": "Toute l'année, lun–sam sur réservation",
+  "de": "Ganzjährig, Mo–Sa nach Reservierung"
+ },
+ "Obbligatoria, online. Senza prenotazione solo se c'è posto": {
+  "en": "Required, online. Without booking only if there is room",
+  "es": "Obligatoria, online. Sin reserva solo si hay sitio",
+  "fr": "Obligatoire, en ligne. Sans réservation seulement s'il reste de la place",
+  "de": "Erforderlich, online. Ohne Reservierung nur bei freien Plätzen"
+ },
+ "Marsala · via del Fante 39": {
+  "en": "Marsala · via del Fante 39",
+  "es": "Marsala · via del Fante 39",
+  "fr": "Marsala · via del Fante 39",
+  "de": "Marsala · via del Fante 39"
+ },
+ "Cantine storiche, 1 bianco e 3 Marsala: **€25** · 1 h": {
+  "en": "Historic cellars, 1 white and 3 Marsalas: **€25** · 1 h",
+  "es": "Bodegas históricas, 1 blanco y 3 Marsalas: **25 €** · 1 h",
+  "fr": "Caves historiques, 1 blanc et 3 Marsala : **25 €** · 1 h",
+  "de": "Historische Keller, 1 Weißwein und 3 Marsala: **25 €** · 1 Std."
+ },
+ "Tour completo con Passito di Pantelleria: **€35** · 1 h 45": {
+  "en": "Full tour with Passito di Pantelleria: **€35** · 1 h 45",
+  "es": "Tour completo con Passito di Pantelleria: **35 €** · 1 h 45",
+  "fr": "Tour complet avec Passito di Pantelleria : **35 €** · 1 h 45",
+  "de": "Komplette Tour mit Passito di Pantelleria: **35 €** · 1 Std. 45"
+ },
+ "Lun–sab, domenica chiusa": {
+  "en": "Mon–Sat, closed on Sunday",
+  "es": "Lun–sáb, domingo cerrado",
+  "fr": "Lun–sam, fermé le dimanche",
+  "de": "Mo–Sa, sonntags geschlossen"
+ },
+ "Online, dal sito ufficiale, o visite@carlopellegrino.it": {
+  "en": "Online, on the official website, or visite@carlopellegrino.it",
+  "es": "Online, en la web oficial, o visite@carlopellegrino.it",
+  "fr": "En ligne, sur le site officiel, ou visite@carlopellegrino.it",
+  "de": "Online, über die offizielle Website, oder visite@carlopellegrino.it"
+ },
+ "Marsala · via Salemi 3": {
+  "en": "Marsala · via Salemi 3",
+  "es": "Marsala · via Salemi 3",
+  "fr": "Marsala · via Salemi 3",
+  "de": "Marsala · via Salemi 3"
+ },
+ "Degustazioni di vini e Marsala, anche con prodotti tipici": {
+  "en": "Tastings of wines and Marsala, also with local products",
+  "es": "Catas de vinos y Marsala, también con productos típicos",
+  "fr": "Dégustations de vins et de Marsala, aussi avec des produits locaux",
+  "de": "Proben von Weinen und Marsala, auch mit regionalen Produkten"
+ },
+ "Da circa **€25–30**, visita di circa 1 h 30 (fonti non ufficiali: chiedi conferma)": {
+  "en": "From about **€25–30**, visit of about 1 h 30 (unofficial sources: ask to confirm)",
+  "es": "Desde unos **25–30 €**, visita de 1 h 30 aprox. (fuentes no oficiales: pide confirmación)",
+  "fr": "À partir d'environ **25–30 €**, visite d'environ 1 h 30 (sources non officielles : demandez confirmation)",
+  "de": "Ab etwa **25–30 €**, Besuch von etwa 1 Std. 30 (inoffizielle Quellen: bitte nachfragen)"
+ },
+ "Lun–sab": {
+  "en": "Mon–Sat",
+  "es": "Lun–sáb",
+  "fr": "Lun–sam",
+  "de": "Mo–Sa"
+ },
+ "Su prenotazione: enoturismo@carusoeminini.it o tel. +39 0923 982356": {
+  "en": "By booking: enoturismo@carusoeminini.it or tel. +39 0923 982356",
+  "es": "Con reserva: enoturismo@carusoeminini.it o tel. +39 0923 982356",
+  "fr": "Sur réservation : enoturismo@carusoeminini.it ou tél. +39 0923 982356",
+  "de": "Nach Reservierung: enoturismo@carusoeminini.it oder Tel. +39 0923 982356"
+ },
+ "Marsala · contrada Fornara Samperi 292": {
+  "en": "Marsala · contrada Fornara Samperi 292",
+  "es": "Marsala · contrada Fornara Samperi 292",
+  "fr": "Marsala · contrada Fornara Samperi 292",
+  "de": "Marsala · contrada Fornara Samperi 292"
+ },
+ "Degustazioni **da €25** (3 calici) **a €150** (riserve, min. 4)": {
+  "en": "Tastings **from €25** (3 glasses) **to €150** (reserves, min. 4)",
+  "es": "Catas **desde 25 €** (3 copas) **hasta 150 €** (reservas, mín. 4)",
+  "fr": "Dégustations **de 25 €** (3 verres) **à 150 €** (réserves, min. 4)",
+  "de": "Proben **ab 25 €** (3 Gläser) **bis 150 €** (Reserven, mind. 4)"
+ },
+ "Visita guidata di circa 1 h 30": {
+  "en": "Guided visit of about 1 h 30",
+  "es": "Visita guiada de 1 h 30 aprox.",
+  "fr": "Visite guidée d'environ 1 h 30",
+  "de": "Führung von etwa 1 Std. 30"
+ },
+ "Solo lun–ven: chiuso nel weekend e nei festivi": {
+  "en": "Mon–Fri only: closed at weekends and on public holidays",
+  "es": "Solo lun–vie: cerrado los fines de semana y festivos",
+  "fr": "Seulement lun–ven : fermé le week-end et les jours fériés",
+  "de": "Nur Mo–Fr: am Wochenende und an Feiertagen geschlossen"
+ },
+ "Valida solo dopo la email di conferma": {
+  "en": "Valid only after the confirmation email",
+  "es": "Válida solo tras el email de confirmación",
+  "fr": "Valable seulement après l'e-mail de confirmation",
+  "de": "Gültig erst nach der Bestätigungs-E-Mail"
+ },
+ "Mazara del Vallo · contrada San Nicola": {
+  "en": "Mazara del Vallo · contrada San Nicola",
+  "es": "Mazara del Vallo · contrada San Nicola",
+  "fr": "Mazara del Vallo · contrada San Nicola",
+  "de": "Mazara del Vallo · contrada San Nicola"
+ },
+ "«Domenica in cantina»: **€30**, posti limitati, da prenotare e pagare online": {
+  "en": "«Domenica in cantina» (Sunday at the winery): **€30**, limited places, to book and pay online",
+  "es": "«Domenica in cantina» (domingo en la bodega): **30 €**, plazas limitadas, a reservar y pagar online",
+  "fr": "«Domenica in cantina» (dimanche à la cave) : **30 €**, places limitées, à réserver et payer en ligne",
+  "de": "«Domenica in cantina» (Sonntag im Weingut): **30 €**, begrenzte Plätze, online zu buchen und zu bezahlen"
+ },
+ "«Terra e mare», 5 vini con il gambero rosso di Mazara: lun–ven ore 16:00 e 18:00, sab ore 10:00": {
+  "en": "«Terra e mare», 5 wines with Mazara red prawns: Mon–Fri at 16:00 and 18:00, Sat at 10:00",
+  "es": "«Terra e mare», 5 vinos con la gamba roja de Mazara: lun–vie a las 16:00 y 18:00, sáb a las 10:00",
+  "fr": "«Terra e mare», 5 vins avec la crevette rouge de Mazara : lun–ven à 16h00 et 18h00, sam à 10h00",
+  "de": "«Terra e mare», 5 Weine mit der roten Garnele aus Mazara: Mo–Fr um 16:00 und 18:00 Uhr, Sa um 10:00 Uhr"
+ },
+ "Picnic tra le vigne, solo in estate (maggio–settembre)": {
+  "en": "Picnic among the vines, summer only (May–September)",
+  "es": "Picnic entre los viñedos, solo en verano (mayo–septiembre)",
+  "fr": "Pique-nique dans les vignes, seulement en été (mai–septembre)",
+  "de": "Picknick zwischen den Reben, nur im Sommer (Mai–September)"
+ },
+ "Sul sito, enoturismo@gorghitondi.it o WhatsApp +39 351 093 0988": {
+  "en": "On the website, enoturismo@gorghitondi.it or WhatsApp +39 351 093 0988",
+  "es": "En la web, enoturismo@gorghitondi.it o WhatsApp +39 351 093 0988",
+  "fr": "Sur le site, enoturismo@gorghitondi.it ou WhatsApp +39 351 093 0988",
+  "de": "Auf der Website, enoturismo@gorghitondi.it oder WhatsApp +39 351 093 0988"
+ }
+}

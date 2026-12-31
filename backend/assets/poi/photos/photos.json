@@ -1,0 +1,386 @@
+{
+ "Cattedrale di Palermo": {
+  "file": "cattedrale.jpg",
+  "credit": null
+ },
+ "Palazzo dei Normanni e Cappella Palatina": {
+  "file": "palazzo-normanni.jpg",
+  "credit": null
+ },
+ "Quattro Canti": {
+  "file": "quattro-canti.jpg",
+  "credit": null
+ },
+ "Piazza Pretoria e Fontana Pretoria": {
+  "file": "piazza-pretoria.jpg",
+  "credit": null
+ },
+ "Mercato di Ballarò": {
+  "file": "mercato.jpg",
+  "credit": null
+ },
+ "Mondello": {
+  "file": "mondello.jpg",
+  "credit": null
+ },
+ "Duomo di Monreale": {
+  "file": "monreale.jpg",
+  "credit": null
+ },
+ "Duomo di Cefalù": {
+  "file": "cefalu2.jpg",
+  "credit": null
+ },
+ "Borgo medievale di Erice": {
+  "file": "erice.jpg",
+  "credit": null
+ },
+ "Riserva dello Zingaro": {
+  "file": "zingaro.jpg",
+  "credit": null
+ },
+ "Tempio di Segesta": {
+  "file": "segesta.jpg",
+  "credit": "Ludvig14, CC BY-SA 4.0 (Wikimedia Commons)"
+ },
+ "San Vito Lo Capo": {
+  "file": "san-vito.jpg",
+  "credit": null
+ },
+ "Faraglioni di Scopello": {
+  "file": "scopello.jpg",
+  "credit": null
+ },
+ "Isole Egadi - Levanzo": {
+  "file": "levanzo.jpg",
+  "credit": null
+ },
+ "Isole Egadi - Favignana": {
+  "file": "favignana-porto.jpg",
+  "credit": null
+ },
+ "Stagnone di Marsala": {
+  "file": "saline.jpg",
+  "credit": null
+ },
+ "Isola di Mozia (Mothia)": {
+  "file": "mozia.jpg",
+  "credit": null
+ },
+ "Cretto di Burri (Gibellina)": {
+  "file": "cretto.jpg",
+  "credit": null
+ },
+ "Parco archeologico di Selinunte": {
+  "file": "selinunte.jpg",
+  "credit": null
+ },
+ "Chiesa della Martorana": {
+  "file": "martorana.jpg",
+  "credit": null
+ },
+ "San Giovanni degli Eremiti": {
+  "file": "eremiti.jpg",
+  "credit": null
+ },
+ "Palazzo della Zisa": {
+  "file": "zisa.jpg",
+  "credit": null
+ },
+ "Teatro Massimo": {
+  "file": "massimo.jpg",
+  "credit": null
+ },
+ "Teatro Politeama Garibaldi": {
+  "file": "politeama.jpg",
+  "credit": null
+ },
+ "Catacombe dei Cappuccini": {
+  "file": "catacombe.jpg",
+  "credit": null
+ },
+ "Palazzo Abatellis (Galleria Regionale)": {
+  "file": "abatellis4.jpg",
+  "credit": null
+ },
+ "Spiaggia di Trappeto": {
+  "file": "trappeto.jpg",
+  "credit": null
+ },
+ "Teatro greco di Segesta": {
+  "file": "segesta-teatro.jpg",
+  "credit": null
+ },
+ "Orto Botanico di Palermo": {
+  "file": "orto-botanico.jpg",
+  "credit": null
+ },
+ "Museo Archeologico Salinas": {
+  "file": "salinas.jpg",
+  "credit": null
+ },
+ "Monte Pellegrino e Santuario di Santa Rosalia": {
+  "file": "santa-rosalia.jpg",
+  "credit": null
+ },
+ "Mercato della Vucciria": {
+  "file": "vucciria.jpg",
+  "credit": null
+ },
+ "Mercato del Capo": {
+  "file": "capo.jpg",
+  "credit": null
+ },
+ "Centro storico di Cefalù": {
+  "file": "cefalu-centro.jpg",
+  "credit": null
+ },
+ "Saline e Mulini di Trapani": {
+  "file": "saline-trapani.jpg",
+  "credit": null
+ },
+ "Chiesa di San Cataldo": {
+  "file": "san-cataldo.jpg",
+  "credit": null
+ },
+ "Ponte dell'Ammiraglio": {
+  "file": "ponte-ammiraglio.jpg",
+  "credit": null
+ },
+ "Chiesa del Gesù (Casa Professa)": {
+  "file": "gesu.jpg",
+  "credit": null
+ },
+ "Piazza San Domenico": {
+  "file": "piazza-san-domenico.jpg",
+  "credit": null
+ },
+ "Monastero di Santa Caterina e terrazze": {
+  "file": "santa-caterina.jpg",
+  "credit": null
+ },
+ "Museo delle Marionette Antonio Pasqualino": {
+  "file": "marionette.jpg",
+  "credit": null
+ },
+ "Galleria d'Arte Moderna (GAM)": {
+  "file": "gam.jpg",
+  "credit": null
+ },
+ "Palazzo Chiaramonte-Steri": {
+  "file": "steri.jpg",
+  "credit": null
+ },
+ "Palazzina Cinese e Museo Pitrè": {
+  "file": "palazzina-cinese.jpg",
+  "credit": null
+ },
+ "Villa Malfitano Whitaker": {
+  "file": "villa-malfitano.jpg",
+  "credit": "Vincenzo Russo – Terradamare"
+ },
+ "Museo del Mare (Arsenale)": {
+  "file": "museo-mare.jpg",
+  "credit": null
+ },
+ "Castello a Mare": {
+  "file": "castello-a-mare.jpg",
+  "credit": null
+ },
+ "Murales Falcone e Borsellino (Palermo)": {
+  "file": "murales.jpg",
+  "credit": null
+ },
+ "Molo Trapezoidale (Porto di Palermo)": {
+  "file": "molo-trapezoidale.jpg",
+  "credit": null
+ },
+ "Foro Italico Umberto I": {
+  "file": "foro-italico.jpg",
+  "credit": null
+ },
+ "Piazza Marina e Giardino Garibaldi": {
+  "file": "giardino-garibaldi.jpg",
+  "credit": null
+ },
+ "Parco della Favorita": {
+  "file": "favorita.jpg",
+  "credit": null
+ },
+ "Riserva di Capo Gallo e Cala Rossa": {
+  "file": "capo-gallo.jpg",
+  "credit": null
+ },
+ "Centro storico di Cinisi": {
+  "file": "cinisi.jpg",
+  "credit": null
+ },
+ "Museo del Carretto Siciliano (Terrasini)": {
+  "file": "carretto-terrasini.jpg",
+  "credit": null
+ },
+ "Castello di Carini": {
+  "file": "castello-carini.jpg",
+  "credit": null
+ },
+ "Castello dei Conti di Modica (Alcamo)": {
+  "file": "castello-alcamo.jpg",
+  "credit": null
+ },
+ "Castello arabo-normanno di Castellammare": {
+  "file": "castello-castellammare.jpg",
+  "credit": null
+ },
+ "Piana degli Albanesi": {
+  "file": "piana-albanesi.jpg",
+  "credit": "pianadeglialbanesi.info"
+ },
+ "Real Casina di Caccia e Bosco della Ficuzza": {
+  "file": "ficuzza.jpg",
+  "credit": null
+ },
+ "Centro storico di Trapani": {
+  "file": "trapani-centro.jpg",
+  "credit": null
+ },
+ "Cattedrale di San Lorenzo (Trapani)": {
+  "file": "cattedrale-trapani.jpg",
+  "credit": null
+ },
+ "Santuario dell'Annunziata (Trapani)": {
+  "file": "annunziata-trapani.jpg",
+  "credit": null
+ },
+ "Museo Pepoli (Trapani)": {
+  "file": "museo-pepoli.jpg",
+  "credit": null
+ },
+ "Torre di Ligny": {
+  "file": "torre-ligny.jpg",
+  "credit": null
+ },
+ "Castello di Venere (Erice)": {
+  "file": "castello-venere.jpg",
+  "credit": null
+ },
+ "Belvedere di Erice": {
+  "file": "belvedere-erice.jpg",
+  "credit": null
+ },
+ "Museo del Sale (Nubia)": {
+  "file": "museo-sale-nubia.jpg",
+  "credit": null
+ },
+ "Riserva di Monte Cofano": {
+  "file": "monte-cofano.jpg",
+  "credit": null
+ },
+ "Grotta Mangiapane (Custonaci)": {
+  "file": "grotta-mangiapane.jpg",
+  "credit": null
+ },
+ "Riserva Bosco di Scorace": {
+  "file": "bosco-scorace.jpg",
+  "credit": null
+ },
+ "Castello arabo-normanno di Salemi": {
+  "file": "salemi.jpg",
+  "credit": null
+ },
+ "Ruderi di Poggioreale antica": {
+  "file": "poggioreale.jpg",
+  "credit": null
+ },
+ "Cattedrale di Marsala": {
+  "file": "cattedrale-marsala.jpg",
+  "credit": null
+ },
+ "Cantine storiche di Marsala": {
+  "file": "cantine-marsala.jpg",
+  "credit": null
+ },
+ "Museo del Satiro Danzante": {
+  "file": "satiro-danzante.jpg",
+  "credit": null
+ },
+ "Casbah di Mazara del Vallo": {
+  "file": "casbah-mazara.jpg",
+  "credit": null
+ },
+ "Cave di Cusa": {
+  "file": "cave-cusa.jpg",
+  "credit": null
+ },
+ "Riserva Foce del Belice": {
+  "file": "foce-belice.jpg",
+  "credit": null
+ },
+ "Gangi (borgo)": {
+  "file": "gangi.jpg",
+  "credit": null
+ },
+ "Duomo di Termini Imerese": {
+  "file": "duomo-termini.jpg",
+  "credit": null
+ },
+ "Scavi di Solunto": {
+  "file": "solunto.jpg",
+  "credit": null
+ },
+ "Petralia Soprana (borgo)": {
+  "file": "petralia-soprana.jpg",
+  "credit": null
+ },
+ "Villa Palagonia": {
+  "file": "villa-palagonia.jpg",
+  "credit": null
+ },
+ "Scavi di Himera": {
+  "file": "himera.jpg",
+  "credit": null
+ },
+ "Santuario di Gibilmanna": {
+  "file": "gibilmanna.jpg",
+  "credit": null
+ },
+ "Polizzi Generosa": {
+  "file": "polizzi-generosa.jpg",
+  "credit": null
+ },
+ "Centro storico di Castelbuono": {
+  "file": "castelbuono.jpg",
+  "credit": null
+ },
+ "Gole del Pollina": {
+  "file": "gole-pollina.jpg",
+  "credit": null
+ },
+ "La Rocca di Cefalù": {
+  "file": "rocca-cefalu.jpg",
+  "credit": null
+ },
+ "Monte Catalfano": {
+  "file": "monte-catalfano.jpg",
+  "credit": null
+ },
+ "Madonie - Piano Battaglia": {
+  "file": "piano-battaglia.jpg",
+  "credit": null
+ },
+ "Riserva marina di Ustica": {
+  "file": "ustica.jpg",
+  "credit": null
+ },
+ "Piano Zucchi (Madonie)": {
+  "file": "piano-zucchi.jpg",
+  "credit": null
+ },
+ "Grotta del Genovese (Levanzo)": {
+  "file": "grotta-genovese.jpg",
+  "credit": null
+ },
+ "Marettimo (Isole Egadi)": {
+  "file": "marettimo.jpg",
+  "credit": null
+ }
+}

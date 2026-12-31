@@ -1,0 +1,486 @@
+[
+ {
+  "it": [
+   "A che ora è il check-in e a che ora il check-out?",
+   "Check-in dalle 15:00, check-out entro le 10:00."
+  ],
+  "en": [
+   "What time are check-in and check-out?",
+   "Check-in from 3:00 pm, check-out by 10:00 am."
+  ],
+  "es": [
+   "¿A qué hora es el check-in y el check-out?",
+   "Check-in a partir de las 15:00, check-out antes de las 10:00."
+  ],
+  "fr": [
+   "À quelle heure sont l'arrivée et le départ ?",
+   "Arrivée à partir de 15h00, départ avant 10h00."
+  ],
+  "de": [
+   "Wann sind Check-in und Check-out?",
+   "Check-in ab 15:00 Uhr, Check-out bis 10:00 Uhr."
+  ]
+ },
+ {
+  "it": [
+   "Quante persone può ospitare l'appartamento?",
+   "Fino a 5 persone."
+  ],
+  "en": [
+   "How many people can the apartment sleep?",
+   "Up to 5 people."
+  ],
+  "es": [
+   "¿Cuántas personas puede alojar el apartamento?",
+   "Hasta 5 personas."
+  ],
+  "fr": [
+   "Combien de personnes l'appartement peut-il accueillir ?",
+   "Jusqu'à 5 personnes."
+  ],
+  "de": [
+   "Wie viele Personen finden in der Wohnung Platz?",
+   "Bis zu 5 Personen."
+  ]
+ },
+ {
+  "it": [
+   "Chi posso contattare in caso di guasti o problemi?",
+   "Scrivi o chiama l'host su WhatsApp al +39 388 161 1514."
+  ],
+  "en": [
+   "Who can I contact if something breaks or goes wrong?",
+   "Message or call the host on WhatsApp at +39 388 161 1514."
+  ],
+  "es": [
+   "¿A quién puedo contactar en caso de averías o problemas?",
+   "Escribe o llama al anfitrión por WhatsApp al +39 388 161 1514."
+  ],
+  "fr": [
+   "Qui contacter en cas de panne ou de problème ?",
+   "Écrivez ou appelez l'hôte sur WhatsApp au +39 388 161 1514."
+  ],
+  "de": [
+   "Wen kann ich bei Defekten oder Problemen kontaktieren?",
+   "Schreiben oder rufen Sie den Gastgeber per WhatsApp an: +39 388 161 1514."
+  ]
+ },
+ {
+  "it": [
+   "Come si prenota sul sito?",
+   "Nella pagina Prenota scegli le date di arrivo e partenza e il numero di ospiti: vedi subito il prezzo. Premi \"Invia richiesta\": si apre WhatsApp con il messaggio già scritto per l'host, che ti risponde e conferma la prenotazione."
+  ],
+  "en": [
+   "How do I book on the website?",
+   "On the \"Book now\" page, choose your arrival and departure dates and the number of guests: you see the price straight away. Tap \"Send request\": WhatsApp opens with the message already written for the host, who replies and confirms the booking."
+  ],
+  "es": [
+   "¿Cómo se reserva en la web?",
+   "En la página Reservar elige las fechas de llegada y salida y el número de huéspedes: verás el precio al momento. Pulsa \"Enviar solicitud\": se abre WhatsApp con el mensaje ya escrito para el anfitrión, que te responde y confirma la reserva."
+  ],
+  "fr": [
+   "Comment réserver sur le site ?",
+   "Sur la page Réserver, choisissez vos dates d'arrivée et de départ et le nombre de personnes : le prix s'affiche aussitôt. Appuyez sur « Envoyer la demande » : WhatsApp s'ouvre avec le message déjà écrit pour l'hôte, qui vous répond et confirme la réservation."
+  ],
+  "de": [
+   "Wie buche ich auf der Website?",
+   "Wählen Sie auf der Seite Buchen An- und Abreisedatum und die Zahl der Gäste: Der Preis erscheint sofort. Tippen Sie auf „Anfrage senden“: WhatsApp öffnet sich mit der fertigen Nachricht an den Gastgeber, der antwortet und die Buchung bestätigt."
+  ]
+ },
+ {
+  "it": [
+   "Cosa ricevo dopo la prenotazione?",
+   "Un codice personale che sblocca la guida del sito: luoghi da visitare con orari e biglietti, spiagge consigliate in base al vento, cucina siciliana, sagre e il tuo itinerario in PDF. Il codice vale fino al giorno della partenza."
+  ],
+  "en": [
+   "What do I get after booking?",
+   "A personal code that unlocks the website's guide: places to visit with opening hours and tickets, beaches recommended according to the wind, Sicilian food, local festivals and your itinerary as a PDF. The code is valid until your departure day."
+  ],
+  "es": [
+   "¿Qué recibo después de reservar?",
+   "Un código personal que desbloquea la guía de la web: lugares que visitar con horarios y entradas, playas recomendadas según el viento, cocina siciliana, fiestas locales y tu itinerario en PDF. El código es válido hasta el día de salida."
+  ],
+  "fr": [
+   "Que reçoit-on après la réservation ?",
+   "Un code personnel qui débloque le guide du site : lieux à visiter avec horaires et billets, plages conseillées selon le vent, cuisine sicilienne, fêtes locales et votre itinéraire en PDF. Le code est valable jusqu'au jour du départ."
+  ],
+  "de": [
+   "Was erhalte ich nach der Buchung?",
+   "Einen persönlichen Code, der den Reiseführer der Website freischaltet: Sehenswürdigkeiten mit Öffnungszeiten und Tickets, je nach Wind empfohlene Strände, sizilianische Küche, Volksfeste und Ihre Reiseroute als PDF. Der Code gilt bis zum Abreisetag."
+  ]
+ },
+ {
+  "it": [
+   "Qual è l'indirizzo esatto dell'appartamento?",
+   "Via Gioacchino Rossini 40, 90040 Trappeto (PA), Sicilia."
+  ],
+  "en": [
+   "What is the exact address of the apartment?",
+   "Via Gioacchino Rossini 40, 90040 Trappeto (PA), Sicily."
+  ],
+  "es": [
+   "¿Cuál es la dirección exacta del apartamento?",
+   "Via Gioacchino Rossini 40, 90040 Trappeto (PA), Sicilia."
+  ],
+  "fr": [
+   "Quelle est l'adresse exacte de l'appartement ?",
+   "Via Gioacchino Rossini 40, 90040 Trappeto (PA), Sicile."
+  ],
+  "de": [
+   "Wie lautet die genaue Adresse der Wohnung?",
+   "Via Gioacchino Rossini 40, 90040 Trappeto (PA), Sizilien."
+  ]
+ },
+ {
+  "it": [
+   "Quante camere da letto e bagni ci sono?",
+   "2 camere da letto e 1 bagno, più cucina e soggiorno."
+  ],
+  "en": [
+   "How many bedrooms and bathrooms are there?",
+   "2 bedrooms and 1 bathroom, plus a kitchen and a living room."
+  ],
+  "es": [
+   "¿Cuántos dormitorios y baños hay?",
+   "2 dormitorios y 1 baño, además de cocina y salón."
+  ],
+  "fr": [
+   "Combien y a-t-il de chambres et de salles de bain ?",
+   "2 chambres et 1 salle de bain, plus une cuisine et un séjour."
+  ],
+  "de": [
+   "Wie viele Schlafzimmer und Bäder gibt es?",
+   "2 Schlafzimmer und 1 Bad, dazu Küche und Wohnzimmer."
+  ]
+ },
+ {
+  "it": [
+   "Il Wi-Fi è incluso?",
+   "Sì, il Wi-Fi è gratuito. Nome della rete e password li trovi nel manuale della casa, con il codice della prenotazione."
+  ],
+  "en": [
+   "Is Wi-Fi included?",
+   "Yes, Wi-Fi is free. You'll find the network name and password in the house manual, with your booking code."
+  ],
+  "es": [
+   "¿El Wi-Fi está incluido?",
+   "Sí, el Wi-Fi es gratuito. El nombre de la red y la contraseña están en el manual de la casa, con el código de la reserva."
+  ],
+  "fr": [
+   "Le Wi-Fi est-il inclus ?",
+   "Oui, le Wi-Fi est gratuit. Le nom du réseau et le mot de passe se trouvent dans le manuel de la maison, avec le code de réservation."
+  ],
+  "de": [
+   "Ist WLAN inklusive?",
+   "Ja, das WLAN ist kostenlos. Netzwerkname und Passwort finden Sie mit Ihrem Buchungscode im Hausbuch."
+  ]
+ },
+ {
+  "it": [
+   "C'è la possibilità di parcheggio? È custodito?",
+   "Puoi parcheggiare sulle strisce bianche di fronte all'appartamento."
+  ],
+  "en": [
+   "Is there parking? Is it guarded?",
+   "You can park in the white-lined spaces in front of the apartment."
+  ],
+  "es": [
+   "¿Hay aparcamiento? ¿Es vigilado?",
+   "Puedes aparcar en las plazas de líneas blancas delante del apartamento."
+  ],
+  "fr": [
+   "Peut-on se garer ? Le parking est-il surveillé ?",
+   "Vous pouvez vous garer sur les places à lignes blanches devant l'appartement."
+  ],
+  "de": [
+   "Gibt es Parkplätze? Sind sie bewacht?",
+   "Sie können auf den weiß markierten Plätzen vor der Wohnung parken."
+  ]
+ },
+ {
+  "it": [
+   "Cosa c'è nell'appartamento?",
+   "Wi-Fi gratuito, cucina attrezzata, TV, lavatrice e aria condizionata (a pagamento). In soggiorno ci sono anche dei giochi per le serate. Per la sicurezza ci sono un estintore e un rilevatore di fumo e gas."
+  ],
+  "en": [
+   "What does the apartment have?",
+   "Free Wi-Fi, equipped kitchen, TV, washing machine and air conditioning (extra charge). In the living room there are also games for the evenings. For safety there is a fire extinguisher and a smoke and gas detector."
+  ],
+  "es": [
+   "¿Qué hay en el apartamento?",
+   "Wi-Fi gratuito, cocina equipada, TV, lavadora y aire acondicionado (de pago). En el salón también hay juegos para las veladas. Para la seguridad hay un extintor y un detector de humo y gas."
+  ],
+  "fr": [
+   "Qu'y a-t-il dans l'appartement ?",
+   "Wi-Fi gratuit, cuisine équipée, TV, lave-linge et climatisation (payante). Dans le séjour, il y a aussi des jeux pour les soirées. Pour la sécurité, il y a un extincteur et un détecteur de fumée et de gaz."
+  ],
+  "de": [
+   "Was bietet die Wohnung?",
+   "Kostenloses WLAN, ausgestattete Küche, TV, Waschmaschine und Klimaanlage (gegen Gebühr). Im Wohnzimmer gibt es außerdem Spiele für die Abende. Zur Sicherheit sind ein Feuerlöscher und ein Rauch- und Gasmelder vorhanden."
+  ]
+ },
+ {
+  "it": [
+   "Conviene prenotare sul sito invece che su Booking?",
+   "Sì: prenotando direttamente sul sito paghi meno rispetto a Booking.com e parli direttamente con l'host. In più hai tutti i servizi del sito: itinerari, guida gastronomica locale, informazioni su spiagge e attrazioni."
+  ],
+  "en": [
+   "Is it better to book on the website than on Booking?",
+   "Yes: booking directly on the website you pay less than on Booking.com and you talk directly with the host. You also get all the website's services: itineraries, a local food guide, information on beaches and sights."
+  ],
+  "es": [
+   "¿Conviene reservar en la web en lugar de en Booking?",
+   "Sí: reservando directamente en la web pagas menos que en Booking.com y hablas directamente con el anfitrión. Además tienes todos los servicios de la web: itinerarios, guía gastronómica local, información sobre playas y lugares de interés."
+  ],
+  "fr": [
+   "Vaut-il mieux réserver sur le site plutôt que sur Booking ?",
+   "Oui : en réservant directement sur le site, vous payez moins que sur Booking.com et vous échangez directement avec l'hôte. Vous profitez aussi de tous les services du site : itinéraires, guide gastronomique local, informations sur les plages et les sites à visiter."
+  ],
+  "de": [
+   "Lohnt es sich, auf der Website statt bei Booking zu buchen?",
+   "Ja: Bei direkter Buchung auf der Website zahlen Sie weniger als bei Booking.com und sprechen direkt mit dem Gastgeber. Dazu haben Sie alle Angebote der Website: Reiserouten, einen lokalen Kulinarik-Führer, Infos zu Stränden und Sehenswürdigkeiten."
+  ]
+ },
+ {
+  "it": [
+   "C'è l'aria condizionata in tutte le stanze?",
+   "L'aria condizionata c'è in cucina e in soggiorno ed è a pagamento: 5 € a notte, in contanti all'arrivo, solo se decidi di usarla."
+  ],
+  "en": [
+   "Is there air conditioning in every room?",
+   "There is air conditioning in the kitchen and in the living room, for an extra charge: €5 per night, in cash on arrival, only if you decide to use it."
+  ],
+  "es": [
+   "¿Hay aire acondicionado en todas las habitaciones?",
+   "Hay aire acondicionado en la cocina y en el salón, y es de pago: 5 € por noche, en efectivo a la llegada, solo si decides usarlo."
+  ],
+  "fr": [
+   "Y a-t-il la climatisation dans toutes les pièces ?",
+   "La climatisation se trouve dans la cuisine et dans le séjour ; elle est payante : 5 € par nuit, en espèces à l'arrivée, seulement si vous décidez de l'utiliser."
+  ],
+  "de": [
+   "Gibt es in allen Räumen eine Klimaanlage?",
+   "Eine Klimaanlage gibt es in der Küche und im Wohnzimmer, gegen Gebühr: 5 € pro Nacht, bar bei Ankunft, nur wenn Sie sie nutzen möchten."
+  ]
+ },
+ {
+  "it": [
+   "C'è un soggiorno minimo?",
+   "Sì, il soggiorno minimo è di 6 notti."
+  ],
+  "en": [
+   "Is there a minimum stay?",
+   "Yes, the minimum stay is 6 nights."
+  ],
+  "es": [
+   "¿Hay una estancia mínima?",
+   "Sí, la estancia mínima es de 6 noches."
+  ],
+  "fr": [
+   "Y a-t-il une durée minimale de séjour ?",
+   "Oui, le séjour minimum est de 6 nuits."
+  ],
+  "de": [
+   "Gibt es einen Mindestaufenthalt?",
+   "Ja, der Mindestaufenthalt beträgt 6 Nächte."
+  ]
+ },
+ {
+  "it": [
+   "Lenzuola e asciugamani sono inclusi?",
+   "Sì, lenzuola e asciugamani sono inclusi, e anche i teli mare."
+  ],
+  "en": [
+   "Are sheets and towels included?",
+   "Yes, sheets and towels are included, and beach towels too."
+  ],
+  "es": [
+   "¿Están incluidas las sábanas y las toallas?",
+   "Sí, las sábanas y las toallas están incluidas, y también las toallas de playa."
+  ],
+  "fr": [
+   "Les draps et les serviettes sont-ils fournis ?",
+   "Oui, les draps et les serviettes sont fournis, ainsi que les serviettes de plage."
+  ],
+  "de": [
+   "Sind Bettwäsche und Handtücher inklusive?",
+   "Ja, Bettwäsche und Handtücher sind inklusive, ebenso Strandtücher."
+  ]
+ },
+ {
+  "it": [
+   "Si può prenotare fuori da aprile–ottobre?",
+   "Sì. Per le date fuori da aprile–ottobre il prezzo non è pubblicato: scegli le date nella pagina Prenota e invia la richiesta: l'host ti risponderà con il prezzo. Il soggiorno minimo resta di 6 notti."
+  ],
+  "en": [
+   "Can I book outside April–October?",
+   "Yes. For dates outside April–October the price is not published: choose your dates on the \"Book now\" page and send the request: the host will reply with the price. The minimum stay is still 6 nights."
+  ],
+  "es": [
+   "¿Se puede reservar fuera de abril–octubre?",
+   "Sí. Para las fechas fuera de abril–octubre el precio no está publicado: elige las fechas en la página Reservar y envía la solicitud: el anfitrión te responderá con el precio. La estancia mínima sigue siendo de 6 noches."
+  ],
+  "fr": [
+   "Peut-on réserver en dehors d'avril–octobre ?",
+   "Oui. Pour les dates en dehors d'avril–octobre, le prix n'est pas publié : choisissez vos dates sur la page Réserver et envoyez la demande : l'hôte vous répondra avec le prix. Le séjour minimum reste de 6 nuits."
+  ],
+  "de": [
+   "Kann man außerhalb von April–Oktober buchen?",
+   "Ja. Für Daten außerhalb von April–Oktober ist der Preis nicht veröffentlicht: Wählen Sie die Daten auf der Seite Buchen und senden Sie die Anfrage – der Gastgeber antwortet Ihnen mit dem Preis. Der Mindestaufenthalt bleibt 6 Nächte."
+  ]
+ },
+ {
+  "it": [
+   "C'è un kit di benvenuto (caffè, tè, prodotti tipici)?",
+   "Sì: nel frigo trovi acqua, succo e vino, e ci sono le cialde per il caffè e qualcosa per la colazione del primo giorno."
+  ],
+  "en": [
+   "Is there a welcome kit (coffee, tea, local products)?",
+   "Yes: in the fridge you'll find water, juice and wine, and there are coffee pods and something for breakfast on the first day."
+  ],
+  "es": [
+   "¿Hay un kit de bienvenida (café, té, productos típicos)?",
+   "Sí: en la nevera encontrarás agua, zumo y vino, y hay cápsulas de café y algo para el desayuno del primer día."
+  ],
+  "fr": [
+   "Y a-t-il un kit de bienvenue (café, thé, produits locaux) ?",
+   "Oui : dans le frigo, vous trouverez de l'eau, du jus et du vin, ainsi que des dosettes de café et de quoi prendre le petit-déjeuner le premier jour."
+  ],
+  "de": [
+   "Gibt es ein Willkommenspaket (Kaffee, Tee, regionale Produkte)?",
+   "Ja: Im Kühlschrank finden Sie Wasser, Saft und Wein, außerdem Kaffeekapseln und etwas für das Frühstück am ersten Tag."
+  ]
+ },
+ {
+  "it": [
+   "Bisogna pagare la tassa di soggiorno? Quanto?",
+   "Sì: 1 € a persona a notte, per un massimo di 6 notti, da pagare in contanti all'arrivo. Non è compresa nel prezzo della prenotazione."
+  ],
+  "en": [
+   "Do I have to pay the tourist tax? How much?",
+   "Yes: €1 per person per night, for at most 6 nights, paid in cash on arrival. It is not included in the booking price."
+  ],
+  "es": [
+   "¿Hay que pagar la tasa turística? ¿Cuánto?",
+   "Sí: 1 € por persona y noche, con un máximo de 6 noches, a pagar en efectivo a la llegada. No está incluida en el precio de la reserva."
+  ],
+  "fr": [
+   "Faut-il payer la taxe de séjour ? Combien ?",
+   "Oui : 1 € par personne et par nuit, pour 6 nuits au maximum, à payer en espèces à l'arrivée. Elle n'est pas comprise dans le prix de la réservation."
+  ],
+  "de": [
+   "Muss man Kurtaxe zahlen? Wie viel?",
+   "Ja: 1 € pro Person und Nacht, für höchstens 6 Nächte, bar bei Ankunft zu zahlen. Sie ist nicht im Buchungspreis enthalten."
+  ]
+ },
+ {
+  "it": [
+   "Sono ammessi animali domestici?",
+   "Sì, ma solo di piccola taglia."
+  ],
+  "en": [
+   "Are pets allowed?",
+   "Yes, but only small ones."
+  ],
+  "es": [
+   "¿Se admiten mascotas?",
+   "Sí, pero solo de tamaño pequeño."
+  ],
+  "fr": [
+   "Les animaux sont-ils acceptés ?",
+   "Oui, mais seulement les animaux de petite taille."
+  ],
+  "de": [
+   "Sind Haustiere erlaubt?",
+   "Ja, aber nur kleine Tiere."
+  ]
+ },
+ {
+  "it": [
+   "Ci sono costi di pulizia?",
+   "No, la pulizia finale non si paga."
+  ],
+  "en": [
+   "Is there a cleaning fee?",
+   "No, there is no charge for final cleaning."
+  ],
+  "es": [
+   "¿Hay gastos de limpieza?",
+   "No, la limpieza final no se paga."
+  ],
+  "fr": [
+   "Y a-t-il des frais de ménage ?",
+   "Non, le ménage de fin de séjour n'est pas facturé."
+  ],
+  "de": [
+   "Gibt es Reinigungskosten?",
+   "Nein, die Endreinigung kostet nichts."
+  ]
+ },
+ {
+  "it": [
+   "Si può fumare nell'appartamento?",
+   "In casa è vietato fumare. L'appartamento non ha la terrazza perché si trova al primo piano."
+  ],
+  "en": [
+   "Can I smoke in the apartment?",
+   "Smoking is not allowed in the apartment. The apartment has no terrace, as it is on the first floor."
+  ],
+  "es": [
+   "¿Se puede fumar en el apartamento?",
+   "En casa está prohibido fumar. El apartamento no tiene terraza porque está en el primer piso."
+  ],
+  "fr": [
+   "Peut-on fumer dans l'appartement ?",
+   "Il est interdit de fumer dans l'appartement. L'appartement n'a pas de terrasse, car il se trouve au premier étage."
+  ],
+  "de": [
+   "Darf man in der Wohnung rauchen?",
+   "In der Wohnung ist Rauchen verboten. Die Wohnung hat keine Terrasse, da sie im ersten Stock liegt."
+  ]
+ },
+ {
+  "it": [
+   "Quali metodi di pagamento sono accettati?",
+   "Per bloccare la prenotazione si versa una caparra con bonifico. All'arrivo si salda il resto, insieme alla tassa di soggiorno e, se usata, all'aria condizionata (5 € a notte)."
+  ],
+  "en": [
+   "What payment methods are accepted?",
+   "To secure the booking you pay a deposit by bank transfer. On arrival you pay the rest, together with the tourist tax and, if used, the air conditioning (€5 per night)."
+  ],
+  "es": [
+   "¿Qué métodos de pago se aceptan?",
+   "Para bloquear la reserva se paga una señal por transferencia bancaria. A la llegada se paga el resto, junto con la tasa turística y, si se usa, el aire acondicionado (5 € por noche)."
+  ],
+  "fr": [
+   "Quels moyens de paiement sont acceptés ?",
+   "Pour bloquer la réservation, on verse un acompte par virement bancaire. À l'arrivée, on règle le solde, avec la taxe de séjour et, si elle est utilisée, la climatisation (5 € par nuit)."
+  ],
+  "de": [
+   "Welche Zahlungsarten werden akzeptiert?",
+   "Zur Sicherung der Buchung wird eine Anzahlung per Überweisung geleistet. Bei Ankunft wird der Rest bezahlt, zusammen mit der Kurtaxe und, falls genutzt, der Klimaanlage (5 € pro Nacht)."
+  ]
+ },
+ {
+  "it": [
+   "Ci sono regole della casa?",
+   "Sì: in casa non si fuma, non sono ammesse feste e possono pernottare solo gli ospiti della prenotazione."
+  ],
+  "en": [
+   "Are there house rules?",
+   "Yes: no smoking indoors, no parties, and only the guests on the booking may stay overnight."
+  ],
+  "es": [
+   "¿Hay normas de la casa?",
+   "Sí: en casa no se fuma, no se permiten fiestas y solo pueden pernoctar los huéspedes de la reserva."
+  ],
+  "fr": [
+   "Y a-t-il un règlement intérieur ?",
+   "Oui : on ne fume pas dans l'appartement, les fêtes ne sont pas autorisées et seuls les voyageurs de la réservation peuvent passer la nuit."
+  ],
+  "de": [
+   "Gibt es Hausregeln?",
+   "Ja: In der Wohnung wird nicht geraucht, Partys sind nicht erlaubt, und übernachten dürfen nur die Gäste der Buchung."
+  ]
+ }
+]

@@ -25,6 +25,7 @@ export default function AdminWhatsApp() {
   const [nNew, setNNew] = useState(true);
   const [nApproved, setNApproved] = useState(true);
   const [nRejected, setNRejected] = useState(false);
+  const [nWatch, setNWatch] = useState(true);
   const [saving, setSaving] = useState(false);
   const [testing, setTesting] = useState(false);
 
@@ -47,6 +48,7 @@ export default function AdminWhatsApp() {
       setNNew(d.notify_new_request !== false);
       setNApproved(d.notify_approved !== false);
       setNRejected(!!d.notify_rejected);
+      setNWatch(d.notify_price_watch !== false);
     }
   }, [cfg.data]);
 
@@ -55,7 +57,7 @@ export default function AdminWhatsApp() {
     try {
       await api.put("/admin/whatsapp", {
         enabled, phone, api_key: apiKey,
-        notify_new_request: nNew, notify_approved: nApproved, notify_rejected: nRejected,
+        notify_new_request: nNew, notify_approved: nApproved, notify_rejected: nRejected, notify_price_watch: nWatch,
       });
       toast.show("Impostazioni salvate", "success");
       setApiKey("");
@@ -98,7 +100,7 @@ export default function AdminWhatsApp() {
           <>
             <Card style={{ gap: spacing.sm }}>
               <SectionTitle title="Notifiche WhatsApp" />
-              <Text style={s.hint}>Ricevi un messaggio WhatsApp quando arriva o cambia una prenotazione (via CallMeBot).</Text>
+              <Text style={s.hint}>Ricevi un messaggio WhatsApp quando arriva o cambia una prenotazione, o quando cambiano prezzi e orari di cantine e attrazioni (via CallMeBot, gratuito).</Text>
               <Row label="Abilita notifiche" value={enabled} onValueChange={setEnabled} testID="wa-enabled" />
               <Field value={phone} onChangeText={setPhone} placeholder="Numero (+39...)" icon="phone-outline" keyboardType="phone-pad" testID="wa-phone" />
               <Field
@@ -116,6 +118,7 @@ export default function AdminWhatsApp() {
               <Row label="Nuova richiesta" value={nNew} onValueChange={setNNew} testID="wa-new" />
               <Row label="Prenotazione approvata" value={nApproved} onValueChange={setNApproved} testID="wa-approved" />
               <Row label="Prenotazione rifiutata" value={nRejected} onValueChange={setNRejected} testID="wa-rejected" />
+              <Row label="Prezzi o orari cambiati (verifiche periodiche)" value={nWatch} onValueChange={setNWatch} testID="wa-price-watch" />
             </Card>
 
             <View style={{ marginTop: spacing.lg, gap: spacing.sm }}>

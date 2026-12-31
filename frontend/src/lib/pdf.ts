@@ -17,11 +17,13 @@ function blobToBase64(blob: Blob): Promise<string> {
 
 // Requests the itinerary PDF from the backend (requires a valid unlock code) and
 // saves/shares it natively, or triggers a browser download on web.
-export async function downloadItineraryPdf(opts: { code: string; poiIds: string[]; travelerName?: string }) {
+export type PdfStop = { poi_id: string; day?: number; slot?: string; move?: string; url?: string };
+
+export async function downloadItineraryPdf(opts: { code: string; poiIds: string[]; travelerName?: string; plan?: PdfStop[]; days?: number }) {
   const res = await fetch(`${API_BASE}/itinerary/pdf`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ code: opts.code, poi_ids: opts.poiIds, traveler_name: opts.travelerName || "" }),
+    body: JSON.stringify({ code: opts.code, poi_ids: opts.poiIds, traveler_name: opts.travelerName || "", plan: opts.plan, days: opts.days }),
   });
   if (!res.ok) {
     let detail = "Impossibile generare il PDF";
@@ -38,11 +40,15 @@ export async function downloadItineraryPdf(opts: { code: string; poiIds: string[
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "itinerario-appartamento-matteo.pdf";
+    // A new name each time: phones that cannot save a file otherwise reopen an older one with the same name.
+    const d = new Date();
+    const pad = (n: number) => String(n).padStart(2, "0");
+    a.download = `itinerario-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.pdf`;
     document.body.appendChild(a);
     a.click();
     a.remove();
-    URL.revokeObjectURL(url);
+    // Freed only after a minute: Chrome on Android reads the file after click() returns.
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
     return;
   }
 
