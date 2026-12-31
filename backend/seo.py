@@ -44,7 +44,21 @@ AMENITIES = {
     "TV": {"en": "TV", "es": "TV", "fr": "TV", "de": "TV"},
     "Lavatrice": {"en": "Washing machine", "es": "Lavadora", "fr": "Lave-linge", "de": "Waschmaschine"},
     "Terrazza": {"en": "Terrace", "es": "Terraza", "fr": "Terrasse", "de": "Terrasse"},
+    "Aria condizionata (a pagamento)": {"en": "Air conditioning (extra charge)", "es": "Aire acondicionado (con suplemento)",
+                                        "fr": "Climatisation (en supplément)", "de": "Klimaanlage (gegen Aufpreis)"},
+    "Estintore": {"en": "Fire extinguisher", "es": "Extintor", "fr": "Extincteur", "de": "Feuerlöscher"},
+    "Rilevatore fumi e gas": {"en": "Smoke and gas detector", "es": "Detector de humo y gas", "fr": "Détecteur de fumée et de gaz",
+                              "de": "Rauch- und Gasmelder"},
+    "Parcheggio ( strisce bianche)": {"en": "Free parking in front of the apartment", "es": "Aparcamiento gratuito delante del apartamento",
+                                      "fr": "Parking gratuit devant l'appartement", "de": "Kostenlose Parkplätze vor der Wohnung"},
 }
+
+
+def amenity(prop: dict, a: str, lang: str) -> str:
+    """An amenity in the given language: the host's saved translation first, then the fixed list."""
+    if lang == "it":
+        return a
+    return ((prop.get("i18n") or {}).get(lang) or {}).get(a) or AMENITIES.get(a, {}).get(lang, a)
 
 # Page texts: title (about 60 characters) and description (about 155) per language.
 T = {
@@ -549,7 +563,7 @@ async def json_ld(db, page: dict, lang: str, base: str, url: str, image: str):
     kind = page["kind"]
     if kind == "home":
         prop = await db.settings.find_one({"_id": "property"}, {"_id": 0}) or {}
-        amen = [AMENITIES.get(a, {}).get(lang, a) if lang != "it" else a for a in (prop.get("amenities") or [])][:20]
+        amen = [amenity(prop, a, lang) for a in (prop.get("amenities") or [])][:20]
         lodging = {
             "@type": "LodgingBusiness", "@id": f"{base}/#lodging", "name": "Appartamento Matteo",
             "description": page["desc"], "url": url, "image": image, "telephone": BUSINESS["telephone"], "email": BUSINESS["email"],
@@ -721,7 +735,7 @@ async def llms_txt(db, request: Request) -> Response:
     n_pois = await db.pois.count_documents({"beach_role": {"$ne": "beach"}})
     pp = await published_prices(db)
     eur = lambda v: f"€{float(v):g}"  # noqa: E731
-    amen = ", ".join(AMENITIES.get(a, {}).get("en", a) for a in (prop.get("amenities") or []))
+    amen = ", ".join(amenity(prop, a, "en") for a in (prop.get("amenities") or []))
     lines = [
         "# Appartamento Matteo",
         "",

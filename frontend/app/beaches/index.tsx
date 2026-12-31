@@ -18,7 +18,7 @@ import { useBeaches, useBeachLinks, type MergedBeach } from "@/src/lib/beachData
 import { useGuestAccess } from "@/src/lib/guestAccess";
 import { LockedSection, UnlockedNote } from "@/src/components/LockedSection";
 import { ExampleBeachCard, FreeLabel, EXAMPLE_BEACH, beachExtras } from "@/src/components/GuestExamples";
-import { BeachCard } from "@/src/components/GuideCards";
+import { BeachCard, useBathingSummary } from "@/src/components/GuideCards";
 import { fillRows } from "@/src/lib/gridFill";
 import { useTranslation } from "react-i18next";
 import { useLayout, useScreenSize } from "@/src/lib/layout";
@@ -53,6 +53,7 @@ export default function BeachesScreen() {
     enabled: beachData.isSuccess && beaches.length > 0,
   });
   const pts = points.data;
+  const bathing = useBathingSummary(true);
 
   // Each beach is judged with the wind and waves at its own point (fallback: its zone, then Trappeto).
   const condOf = (b: { lat: number; lng: number }) => {
@@ -104,7 +105,7 @@ export default function BeachesScreen() {
       ordered
         .filter((b) => {
           const c = condOf(b);
-          return c.windName && analyzeBeach(b, c.windName, c.wave) === want;
+          return c.windName && analyzeBeach(b, c.windName, c.wave, bathing?.[b.id]?.state) === want;
         })
         .slice(0, 6)
         .map((b) => b.name.replace(/\s*\(.*\)$/, ""));
@@ -115,7 +116,7 @@ export default function BeachesScreen() {
       avoid: avoid.length ? t("ui.beaches.avoid_list", { list: avoid.join(", ") }) : t("ui.beaches.avoid_none"),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [windName, townBeach, pts, zones, beaches, t]);
+  }, [windName, townBeach, pts, zones, beaches, t, bathing]);
 
   const chips: { key: string; label: string; icon: IconName }[] = [
     { key: "all", label: t("ui.beaches.chip_all"), icon: "beach" },
@@ -140,13 +141,13 @@ export default function BeachesScreen() {
       const score: Record<BeachStatus, number> = { recommended: 1, neutral: 2, avoid: 3 };
       const st = (b: MergedBeach) => {
         const c = condOf(b);
-        return score[analyzeBeach(b, c.windName, c.wave)];
+        return score[analyzeBeach(b, c.windName, c.wave, bathing?.[b.id]?.state)];
       };
       list.sort((a, b) => st(a) - st(b));
     }
     return list;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cat, q, windName, beaches, zones, pts]);
+  }, [cat, q, windName, beaches, zones, pts, bathing]);
 
 
 

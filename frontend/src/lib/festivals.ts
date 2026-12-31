@@ -308,9 +308,18 @@ export function upcomingFestivals(from: Date = new Date()): Festival[] {
   const fromIso = iso(from);
   const toIso = iso(addDays(from, 365));
   const y = from.getUTCFullYear();
+  const seen = new Set<string>();
+  // A feast still running today (e.g. across New Year) must not be listed again for next year,
+  // so the list never counts more events than FESTIVAL_COUNT.
   return [...festivalsForYear(y), ...festivalsForYear(y + 1)]
     .filter((f) => f.end >= fromIso && f.start < toIso)
-    .sort((a, b) => a.start.localeCompare(b.start));
+    .sort((a, b) => a.start.localeCompare(b.start))
+    .filter((f) => {
+      const key = f.id.replace(/-\d{4}$/, ""); // ids carry the year
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
 }
 
 // Date ISO da marcare sul calendario (anno precedente, corrente e due successivi).

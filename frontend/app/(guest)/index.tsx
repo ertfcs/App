@@ -87,6 +87,14 @@ export default function HomeScreen() {
   const tabletCol = isTablet ? s.tabletCol : null;
 
   const av = availability.data;
+  // "From" price: the lowest nightly price still to come in the calendar (what Google and guests should read).
+  // No number until the data arrives, so the static page never shows a made-up price.
+  const fromPrice = (() => {
+    if (!av) return null;
+    const today = new Date().toISOString().slice(0, 10);
+    const future = Object.entries(av.prices || {}).filter(([d, p]) => d >= today && p > 0).map(([, p]) => p);
+    return future.length ? Math.min(...future) : av.base_price || null;
+  })();
   const blocked = useMemo(() => new Set(av?.blocked_dates ?? []), [av]);
   const requestDates = useMemo(() => new Set(av?.request_dates ?? []), [av]);
   const seeAvailability = () =>
@@ -121,13 +129,17 @@ export default function HomeScreen() {
   const priceBlock = (
     <>
               <View style={s.priceRow}>
-                <View>
-                  <Text style={s.priceKicker}>{t("booking.from")}</Text>
-                  <Text style={s.price}>
-                    {euro(av?.base_price ?? 80)}
-                    <Text style={s.perNight}> {t("booking.per_night")}</Text>
-                  </Text>
-                </View>
+                {fromPrice != null ? (
+                  <View>
+                    <Text style={s.priceKicker}>{t("booking.from")}</Text>
+                    <Text style={s.price}>
+                      {euro(fromPrice)}
+                      <Text style={s.perNight}> {t("booking.per_night")}</Text>
+                    </Text>
+                  </View>
+                ) : (
+                  <View />
+                )}
                 <View style={s.badge}>
                   <Icon name="tag-outline" size={14} color={colors.onOlive} />
                   <Text style={s.badgeTxt}>{t("home_new.no_fees_badge")}</Text>

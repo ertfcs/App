@@ -18,15 +18,22 @@ import { api } from "@/src/lib/api";
 import { usePois } from "@/src/lib/queries";
 import { useHydrated } from "@/src/lib/layout";
 
-type BathingState = "open" | "ban" | "ban_part" | "ban_near";
+export type BathingState = "open" | "ban" | "ban_part" | "ban_near";
 /** Bathing status of every beach, one request for the whole list (data from the Ministry, cached on the server). */
-function useBathingSummary(enabled: boolean) {
+export function useBathingSummary(enabled: boolean) {
   return useQuery({
     queryKey: ["bathing-summary"],
     queryFn: async () => (await api.get<Record<string, { state: BathingState; quality: string }>>("/beaches/bathing-summary")).data,
     staleTime: 30 * 60 * 1000,
     enabled,
   }).data;
+}
+
+/** "A pagamento — A pagamento in piazza…" reads twice: when the note already opens with the label, show the note alone. */
+function parkingValue(label: string, info?: string): string {
+  const i = (info || "").trim();
+  if (!i) return label;
+  return i.toLowerCase().startsWith(label.toLowerCase()) ? i : `${label} — ${i}`;
 }
 
 function useZonePoi(zone?: string) {
@@ -221,7 +228,7 @@ export function BeachCard({
   const s = useStyles();
   const { colors } = useTheme();
   const itin = useItinerary();
-  const bathing = useBathingSummary(!!openable)?.[beach.id];
+  const bathing = useBathingSummary(true)?.[beach.id];
   const zonePoi = useZonePoi(openable ? beach.zone : undefined); // the beach page has its own "Part of" box
   const openBeach = () => router.push({ pathname: "/beach/[id]", params: { id: beach.id } });
   if (!image && link?.photo) {
@@ -231,7 +238,7 @@ export function BeachCard({
   const itinId = link?.itinPoi?.id;
   const added = itinId ? itin.has(itinId) : false;
   const bl = beachText(beach, i18n.language);
-  const st = windName ? analyzeBeach(beach, windName, wave) : "neutral";
+  const st = windName ? analyzeBeach(beach, windName, wave, bathing?.state) : "neutral";
   const status =
     st === "recommended"
       ? { text: t("ui.ex.rec_today"), color: colors.success }
@@ -260,14 +267,14 @@ export function BeachCard({
       desc={extra?.desc ? `${bl.desc} ${extra.desc}` : bl.desc}
       onOpen={openable ? openBeach : undefined}
       compact={openable}
-      note={bathing ? <BathingLine state={bathing.state} quality={bathing.quality} /> : null}
+      note={openable && bathing ? <BathingLine state={bathing.state} quality={bathing.quality} /> : null}
       rows={[
         { icon: "🧗", label: t("ui.ex.access"), value: bl.access, essential: true },
         { icon: "🌊", label: t("ui.ex.seabed"), value: bl.seabed, essential: true },
         { icon: "👥", label: t("ui.ex.crowd"), value: bl.crowd },
         { icon: "🍹", label: t("ui.ex.food"), value: bl.food },
         { icon: "✅", label: t("ui.beaches.services"), value: services.join(" · "), essential: true },
-        { icon: "🅿️", label: t("ui.ex.parking"), value: `${parking} — ${bl.parking_info}`, essential: true },
+        { icon: "🅿️", label: t("ui.ex.parking"), value: parkingValue(parking, bl.parking_info), essential: true },
         { icon: "🚗", label: t("ui.place.how_to"), value: extra?.howTo },
       ]}
       tip={extra?.tip ? { title: t("ui.ex.tip"), text: extra.tip } : bl.tips ? { title: t("ui.place.note"), text: bl.tips } : undefined}

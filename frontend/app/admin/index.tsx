@@ -14,7 +14,8 @@ import { api } from "@/src/lib/api";
 export default function AdminDashboard() {
   const s = useStyles();
   const { colors } = useTheme();
-  const { token, loading, logout } = useAuth();
+  const { token, role, loading, logout } = useAuth();
+  const isMarketing = role === "marketing";
   const qc = useQueryClient();
 
   useEffect(() => {
@@ -23,7 +24,7 @@ export default function AdminDashboard() {
 
   const stats = useQuery({
     queryKey: ["admin-stats"],
-    enabled: !!token,
+    enabled: !!token && !isMarketing,
     queryFn: async () => (await api.get("/admin/stats")).data,
   });
 
@@ -76,18 +77,26 @@ export default function AdminDashboard() {
     {
       title: "Marketing & notifiche",
       tiles: [
+        { icon: "chart-line", label: "Carmelo Crescita", desc: "Cosa fare per farti trovare su Google e dalle AI", route: "/admin/crescita" },
         { icon: "bullhorn-outline", label: "Marketing AI", desc: "Genera post e contenuti", route: "/admin/marketing" },
         { icon: "google", label: "Google Business", desc: "Recensioni e post GBP", route: "/admin/google-business" },
+        { icon: "movie-open-outline", label: "Reel", desc: "Video, didascalie e stato per Instagram e TikTok", route: "/admin/reels" },
         { icon: "star-circle-outline", label: "Recensioni Booking e Google", desc: "Vetrina recensioni in Home", route: "/admin/booking-reviews" },
         { icon: "whatsapp", label: "WhatsApp", desc: "Notifiche prenotazioni e verifiche", route: "/admin/whatsapp" },
       ],
     },
   ];
 
+  // the marketing account sees only the marketing tiles (the server refuses everything else too)
+  const MARKETING_ROUTES = ["/admin/crescita", "/admin/marketing", "/admin/google-business", "/admin/reels"];
+  const shown = isMarketing
+    ? [{ title: "Marketing", tiles: sections.flatMap((x) => x.tiles).filter((t) => MARKETING_ROUTES.includes(t.route)) }]
+    : sections;
+
   return (
     <View style={s.screen}>
       <Header
-        title="Dashboard"
+        title={isMarketing ? "Marketing" : "Dashboard"}
         showLang={false}
         right={
           <Pressable
@@ -108,7 +117,7 @@ export default function AdminDashboard() {
         showsVerticalScrollIndicator={false}
         refreshControl={<RefreshControl refreshing={false} onRefresh={() => qc.invalidateQueries({ queryKey: ["admin-stats"] })} tintColor={colors.brandPrimary} />}
       >
-        {stats.isLoading ? (
+        {isMarketing ? null : stats.isLoading ? (
           <Loading />
         ) : (
           <Card style={s.kpiStrip}>
@@ -120,7 +129,7 @@ export default function AdminDashboard() {
             ))}
           </Card>
         )}
-        {(st?.pending_bookings ?? 0) > 0 ? (
+        {isMarketing ? null : (st?.pending_bookings ?? 0) > 0 ? (
           <Pressable testID="admin-pending-cta" onPress={() => router.push("/admin/bookings")} style={({ pressed }) => [s.pendingBtn, pressed && { opacity: 0.85 }]} accessibilityRole="button">
             <Icon name="bell-ring-outline" size={18} color={colors.onBrand} />
             <Text style={s.pendingTxt}>{st.pending_bookings === 1 ? "1 richiesta da approvare" : `${st.pending_bookings} richieste da approvare`}</Text>
@@ -133,7 +142,7 @@ export default function AdminDashboard() {
           </View>
         ) : null}
 
-        {sections.map((section) => (
+        {shown.map((section) => (
           <View key={section.title}>
             <Text style={s.sectionTitle}>{section.title}</Text>
             <Card style={s.list}>

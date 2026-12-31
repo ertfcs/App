@@ -97,6 +97,10 @@ JWT_SECRET = os.environ['JWT_SECRET']
 JWT_ALGORITHM = "HS256"
 ADMIN_USERNAME = os.environ['ADMIN_USERNAME']
 ADMIN_PASSWORD = os.environ['ADMIN_PASSWORD']
+# Optional second account that sees only the marketing area (Marketing, Carmelo Crescita, Google Business,
+# Reel). Set both on Render to enable it; the password lives only there, hashed here at startup.
+MARKETING_USERNAME = os.environ.get('MARKETING_USERNAME', '').strip()
+_MARKETING_PASSWORD = os.environ.get('MARKETING_PASSWORD', '')
 LLM_API_KEY = ""  # non usata: la chiave è ANTHROPIC_API_KEY (vedi llm_client.py)
 
 # The interactive API docs (/docs, /openapi.json) listed every endpoint to anyone: off in production.
@@ -165,9 +169,10 @@ def verify_password(plain: str, hashed: str) -> bool:
         return False
 
 
-def create_token(username: str) -> str:
+def create_token(username: str, role: str = "admin") -> str:
     payload = {
         "sub": username,
+        "role": role,
         "exp": now_utc() + timedelta(days=7),
         "iat": now_utc(),
     }
@@ -193,6 +198,39 @@ async def get_current_admin(request: Request) -> str:
         raise HTTPException(status_code=401, detail="Token scaduto")
     except jwt.InvalidTokenError:
         raise HTTPException(status_code=401, detail="Token non valido")
+
+
+def _marketing_enabled() -> bool:
+    return bool(MARKETING_USERNAME and _MARKETING_PASSWORD
+                and MARKETING_USERNAME.lower() != ADMIN_USERNAME.lower())
+
+
+_MARKETING_HASH = hash_password(_MARKETING_PASSWORD) if _marketing_enabled() else ""
+
+
+def _token_payload(request: Request) -> dict:
+    auth = request.headers.get("Authorization", "")
+    token = auth[7:] if auth.startswith("Bearer ") else request.query_params.get("token")
+    if not token:
+        raise HTTPException(status_code=401, detail="Non autenticato")
+    try:
+        return jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
+    except jwt.ExpiredSignatureError:
+        raise HTTPException(status_code=401, detail="Token scaduto")
+    except jwt.InvalidTokenError:
+        raise HTTPException(status_code=401, detail="Token non valido")
+
+
+async def get_marketing_user(request: Request) -> str:
+    """The admin, or the marketing account (only while it is enabled on Render). Used only by the marketing
+    area: everything else keeps get_current_admin, which refuses the marketing account."""
+    payload = _token_payload(request)
+    sub = payload.get("sub")
+    if sub == ADMIN_USERNAME:
+        return sub
+    if _marketing_enabled() and sub == MARKETING_USERNAME and payload.get("role") == "marketing":
+        return sub
+    raise HTTPException(status_code=401, detail="Non autorizzato")
 
 
 def gen_confirmation_code(length: int = 8) -> str:
@@ -320,6 +358,7 @@ class LoginIn(BaseModel):
 class TokenOut(BaseModel):
     token: str
     username: str
+    role: str = "admin"
 
 
 class PhotoIn(BaseModel):
@@ -578,6 +617,7 @@ async def startup_event():
     await db.visits.create_index("session_id")
     await db.visits.create_index("created_at")
     await db.marketing_content.create_index("created_at")
+    await db.reels.create_index("id", unique=True)
     await db.image_variants.create_index([("path", 1), ("width", 1)], unique=True)
 
     # Seed admin
@@ -950,6 +990,14 @@ async def login(body: LoginIn, request: Request):
     key = f"login:{client_ip(request)}"
     if len(_recent(key, LOGIN_LOCK_S)) >= LOGIN_MAX_FAILS:
         raise HTTPException(status_code=429, detail="Troppi tentativi sbagliati: riprova tra 15 minuti.")
+    if (_marketing_enabled() and body.username.strip().lower() == MARKETING_USERNAME.lower()):
+        if not verify_password(body.password[:200], _MARKETING_HASH):
+            rate_record(key)
+            logger.warning("Failed marketing login from %s", client_ip(request))
+            raise HTTPException(status_code=401, detail="Credenziali non valide")
+        _hits.pop(key, None)
+        return TokenOut(token=create_token(MARKETING_USERNAME, "marketing"), username=MARKETING_USERNAME,
+                        role="marketing")
     admin = await db.admin.find_one({"username": ADMIN_USERNAME})
     if (body.username.strip().lower() != ADMIN_USERNAME.lower()
             or not admin or not verify_password(body.password[:200], admin["password_hash"])):
@@ -962,8 +1010,8 @@ async def login(body: LoginIn, request: Request):
 
 
 @api.get("/auth/me")
-async def me(user: str = Depends(get_current_admin)):
-    return {"username": user}
+async def me(user: str = Depends(get_marketing_user)):
+    return {"username": user, "role": "admin" if user == ADMIN_USERNAME else "marketing"}
 
 
 # ============================================================
@@ -5520,7 +5568,7 @@ def _extract_json(text: str) -> dict:
 
 
 @api.post("/admin/marketing/generate")
-async def marketing_generate(body: MarketingGenerateIn, _: str = Depends(get_current_admin)):
+async def marketing_generate(body: MarketingGenerateIn, _: str = Depends(get_marketing_user)):
     spec = PLATFORM_SPECS.get(body.platform)
     if not spec:
         raise HTTPException(
@@ -5577,7 +5625,7 @@ async def marketing_generate(body: MarketingGenerateIn, _: str = Depends(get_cur
 
 
 @api.post("/admin/marketing/generate/stream")
-async def marketing_generate_stream(body: MarketingGenerateIn, _: str = Depends(get_current_admin)):
+async def marketing_generate_stream(body: MarketingGenerateIn, _: str = Depends(get_marketing_user)):
     """Streaming version of the marketing generator. Streams the raw text deltas
     (so the UI can show Carmelo writing live), then emits a final
     `data: [[RESULT]]{json}` line with the parsed+persisted document and `data: [DONE]`."""
@@ -5649,7 +5697,7 @@ async def marketing_generate_stream(body: MarketingGenerateIn, _: str = Depends(
 
 
 @api.post("/admin/marketing/image")
-async def marketing_image(body: MarketingImageIn, _: str = Depends(get_current_admin)):
+async def marketing_image(body: MarketingImageIn, _: str = Depends(get_marketing_user)):
     """Generate a marketing photo with Gemini Nano Banana.
     If a REAL reference photo is provided (gallery photo_id or reference_image data URL), the model
     edits/enhances that real photo so the result is faithful to the actual place (Trappeto / the
@@ -5726,13 +5774,13 @@ async def marketing_image(body: MarketingImageIn, _: str = Depends(get_current_a
 
 
 @api.get("/admin/marketing/library")
-async def marketing_library(_: str = Depends(get_current_admin)):
+async def marketing_library(_: str = Depends(get_marketing_user)):
     cur = db.marketing_content.find({}, {"_id": 0}).sort("created_at", -1).limit(200)
     return await cur.to_list(200)
 
 
 @api.delete("/admin/marketing/library/{item_id}")
-async def marketing_library_delete(item_id: str, _: str = Depends(get_current_admin)):
+async def marketing_library_delete(item_id: str, _: str = Depends(get_marketing_user)):
     res = await db.marketing_content.delete_one({"id": item_id})
     if res.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Contenuto non trovato")
@@ -5740,7 +5788,7 @@ async def marketing_library_delete(item_id: str, _: str = Depends(get_current_ad
 
 
 @api.post("/admin/marketing/library/{item_id}/photos")
-async def attach_marketing_photos(item_id: str, body: AttachPhotosIn, _: str = Depends(get_current_admin)):
+async def attach_marketing_photos(item_id: str, body: AttachPhotosIn, _: str = Depends(get_marketing_user)):
     """Attach REAL gallery photos (by id) to a marketing post so the host can publish the post
     together with the actual apartment / Trappeto photos."""
     res = await db.marketing_content.update_one(
@@ -5764,7 +5812,7 @@ VIDEO_PLATFORM_LABELS = {
 
 
 @api.post("/admin/marketing/video-script")
-async def marketing_video_script(body: VideoScriptIn, _: str = Depends(get_current_admin)):
+async def marketing_video_script(body: VideoScriptIn, _: str = Depends(get_marketing_user)):
     """Carmelo scrive uno SCRIPT pronto da girare per un video verticale breve:
     gancio (primi 3s), scene con cosa inquadrare + testo a schermo + voce, CTA finale,
     idea musicale, consigli di ripresa e didascalia+hashtag per ogni lingua richiesta."""
@@ -5841,13 +5889,13 @@ async def marketing_video_script(body: VideoScriptIn, _: str = Depends(get_curre
 
 
 @api.get("/admin/marketing/video-scripts")
-async def marketing_video_scripts(_: str = Depends(get_current_admin)):
+async def marketing_video_scripts(_: str = Depends(get_marketing_user)):
     cur = db.video_scripts.find({}, {"_id": 0}).sort("created_at", -1).limit(100)
     return await cur.to_list(100)
 
 
 @api.delete("/admin/marketing/video-scripts/{item_id}")
-async def marketing_video_script_delete(item_id: str, _: str = Depends(get_current_admin)):
+async def marketing_video_script_delete(item_id: str, _: str = Depends(get_marketing_user)):
     res = await db.video_scripts.delete_one({"id": item_id})
     if res.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Script non trovato")
@@ -5858,13 +5906,13 @@ async def marketing_video_script_delete(item_id: str, _: str = Depends(get_curre
 # Marketing · Calendario editoriale
 # ============================================================
 @api.get("/admin/marketing/calendar")
-async def marketing_calendar_list(_: str = Depends(get_current_admin)):
+async def marketing_calendar_list(_: str = Depends(get_marketing_user)):
     cur = db.marketing_calendar.find({}, {"_id": 0}).sort("date", 1)
     return await cur.to_list(500)
 
 
 @api.post("/admin/marketing/calendar")
-async def marketing_calendar_create(body: CalendarItemIn, _: str = Depends(get_current_admin)):
+async def marketing_calendar_create(body: CalendarItemIn, _: str = Depends(get_marketing_user)):
     if not (body.title or "").strip():
         raise HTTPException(status_code=400, detail="Indica un titolo")
     if not (body.date or "").strip():
@@ -5885,7 +5933,7 @@ async def marketing_calendar_create(body: CalendarItemIn, _: str = Depends(get_c
 
 
 @api.put("/admin/marketing/calendar/{item_id}")
-async def marketing_calendar_update(item_id: str, body: CalendarItemUpdate, _: str = Depends(get_current_admin)):
+async def marketing_calendar_update(item_id: str, body: CalendarItemUpdate, _: str = Depends(get_marketing_user)):
     updates = {k: v for k, v in body.dict().items() if v is not None}
     if not updates:
         raise HTTPException(status_code=400, detail="Niente da aggiornare")
@@ -5896,7 +5944,7 @@ async def marketing_calendar_update(item_id: str, body: CalendarItemUpdate, _: s
 
 
 @api.delete("/admin/marketing/calendar/{item_id}")
-async def marketing_calendar_delete(item_id: str, _: str = Depends(get_current_admin)):
+async def marketing_calendar_delete(item_id: str, _: str = Depends(get_marketing_user)):
     res = await db.marketing_calendar.delete_one({"id": item_id})
     if res.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Voce non trovata")
@@ -5904,7 +5952,7 @@ async def marketing_calendar_delete(item_id: str, _: str = Depends(get_current_a
 
 
 @api.post("/admin/marketing/strategy")
-async def marketing_strategy(body: MarketingStrategyIn, _: str = Depends(get_current_admin)):
+async def marketing_strategy(body: MarketingStrategyIn, _: str = Depends(get_marketing_user)):
     """Carmelo generates a personalized social marketing PLAN (focused on TikTok, Google Business
     and Facebook), aware of the real property data and seasonal availability."""
     avail = await get_availability_summary()
@@ -5959,7 +6007,7 @@ async def marketing_strategy(body: MarketingStrategyIn, _: str = Depends(get_cur
 
 
 @api.post("/admin/marketing/strategy/stream")
-async def marketing_strategy_stream(body: MarketingStrategyIn, _: str = Depends(get_current_admin)):
+async def marketing_strategy_stream(body: MarketingStrategyIn, _: str = Depends(get_marketing_user)):
     """Streaming version of the strategy generator: streams Carmelo's text live
     (avoids proxy/ingress timeouts on long generations), then emits the final
     `data: [[RESULT]]{json}` and `data: [DONE]`."""
@@ -6115,7 +6163,7 @@ async def _run_strategy_job(job_id: str, goal: Optional[str]):
 
 
 @api.post("/admin/marketing/strategy/start")
-async def marketing_strategy_start(body: MarketingStrategyIn, _: str = Depends(get_current_admin)):
+async def marketing_strategy_start(body: MarketingStrategyIn, _: str = Depends(get_marketing_user)):
     """Start background generation of the strategy. Returns a job_id to poll.
     Avoids the proxy's ~60s request timeout entirely."""
     job_id = uuid.uuid4().hex
@@ -6130,7 +6178,7 @@ async def marketing_strategy_start(body: MarketingStrategyIn, _: str = Depends(g
 
 
 @api.get("/admin/marketing/strategy/status/{job_id}")
-async def marketing_strategy_status(job_id: str, _: str = Depends(get_current_admin)):
+async def marketing_strategy_status(job_id: str, _: str = Depends(get_marketing_user)):
     doc = await db.strategy_jobs.find_one({"id": job_id}, {"_id": 0})
     if not doc:
         raise HTTPException(status_code=404, detail="Job non trovato")
@@ -6140,7 +6188,7 @@ async def marketing_strategy_status(job_id: str, _: str = Depends(get_current_ad
 
 
 @api.get("/admin/marketing/platforms")
-async def marketing_platforms(_: str = Depends(get_current_admin)):
+async def marketing_platforms(_: str = Depends(get_marketing_user)):
     return [{"id": k, "label": v["label"]} for k, v in PLATFORM_SPECS.items()]
 
 
@@ -6187,12 +6235,12 @@ def _carmelo_chat(tag: str) -> LlmChat:
 
 
 @api.get("/admin/google-business/settings")
-async def gb_get_settings(_: str = Depends(get_current_admin)):
+async def gb_get_settings(_: str = Depends(get_marketing_user)):
     return await _get_gb_settings()
 
 
 @api.put("/admin/google-business/settings")
-async def gb_save_settings(body: GBSettingsIn, _: str = Depends(get_current_admin)):
+async def gb_save_settings(body: GBSettingsIn, _: str = Depends(get_marketing_user)):
     doc = {
         "review_link": (body.review_link or "").strip(),
         "business_name": (body.business_name or "Appartamento Matteo").strip(),
@@ -6204,7 +6252,7 @@ async def gb_save_settings(body: GBSettingsIn, _: str = Depends(get_current_admi
 
 
 @api.post("/admin/google-business/review-reply")
-async def gb_review_reply(body: GBReviewReplyIn, _: str = Depends(get_current_admin)):
+async def gb_review_reply(body: GBReviewReplyIn, _: str = Depends(get_marketing_user)):
     """Carmelo writes a perfect public reply to a Google review, in the SAME language."""
     if not (body.review_text or "").strip():
         raise HTTPException(status_code=400, detail="Inserisci il testo della recensione")
@@ -6240,7 +6288,7 @@ async def gb_review_reply(body: GBReviewReplyIn, _: str = Depends(get_current_ad
 
 
 @api.post("/admin/google-business/review-request")
-async def gb_review_request(body: GBReviewRequestIn, _: str = Depends(get_current_admin)):
+async def gb_review_request(body: GBReviewRequestIn, _: str = Depends(get_marketing_user)):
     """Carmelo writes post-stay messages (WhatsApp + email) asking for a Google review, in 5 languages."""
     langs = [l for l in (body.languages or GB_LANGS) if l in GB_LANGS] or GB_LANGS
     gb = await _get_gb_settings()
@@ -6277,7 +6325,7 @@ async def gb_review_request(body: GBReviewRequestIn, _: str = Depends(get_curren
 
 
 @api.post("/admin/google-business/qa")
-async def gb_qa(body: GBQAIn, _: str = Depends(get_current_admin)):
+async def gb_qa(body: GBQAIn, _: str = Depends(get_marketing_user)):
     """Carmelo generates the most useful Q&A to pre-populate the Google Business profile, per language."""
     langs = [l for l in (body.languages or GB_LANGS) if l in GB_LANGS] or GB_LANGS
     focus_line = f"Tema da privilegiare: {body.focus}.\n" if (body.focus or "").strip() else ""
@@ -6317,13 +6365,13 @@ class GBGuideIn(BaseModel):
 
 
 @api.get("/admin/google-business/guide")
-async def gb_get_guide(_: str = Depends(get_current_admin)):
+async def gb_get_guide(_: str = Depends(get_marketing_user)):
     doc = await db.settings.find_one({"_id": "gb_guide"}, {"_id": 0})
     return doc or {"progress": {}}
 
 
 @api.put("/admin/google-business/guide")
-async def gb_save_guide(body: GBGuideIn, _: str = Depends(get_current_admin)):
+async def gb_save_guide(body: GBGuideIn, _: str = Depends(get_marketing_user)):
     await db.settings.update_one(
         {"_id": "gb_guide"},
         {"$set": {"progress": body.progress or {}, "updated_at": now_utc().isoformat()}},
@@ -6339,7 +6387,7 @@ GB_POST_TYPE_LABELS = {"update": "Novità", "offer": "Offerta", "event": "Evento
 
 
 @api.post("/admin/google-business/post")
-async def gb_generate_post(body: GBPostIn, _: str = Depends(get_current_admin)):
+async def gb_generate_post(body: GBPostIn, _: str = Depends(get_marketing_user)):
     """Carmelo scrive un POST NATIVO per Google Business (Novità / Offerta / Evento)
     pronto da incollare, nelle lingue richieste, con titolo, testo, pulsante CTA e
     (per offerte/eventi) date di validità e codice sconto."""
@@ -6398,7 +6446,7 @@ async def gb_generate_post(body: GBPostIn, _: str = Depends(get_current_admin)):
 
 
 @api.post("/admin/google-business/description")
-async def gb_generate_description(body: GBDescriptionIn, _: str = Depends(get_current_admin)):
+async def gb_generate_description(body: GBDescriptionIn, _: str = Depends(get_marketing_user)):
     """Carmelo scrive la DESCRIZIONE ATTIVITÀ ottimizzata (max 750 caratteri) con keyword
     locali, per ogni lingua richiesta."""
     langs = [l for l in (body.languages or GB_LANGS) if l in GB_LANGS] or GB_LANGS
@@ -6621,7 +6669,7 @@ class MktCalendarIn(BaseModel):
 
 
 @api.get("/admin/marketing/models")
-async def mkt_list_models(_: str = Depends(get_current_admin)):
+async def mkt_list_models(_: str = Depends(get_marketing_user)):
     return {
         "models": [
             {"key": k, "label": MKT_MODEL_LABELS[k], "best_for": MKT_MODEL_BEST_FOR[k]}
@@ -6631,7 +6679,7 @@ async def mkt_list_models(_: str = Depends(get_current_admin)):
 
 
 @api.post("/admin/marketing/chat")
-async def mkt_chat(body: MktChatIn, _: str = Depends(get_current_admin)):
+async def mkt_chat(body: MktChatIn, _: str = Depends(get_marketing_user)):
     """Chat libera con il coach esperto GBP. Multi-modello supportato (chiamate in parallelo)."""
     session_id = body.session_id or str(uuid.uuid4())
     models = mkt_resolve_models(body.model)
@@ -6663,13 +6711,13 @@ async def mkt_chat(body: MktChatIn, _: str = Depends(get_current_admin)):
 
 
 @api.delete("/admin/marketing/chat/{session_id}")
-async def mkt_clear_chat(session_id: str, _: str = Depends(get_current_admin)):
+async def mkt_clear_chat(session_id: str, _: str = Depends(get_marketing_user)):
     removed = mkt_clear_cache(session_id)
     return {"cleared": removed}
 
 
 @api.get("/admin/marketing/chat/{session_id}/history")
-async def mkt_chat_history(session_id: str, _: str = Depends(get_current_admin)):
+async def mkt_chat_history(session_id: str, _: str = Depends(get_marketing_user)):
     cur = db.marketing_chat_log.find({"session_id": session_id}).sort("ts", 1)
     items = []
     async for d in cur:
@@ -6682,7 +6730,7 @@ async def mkt_chat_history(session_id: str, _: str = Depends(get_current_admin))
 
 
 @api.post("/admin/marketing/generate-post")
-async def mkt_generate_post(body: MktGeneratePostIn, _: str = Depends(get_current_admin)):
+async def mkt_generate_post(body: MktGeneratePostIn, _: str = Depends(get_marketing_user)):
     """Genera un post GBP strutturato (chiamate modelli in parallelo)."""
     models = mkt_resolve_models(body.model)
     system_prompt = mkt_build_post_prompt()
@@ -6724,7 +6772,7 @@ async def mkt_generate_post(body: MktGeneratePostIn, _: str = Depends(get_curren
 
 
 @api.post("/admin/marketing/audit")
-async def mkt_audit(body: MktAuditIn, _: str = Depends(get_current_admin)):
+async def mkt_audit(body: MktAuditIn, _: str = Depends(get_marketing_user)):
     """Esegue un audit del profilo GBP (chiamate modelli in parallelo)."""
     models = mkt_resolve_models(body.model)
     system_prompt = mkt_build_audit_prompt()
@@ -6757,7 +6805,7 @@ async def mkt_audit(body: MktAuditIn, _: str = Depends(get_current_admin)):
 
 
 @api.post("/admin/marketing/generate-calendar")
-async def mkt_calendar(body: MktCalendarIn, _: str = Depends(get_current_admin)):
+async def mkt_calendar(body: MktCalendarIn, _: str = Depends(get_marketing_user)):
     """Genera un calendario editoriale 30 giorni (chiamate modelli in parallelo)."""
     models = mkt_resolve_models(body.model)
     system_prompt = mkt_build_calendar_prompt()
@@ -7412,6 +7460,56 @@ async def admin_reply(qid: str, body: ThreadReplyIn, _: str = Depends(get_curren
 from house_manual import build_router as _manual_router, owner_text  # noqa: E402
 _manual = _manual_router(db, get_current_admin, guest_code_access, LlmChat, UserMessage, lambda: now_utc().isoformat())
 api.include_router(_manual)
+
+# Carmelo Crescita: visibility assistant (Admin → Carmelo Crescita)
+async def _growth_site_facts() -> dict:
+    """Live facts of the site and automatic checks, for the visibility assistant. Only real data."""
+    from llm_client import ai_configured as _ai_ok
+    fees = await db.settings.find_one({"_id": "fees"}, {"_id": 0}) or FeesIn().model_dump()
+    pp = await seo.published_prices(db)
+    faqs = await db.carmelo_faqs.find({"published": True}, {"_id": 0, "i18n": 1}).to_list(500)
+    faq_tr = sum(1 for f in faqs if all(((f.get("i18n") or {}).get(l) or {}).get("answer") for l in FAQ_LANGS))
+    br = await db.settings.find_one({"_id": "booking_reviews"}, {"_id": 0}) or {}
+    real_reviews = [r for r in (br.get("reviews") or []) if r.get("name")]
+    gb = await db.settings.find_one({"_id": "google_business"}, {"_id": 0}) or {}
+    photos = await db.photos.count_documents({})
+    prop = await db.settings.find_one({"_id": "property"}, {"_id": 0}) or {}
+    base = fees.get("base_price_per_night")
+    checks = [
+        {"key": "prices", "label": "Prezzi pubblicati per la stagione", "ok": bool(pp),
+         "fix": "Admin → Prezzi & Calendario: inserisci i prezzi delle date in vendita."},
+        {"key": "base_price", "label": "Prezzo base uguale al prezzo più basso pubblicato",
+         "ok": not pp or not base or abs(float(base) - float(pp["min"])) < 0.5,
+         "fix": (f"Il prezzo base è {base:g} € ma il più basso in calendario è {pp['min']:g} €: Google legge il prezzo base. "
+                 "Admin → Costi & tariffe → «Prezzo base sito / notte»." if pp and base else "")},
+        {"key": "faqs", "label": "Almeno 15 FAQ pubblicate", "ok": len(faqs) >= 15,
+         "fix": f"Ora sono {len(faqs)}: Admin → FAQ, approva le bozze."},
+        {"key": "faq_i18n", "label": "FAQ tradotte in tutte le lingue", "ok": bool(faqs) and faq_tr == len(faqs),
+         "fix": f"{len(faqs) - faq_tr} FAQ senza traduzione: riaprile e salvale in Admin → FAQ."},
+        {"key": "reviews_site", "label": "Recensioni vere in vetrina sul sito (almeno 3)", "ok": len(real_reviews) >= 3,
+         "fix": "Admin → Recensioni Booking e Google: aggiungi le recensioni vere."},
+        {"key": "review_link", "label": "Link per le recensioni Google salvato", "ok": bool((gb.get("review_link") or "").strip()),
+         "fix": "Admin → Google Business → impostazioni: incolla il link «Chiedi recensioni»."},
+        {"key": "photos", "label": "Almeno 10 foto della casa sul sito", "ok": photos >= 10,
+         "fix": f"Ora sono {photos}: Admin → Foto."},
+        {"key": "description", "label": "Descrizione della casa di almeno 300 caratteri", "ok": len(prop.get("description") or "") >= 300,
+         "fix": "Admin → La casa: descrivi la casa, la zona e i servizi."},
+        {"key": "verification", "label": "Sito verificato su Google Search Console", "ok": True, "fix": ""},
+    ]
+    return {
+        "min_price": pp.get("min") if pp else None, "max_price": pp.get("max") if pp else None,
+        "season": [pp.get("first"), pp.get("last")] if pp else None, "min_stay": MIN_NIGHTS,
+        "base_price": base, "faqs": len(faqs), "faqs_translated": faq_tr,
+        "site_reviews": len(real_reviews), "booking_score": br.get("score"), "booking_reviews": br.get("review_count"),
+        "photos": photos, "ai_available": _ai_ok(), "checks": checks,
+    }
+
+
+from growth import build_router as _growth_router  # noqa: E402
+api.include_router(_growth_router(db, get_marketing_user, LlmChat, UserMessage, _growth_site_facts, REAL_VISITS))
+
+from reels import build_router as _reels_router  # noqa: E402
+api.include_router(_reels_router(db, get_marketing_user))
 
 from route_matrix import build_router as _routes_router  # noqa: E402
 _routes = _routes_router(db, get_current_admin, lambda: now_utc().isoformat())
